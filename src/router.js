@@ -1,0 +1,100 @@
+import Vue from 'vue';
+import Router from 'vue-router';
+//components
+import Full from '@/containers/Full';
+import Login from '@/components/Login';
+import Users from '@/components/Users';
+import AfterAuth from '@/components/AfterAuth';
+import DocumentCategoryList from '@/components/enu/comps/DocumentCategoryList';
+import TeacherDocList from '@/components/enu/comps/TeacherDocList';
+import CommissionList from '@/components/enu/comps/CommissionList';
+import DecanList from '@/components/enu/comps/DecanList';
+
+
+
+import Home from '@/components/enu/landing/Home';
+import ContactUs from '@/components/enu/landing/ContactUs';
+import TeacherFillDoc from '@/components/enu/comps/TeacherFillDoc';
+
+import TestList from '@/components/enu/comps/TestList';
+Vue.use(Router);
+export default new Router({
+   
+    routes: [
+        {
+            path: '/login',
+            name: 'Login',
+            component: Login,
+            children: [
+                {
+                    path: '/home',
+                    name: 'Home',
+
+                    component: Home
+                },
+                {
+                    path: '/contactus',
+                    name: 'ContactUs',
+
+                    component: ContactUs
+                },
+            ]
+        },
+        {
+            path: '/afterauth',
+            name: 'AfterAuth',
+            component: AfterAuth,
+        },
+        {
+            path: '/',
+            redirect: '/home',
+            name: 'MainPage',
+            component: Full,
+            children: [
+                {
+                    path: '/users',
+                    name: 'Users',
+                    component: Users,
+                    meta:{requiresAuth:true}
+                },
+                
+                {
+                    path: '/documentcategorylist',
+                    name: 'DocumentCategoryList',
+                    component: DocumentCategoryList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/teacherdoclist',
+                    name: 'TeacherDocList',
+                    component: TeacherDocList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/teacherfilldoc',
+                    name: 'TeacherFillDoc',
+                    component: TeacherFillDoc,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/commissionList',
+                    name: 'CommissionList',
+                    component: CommissionList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/DecanList',
+                    name: 'DecanList',
+                    component: DecanList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/TestList',
+                    name: 'TestList',
+                    component: TestList,
+                    meta:{requiresAuth:true}
+                }
+            ]
+        }
+    ]
+})
