@@ -74,9 +74,9 @@
                             //return;
                         }
                         
-                        if(r.roleName=='TEST'){
+                        if(r.roleName=='ASRECTOR'){
                             //alert("keldi goy");
-                            this.$router.push({name:'TeacherDocList'});
+                            this.$router.push({name:'CommissionList'});
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }

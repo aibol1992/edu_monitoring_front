@@ -4,7 +4,10 @@
          <b-col>
             <h4>
                 <span class="bd-content-title">{{$t('enu.documentComList.title')}}</span>
-            </h4>        
+            </h4>  
+         <b-col lg="12" class="text-right">
+                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
+            </b-col>      
         </b-col> 
         <br>
         <b-row>
@@ -131,13 +134,17 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <b-button variant="danger" size="sm" class="float-left"
-                                                     @click="showConfirmModal(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}</b-button>
-
-                                                <b-button variant="info" size="sm" class="float-left" 
+                                                <b-button variant="warning" size="sm" class="float-left" 
                                                      @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
-
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
+                                                </b-button>
+                                                  <b-button variant="info" size="sm" class="float-left" 
+                                                     >
+                                                     {{$t('commissionList.agree')}}
+                                                </b-button>
+                                                <b-button variant="danger" size="sm" class="float-left" 
+                                                     >
+                                                     {{$t('commissionList.disagree')}}
                                                 </b-button>
                                                
                                             </template>

@@ -232,6 +232,12 @@
                     <template v-slot:cell(fistName)="row">
                         {{row.item.firatName}}
                     </template> 
+                     <template #head(departmentName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>           
+                    <template v-slot:cell(departmentName)="row">
+                         {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                    </template>
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -283,7 +289,7 @@
                     </b-overlay>
                 </b-modal>
             </b-col>
-            <b-col lg="12" v-if="hasRole('DECAN')"> деканга  </b-col>
+         
 
         </b-row>
         <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
@@ -374,11 +380,16 @@ export default {
                    key: 'firstName',
                     label: 'userList.firstName',
                 },
+                   {
+                 key: 'departmentName',
+                 label: 'userList.departmentName',
+                },
 
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
                 },
+             
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',

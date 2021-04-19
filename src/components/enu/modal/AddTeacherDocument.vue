@@ -211,15 +211,14 @@ export default {
 
         getParametersOfFormula(formula) {
 
-           
+            alert(formula);
             this.parameters = [];
             let pattern = /\{(.*?)\}/g
             let matches  = formula.matchAll(pattern);
             let arr = Array.from(matches, m => m[0]);
             arr.forEach(element => 
                 this.parameters.push({ name : element, value : 0})
-             
-            
+  
                 
             );
             
@@ -339,8 +338,11 @@ export default {
             }
             this.teacherForm.docDetails.docType = this.selectedDoc.docType;
             if (this.selectedDoc.docType == 3) {
-                alert(JSON.stringify(this.selectedDoc));
-                this.teacherForm.docDetails.formula = this.selectedDoc.formula;
+                //alert(JSON.stringify(this.selectedDoc));
+                if(Vue.i18n.locale()=='kz')
+                    this.teacherForm.docDetails.formula = this.selectedDoc.formula;
+                if(Vue.i18n.locale()=='ru')
+                    this.teacherForm.docDetails.formula = this.selectedDoc.formulaRu;
             
 
                 this.parameters.forEach(parameter => {
@@ -348,6 +350,9 @@ export default {
                      
                 });
             }
+
+            
+
             formData.append("docFile", this.teacherForm.docDetails.docFile);
             formData.append("docDetails",JSON.stringify(this.teacherForm));
             this.overlayShow=true;    

@@ -351,6 +351,7 @@ export default {
       departments:[],
       cathedraes:[],
       roles:[],
+      cathedraId:0,
       departmentId:0,
       roleId:0,
       userRoles:[{value:null,text:Vue.i18n.translate('comboChooseText')}],

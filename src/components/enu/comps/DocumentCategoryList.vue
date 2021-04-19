@@ -208,6 +208,7 @@ export default {
                     axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'documentCategory',refId:id},{headers:getHeader()})
                     .then(response=>{
                         let rData = response.data;
+                        //alert(JSON.stringify(rData))
                         EventBus.$emit('documentCategory',rData);
                         
                     })

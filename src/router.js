@@ -16,7 +16,7 @@ import Home from '@/components/enu/landing/Home';
 import ContactUs from '@/components/enu/landing/ContactUs';
 import TeacherFillDoc from '@/components/enu/comps/TeacherFillDoc';
 
-import TestList from '@/components/enu/comps/TestList';
+
 Vue.use(Router);
 export default new Router({
    
@@ -88,12 +88,7 @@ export default new Router({
                     component: DecanList,
                     meta:{requiresAuth:true}
                 },
-                {
-                    path: '/TestList',
-                    name: 'TestList',
-                    component: TestList,
-                    meta:{requiresAuth:true}
-                }
+               
             ]
         }
     ]

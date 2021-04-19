@@ -4,16 +4,24 @@
         <b-col>
             <h4>
                 <span class="bd-content-title">{{$t('enu.documentComList.title')}}</span>
-            </h4>        
+            </h4> 
+            <b-col lg="12" class="text-right">
+                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
+            </b-col>
         </b-col> 
         <br>
+               
+        <b-col> 
 
-        <b-col>  
            <b-form-row >
 
                 <b-col lg="4">
                     <label for="Department">{{$t('enu.docDepartmentList.chooseBlock')}}</label>
-                    <select v-model="departmentId" name="Department" id="DeparmentId"  @change="refreshTable()" class="form-control w-100">
+                    <select 
+                    v-model="departmentId" 
+                    id="DeparmentId"  
+                    @change="refreshTable()" 
+                    class="form-control w-100">
                         
                         <option value=0>{{$t('comboChooseText')}} </option>
                         <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
@@ -25,7 +33,11 @@
 
                  <b-col lg="4">
                     <label for="cathedra">{{$t('enu.doccathedraList.chooseBlock')}}</label>
-                    <select  v-model="cathedraId" id="cathedraId"  @change="refreshTable()"  class="form-control w-100" >
+                    <select  
+                    v-model="cathedraId" 
+                    id="cathedraId"  
+                    @change="refreshTable()"  
+                    class="form-control w-100" >
                         <option value=0>{{$t('comboChooseText')}} </option>
                         <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
                             :key="k" :value=c.cathedraId>
@@ -57,12 +69,9 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
-
                     :per-page="perPage"
                     :filter="filter"
-                    :select-mode="'multi'"
-                    
-                    
+                    :select-mode="'multi'"            
                     selected-variant="danger"
                    @row-selected="onSelected">
                     <!-- block ashatin icon -->
@@ -175,14 +184,21 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <b-button variant="danger" size="sm" class="float-left"
-                                                     @click="showConfirmModal(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}</b-button>
-
-                                                <b-button variant="info" size="sm" class="float-left" 
+                                                <b-button variant="warning" size="sm" class="float-left" 
                                                      @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>
+                                                  <b-button variant="info" size="sm" class="float-left" 
+                                                     >
+                                                     {{$t('commissionList.agree')}}
+                                                </b-button>
+                                                <b-button variant="danger" size="sm" class="float-left" 
+                                                     >
+                                                     {{$t('commissionList.disagree')}}
+                                                </b-button>
+                                                <br>
+                                               
                                                
                                             </template>
                                         </b-table>
@@ -455,29 +471,7 @@ export default {
          refreshTable(){
             this.$refs.recordTable.refresh();
         },
-         getRef(refType){
-       axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-          .then(response=>{
-              if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-              }
-              if(refType==15){
-                  this.departments=response.data;
-              }
-              if(refType==16){
-                  this.roles=response.data;
-              }
-              
              
-              
-          })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }
-      ) 
-    },
-      
         toFillDoc(){
             this.$router.push({name:"TeacherFillDoc"});
         },
@@ -564,28 +558,9 @@ export default {
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
         
-        },
-        getEnuRefs(refType){
-        axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
-            .then(response=>{
-                if(refType=='docCat'){
-                    alert(JSON.stringify(response.data));
-                    this.docCats=response.data;
-                    this.docCats.forEach(d=>d.relId=0);
-                }
-                if(refType=='cathedra'){    
-                 this.cathedraes=response.data; 
-                // alert(JSON.stringify(this.cathedraes)); 
-             
-              } 
-         
-            })
-            .catch(() => {
-                //console.log(error.message)
-                //alert("server dr aldaa uuslee");
-            }
-        ) 
-       }
+        }
+        
+        
 
     },
     

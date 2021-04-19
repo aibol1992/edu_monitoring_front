@@ -53,6 +53,26 @@
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>  
                 </b-col>
+
+                 <b-col sm="auto" md="12">
+                    <label for="isDecan">{{$t('enu.docCatForm.isDecan')}}</label>
+                    <select id="isDecan" v-model="documentCategoryForm.isDecan" class="form-control">
+                       
+                        
+                        <option value=1>{{$t('system.yes')}}</option>
+                        <option value=0>{{$t('system.no')}}</option>
+                    </select>
+                </b-col>
+
+                 <b-col sm="auto" md="12">
+                    <label for="isRektor">{{$t('enu.docCatForm.isRektor')}}</label>
+                    <select id="isRektor" v-model="documentCategoryForm.isRektor" class="form-control">
+                       
+                        
+                        <option value=1>{{$t('system.yes')}}</option>
+                        <option value=0>{{$t('system.no')}}</option>
+                    </select>
+                </b-col>
                 
             </b-form-row>
             <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
@@ -77,7 +97,9 @@ export default {
                docCatName : "",
                docCatNameRu:"",
                maxValue:0,
-               docCount:1
+               docCount:1,
+               isDecan:0,
+               isRektor:0
             },
             blocks:[]
         }
@@ -91,6 +113,9 @@ export default {
             this.documentCategoryForm.docCatNameRu=rData.docCatNameRu;
             this.documentCategoryForm.maxValue=rData.maxPoint;
             this.documentCategoryForm.docCount=rData.docCount;
+
+            this.documentCategoryForm.isDecan=rData.isDecan;
+            this.documentCategoryForm.isRektor=rData.isRektor;
 
             
             this.$bvModal.show('modal');
@@ -143,7 +168,10 @@ export default {
                 docCatName : "",
                 docCatNameRu:"",
                 maxValue:0,
-                docCount:1
+                docCount:1,
+
+                isDecan:0,
+                isRektor:0
             }
         }
 
