@@ -53,6 +53,15 @@
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>  
                 </b-col>
+                <b-col sm="auto" md="12">
+                    <label for="isCathedra">{{$t('enu.docCatForm.isCathedra')}}</label>
+                    <select id="isCathedra" v-model="documentCategoryForm.isCathedra" class="form-control">
+                       
+                        
+                        <option value=1>{{$t('system.yes')}}</option>
+                        <option value=0>{{$t('system.no')}}</option>
+                    </select>
+                </b-col>
 
                  <b-col sm="auto" md="12">
                     <label for="isDecan">{{$t('enu.docCatForm.isDecan')}}</label>
@@ -99,7 +108,8 @@ export default {
                maxValue:0,
                docCount:1,
                isDecan:0,
-               isRektor:0
+               isRektor:0,
+               isCathedra:0
             },
             blocks:[]
         }
@@ -116,6 +126,7 @@ export default {
 
             this.documentCategoryForm.isDecan=rData.isDecan;
             this.documentCategoryForm.isRektor=rData.isRektor;
+            this.documentCategoryForm.isCathedra=rData.isCathedra;
 
             
             this.$bvModal.show('modal');
@@ -171,7 +182,8 @@ export default {
                 docCount:1,
 
                 isDecan:0,
-                isRektor:0
+                isRektor:0,
+                isCathedra:0
             }
         }
 

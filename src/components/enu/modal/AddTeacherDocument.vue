@@ -211,7 +211,7 @@ export default {
 
         getParametersOfFormula(formula) {
 
-            alert(formula);
+            // alert(formula);
             this.parameters = [];
             let pattern = /\{(.*?)\}/g
             let matches  = formula.matchAll(pattern);

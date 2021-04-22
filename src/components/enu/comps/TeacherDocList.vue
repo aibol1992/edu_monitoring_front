@@ -10,7 +10,12 @@
                 <b-col lg="6" class="mb-3">
                     <b-button  size="sm" class="mr-2"    block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
                 </b-col>
-                 <b-col lg="6">
+                <b-col lg="2" class="mb-3">
+                <b-button @click="toAppealList" variant="outline-info"  size="sm" class="mr-2" block>
+                    {{$t('enu.teacherDocList.appeal')}}  
+                </b-button>  
+                </b-col>
+                 <b-col lg="4">
                 <b-form-input
                     v-model="filter"
                     type="search"
@@ -18,7 +23,11 @@
                     size="sm"
                     :placeholder="$t('system.searchText')"
                 ></b-form-input>
-                </b-col> 
+                </b-col>
+                <!-- <b-col>                  
+                    <a href="Aibol\kpifrontend-main\kpiDoc.rar" download >Скачать файл</a>
+                </b-col> -->
+               
             </b-row>
             <b-col lg="12">
                     <b-row>
@@ -44,6 +53,11 @@
                                 {{$t('enu.teacherDocList.cathedraEmploye')}}  
                          </b-button>  
                         </b-col>
+                        <!-- <b-col lg="2" class="mb-3">
+                          <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.appeal')}}  
+                         </b-button>  
+                </b-col> -->
                     </b-row>
                     
                 </b-col>
@@ -250,6 +264,12 @@
                     <template #head(takenPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
+                    <template #head(intervalPercent)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template #head(sizeRewards)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
 
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
@@ -288,20 +308,25 @@
                         <b-button class="mt-2" size="sm" variant="outline-warning" block @click="hideModal">Cancel</b-button>
                     </b-overlay>
                 </b-modal>
+                
             </b-col>
          
 
         </b-row>
         <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
-    </b-col>    
+        
+    </b-col>
+        
 </template>
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 import DecanList from "@/components/enu/comps/DecanList";
+import AppealList from "@/components/enu/comps/AppealList";
 import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
+import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
 
 //import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
@@ -312,7 +337,9 @@ export default {
     components:{
         AddTeacherDocument,
         DecanList,
-        CommissionList
+        CommissionList,
+        AppealList,
+        TeacherFillDoc
     },
     data(){
         return{
@@ -403,6 +430,14 @@ export default {
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                },
+                {
+                    key: 'intervalPercent',
+                    label: 'enu.teacherDocList.intervalPercent',
+                },
+                {
+                    key: 'sizeRewards',
+                    label: 'enu.teacherDocList.sizeRewards',
                 }
                 
                 
@@ -442,6 +477,12 @@ export default {
         },
         toFacultyEmployee(){
             this.$router.push({name:"CommissionList"});
+        },
+        toAppealList(){
+            this.$router.push({name:"AppealList"});
+        },
+        toYearPlan(){
+            this.$router.push({name:"TeacherFillDoc"});
         },
        
         downloadDoc(teacherDocRelId,fileName){
