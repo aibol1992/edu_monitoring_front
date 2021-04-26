@@ -39,7 +39,7 @@ export default {
 	"enu.teacherDocList.intervalPercent":"Выполнение KPI в интервале, %","enu.teacherDocList.sizeRewards":"Размер вознаграждения, тенге","enu.teacherDocList.appeal":"Апелляция",
 	"enu.docCatForm.isDecan":"Документация проверяется только деканом ?",
 	"enu.docCatForm.isRektor":"Документ проверяется только проректор ?",
-	"enu.docCatForm.isCathedra":"Документ проверяется только заведующего кафедрой ?",
-	"enu.AppealList.blockName":"KPI карта","enu.AppealList.docName":"Наименование показателя","enu.AppealList.departmentName":"Подразделение  расммотревшее заявление","enu.AppealList.explanation":"Пояснение"
+	"enu.docCatForm.isCathedra":"Документ проверяется только заведующего кафедрой ?","enu.teacherDocList.AddRow":"Довабить строку",
+	"enu.ComplaintList.blockName":"KPI карта","enu.ComplaintList.docName":"Наименование показателя","enu.ComplaintList.departmentName":"Подразделение  расммотревшее заявление","enu.ComplaintList.explanation":"Пояснение"
 
 };

@@ -9,7 +9,7 @@ import DocumentCategoryList from '@/components/enu/comps/DocumentCategoryList';
 import TeacherDocList from '@/components/enu/comps/TeacherDocList';
 import CommissionList from '@/components/enu/comps/CommissionList';
 import DecanList from '@/components/enu/comps/DecanList';
-import AppealList from "@/components/enu/comps/AppealList";
+import ComplaintList from "@/components/enu/comps/ComplaintList";
 
 
 
@@ -90,9 +90,9 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
-                path: '/AppealList',
-                    name: 'AppealList',
-                    component: AppealList,
+                path: '/ComplaintList',
+                    name: 'ComplaintList',
+                    component: ComplaintList,
                     meta:{requiresAuth:true}
                 },
                

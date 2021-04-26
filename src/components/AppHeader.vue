@@ -10,9 +10,10 @@
         <b-nav-item v-if="hasRole('ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>
 
         <b-nav-item v-if="hasRole('ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('TEACHER') " href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('TEACHER') || hasRole('DECAN') || hasRole('HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>
         <b-nav-item v-if="hasRole('CHECKER') " href="/#/DecanList">{{$t('mainMenu.DecanList')}}</b-nav-item>
         <b-nav-item v-if="hasRole('CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
+        
       
 
         

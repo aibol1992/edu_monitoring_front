@@ -3,26 +3,25 @@
      
         <b-row>
             <b-col lg="12" class="text-center">
-               <div class="d-inline-block text-justify text-wrap" style="width: 20rem;">
-                     <h3>
-                   <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
-                   </h3>
+                <div class="d-inline-block  text-center " >
+                    <h3>
+                        <span >{{$t('enu.teacherDocList.fillTitle')}}</span>
+                    </h3>
                 </div>
             </b-col>
             <b-col lg="12" class="pt-2">
-                
-                
-                <b-overlay :show="isBusy" rounded="sm">
-                    <div class="table-responsive" id="printPage">
-                        <table class="table table-bordered">
-                            <tr>
-                                <th class="align-middle text-center" rowspan="2">{{$t('enu.AppealList.blockName')}}</th>
-                                <th class="align-middle text-center" rowspan="2" style="width:30%">{{$t('enu.AppealList.docName')}}</th>
-                                <th class="align-middle text-center" rowspan="2">{{$t('enu.AppealList.departmentName')}}</th>
-                                <th class="align-middle text-center" colspan="2" >{{$t('enu.AppealList.explanation')}}</th>
-                            </tr>
+                   
+                <div>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.blockName')}}</th>
+                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.docName')}}</th>
+                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.departmentName')}}</th>
+                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.explanation')}}</th>
+                        </tr>
                             
-                            <tbody v-for="(r,i) in fDocCats" :key="i">
+                    </table>
+                    <tbody v-for="(r,i) in fDocCats" :key="i">
                                 <tr>
                                     
                                     <td colspan="6">
@@ -56,22 +55,32 @@
                                     </td>
                                 </tr>
                             </tbody>
-                        </table>
-                        <div class="text-right font-weight-bold d-none show-print">
-                            {{$t('enu.teacherDocList.FillDocSignature')+'______________________________________________________'}}
-                        </div>
-                    </div>
-                    
-                    
-                    
-                </b-overlay>
-                <b-col lg="12">
-                    <b-button class="float-right w-25 no-print" @click="saveYearPlan" variant="outline-info">{{$t('system.submitButtonText')}}</b-button>
-                    <b-button class="float-right w-25 mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
+
+                     <b-col lg="12">
+                    <b-button class="float-right w-25 " variant="outline-info">{{$t('system.submitButtonText')}}</b-button>
+                    <b-button class="float-right w-25 mr-2 " variant="outline-success">{{$t('enu.teacherDocList.AddRow')}}</b-button>
                 </b-col>
+                </div>
+               
             </b-col>
         </b-row>
         
     </b-col>    
 </template>
 
+<script>
+
+    export default {
+       
+        name : "ComplaintList",
+        data(){
+            return{
+               
+            }
+        },
+        
+      
+    }
+
+    
+</script>

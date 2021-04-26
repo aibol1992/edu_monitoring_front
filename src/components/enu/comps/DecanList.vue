@@ -138,12 +138,10 @@
                                                      @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>
-                                                  <b-button variant="info" size="sm" class="float-left" 
-                                                     >
+                                                  <b-button variant="info" size="sm" v-if="hasRole('CHECKER')" class="float-left" >
                                                      {{$t('commissionList.agree')}}
                                                 </b-button>
-                                                <b-button variant="danger" size="sm" class="float-left" 
-                                                     >
+                                                <b-button variant="danger" size="sm" class="float-left" v-if="hasRole('CHECKER')">
                                                      {{$t('commissionList.disagree')}}
                                                 </b-button>
                                                
@@ -384,7 +382,7 @@ export default {
 
 
     methods:{
-        hasRole(roleName){
+         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
                 //alert(JSON.stringify(roleNames));

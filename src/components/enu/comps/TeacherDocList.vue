@@ -11,7 +11,7 @@
                     <b-button  size="sm" class="mr-2"    block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
                 </b-col>
                 <b-col lg="2" class="mb-3">
-                <b-button @click="toAppealList" variant="outline-info"  size="sm" class="mr-2" block>
+                <b-button @click="toComplaintList" variant="outline-info"  size="sm" class="mr-2" block>
                     {{$t('enu.teacherDocList.appeal')}}  
                 </b-button>  
                 </b-col>
@@ -54,10 +54,10 @@
                          </b-button>  
                         </b-col>
                         <!-- <b-col lg="2" class="mb-3">
-                          <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
-                            {{$t('enu.teacherDocList.appeal')}}  
-                         </b-button>  
-                </b-col> -->
+                            <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
+                                {{$t('enu.teacherDocList.appeal')}}  
+                            </b-button>  
+                        </b-col> -->
                     </b-row>
                     
                 </b-col>
@@ -304,7 +304,7 @@
                         <!-- <div class="d-block text-center">
                             <h3>{{$t('system.confirmMsg')}}</h3>
                         </div> -->
-                        <b-button class="mt-3" size="sm" variant="outline-danger" block @click="deleteDocument">Ok</b-button>
+                        <b-button class="mt-3 " size="sm" variant="outline-danger" block @click="deleteDocument">Ok</b-button>
                         <b-button class="mt-2" size="sm" variant="outline-warning" block @click="hideModal">Cancel</b-button>
                     </b-overlay>
                 </b-modal>
@@ -323,7 +323,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 import DecanList from "@/components/enu/comps/DecanList";
-import AppealList from "@/components/enu/comps/AppealList";
+import ComplaintList from "@/components/enu/comps/ComplaintList";
 import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
 import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
@@ -338,7 +338,7 @@ export default {
         AddTeacherDocument,
         DecanList,
         CommissionList,
-        AppealList,
+        ComplaintList,
         TeacherFillDoc
     },
     data(){
@@ -478,8 +478,8 @@ export default {
         toFacultyEmployee(){
             this.$router.push({name:"CommissionList"});
         },
-        toAppealList(){
-            this.$router.push({name:"AppealList"});
+        toComplaintList(){
+            this.$router.push({name:"ComplaintList"});
         },
         toYearPlan(){
             this.$router.push({name:"TeacherFillDoc"});

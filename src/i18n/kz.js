@@ -45,8 +45,8 @@ export default {
 	"enu.addDoc.formulaType":"Формуламен","enu.addDoc.san":"Жетістік немесе көрсеткіш саны арқылы","enu.addDoc.text":"Мәтінге тікелей сәйкес балл арқылы","menu.blockForm.maxBall":"макс балл","documentForm.formula":"Формула түрі",
 	"enu.docForm.formulaRu":"Формуланы орысша енгізіңіз ", "enu.documentComList.title":"Сараптауға өткен құжаттар","enu.docDepartmentList.chooseBlock":"Факультетті таңдаңыз","enu.doccathedraList.chooseBlock":"Кафердраны таңдаңыз","enu.decanList.title":"Бөлім деканы", "commissionList.agree":"Растау","commissionList.disagree":"Қабылдамау",
 
-	"enu.docCatForm.isDecan":"Құжат тек деканмен тексеріле ме?","enu.docCatForm.isRektor":"Құжат тек проректор арқылы тексеріле ме?","enu.docCatForm.isCathedra":"Құжат тек кафедра меңгерушісі арқылы тексеріле ме?" ,
-	"enu.AppealList.blockName":"KPI карта атауы","enu.AppealList.docName":"Көрсеткіш атауы","enu.AppealList.departmentName":"Өтініш жолданған бөлім","enu.AppealList.explanation":"Түсініктеме"
+	"enu.docCatForm.isDecan":"Құжат тек деканмен тексеріле ме?","enu.docCatForm.isRektor":"Құжат тек проректор арқылы тексеріле ме?","enu.docCatForm.isCathedra":"Құжат тек кафедра меңгерушісі арқылы тексеріле ме?" ,"enu.teacherDocList.AddRow":"Жол қосу",
+	"enu.ComplaintList.blockName":"KPI карта атауы","enu.ComplaintList.docName":"Көрсеткіш атауы","enu.ComplaintList.departmentName":"Өтініш жолданған бөлім","enu.ComplaintList.explanation":"Түсініктеме"
 	
 	
 	

@@ -24,7 +24,7 @@
                 <div class="d-block text-center">
                     <h6 class="mb-3">{{$t('enu.teacherDocList.fillDocH1Title')}}</h6>
                 </div>
-                <b-overlay :show="isBusy" rounded="sm">
+                <b-overlay >
                     <div class="table-responsive" id="printPage">
                         <table class="table table-bordered">
                             <tr>
