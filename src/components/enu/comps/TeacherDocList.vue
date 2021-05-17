@@ -60,8 +60,7 @@
                         </b-col> -->
                     </b-row>
                     
-                </b-col>
-                
+            </b-col>               
               
             
            
@@ -155,9 +154,7 @@
                                             </template>
                                             <template v-slot:cell(docName)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
-                                            </template>
-
-                                           
+                                            </template>                                          
                                         
                                             <!-- maximum point ball -->
                                             <template #head(maxPoint)="data"> 
@@ -180,12 +177,23 @@
                                             </template>
                                             <template v-slot:cell(plannedPoint)="row">
                                                 {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint 
-                                                   
-                                                    
-                                                     }}
-                                            </template>
+                                                     row.item.plannedPoint }} 
+                                            </template>  
 
+                                            <!-- URL and doc-->
+                                            <template #head(techdescription)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(techdescription)="row">
+                                                {{row.item.techdescription}}
+                                                <br>
+                                                <b-button variant="info" size="sm" class="float-left" 
+                                                     @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+
+                                                     {{$t('enu.teacherDocList.downloadDocument')}}
+                                                </b-button>
+                                            </template>                                              
+                                           
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -203,11 +211,7 @@
                                                 <b-button variant="danger" size="sm" class="float-left"
                                                      @click="showConfirmModal(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}</b-button>
 
-                                                <b-button variant="info" size="sm" class="float-left" 
-                                                     @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
-
-                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
+                                                
                                                
                                             </template>
                                         </b-table>
@@ -289,6 +293,7 @@
                     </template>
                 </b-table>
             </b-col>
+          
             <b-col lg="12">
                 <b-pagination
                     v-model="currentPage"
@@ -388,6 +393,12 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 }, 
+
+                {
+                    key: 'techdescription',
+                    label:'enu.teacherDocList.Techdescription',
+                },
+
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -407,7 +418,7 @@ export default {
                    key: 'firstName',
                     label: 'userList.firstName',
                 },
-                   {
+                {
                  key: 'departmentName',
                  label: 'userList.departmentName',
                 },
@@ -541,7 +552,7 @@ export default {
           
             
         },
-        
+      
         recordProvider(ctx){
            
             this.isBusy = true;
@@ -569,6 +580,25 @@ export default {
         
         }
     },
+
+    created(){
+         
+       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
+            return promise.then((response) => {
+                const result = response.data;
+                this.isBusy = false;
+                this.totalRows=result.recordCount;
+                //alert(JSON.stringify(result.items));
+                return(result.items)
+            })
+            .catch(error => {
+                this.isBusy = false
+                alert(error.message);
+                return [];
+            });
+
+    },
+
     computed:{
     ...mapState([
             'loginedUser'

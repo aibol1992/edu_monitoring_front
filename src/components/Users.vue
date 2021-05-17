@@ -106,6 +106,9 @@
             <template #head(roleName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
+            <!-- <template v-slot:cell(roleName)="row">
+                {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}
+            </template>       -->
             <template #head(departmentName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>           
@@ -226,7 +229,25 @@
                                 :placeholder="$t('userList.userForm.password')"
                             ></b-form-input>
                         </b-col>
-                        <b-col sm="auto" md="12">
+
+                    <b-col sm="auto" md="12">
+                      <label  for="userRoleName">{{$t('userList.role')}}</label>
+                      <select 
+                      class="form-control"
+                        id="userRoleName"
+                        v-model="userForm.userRoleId"  
+                        
+                        >
+                        <option value=0>{{$t('comboChooseText')}}</option>
+
+                        <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+                        {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+                          </option>
+                      </select>                            
+                        
+                    </b-col>
+
+                        <!-- <b-col sm="auto" md="12">
                             <label  for="userRoleId">{{$t('userList.role')}}</label>
                             <b-form-select
                                 id="userRoleId"
@@ -235,7 +256,7 @@
                                 required
                                 :placeholder="$t('userList.role')"
                             ></b-form-select>
-                        </b-col>
+                        </b-col> -->
                         <b-col sm="auto" md="12" class="pt-2" v-if="parseInt(userForm.userRoleId)==12">
                               <b>{{$t('userList.userForm.chooseCatText')}}</b>
                               <b-form-checkbox
@@ -319,7 +340,7 @@ export default {
           },
           {
             key: 'roleName',
-            label: 'userList.role',
+            label:'userList.role',
           }
       ],
       isBusy:false,
@@ -340,7 +361,6 @@ export default {
         userEmail:"",
         userPhone:"",
         userPassword:"",
-        userRoleId:null,
         userType:0,
         loanLimit:0,
        
@@ -354,7 +374,7 @@ export default {
       cathedraId:0,
       departmentId:0,
       roleId:0,
-      userRoles:[{value:null,text:Vue.i18n.translate('comboChooseText')}],
+      
 
       docCats:[],
       allSelected:false,
@@ -432,7 +452,7 @@ export default {
         userEmail:"",
         userPhone:"",
         userPassword:"",
-        userRoleId:null,
+        userRoleId:0,
         userType:0,
         loanLimit:0,
         departmentId:0,

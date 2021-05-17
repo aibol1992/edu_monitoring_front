@@ -38,6 +38,23 @@
                 
                 <b-form-row class="mb-3">
                     <b-col sm="auto" md="12">
+                      <label  for="userRoleName">{{$t('userList.role')}}</label>
+                      <select 
+                      class="form-control"
+                        id="userRoleName"
+                        v-model="userForm.userRoleId"  
+                        
+                        >
+                        <option value=0>{{$t('comboChooseText')}}</option>
+
+                        <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+                        {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+                          </option>
+                      </select>                            
+                        
+                    </b-col>
+
+                    <b-col sm="auto" md="12">
                         <label for="userType">{{$t('userList.userFormTypeText')}}</label>
                         <select class="form-control"
                             id="userType"
@@ -49,8 +66,17 @@
                             </option>
                         </select>
                     </b-col>
+                    <b-col sm="auto" md="12">
+                            <label for="cathedra">{{$t('enu.doccathedraList.chooseBlock')}}</label>
 
-                                     
+                            <select  v-model="userForm.cathedraId" id="cathedraId"  class="form-control" >
+                               <option value=0>{{$t('comboChooseText')}} </option>
+                                <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==userForm.departmentId)" 
+                                :key="k" :value=c.cathedraId>
+                               {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}</option>   
+                            </select>
+
+                        </b-col>                                     
                     
                     <b-col sm="auto" md="12">
                         <label for="lastName">{{$t('userList.lastName')}}</label>
@@ -70,7 +96,8 @@
                             :placeholder="$t('userList.firstName')"
                         ></b-form-input>
                     </b-col>
-                     <b-col sm="auto" md="12">
+                    
+                     <!-- <b-col sm="auto" md="12">
                         <label  for="firstName">{{$t('enu.teacherForm.thirdName')}}</label>
                         <b-form-input
                             id="thirdName"
@@ -78,8 +105,8 @@
                             
                             :placeholder="$t('enu.teacherForm.thirdName')"
                         ></b-form-input>
-                    </b-col>
-                    <b-col sm="auto" md="12">
+                    </b-col> -->
+                    <!-- <b-col sm="auto" md="12">
 
                         <label for="positionId">{{$t('enu.landing.teacherForm.workPosition')}}</label>
                         <select class="form-control"
@@ -100,8 +127,8 @@
                             :clear-button="true"
                             class="w-100 form-control-sm"
                             v-model="userForm.dateOfBirth" :placeholder="$t('enu.landing.teacherForm.dateOfBirth')"></datepicker>
-                    </b-col>
-                    <b-col sm="auto" md="12">
+                    </b-col> -->
+                    <!-- <b-col sm="auto" md="12">
                         <label  for="isFifteen">{{$t('enu.landing.teacherForm.dateOfPositionShort')}}</label>
                         <select class="form-control"
                             id="isFifteen"
@@ -153,10 +180,10 @@
                             required
                             :placeholder="$t('enu.landing.teacherForm.prise')"
                         ></b-form-textarea>
-                    </b-col>
+                    </b-col> -->
                   
                     <b-col sm="auto" md="12">
-                        <label  for="userEmail">{{$t('userList.phoneNumber')}}</label>
+                        <label  for="userPhone">{{$t('userList.phoneNumber')}}</label>
                         <b-form-input
                             id="userPhone"
                             v-model="userForm.userPhone"
@@ -166,7 +193,7 @@
                         ></b-form-input>
                     </b-col>
                     <!-- begining of the password information -->
-                    <b-col sm="auto" md="12">
+                    <!-- <b-col sm="auto" md="12">
                        <h5>
                            {{$t('enu.teacherForm.idCardGroupTxt')}}
                        </h5>
@@ -208,9 +235,19 @@
                             <option value=0>{{$t('enu.teacherForm.givenOrg1')}}</option>
                             <option value=1>{{$t('enu.teacherForm.givenOrg2')}}</option>
                         </select>
-                    </b-col>
+                    </b-col> -->
                     <!-- end of the password information -->
-
+                    <b-col sm="auto" md="12">
+                            <label  for="userEmail">{{$t('userList.email')}}</label>
+                            <input
+                                class="form-control"
+                                id="userEmail"
+                                v-model="userForm.userEmail"
+                                type="email"
+                                required
+                                :placeholder="$t('userList.email')"
+                            />
+                        </b-col>
 
                     <b-col sm="auto" md="12">
                         <label  for="userPassword">{{$t('userList.userForm.password')}}</label>
@@ -289,22 +326,22 @@
                 },
                 //begining of the form submission
                 userForm:{
-                    thirdName : "",
-                    positionId:0,
-                    dateOfBirth:"",
-                    workExperience:"",
-                    isFifteen:0,
-                    educationInfo:"",
-                    educationDegreeId:0,
-                    constAdress:"",
+                    // thirdName : "",
+                    // positionId:0,
+                    // dateOfBirth:"",
+                    // workExperience:"",
+                    // isFifteen:0,
+                    // educationInfo:"",
+                    // educationDegreeId:0,
+                    // constAdress:"",
 
 
-                    givenOrg:0,
-                    passwordNumber:0,
-                    idCardNumber:0,
-                    idCardDate:"",
+                    // givenOrg:0,
+                    // passwordNumber:0,
+                    // idCardNumber:0,
+                    // idCardDate:"",
 
-                    prize:"",
+                    // prize:"",
 
                     userId:0,
                     lastName:"",
@@ -316,13 +353,17 @@
                     userType:0,
                     loanLimit:0,
                     departmentId : 0,
+                    cathedraId:0,
                     docCats:[],
                     reuserPassword:""
                 },
                 departments:[],
                 workPositions:[],
                 educations : [],
-                isPost:false
+                isPost:false,
+                cathedraes:[],
+                
+
             }  
         },
         methods:{
@@ -337,60 +378,60 @@
                     })
                     return ;
                 }
-                if(this.userForm.dateOfBirth==""){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDateOfBirthTxt'), {
-                        variant:'danger',
+                // if(this.userForm.dateOfBirth==""){
+                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDateOfBirthTxt'), {
+                //         variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
-                if(this.userForm.positionId==0){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingPositionTxt'), {
-                        variant:'danger',
+                //         title: Vue.i18n.translate('system.errorTitle'),
+                //         autoHideDelay: 5000
+                //     })
+                //     return ;
+                // }
+                // if(this.userForm.positionId==0){
+                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingPositionTxt'), {
+                //         variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
-                if(this.userForm.educationDegreeId==0){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDegreeTxt'), {
-                        variant:'danger',
+                //         title: Vue.i18n.translate('system.errorTitle'),
+                //         autoHideDelay: 5000
+                //     })
+                //     return ;
+                // }
+                // if(this.userForm.educationDegreeId==0){
+                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDegreeTxt'), {
+                //         variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
-                if(this.userForm.idCardDate==""){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingIdCardDateTxt'), {
-                        variant:'danger',
+                //         title: Vue.i18n.translate('system.errorTitle'),
+                //         autoHideDelay: 5000
+                //     })
+                //     return ;
+                // }
+                // if(this.userForm.idCardDate==""){
+                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingIdCardDateTxt'), {
+                //         variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
-                if(isNaN(this.userForm.passwordNumber)){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.wrongInTxt'), {
-                        variant:'danger',
+                //         title: Vue.i18n.translate('system.errorTitle'),
+                //         autoHideDelay: 5000
+                //     })
+                //     return ;
+                // }
+                // if(isNaN(this.userForm.passwordNumber)){
+                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.wrongInTxt'), {
+                //         variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
-                if(isNaN(this.userForm.idCardNumber)){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.wrongIdCardTxt'), {
-                        variant:'danger',
+                //         title: Vue.i18n.translate('system.errorTitle'),
+                //         autoHideDelay: 5000
+                //     })
+                //     return ;
+                // }
+                // if(isNaN(this.userForm.idCardNumber)){
+                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.wrongIdCardTxt'), {
+                //         variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
+                //         title: Vue.i18n.translate('system.errorTitle'),
+                //         autoHideDelay: 5000
+                //     })
+                //     return ;
+                // }
                 if(this.userForm.userPassword.trim()!=this.userForm.reuserPassword.trim()){
                     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.notSamePasswordMsg'), {
                         variant:'danger',
@@ -465,7 +506,8 @@
                     userRoleId:7,
                     userType:0,
                     loanLimit:0,
-                   
+
+                    cathedraId:0,
                     departmentId : 0,
                     docCats:[],
                     reuserPassword:""
@@ -473,15 +515,24 @@
             },
             onModalShown(){
                 this.getRefData("department");
+                this.getRefData("cathedra");
                 this.getRefData("workPosition");
                 this.getRefData("educationDegree");
+           
 
             },
             getRefData(refName){
                     axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:refName},{headers:getHeader()})
                 .then(response=>{
+                    if(refType==3){
+                  this.userRoles=this.userRoles.concat(response.data);
+                    }
                     if(refName=='department'){
                         this.departments=response.data;
+                    }
+                    
+                    if(refName=='cathedra'){
+                        this.cathedraes=response.data;
                     }
                     if(refName=='workPosition'){
                         this.workPositions=response.data;

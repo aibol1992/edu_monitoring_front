@@ -577,27 +577,8 @@ export default {
         
 
     },
-    
-    
-    
-    created(){
-         
-        this.getRefs("blockExpert"),
-        this.getRefs("cathedra")
-        axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:'department'},{headers:getHeader()})
-        .then(response=>{
-            this.departments=response.data;
-        })
-        .catch(error => {
-            //console.log(error.message)
-            this.$bvToast.toast(error.message, {
-                title: 'Қате',
-                autoHideDelay: 5000
-            })  
-        }) 
-
-    },
-    
+       
+          
     
 }
 </script>

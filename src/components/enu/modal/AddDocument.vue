@@ -41,6 +41,72 @@
                         :placeholder="$t('enu.docForm.docNameRu')"
                     ></b-form-input>
                 </b-col>
+                <b-col sm="auto" md="12">
+                    <label for="docUrlId">{{$t('enu.docList.chooseInfo')}}</label>
+                    <select v-model="documentForm.docInfo" class="form-control">
+                        <option value=0>{{$t('comboChooseText')}}</option>
+                        <option value=1>{{$t('enu.info.url')}}</option> 
+                        <option value=2>{{$t('enu.addDoc.file')}}</option>
+                    </select>
+                </b-col>
+                <b-col sm="auto" lg="12" md="12" v-if="documentForm.docInfo==1">
+                    
+                    <label for="docUrlId">{{$t('enu.docForm.docUrl')}}</label>
+                     <b-form-input
+                        id="docUrl"
+                        v-model="documentForm.docUrl"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.docForm.docUrl')"
+                    ></b-form-input>
+                     <label for="docUrlRu">{{$t('enu.docForm.docUrlRu')}}</label>
+                     <b-form-input
+                        id="docUrlRu"
+                        v-model="documentForm.docUrlRu"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.docForm.docUrlRu')"
+                    ></b-form-input>
+                                        
+                </b-col> 
+               
+                <b-col sm="auto" lg="12" md="12" v-if="documentForm.docInfo==2">
+                    
+                    <label for="docFiles">{{$t('enu.docForm.docFile')}}</label>
+                     <b-form-input
+                        id="docFiles"
+                        v-model="documentForm.docUrl"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.docForm.docFile')"
+                    ></b-form-input>
+                     <label for="docFilesRu">{{$t('enu.docForm.docFileRu')}}</label>
+                     <b-form-input
+                        id="docFilesRu"
+                        v-model="documentForm.docUrlRu"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.docForm.docFileRu')"
+                    ></b-form-input>
+                    
+                    
+                </b-col> 
+
+                 <b-col lg="12">
+                    <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>
+                    <select 
+                    v-model="documentForm.subdivisionId" 
+                    id="subdivisionId"   
+                    class="form-control ">
+                        
+                        <option value=0>{{$t('comboChooseText')}}</option>
+                        <option v-for="(sd,k) in subdivisions" :key="k" :value="sd.subdivisionId"> 
+                             {{$i18n.locale()=='kz' ? sd.subdivisionName : sd.subdivisionNameRu}}    
+                        </option>
+                    </select>
+
+                </b-col>                        
+
 
                  <b-col sm="auto" md="12">
                     <label for="docValueId">{{$t('enu.docList.chooseValue')}}</label>
@@ -118,16 +184,25 @@ export default {
                docCatId : 0,
                docName : "",
                docNameRu:"",
+               subdivisionName:"",
+               subdivisionNameRu:"",
+               subdivisionId:0,
                maxValue:0,
                isTeamF :false,
                isTeam:0,
                docType:0,
+               docInfo:0,
                formula:"",
                formulaRu:"",
+               docUrl:"",
+               docUrlRu:"",
+               docFiles:"",
+               docFilesRu:""
                
             },
             blocks:[],
             docCats:[],
+            subdivisions:[],
             selected:0,
            
             
@@ -184,6 +259,7 @@ export default {
         onModalShow(){
             this.getRefs('block');
             this.getRefs('docCat');
+            this.getRefs('subdivision');
         },
         getRefs(refType){
             axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
@@ -192,8 +268,12 @@ export default {
                         this.blocks=response.data;
                     }
                     if(refType=='docCat'){
-                        //alert(JSON.stringify(response.data));
+                       // alert(JSON.stringify(response.data));
                         this.docCats=response.data;
+                    }
+                    if(refType=='subdivision'){
+                        //alert(JSON.stringify(response.data));
+                        this.subdivisions=response.data;
                     }
                 })
                 .catch(() => {
@@ -204,25 +284,34 @@ export default {
         },
         clearForm(){
             this.documentForm={
-               // blockId:0,
+                blockId:0,
                 dockId:0,
-              //  docCatId : 0,
+                docCatId : 0,
                 docName : "",
                 docNameRu:"",
+                subdivisionName:"",
+                subdivisionNameRu:"",
                 maxValue:0,
                 isTeamF:false,
                 isTeam:0,
                 formula:"",
                 formulaRu:"",
-                docType:0
-
+                docType:0,
+                docInfo:0,
+                subdivisionId:0, 
+                docUrl:"",
+               docUrlRu:"",
+               docFiles:"",
+               docFilesRu:"",
             }
         }
 
 
     },
     created(){
+
         var vm = this;
+        
 
         EventBus.$on("updateDocument", (rData)=> vm.updateRecord(rData));
     }

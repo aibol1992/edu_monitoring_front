@@ -21,45 +21,39 @@
                         </tr>
                             
                     </table>
-                    <tbody v-for="(r,i) in fDocCats" :key="i">
-                                <tr>
-                                    
-                                    <td colspan="6">
-                                        <span class="font-weight-bold">
-                                            {{$i18n.locale()=='kz' 
-                                                ? i+1 +'.'+r.categoryName : i+1 +'.'+r.categoryNameRu}}</span>    
-                                    </td>      
-                                </tr>
-                                <tr v-for="(d,di) in r.dFocs" :key="di">
-                                    <td>{{d.rowCounter}}</td>
-                                    <td>{{$i18n.locale()=='kz' ? d.docName : d.docNameRu}}</td>
-                                    <td>{{$i18n.locale()=='kz' ? d.docDescription : d.docDescriptionRu}}</td>
-                                    <td>
-                                        <textarea  v-model="fDocCats[i].dFocs[di].formDescription"
-                                             class="form-control"></textarea>
-                                       
-                                    </td>
-                                    <td>
-                                       
-                                        <datepicker format="dd-MM-yyyy"
-                                            :clear-button="true"
-                                            v-model="fDocCats[i].dFocs[di].beginDate"
-                                        ></datepicker>
-                                    </td>
-                                    <td>
-                                        <datepicker  format="dd-MM-yyyy"
-                                            :clear-button="true"
-                                            v-model="fDocCats[i].dFocs[di].endDate"
-                                        ></datepicker>
-                                        
-                                    </td>
-                                </tr>
-                            </tbody>
+                    <tbody >
+                                
+                               
+                    </tbody>
 
-                     <b-col lg="12">
-                    <b-button class="float-right w-25 " variant="outline-info">{{$t('system.submitButtonText')}}</b-button>
-                    <b-button class="float-right w-25 mr-2 " variant="outline-success">{{$t('enu.teacherDocList.AddRow')}}</b-button>
-                </b-col>
+                    <b-row>
+                        <b-col class="float-right w-25 mr-2 ">
+
+                                <b-button class="float-right w-25 mr-2" variant="outline-success">{{$t('enu.teacherDocList.AddRow')}}</b-button>
+                                <br> 
+                                <br>
+                                
+                                <b-form-input
+                                    id="email"                               
+                                    type="text"  
+                                    class="form-control"
+                                    :placeholder="$t('enu.ComplaintList.email')"
+                                ></b-form-input>
+                                <br>
+
+                                <b-form-input
+                                    id="contact"
+                                    type="text"                                    
+                                    class="form-control"
+                                    :placeholder="$t('enu.ComplaintList.contact')"
+                                ></b-form-input>
+                                <br>
+
+                                 <b-button class="float-right w-25 mr-2" variant="outline-info">{{$t('system.submitButtonText')}}</b-button>
+                            
+                        </b-col>
+                    </b-row>
+ 
                 </div>
                
             </b-col>

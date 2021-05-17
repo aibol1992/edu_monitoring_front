@@ -70,7 +70,20 @@
                     </template>
                     <template v-slot:cell(formula)="row">
                         {{$i18n.locale()=='kz' ? row.item.formula : row.item.formulaRu}}
-                    </template>  
+                    </template> 
+                    <template #head(agreeDoc)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(agreeDoc)="row">
+                        {{$i18n.locale()=='kz' ?  row.item.docUrl : row.item.docUrlRu }}
+                        <!-- {{$i18n.locale()=='kz' ? row.item.docFiles || row.item.docUrl : row.item.docFilesRu || row.item.docUrlRu }} -->
+                    </template> 
+                    <template #head(subdivision)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(subdivision)="row">
+                        {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
+                    </template>   
                                   
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
@@ -156,6 +169,18 @@ export default {
                     label: 'enu.addDoc.formulaType',
                     variant:'info'
                     
+                },
+                {
+                    key: 'agreeDoc',
+                    label: 'enu.addDoc.agreeDoc',
+                    variant:'info'
+                    
+                },
+                {
+                    key: 'subdivision',
+                    label: 'enu.addDoc.subdivision',
+                    variant:'info'
+                    
                 }
             ],
             isSmall:false,
@@ -165,7 +190,9 @@ export default {
             perPage: 20, 
             filter:"",
             selectedRows:[],
-            formula:[],
+            formula:[]
+
+
         }
     },
     methods:{
@@ -232,7 +259,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                
+                //alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {
@@ -244,7 +271,9 @@ export default {
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
         }
-    }
+        
+    },
+   
 }
 </script>
 <style scoped>

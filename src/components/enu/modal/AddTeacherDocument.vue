@@ -3,16 +3,8 @@
        
         <b-overlay :show="overlayShow" rounded="sm">
             <b-form v-on:submit.prevent="submitForm">
-                <b-form-row class="mb-3">                    
-                    <b-col sm="auto" md="12">
-                        <label for="docDetail">{{$t('enu.teacherDocForm.shortDescription')}}</label>
-                        <b-form-textarea
-                            id="docDetail"
-                            v-model="teacherForm.description"
-                            :placeholder="$t('enu.teacherDocForm.shortDescription')"
-                        ></b-form-textarea>
-                    </b-col>
-
+                <b-form-row class="mb-3">                  
+                   
                     <b-col sm="auto" md="12"> 
                         <b-row>
                             
@@ -60,55 +52,87 @@
                                     @select="selectDocument"
                                 >
                                 </list-select> 
-
+                               
                             </b-col>
-                             <b-col lg="12">
-                                 <b-row>
+                            
+                            <b-col lg="12" class="pt-3">
+                                
+                                 <b-alert variant="success" show v-if="selectedDoc.docId>0" >
+                                 
+                                    <span> {{$t('enu.teacherForm.successDoc')+':' }} 
+                                        <strong>{{  $i18n.locale()=='kz' ? selectedDoc.docUrl : selectedDoc.docUrlRu }} </strong> </span><br>
+                                   
+                                                
+                                  </b-alert>           
+                                        
+                            </b-col> 
+                             
+                            <b-col lg="12">
+
+                                <b-row>
                                      
-                                     <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
+                                        <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                          
                                          <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label>
                                          <input class="form-control" v-model=p.value>
                                           
 
-                                     </b-col> 
-                                     
-                                    <b-col lg="6" class="pt-4">
-                                        <b-form-file
-                                            class="mt-2"
-                                            size="sm"  
-                                                        
-                                            v-model="teacherForm.docDetails.docFile"
-                                            :state="Boolean(teacherForm.docDetails.docFile)"
-                                            :placeholder="$t('enu.teacherDocForm.chooseFile')"
-                                            :drop-placeholder="$t('enu.teacherDocForm.dropHere')"
-                                            
-                                        ></b-form-file>    
+                                        </b-col> 
+                                        <b-col sm="auto" md="12" >
+                                            <label for="docDetail">{{$t('enu.teacherDocForm.shortDescription')}}</label>
+                                            <b-form-textarea
+
+                                                id="docDetail"
+                                                v-model="teacherForm.description"
+                                                :placeholder="$t('enu.teacherDocForm.shortDescription')"
+                                            ></b-form-textarea>
                                         </b-col>
+                                     
+                                        <b-col lg="6" class="pt-4" >
+                                            <b-form-file 
+                                                multiple                                                                                   
+                                                class="mt-2" size="sm"                                                 
+                                                slot="file-name"                                                 
+                                                v-model="teacherForm.docDetails.docFile"
+                                                :state="Boolean(teacherForm.docDetails.docFile)"
+                                                :placeholder="$t('enu.teacherDocForm.chooseFile')"
+                                                :drop-placeholder="$t('enu.teacherDocForm.dropHere')">                             
+                                            
+                                                <template slot="file-name" slot-scope="{ names }">
+                                                    <b-badge variant="dark">{{ names[0] }}</b-badge>
+                                                    <b-badge v-if="names.length > 1" variant="dark" class="ml-1">
+                                                    + {{ names.length - 1 }} More files
+                                                    </b-badge>
+                                                </template>
+                                                
+                                            </b-form-file>
+                                                                                        
+                                        </b-col>
+
                                         <b-col lg="" v-if="docs.filter(d=> d.isTeam==1 && parseInt(d.docId)==parseInt(this.selectedDoc.docId)).length>0">
 
-                                        <label for="teamCount">{{$t('enu.teacherForm.teamInputMsg')}}</label>
-                                        <b-form-input
-                                            id="teamCount"
-                                            v-model="teacherForm.docDetails.teamCount"
-                                            type="number"
-                                            class="form-control"
-                                            min=1
-                                            :placeholder="$t('enu.teacherForm.teamInputMsg')"
-                                        ></b-form-input>    
+                                            <label for="teamCount">{{$t('enu.teacherForm.teamInputMsg')}}</label>
+                                            <b-form-input
+                                                id="teamCount"
+                                                v-model="teacherForm.docDetails.teamCount"
+                                                type="number"
+                                                class="form-control"
+                                                min=1
+                                                :placeholder="$t('enu.teacherForm.teamInputMsg')"
+                                            ></b-form-input>    
                                         </b-col>
+
                                         <b-col lg="12" class="pt-3">
-                                        <b-alert variant="info" show v-if="docCountInformation!=null" >
-                                            {{$t('enu.teacherForm.docCountInformationMsg')}}<br>
-                                            <hr>
-                                            <span> {{$t('enu.teacherForm.allowedUploadSizeMsg')+':'}} <strong>{{docCountInformation.permittedCount}}</strong></span><br>
-                                            <span> {{$t('enu.teacherForm.uploadedSizeMsg')+':'}} <strong>{{docCountInformation.dbCount}}</strong></span><br>
-                                            
-                                        </b-alert>
-                                        
-                                    </b-col> 
-                                 </b-row>
-                             </b-col>
+                                            <b-alert variant="info" show v-if="docCountInformation!=null" >
+                                                {{$t('enu.teacherForm.docCountInformationMsg')}}<br>
+                                                <hr>
+                                                <span> {{$t('enu.teacherForm.allowedUploadSizeMsg')+':'}} <strong>{{docCountInformation.permittedCount}}</strong></span><br>
+                                                <span> {{$t('enu.teacherForm.uploadedSizeMsg')+':'}} <strong>{{docCountInformation.dbCount}}</strong></span><br>
+                                                
+                                            </b-alert>                                        
+                                        </b-col> 
+                                </b-row>
+                            </b-col>
 
                                  <!-- <b-col lg="3">                                
 
@@ -164,11 +188,19 @@ export default {
                     
                     docCatId:0,
                     docId:0,
-                    docFile:null,
+                    
                     teamCount:1,
                     maxBall:0,
                     formula:"",
-                    formulaRu:""
+                    formulaRu:"",
+                    docUrl:"",
+                    docUrlRu:"",
+                    docFiles:"",
+                    docFilesRu:"",
+                    docFile:[]
+
+                   
+
 
                 }
 
@@ -179,12 +211,12 @@ export default {
             docCountInformation:null,
             overlayShow:false,
             selectedDoc:{},
-            parameters: []
+            parameters: [],
+           
            
         }
         
-    },
-    
+    },    
 
     methods:{
         selectDocument(selectedItem){
@@ -230,8 +262,7 @@ export default {
             //alert(matchAll);
         },
         
-        
-        
+                
         getDocCountInformation(docCatId){
             if(docCatId>0){
                 axios.post(apiDomain+'/admin/enu/kpibuisness/getdocumentcountformation',{docCatId:docCatId},
@@ -301,14 +332,7 @@ export default {
                 })    
                 return ;
              }
-             if(!this.teacherForm.docDetails.docFile || this.teacherForm.docDetails.docFile==null){
-                 this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.noFileError'), {
-                    variant:'danger',
-                    title: Vue.i18n.translate('system.errorTitle'),
-                    autoHideDelay: 5000
-                })   
-                 return ;
-             }
+            
 
             //main for checker 
             var formData = new FormData();
@@ -317,7 +341,7 @@ export default {
                 this.teacherForm.docDetails.docFile.name!=null){
                 let checker = this.teacherForm.docDetails.docFile.name.split(".");
 
-                if(checker.length!=2){
+                if(checker.length=2){
                     this.$bvToast.toast(Vue.i18n.translate('wrongFile'), {
                         toaster:'b-toaster-top-center',
                         variant:'danger',
@@ -327,15 +351,15 @@ export default {
                     })   
                     return ;
                 }
-            }
-            else{
-                this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.noFileError'), {
-                    variant:'danger',
-                    title: Vue.i18n.translate('system.errorTitle'),
-                    autoHideDelay: 5000
-                })   
-                 return ;    
-            }
+            }            
+                else{
+                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.noFileError'), {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })   
+                    return ;    
+                }
             this.teacherForm.docDetails.docType = this.selectedDoc.docType;
             if (this.selectedDoc.docType == 3) {
                 //alert(JSON.stringify(this.selectedDoc));
@@ -350,7 +374,6 @@ export default {
                      
                 });
             }
-
             
 
             formData.append("docFile", this.teacherForm.docDetails.docFile);
@@ -358,7 +381,7 @@ export default {
             this.overlayShow=true;    
             axios.post(apiDomain+'/admin/enu/kpibuisness/postteacherdocument',formData,{headers:getMultipartHeader()})
             .then((response)=>{
-                // alert("came here");
+                 alert("came here");
                 let alertMsg = Vue.i18n.translate('system.successMsg');
                 let r=response.data;
                 if(r.operationResult=='success'){
@@ -375,9 +398,11 @@ export default {
                             blockId:0,
                             docCatId:0,
                             docId:0,
-                            docFile:null,
+                            docFile:[],
                             teamCount:1,
-                            maxBall:0
+                            maxBall:0,
+                            teacherForm:""
+                            
                         }
                     },
                     this.docCountInformation=null;
@@ -390,9 +415,9 @@ export default {
                     if(errorType=='maxFileSize'){
                         errorMsg=Vue.i18n.translate('enu.teacherForm.networkOrFileError');
                     }
-                    if(errorType=='noExtension'){
-                        errorMsg=Vue.i18n.translate('enu.teacherForm.incorrectFileError');
-                    }
+                    // if(errorType=='noExtension'){
+                    //     errorMsg=Vue.i18n.translate('enu.teacherForm.incorrectFileError');
+                    // }
                     if(errorType=='catFull'){
                         errorMsg=Vue.i18n.translate('enu.teacherDocForm.rowWarnMsg');
                     }
@@ -418,23 +443,7 @@ export default {
                 }
             ) 
         },
-        recordProvider(ctx){
-            //alert("yes");
-            this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-        },
+     
         
         onModalShow(){
             
@@ -449,9 +458,13 @@ export default {
                     blockId:0,
                     docCatId:0,
                     docId:0,
-                    docFile:null,
+                    docFile:[],
                     teamCount:1,
                     maxBall:0,
+                    docUrl:"",
+                    docUrlRu:"",
+                    docFiles:"",
+                    docFilesRu:"",
                     
                 }
             },

@@ -1,10 +1,10 @@
 <template>
-    <b-modal id="modal" :title="$t('newRecord')" hide-footer>
+    <b-modal id="modal" :title="$t('newRecord')" hide-footer >
         <b-form v-on:submit.prevent="submitForm">
             <b-form-row class="mb-3">
                 
                 <b-col sm="auto" md="12">
-                    <label for="departmentName">{{$t('enu.departmentList.')}}</label>
+                    <label for="departmentName">{{$t('enu.departmentList.departmentName')}}</label>
                     <b-form-input
                         id="departmentName"
                         v-model="departmentForm.refName"

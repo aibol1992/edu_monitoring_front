@@ -5,7 +5,7 @@
                 <span class="bd-content-title">{{$t('enu.documentModule.title')}}</span>
             </h3>
         </b-col>
-        <b-col lg="5">
+        <b-col lg="4">
             <b-col lg="12">
                 <h5>
                     <span class="bd-content-title">{{$t('enu.documentCategory.title')}}</span>
@@ -34,7 +34,7 @@
                 </b-col>
             </b-row>
             <b-row>
-                <b-col lg="12" class="pt-2">
+                <b-col lg="10" class="pt-2">
                     <b-table 
                         ref="recordTable"
                         striped hover selectable
@@ -103,7 +103,7 @@
             </b-row>
             
         </b-col>
-        <b-col lg="7">
+        <b-col lg="8">
             <DocumentList/>
         </b-col>
          <AddDocumentCategory :refreshRecordTable="refreshRecordTable"/>    
