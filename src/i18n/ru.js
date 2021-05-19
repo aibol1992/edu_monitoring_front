@@ -42,6 +42,6 @@ export default {
 	"enu.docCatForm.isCathedra":"Документ проверяется только заведующего кафедрой ?","enu.teacherDocList.AddRow":"Довабить строку",
 	"enu.ComplaintList.blockName":"KPI карта","enu.ComplaintList.docName":"Наименование показателя","enu.ComplaintList.departmentName":"Подразделение  расммотревшее заявление","enu.ComplaintList.explanation":"Пояснение","enu.ComplaintList.contact":"Контактный телефон","enu.ComplaintList.email":"E-mail",
 	"enu.docForm.docUrl":"Введите информацию о ссылке","enu.docForm.docUrlRu":"Введите информацию о ссылке на русском","enu.docForm.docFile":"Введите информацию о файле для загрузки","enu.docForm.docFileRu":"Введите информацию о файле для загрузки на русском","enu.addDoc.subdivision":"Подтверждающий подразделение ",
-	"enu.teacherForm.successDoc":"Подтверждающий документ показателя","enu.teacherDocList.Techdescription":"Ссылка для подтверждения и документ"
+	"enu.teacherForm.successDoc":"Подтверждающий документ показателя","enu.teacherDocList.Techdescription":"Ссылка для подтверждения и документ","enu.teacherDocForm.warning":"Загрузить файл (если у вас много файлов, вам нужно их заархивировать )"
 
 };
