@@ -187,7 +187,8 @@
                                             <template v-slot:cell(techdescription)="row">
                                                 {{row.item.techdescription}}
                                                 <br>
-                                                <b-button variant="info" size="sm" class="float-left" 
+                                                <hr v-if="row.item.fileName!='' && row.item.fileName">
+                                                <b-button variant="info" v-if="row.item.fileName!='' && row.item.fileName" size="sm" class="float-left" 
                                                      @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}

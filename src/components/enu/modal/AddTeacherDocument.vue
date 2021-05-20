@@ -87,10 +87,11 @@
                                                 :placeholder="$t('enu.teacherDocForm.shortDescription')"
                                             ></b-form-textarea>
                                         </b-col>
-                                     
-                                        <b-col lg="6" class="pt-4" >
+                                        
+                                        <b-col lg="6" class="pt-4" >                                                                                   
+                                             <label for="docfile">{{$t('enu.teacherDocForm.warning')}}</label> 
                                             <b-form-file 
-                                                multiple                                                                                   
+                                                                                                                                                                      
                                                 class="mt-2" size="sm"                                                 
                                                 slot="file-name"                                                 
                                                 v-model="teacherForm.docDetails.docFile"
@@ -99,9 +100,9 @@
                                                 :drop-placeholder="$t('enu.teacherDocForm.dropHere')">                             
                                             
                                                 <template slot="file-name" slot-scope="{ names }">
-                                                    <b-badge variant="dark">{{ names[0] }}</b-badge>
-                                                    <b-badge v-if="names.length > 1" variant="dark" class="ml-1">
-                                                    + {{ names.length - 1 }} More files
+                                                    <b-badge variant="secondary">{{ names[0] }}</b-badge>
+                                                    <b-badge v-if="names.length > 1" variant="secondary" class="ml-1">
+                                                    + {{ names.length - 1 }} файл
                                                     </b-badge>
                                                 </template>
                                                 
@@ -197,11 +198,7 @@ export default {
                     docUrlRu:"",
                     docFiles:"",
                     docFilesRu:"",
-                    docFile:[]
-
-                   
-
-
+                    docFile:null
                 }
 
             },
@@ -212,6 +209,7 @@ export default {
             overlayShow:false,
             selectedDoc:{},
             parameters: [],
+            
            
            
         }
@@ -332,16 +330,23 @@ export default {
                 })    
                 return ;
              }
-            
+            //  if(!this.teacherForm.docDetails.docFile || this.teacherForm.docDetails.docFile.length==0){
+            //      this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.noFileError'), {
+            //         variant:'danger',
+            //         title: Vue.i18n.translate('system.errorTitle'),
+            //         autoHideDelay: 5000
+            //     })   
+            //      return ;
+            //  }
 
             //main for checker 
             var formData = new FormData();
             
-            if(this.teacherForm.docDetails.docFile.name &&
-                this.teacherForm.docDetails.docFile.name!=null){
+            if(this.teacherForm.docDetails.docFile.name){
+               
                 let checker = this.teacherForm.docDetails.docFile.name.split(".");
 
-                if(checker.length=2){
+                if(checker.length!=2){
                     this.$bvToast.toast(Vue.i18n.translate('wrongFile'), {
                         toaster:'b-toaster-top-center',
                         variant:'danger',
@@ -351,15 +356,9 @@ export default {
                     })   
                     return ;
                 }
-            }            
-                else{
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.noFileError'), {
-                        variant:'danger',
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })   
-                    return ;    
-                }
+            }
+            
+
             this.teacherForm.docDetails.docType = this.selectedDoc.docType;
             if (this.selectedDoc.docType == 3) {
                 //alert(JSON.stringify(this.selectedDoc));
@@ -374,14 +373,16 @@ export default {
                      
                 });
             }
-            
 
             formData.append("docFile", this.teacherForm.docDetails.docFile);
             formData.append("docDetails",JSON.stringify(this.teacherForm));
-            this.overlayShow=true;    
-            axios.post(apiDomain+'/admin/enu/kpibuisness/postteacherdocument',formData,{headers:getMultipartHeader()})
+            this.overlayShow=true;  
+            let endPointUrl = this.teacherForm.docDetails.docFile.name ? apiDomain+'/admin/enu/kpibuisness/postteacherdocument' :
+                apiDomain+'/admin/enu/kpibuisness/postteacherdocumentnofile'; 
+
+            axios.post(endPointUrl,formData,{headers:getMultipartHeader()})
             .then((response)=>{
-                 alert("came here");
+                // alert("came here");
                 let alertMsg = Vue.i18n.translate('system.successMsg');
                 let r=response.data;
                 if(r.operationResult=='success'){
@@ -415,9 +416,9 @@ export default {
                     if(errorType=='maxFileSize'){
                         errorMsg=Vue.i18n.translate('enu.teacherForm.networkOrFileError');
                     }
-                    // if(errorType=='noExtension'){
-                    //     errorMsg=Vue.i18n.translate('enu.teacherForm.incorrectFileError');
-                    // }
+                    if(errorType=='noExtension'){
+                        errorMsg=Vue.i18n.translate('enu.teacherForm.incorrectFileError');
+                    }
                     if(errorType=='catFull'){
                         errorMsg=Vue.i18n.translate('enu.teacherDocForm.rowWarnMsg');
                     }

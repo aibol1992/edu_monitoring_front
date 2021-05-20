@@ -405,11 +405,7 @@ export default {
   },
   methods:{
 
-    docCatChange(d,dUserId){ 
-      if(d>0 && dUserId>0){
-        
-      }
-    },
+  
     toggleAll(){
       if(this.allSelected){
         
