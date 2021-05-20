@@ -73,6 +73,7 @@
                     </option>
                   </select>  
               </b-col>
+              
             </b-row>
           </b-col>
           <b-table 
@@ -106,9 +107,9 @@
             <template #head(roleName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
-            <!-- <template v-slot:cell(roleName)="row">
-                {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}
-            </template>       -->
+            <template v-slot:cell(roleName)="row">
+                {{$i18n.locale()=='kz' ? row.item.roleName :row.item.roleNameRu}}
+            </template>      
             <template #head(departmentName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>           
@@ -247,6 +248,20 @@
                         
                     </b-col>
 
+                    <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==15">
+
+                      <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>                    
+                      <select 
+                        v-model="userForm.subdivisionId" id="subdivisionId" class="form-control ">                                                                               
+                            <option value=0>{{$t('comboChooseText')}}</option>
+                            <option v-for="(sd,k) in subdivisions" :key="k" :value="sd.subdivisionId"> 
+                                {{$i18n.locale()=='kz' ? sd.subdivisionName : sd.subdivisionNameRu}}    
+                            </option>
+                      </select>
+
+                   </b-col> 
+                          
+
                         <!-- <b-col sm="auto" md="12">
                             <label  for="userRoleId">{{$t('userList.role')}}</label>
                             <b-form-select
@@ -363,17 +378,23 @@ export default {
         userPassword:"",
         userType:0,
         loanLimit:0,
+        subdivisionName:"",
+        subdivisionNameRu:"",
+        subdivisionId:0,
        
         docCats:[]
         
       },
 
+      subdivisions:[],
       departments:[],
       cathedraes:[],
       roles:[],
       cathedraId:0,
       departmentId:0,
       roleId:0,
+    
+      
       
 
       docCats:[],
@@ -456,7 +477,9 @@ export default {
         userType:0,
         loanLimit:0,
         departmentId:0,
-        cathedraId:0
+        cathedraId:0,
+        subdivisionId:0,
+        
       }
     },
     refreshTable(){
@@ -559,8 +582,12 @@ export default {
                 if(refType=='cathedra'){    
                  this.cathedraes=response.data; 
                 // alert(JSON.stringify(this.cathedraes)); 
-             
+                            
               } 
+              if(refType=='subdivision'){
+                        //alert(JSON.stringify(response.data));
+                        this.subdivisions=response.data;
+                }
             })
             .catch(() => {
                 //console.log(error.message)
@@ -572,6 +599,7 @@ export default {
       this.getRefs(15);
       this.getEnuRefs("docCat");
       this.getEnuRefs("cathedra");
+      this.getEnuRefs('subdivision');
     },
     
 

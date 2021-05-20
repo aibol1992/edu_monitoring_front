@@ -67,12 +67,7 @@
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }
-                        if(r.roleName=='CHECKER'){
-                            //alert("keldi goy");
-                            this.$router.push({name:'DecanList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
-                        }
+                      
                         
                         if(r.roleName=='ASRECTOR'){
                             //alert("keldi goy");

@@ -1,10 +1,6 @@
 <template>    
     <b-col lg="12">
-        <b-col lg="12">
-            <h5>
-                <span class="bd-content-title">{{$t('enu.decanList.title')}}</span>
-            </h5>
-        </b-col>
+        
             
         <b-row>
             <b-col lg="12" >

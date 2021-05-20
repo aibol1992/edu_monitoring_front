@@ -11,7 +11,7 @@
         </b-col> 
         <br>
                
-        <b-col> 
+        <!-- <b-col> 
 
            <b-form-row >
 
@@ -57,7 +57,7 @@
                 </b-col>
            </b-form-row>                   
         
-      </b-col>
+            </b-col> -->
        <b-col>
 
              <b-row>
@@ -297,7 +297,7 @@
            
 
         </b-row>
-        <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
+        <!-- <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/> -->
       </b-col>
       
      </b-col>
@@ -446,13 +446,13 @@ export default {
             axios.post(apiDomain+'/admin/enu/ref/getdatalist',{"refType":param},{headers:getHeader()})
                 .then(response=>{
                     if(param=='blockExpert'){    
-                      //  alert(JSON.stringify(response.data));
+                        //alert(JSON.stringify(response.data));
                         this.blocks=response.data;    
                     } 
                     if(param=='cathedra'){   
                         
                         this.cathedraes=response.data;    
-                        //alert(JSON.stringify(this.cathedraes));
+                       // alert(JSON.stringify(this.cathedraes));
                     } 
                    
                 })
@@ -558,7 +558,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                // alert(JSON.stringify(result));
+                //alert(JSON.stringify(result));
                 return(result.items)
                 
             })

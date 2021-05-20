@@ -153,11 +153,11 @@
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>
 
-                    <label for="isTeam">{{$t('enu.docCatForm.chooseIsTeam')}}</label>
+                    <!-- <label for="isTeam">{{$t('enu.docCatForm.chooseIsTeam')}}</label>
                     <b-form-checkbox
                         id="isTeam"
                         v-model="documentForm.isTeamF"
-                    ></b-form-checkbox>    
+                    ></b-form-checkbox>     -->
                 </b-col>
                                               
                 

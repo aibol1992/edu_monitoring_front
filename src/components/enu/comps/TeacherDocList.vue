@@ -327,7 +327,7 @@
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
-import DecanList from "@/components/enu/comps/DecanList";
+
 import ComplaintList from "@/components/enu/comps/ComplaintList";
 import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
@@ -341,7 +341,7 @@ export default {
 
     components:{
         AddTeacherDocument,
-        DecanList,
+       
         CommissionList,
         ComplaintList,
         TeacherFillDoc
@@ -484,7 +484,7 @@ export default {
         
         },
         toDecans(){
-            this.$router.push({name:"DecanList"});
+            this.$router.push({name:"CommissionList"});
         },
         toFacultyEmployee(){
             this.$router.push({name:"CommissionList"});
