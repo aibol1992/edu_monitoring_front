@@ -1,66 +1,30 @@
-<template>
+<template>    
     <b-col lg="12">
-        <br>
-        <b-col>
-            <h4>
-                <span class="bd-content-title">{{$t('enu.documentComList.title')}}</span>
-            </h4> 
-            <b-col lg="12" class="text-right">
-                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
-            </b-col>
-        </b-col> 
-        <br>
-               
-        <!-- <b-col> 
-
-           <b-form-row >
-
-                <b-col lg="4">
-                    <label for="Department">{{$t('enu.docDepartmentList.chooseBlock')}}</label>
-                    <select 
-                    v-model="departmentId" 
-                    id="DeparmentId"  
-                    @change="refreshTable()" 
-                    class="form-control w-100">
-                        
-                        <option value=0>{{$t('comboChooseText')}} </option>
-                        <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
-                             {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
-                        </option>
-                    </select>
-
+       <br>
+        <b-col lg="12">
+            <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>                
+                          
+            <b-row>
+                
+                <b-col lg="4" class="text-center" >
+                    <b-form-input
+                    
+                        v-model="filter"
+                        type="search"
+                        id="colorInput"
+                        size="sm"
+                        :placeholder="$t('system.searchText')"
+                    ></b-form-input>
                 </b-col>
-
-                 <b-col lg="4">
-                    <label for="cathedra">{{$t('enu.doccathedraList.chooseBlock')}}</label>
-                    <select  
-                    v-model="cathedraId" 
-                    id="cathedraId"  
-                    @change="refreshTable()"  
-                    class="form-control w-100" >
-                        <option value=0>{{$t('comboChooseText')}} </option>
-                        <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
-                            :key="k" :value=c.cathedraId>
-                            {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}</option>   
-                    </select>
-                  </b-col>
-
-                <b-col lg="4" >
-                    <label for="blockId">{{$t('enu.docCatList.chooseBlock')}}</label>
-                    <select  v-model="blockId"  id="blockId"  @change="refreshTable()" class="form-control w-100" >
-                        <option value=0>{{$t('comboChooseText')}} </option>
-                         <option v-for="(b,k) in blocks.filter(b=>b.cathedraId==cathedraId)" 
-                            :key="k" :value=b.blockId>
-                            {{$i18n.locale()=='kz' ? b.blockName : b.blockNameRu}}
-                        </option>
-                    </select>
-                </b-col>
-           </b-form-row>                   
+                <b-col>
+                <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
+                </b-col>            
+            </b-row>                        
+                       
+           
+        </b-col>
         
-            </b-col> -->
-       <b-col>
-
-             <b-row>
+        <b-row>
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"
@@ -69,9 +33,12 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
+
                     :per-page="perPage"
                     :filter="filter"
-                    :select-mode="'multi'"            
+                    :select-mode="'multi'"
+                    
+                    
                     selected-variant="danger"
                    @row-selected="onSelected">
                     <!-- block ashatin icon -->
@@ -139,9 +106,7 @@
                                             </template>
                                             <template v-slot:cell(docName)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
-                                            </template>
-
-                                           
+                                            </template>                                          
                                         
                                             <!-- maximum point ball -->
                                             <template #head(maxPoint)="data"> 
@@ -164,12 +129,26 @@
                                             </template>
                                             <template v-slot:cell(plannedPoint)="row">
                                                 {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint 
-                                                   
-                                                    
-                                                     }}
-                                            </template>
+                                                     row.item.plannedPoint }} 
+                                            </template>  
 
+                                            <!-- URL and doc-->
+                                            <template #head(techdescription)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(techdescription)="row">
+                                                {{row.item.techdescription}}
+                                                <br>
+                                                <hr v-if="row.item.fileName!='' && row.item.fileName">
+                                                <b-button variant="warning" size="sm" class="float-left" 
+                                                     @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+
+                                                     {{$t('enu.teacherDocList.downloadDocument')}}
+                                                </b-button>
+                                                 
+                                                <br>
+                                            </template>                                              
+                                           
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -184,12 +163,7 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <b-button variant="warning" size="sm" class="float-left" 
-                                                     @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
-
-                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
-                                                  <b-button variant="info" size="sm" class="float-left" 
+                                                 <b-button variant="info" size="sm" class="float-left" 
                                                      >
                                                      {{$t('commissionList.agree')}}
                                                 </b-button>
@@ -197,8 +171,7 @@
                                                      >
                                                      {{$t('commissionList.disagree')}}
                                                 </b-button>
-                                                <br>
-                                               
+                                                
                                                
                                             </template>
                                         </b-table>
@@ -237,6 +210,12 @@
                     <template v-slot:cell(fistName)="row">
                         {{row.item.firatName}}
                     </template> 
+                     <template #head(departmentName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>           
+                    <template v-slot:cell(departmentName)="row">
+                         {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                    </template>
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -274,6 +253,7 @@
                     </template>
                 </b-table>
             </b-col>
+          
             <b-col lg="12">
                 <b-pagination
                     v-model="currentPage"
@@ -289,41 +269,46 @@
                         <!-- <div class="d-block text-center">
                             <h3>{{$t('system.confirmMsg')}}</h3>
                         </div> -->
-                        <b-button class="mt-3" size="sm" variant="outline-danger" block @click="deleteDocument">Ok</b-button>
+                        <b-button class="mt-3 " size="sm" variant="outline-danger" block @click="deleteDocument">Ok</b-button>
                         <b-button class="mt-2" size="sm" variant="outline-warning" block @click="hideModal">Cancel</b-button>
                     </b-overlay>
                 </b-modal>
+                
             </b-col>
-           
+         
 
         </b-row>
-        <!-- <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/> -->
-      </b-col>
-      
-     </b-col>
-          
+        <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
+        
+    </b-col>
+        
 </template>
- 
 
-       
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import TeacherDocList from "@/components/enu/comps/TeacherDocList";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
+
+import ComplaintList from "@/components/enu/comps/ComplaintList";
+import CommissionList from "@/components/enu/comps/CommissionList";
+import {mapState} from 'vuex';
+import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
+
+//import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
-
-
-
+//import Vue from 'vue';
 export default {
-    name: 'Commission',
     name : "TeacherDocList",
-   
+
     components:{
         AddTeacherDocument,
-        TeacherDocList
+       
+        CommissionList,
+        ComplaintList,
+        TeacherFillDoc
     },
     data(){
-        return {
+        return{
+           
             docCatFields:[
                 {
                     key: 'docCatActions',
@@ -368,6 +353,12 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 }, 
+
+                {
+                    key: 'techdescription',
+                    label:'enu.teacherDocList.Techdescription',
+                },
+
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -387,11 +378,16 @@ export default {
                    key: 'firstName',
                     label: 'userList.firstName',
                 },
+                {
+                 key: 'departmentName',
+                 label: 'userList.departmentName',
+                },
 
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
                 },
+             
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',
@@ -426,67 +422,37 @@ export default {
             selectedRows:[],
             delTeacherDocRelId :null,
             delOverlay:false,
-    
-            departmentId : 0,
-            blockId:0,
-            cathedraId :0,
-
-
-            departments:[],
-            blocks:[],
-            cathedraes:[],
-             
-          
+           
         }
     },
-    methods:{
-          
-        getRefs(param){    
-            
-            axios.post(apiDomain+'/admin/enu/ref/getdatalist',{"refType":param},{headers:getHeader()})
-                .then(response=>{
-                    if(param=='blockExpert'){    
-                        //alert(JSON.stringify(response.data));
-                        this.blocks=response.data;    
-                    } 
-                    if(param=='cathedra'){   
-                        
-                        this.cathedraes=response.data;    
-                       // alert(JSON.stringify(this.cathedraes));
-                    } 
-                   
-                })
-                .catch((error) => {
-                    //console.log(error.message)
-                    alert("server dr aldaa uuslee "+error);
-                }
-            ) 
-        },
-        docChange(type){
-            if(type=='block'){
-                if(parseInt(this.teacherForm.docDetails.blockId)==0){
-                    this.teacherForm.docDetails.docCatId=0;
-                    this.selectedDoc={
 
-                    };
+
+    methods:{
+        hasRole(roleName){
+            let roleNames = this.loginedUser.roles;
+            if(roleNames.length>0){
+                //alert(JSON.stringify(roleNames));
+                for(let r=0;r<roleNames.length;r++){
+                    if(roleNames[r].roleName===roleName){
+                        return true;
+                    }
                 }
             }
-            if(type=='docCat'){
-                
-                if(parseInt(this.teacherForm.docDetails.docCatId)==0){
-                    this.selectedDoc={};
-                }
-                else{
-                    this.getDocCountInformation(parseInt(this.teacherForm.docDetails.docCatId));
-                    this.selectedDoc={};
-                }
+            else{
+                return false;
             }
+        
         },
-         refreshTable(){
-            this.$refs.recordTable.refresh();
+        toDecans(){
+            this.$router.push({name:"CommissionList"});
         },
-             
-        toFillDoc(){
+        toFacultyEmployee(){
+            this.$router.push({name:"CommissionList"});
+        },
+        toComplaintList(){
+            this.$router.push({name:"ComplaintList"});
+        },
+        toYearPlan(){
             this.$router.push({name:"TeacherFillDoc"});
         },
        
@@ -546,7 +512,7 @@ export default {
           
             
         },
-        
+      
         recordProvider(ctx){
            
             this.isBusy = true;
@@ -573,13 +539,30 @@ export default {
             this.$refs.recordTable.refresh();
         
         }
-        
-        
+    },
+
+    created(){
+         
+       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
+            return promise.then((response) => {
+                const result = response.data;
+                this.isBusy = false;
+                this.totalRows=result.recordCount;
+                //alert(JSON.stringify(result.items));
+                return(result.items)
+            })
+            .catch(error => {
+                this.isBusy = false
+                alert(error.message);
+                return [];
+            });
 
     },
-       
-          
-    
+
+    computed:{
+    ...mapState([
+            'loginedUser'
+        ])
+    } 
 }
 </script>
- 
