@@ -530,6 +530,7 @@ export default {
         this.isBusy = false
         ctx.departmentId=this.departmentId;
         ctx.roleId=this.roleId;
+        //alert(JSON.stringify(departmentId));
         let promise = axios.post(apiDomain+'/admin/delivery/userlist',ctx,{headers:getHeader()});
         return promise.then((response) => {
           const result = response.data;
@@ -551,9 +552,12 @@ export default {
               }
               if(refType==15){
                   this.departments=response.data;
+                  
               }
               if(refType==16){
                   this.roles=response.data;
+                // alert(JSON.stringify(response.data));
+
               }
               
              

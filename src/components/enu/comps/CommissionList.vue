@@ -1,7 +1,7 @@
 <template>    
     <b-col lg="12">
        <br>
-        <b-col lg="12">
+        <b-col lg="12" >
             <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>                
                           
             <b-row>
@@ -16,6 +16,21 @@
                         :placeholder="$t('system.searchText')"
                     ></b-form-input>
                 </b-col>
+                 <b-col lg="4">
+                <select class="form-control-sm w-100"
+                   id="departmentId"
+                   v-model="departmentId"  
+                   @change="refreshTable()"
+                  >
+                  <option value=0>{{$t('comboChooseText')}}</option>
+
+                 <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
+                 {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
+                  </option>
+                </select>
+
+                
+              </b-col>
                 <b-col>
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
@@ -297,7 +312,7 @@ import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
 import axios from 'axios';
 //import Vue from 'vue';
 export default {
-    name : "TeacherDocList",
+    name : "CommissionList",
 
     components:{
         AddTeacherDocument,
@@ -422,6 +437,9 @@ export default {
             selectedRows:[],
             delTeacherDocRelId :null,
             delOverlay:false,
+            departments:[],
+            departmentId:0,
+           
            
         }
     },
@@ -512,8 +530,39 @@ export default {
           
             
         },
+        refreshTable(){
+        this.$refs.recordTable.refresh();
+         },
+        getRefs(refType){
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+          .then(response=>{
+              if(refType==3){
+                  this.userRoles=this.userRoles.concat(response.data);
+              }
+              if(refType==15){
+                  this.departments=response.data;
+                  // alert(JSON.stringify(response.data));
+              }
+              if(refType==16){
+                  this.roles=response.data;
+              }
+              
+             
+              
+          })
+          .catch(() => {
+              //console.log(error.message)
+              //alert("server dr aldaa uuslee");
+          }
+        ) 
+        },
+
+       
       
         recordProvider(ctx){
+            ctx.departmentId=this.departmentId;
+           // alert(JSON.stringify(departmentId));
+            
            
             this.isBusy = true;
             let promise = axios.post(apiDomain+'/admin/enu/kpibuisness/currentteacherdoclist',ctx,{headers:getHeader()});
@@ -539,9 +588,14 @@ export default {
             this.$refs.recordTable.refresh();
         
         }
-    },
 
-    created(){
+    },
+       
+
+    created(){          
+    this.getRefs(3);
+    this.getRefs(15);
+    this.getRefs(16);      
          
        let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
             return promise.then((response) => {
