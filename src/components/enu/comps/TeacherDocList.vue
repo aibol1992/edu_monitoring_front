@@ -15,15 +15,16 @@
                     {{$t('enu.teacherDocList.appeal')}}  
                 </b-button>  
                 </b-col>
-                 <b-col lg="4">
-                <b-form-input
-                    v-model="filter"
-                    type="search"
-                    id="colorInput"
-                    size="sm"
-                    :placeholder="$t('system.searchText')"
-                ></b-form-input>
-                </b-col>
+                <b-col lg="2" class="mb-3">
+                            <b-button @click="toDecans"  v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                                {{$t('enu.teacherDocList.OtherDecanList')}} 
+                         </b-button> 
+                        </b-col>
+                        <b-col lg="2" class="mb-3">
+                            <b-button @click="toFacultyEmployee" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.Employe')}}  
+                            </b-button>  
+                        </b-col>
                 <!-- <b-col>                  
                     <a href="Aibol\kpifrontend-main\kpiDoc.rar" download >Скачать файл</a>
                 </b-col> -->
@@ -32,16 +33,7 @@
             <b-col lg="12">
                     <b-row>
                     
-                        <b-col lg="3" class="mb-3">
-                            <b-button @click="toDecans"  v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
-                                {{$t('enu.teacherDocList.OtherDecanList')}} 
-                         </b-button> 
-                        </b-col>
-                        <b-col lg="3" class="mb-3">
-                            <b-button @click="toFacultyEmployee" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
-                            {{$t('enu.teacherDocList.Employe')}}  
-                            </b-button>  
-                        </b-col>
+                        
 
                          <b-col lg="3" class="mb-3">
                             <b-button @click="toDecans" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>

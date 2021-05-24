@@ -178,13 +178,13 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button variant="info" size="sm" class="float-left" 
-                                                     >
-                                                     {{$t('commissionList.agree')}}
+                                                 <b-button variant="info" size="sm" class="float-left">
+                                                    {{$t('commissionList.agree')}}
                                                 </b-button>
-                                                <b-button variant="danger" size="sm" class="float-left" 
-                                                     >
-                                                     {{$t('commissionList.disagree')}}
+                                                <br>
+                                                <br>
+                                                <b-button variant="danger" size="sm" class="float-left">
+                                                    {{$t('commissionList.disagree')}}
                                                 </b-button>
                                                 
                                                
@@ -476,7 +476,7 @@ export default {
        
         downloadDoc(teacherDocRelId,fileName){
             //alert("here ");
-            axios.post(apiDomain+'/admin/enu/kpibuisness/downloaddoc',
+            axios.post(apiDomain+'/admin/enu/expert/downloaddoc',
                 {
                     'teacherDocRelId':teacherDocRelId
                 },
@@ -565,7 +565,7 @@ export default {
             
            
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/kpibuisness/currentteacherdoclist',ctx,{headers:getHeader()});
+            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});
         
 
             return promise.then((response) => {
