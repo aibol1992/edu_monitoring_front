@@ -431,7 +431,7 @@ export default {
                 }
                 
                 this.refreshRecordTable();
-                //this.$bvModal.hide('modal')
+                this.$bvModal.hide('modal')
             })
             .catch(() => {
                     this.overlayShow=false;
@@ -487,6 +487,7 @@ export default {
                         //alert(JSON.stringify(response.data));
                         this.docs=response.data;
                     }
+                    
                 })
                 .catch(() => {
                     //console.log(error.message)

@@ -2,13 +2,12 @@
     <b-col lg="12">
        <br>
         <b-col lg="12" >
-            <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>                
+                <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
                           
             <b-row>
                 
-                <b-col lg="4" class="text-center" >
-                    <b-form-input
-                    
+                <b-col lg="4" class="form-control-sw w-100"  >
+                    <b-form-input                       
                         v-model="filter"
                         type="search"
                         id="colorInput"
@@ -16,26 +15,39 @@
                         :placeholder="$t('system.searchText')"
                     ></b-form-input>
                 </b-col>
-                 <b-col lg="4">
-                <select class="form-control-sm w-100"
-                   id="departmentId"
-                   v-model="departmentId"  
-                   @change="refreshTable()"
-                  >
-                  <option value=0>{{$t('comboChooseText')}}</option>
-
-                 <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
-                 {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
-                  </option>
-                </select>
-
+                  
                 
-              </b-col>
+                <b-col lg="4">                    
+                    <select class="form-control-sw w-100"
+                        id="departmentId"
+                        v-model="departmentId"  
+                        @change="refreshTable()"
+                        :placeholder="$t('system.searchText')"
+                        
+                        >
+                        <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
+
+                        <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
+                        {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
+                        </option>
+                    </select>                
+                </b-col>
+                <b-col lg="3">
+                    <select class="form-control-sw w-100"
+                        id="departmentId"
+                        v-model="roleId"  
+                        @change="refreshTable()">                  
+                        <option value=0>{{$t('comboChooseText.roles')}}</option>
+                        <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+                        {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+                        </option>
+                    </select>  
+                </b-col>
                 <b-col>
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
-            </b-row>                        
-                       
+            </b-row>                   
+                     
            
         </b-col>
         
@@ -439,6 +451,7 @@ export default {
             delOverlay:false,
             departments:[],
             departmentId:0,
+            roleId:0
            
            
         }

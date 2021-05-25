@@ -104,7 +104,7 @@ export default {
                 },
                 {
                     key: 'blockName',
-                    label: 'enu.blockForm.blockName',
+                    label: 'enu.blockForm.blockNames',
                 },
                 {
                     key: 'maxPoint',

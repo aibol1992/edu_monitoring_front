@@ -218,7 +218,8 @@ export default {
             this.documentForm.maxValue = rData.maxPoint;
             this.$bvModal.show('documentModal');
         },
-         submitForm(evt){
+
+        submitForm(evt){
             evt.preventDefault();
             if(this.documentForm.isTeamF){
                 this.documentForm.isTeam=1;
@@ -240,10 +241,11 @@ export default {
                 alert("hate msj");
                 return ;
             } 
+           
             axios.post(apiDomain+'/admin/enu/kpi/postdocument',this.documentForm,{headers:getHeader()})
             .then(()=>{
                 this.clearForm();
-                //this.$bvModal.hide('modal')
+                this.$bvModal.hide('documentModal')
                 this.refreshRecordTable();
             })
             .catch(error => {
@@ -255,6 +257,7 @@ export default {
                     })
                 }
             ) 
+            
         },
         onModalShow(){
             this.getRefs('block');

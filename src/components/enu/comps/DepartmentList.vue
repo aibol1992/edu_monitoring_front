@@ -100,10 +100,7 @@ export default {
     data(){
         return{
             fields: [
-                {
-                    key: 'departmentId',
-                    label: 'ID'
-                },
+             
                 {
                     key: 'departmentName',
                     label: 'enu.departmentList.departmentName',
