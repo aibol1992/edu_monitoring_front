@@ -190,9 +190,10 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button variant="info" size="sm" class="float-left">
+                                                 <b-button id=agree variant="info" size="sm" class="float-left">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>
+                                                 <textarea show  class="form-control is-invalid" id="validationTextarea" placeholder="Required example textarea" required></textarea>
                                                 <br>
                                                 <br>
                                                 <b-button variant="danger" size="sm" class="float-left">
@@ -385,7 +386,7 @@ export default {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
                 },
-
+               
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -575,6 +576,7 @@ export default {
         recordProvider(ctx){
             ctx.departmentId=this.departmentId;
            // alert(JSON.stringify(departmentId));
+             ctx.roleId=this.roleId;
             
            
             this.isBusy = true;

@@ -176,6 +176,14 @@
                                             <template #head(techdescription)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
+
+                                            <template #head(subdivision)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(subdivision)="row">
+                                                {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
+                                            </template>  
+
                                             <template v-slot:cell(techdescription)="row">
                                                 {{row.item.techdescription}}
                                                 <br>
@@ -241,7 +249,7 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(fistName)="row">
-                        {{row.item.firatName}}
+                        {{row.item.firstName}}
                     </template> 
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
@@ -385,13 +393,15 @@ export default {
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
-                }, 
-
+                },                
                 {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
                 },
-
+                {
+                    key: 'subdivision',
+                    label:'enu.teacherDocList.agreesubdivision',
+                },
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -581,7 +591,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
+                alert(JSON.stringify(result.items));
                 return(result.items)
             })
             .catch(error => {

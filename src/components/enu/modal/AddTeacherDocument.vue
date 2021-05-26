@@ -484,7 +484,7 @@ export default {
                         this.docCats=response.data;
                     }
                     if(refType=='doc'){
-                        //alert(JSON.stringify(response.data));
+                        // alert(JSON.stringify(response.data));
                         this.docs=response.data;
                     }
                     
