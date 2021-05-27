@@ -174,7 +174,13 @@
                                                 </b-button>
                                                  
                                                 <br>
-                                            </template>                                              
+                                            </template>
+                                              <template #head(subdivision)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(subdivision)="row">
+                                                {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
+                                            </template>                                                
                                            
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
@@ -190,13 +196,13 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info" size="sm" class="float-left">
+                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" v-b-modal.agreeComment >
                                                     {{$t('commissionList.agree')}}
-                                                </b-button>
-                                                 <textarea show  class="form-control is-invalid" id="validationTextarea" placeholder="Required example textarea" required></textarea>
+                                                </b-button>                                                
+                                                                                             
                                                 <br>
                                                 <br>
-                                                <b-button variant="danger" size="sm" class="float-left">
+                                                <b-button variant="danger" size="sm" class="mr-2" v-b-modal.desagreeComment>
                                                     {{$t('commissionList.disagree')}}
                                                 </b-button>
                                                 
@@ -303,16 +309,54 @@
                 </b-modal>
                 
             </b-col>
+            <b-modal id="agreeComment" :title="$t('system.newComment')"  hide-footer >
+                <b-form v-on:submit.prevent="submitForm">
+                    <b-form-row class="mb-3" >
+                        
+                        <b-col lg="12" class="mb-3">                    
+                            <textarea  
+                            class="form-control" 
+                            :placeholder="$t('enu.comment.agreetext')"  
+                            id="floatingTextarea"
+                             v-model="agreeComment"
+                             >                           
+                            </textarea>
+                                                
+                        </b-col>                
+                    </b-form-row>
+                    <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
+                   
+                </b-form>    
+            </b-modal>
+             <b-modal id="desagreeComment" :title="$t('system.newComment')" hide-footer >
+                <b-form v-on:submit.prevent="submitForm">
+                    <b-form-row class="mb-3">
+                        
+                        <b-col lg="12" class="mb-4">                    
+                            <textarea 
+                            class="form-control" 
+                            :placeholder="$t('enu.comment.desagreetext')" 
+                            id="floatingTextarea"
+                            v-model="desagreeComment"
+                            ></textarea>                    
+                        </b-col>                
+                    </b-form-row>
+                    <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
+                    
+                </b-form>    
+            </b-modal>
          
 
         </b-row>
-        <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
+       
+        
         
     </b-col>
         
 </template>
 
 <script>
+
 import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 
@@ -329,7 +373,7 @@ export default {
 
     components:{
         AddTeacherDocument,
-       
+        Comment,
         CommissionList,
         ComplaintList,
         TeacherFillDoc
@@ -386,7 +430,10 @@ export default {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
                 },
-               
+                {
+                    key: 'subdivision',
+                    label:'enu.teacherDocList.agreesubdivision',
+                },
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -452,7 +499,12 @@ export default {
             delOverlay:false,
             departments:[],
             departmentId:0,
-            roleId:0
+            roleId:0,
+            commentForm:{
+            agreeComment:"",
+            desagreeComment:"",
+            }
+
            
            
         }
@@ -570,6 +622,36 @@ export default {
           }
         ) 
         },
+        submitForm(evt){
+            evt.preventDefault();
+           
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postteacherdocument',this.commentForm,{headers:getHeader()})
+            .then(()=>{
+                let alertMsg = Vue.i18n.translate('system.successMsg');
+                this.$bvToast.toast(alertMsg, {
+                    variant:'success',
+                    title: Vue.i18n.translate('system.successTitle'),
+                    autoHideDelay: 5000
+                });  
+                this.$bvModal.hide('agreemodal')
+                this.commentForm={
+                    agreeComment:"",
+                    desagreeComment:"",
+                }
+                this.refreshRecordTable();
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            ) 
+        },
+    
+            
 
        
       

@@ -8,6 +8,7 @@ export default {
 		successMsg:"Сәтті аяқталды",
 		dublicationMsg:'Жазба қайталанған !!!',
 		newRecord:"Жаңа жазба",
+		newComment:"Түсініктеме",
 		confirmMsg:'Сіз сенімдісіз бе ?',
 		selectAll:'Барлығын таңдаңыз',
 		unSelectAll:'Барлығын алып тастау',
@@ -48,7 +49,7 @@ export default {
 	"enu.docCatForm.isDecan":"Құжат тек деканмен тексеріле ме?","enu.docCatForm.isRektor":"Құжат тек проректор арқылы тексеріле ме?","enu.docCatForm.isCathedra":"Құжат тек кафедра меңгерушісі арқылы тексеріле ме?" ,"enu.teacherDocList.AddRow":"Жол қосу",
 	"enu.ComplaintList.blockName":"KPI карта атауы","enu.ComplaintList.docName":"Көрсеткіш атауы","enu.ComplaintList.departmentName":"Өтініш жолданған бөлім","enu.ComplaintList.explanation":"Түсініктеме","enu.ComplaintList.contact":"Байнланыс телефоны","enu.ComplaintList.email":"E-mail",
 	"enu.teacherForm.successDoc":"Көрсеткішті растайтын құжат","enu.teacherDocList.Techdescription":"Растайтын сілтеме және құжат","enu.teacherDocForm.warning":"Файл жүктеу (көп файл болғанда архивтеп жүктеу қажет)","enu.blockForm.blockNames":"Блоктар",
-	"enu.teacherDocList.OtherDecanList":"Басқа декандар","enu.teacherDocList.agreesubdivision":"Көрсеткішті растайтын құрылымдық бөлімше"
+	"enu.teacherDocList.OtherDecanList":"Басқа декандар","enu.teacherDocList.agreesubdivision":"Көрсеткішті растайтын құрылымдық бөлімше","enu.docForm.docNamesel":"Көрсеткішті таңдаңыз","enu.doccathedraList.chooseBlock":"Кафедраны таңдаңыз","enu.comment.desagreetext":"Келіспеу себебін көрсетіп кеттіңіз","enu.comment.agreetext":"Растау себебін көрсетіп кеттіңіз"
 	
 	
 	

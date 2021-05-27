@@ -31,7 +31,7 @@
                              
 
                             <b-col lg="12">
-                                <label id="docId">{{$t('enu.docForm.docName')}}</label>
+                                <label id="docId">{{$t('enu.docForm.docNamesel')}}</label>
                                  
                                 <list-select v-if="lang=='kz'"
                                     :list="docs.filter(d=>d.docCatId==teacherForm.docDetails.docCatId)"
@@ -66,6 +66,7 @@
                                   </b-alert>           
                                         
                             </b-col> 
+                            
                              
                             <b-col lg="12">
 

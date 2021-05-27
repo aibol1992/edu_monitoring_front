@@ -61,6 +61,7 @@ export default {
             evt.preventDefault();
            
             axios.post(apiDomain+'/admin/enu/ref/addref/',this.departmentForm,{headers:getHeader()})
+            
             .then(()=>{
                 let alertMsg = Vue.i18n.translate('system.successMsg');
                 this.$bvToast.toast(alertMsg, {
