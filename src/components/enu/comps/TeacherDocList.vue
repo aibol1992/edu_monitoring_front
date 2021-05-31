@@ -567,7 +567,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                //alert(JSON.stringify(result));
+                alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -591,7 +591,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                alert(JSON.stringify(result.items));
+                //alert(JSON.stringify(result.items));
                 return(result.items)
             })
             .catch(error => {

@@ -309,43 +309,8 @@
                 </b-modal>
                 
             </b-col>
-            <b-modal id="agreeComment" :title="$t('system.newComment')"  hide-footer >
-                <b-form v-on:submit.prevent="submitForm">
-                    <b-form-row class="mb-3" >
-                        
-                        <b-col lg="12" class="mb-3">                    
-                            <textarea  
-                            class="form-control" 
-                            :placeholder="$t('enu.comment.agreetext')"  
-                            id="floatingTextarea"
-                             v-model="agreeComment"
-                             >                           
-                            </textarea>
-                                                
-                        </b-col>                
-                    </b-form-row>
-                    <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
-                   
-                </b-form>    
-            </b-modal>
-             <b-modal id="desagreeComment" :title="$t('system.newComment')" hide-footer >
-                <b-form v-on:submit.prevent="submitForm">
-                    <b-form-row class="mb-3">
-                        
-                        <b-col lg="12" class="mb-4">                    
-                            <textarea 
-                            class="form-control" 
-                            :placeholder="$t('enu.comment.desagreetext')" 
-                            id="floatingTextarea"
-                            v-model="desagreeComment"
-                            ></textarea>                    
-                        </b-col>                
-                    </b-form-row>
-                    <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
-                    
-                </b-form>    
-            </b-modal>
-         
+           
+          <AddComment :refreshRecordTable="refreshRecordTable"/>
 
         </b-row>
        
@@ -359,6 +324,7 @@
 
 import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
+import AddComment from "@/components/enu/modal/AddComment";
 
 import ComplaintList from "@/components/enu/comps/ComplaintList";
 import CommissionList from "@/components/enu/comps/CommissionList";
@@ -373,7 +339,7 @@ export default {
 
     components:{
         AddTeacherDocument,
-        Comment,
+        AddComment,
         CommissionList,
         ComplaintList,
         TeacherFillDoc
@@ -500,10 +466,7 @@ export default {
             departments:[],
             departmentId:0,
             roleId:0,
-            commentForm:{
-            agreeComment:"",
-            desagreeComment:"",
-            }
+            
 
            
            
@@ -611,10 +574,8 @@ export default {
               }
               if(refType==16){
                   this.roles=response.data;
-              }
-              
-             
-              
+              }              
+                           
           })
           .catch(() => {
               //console.log(error.message)
@@ -622,38 +583,7 @@ export default {
           }
         ) 
         },
-        submitForm(evt){
-            evt.preventDefault();
-           
-            axios.post(apiDomain+'/admin/enu/kpibuisness/postteacherdocument',this.commentForm,{headers:getHeader()})
-            .then(()=>{
-                let alertMsg = Vue.i18n.translate('system.successMsg');
-                this.$bvToast.toast(alertMsg, {
-                    variant:'success',
-                    title: Vue.i18n.translate('system.successTitle'),
-                    autoHideDelay: 5000
-                });  
-                this.$bvModal.hide('agreemodal')
-                this.commentForm={
-                    agreeComment:"",
-                    desagreeComment:"",
-                }
-                this.refreshRecordTable();
-            })
-            .catch(error => {
-                    //console.log(error.message)
-                    this.$bvToast.toast(error.message, {
-                        variant:'danger',
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                }
-            ) 
-        },
-    
-            
-
-       
+        
       
         recordProvider(ctx){
             ctx.departmentId=this.departmentId;
