@@ -56,7 +56,7 @@ export default {
                refType:'comment',
                agreeComment:"",
                desagreeComment:"",
-                refId:0
+                 refId:0
             }
         }
     },
@@ -65,7 +65,7 @@ export default {
         submitForm(evt){
             evt.preventDefault();
            
-            axios.post(apiDomain+'/admin/enu/ref/addref/',this.commentForm,{headers:getHeader()})
+            axios.post(apiDomain+'/admin/enu/ref/commentexpert/',this.commentForm,{headers:getHeader()})
             .then(()=>{
                 let alertMsg = Vue.i18n.translate('system.successMsg');
                 this.$bvToast.toast(alertMsg, {

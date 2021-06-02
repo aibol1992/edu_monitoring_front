@@ -133,6 +133,9 @@
                                 <template #head(takenPoint)="data">
                                     <span class="text-info">{{$t(data.label)}}</span>
                                 </template>
+                                 <template #head(appeal2)="data">
+                                    <span class="text-info">{{$t(data.label)}}</span>
+                                </template>
                                                              
                                 <!-- categordin bashanda shigatin docummentter -->
                                 <template v-slot:row-details="row">
@@ -154,8 +157,8 @@
                                             </template>
 
                                             <template v-slot:cell(maxPoint)="row">
-                                                {{Number(row.item.docType)==1 ? row.item.maxPoint : 
-                                                    Number(row.item.docType)==2 ? row.item.maxBall : row.item.formula }}
+                                                {{row.item.docType==1 ? row.item.maxPoint : 
+                                                     row.item.plannedPoint }}
                                             </template>
 
 
@@ -164,7 +167,7 @@
                                             </template> -->
 
                                             <!-- planned point -->
-                                            <template #head(plannedPoint)="data">
+                                            <template #head(appeal3)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(plannedPoint)="row">
@@ -372,12 +375,25 @@ export default {
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                },
+                {
+                    key: 'appeal2',
+                    label: 'enu.teacherDocList.appeal',
                 }
             ],
             docFields:[
                 {
                     key: 'docName',
                     label: 'enu.docForm.docName',
+                    
+                },
+                {
+                    key: 'subdivision',
+                    label:'enu.teacherDocList.agreesubdivision',
+                },
+                {
+                    key: 'techdescription',
+                    label:'enu.teacherDocList.Techdescription',
                 },
                 {
                     key: 'maxPoint',
@@ -385,23 +401,16 @@ export default {
                 
                 },
                
-                {
-                    key: 'plannedPoint',
-                    label: 'enu.teacherDocList.plannedPoint',
-                },
+               
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
-                },                
+                }, 
                 {
-                    key: 'techdescription',
-                    label:'enu.teacherDocList.Techdescription',
-                },
-                {
-                    key: 'subdivision',
-                    label:'enu.teacherDocList.agreesubdivision',
-                },
+                    key: 'appeal3',
+                    label: 'enu.teacherDocList.appeal',
+                },               
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',

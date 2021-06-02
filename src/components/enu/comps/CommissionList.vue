@@ -141,8 +141,8 @@
                                             </template>
 
                                             <template v-slot:cell(maxPoint)="row">
-                                                {{Number(row.item.docType)==1 ? row.item.maxPoint : 
-                                                    Number(row.item.docType)==2 ? row.item.maxBall : row.item.formula }}
+                                               {{row.item.docType==1 ? row.item.maxPoint : 
+                                                     row.item.plannedPoint }} 
                                             </template>
 
 
@@ -372,9 +372,18 @@ export default {
                 }
             ],
             docFields:[
-                {
+                  {
                     key: 'docName',
                     label: 'enu.docForm.docName',
+                    
+                },
+                {
+                    key: 'subdivision',
+                    label:'enu.teacherDocList.agreesubdivision',
+                },
+                {
+                    key: 'techdescription',
+                    label:'enu.teacherDocList.Techdescription',
                 },
                 {
                     key: 'maxPoint',
@@ -384,22 +393,13 @@ export default {
                
                 {
                     key: 'plannedPoint',
-                    label: 'enu.teacherDocList.plannedPoint',
+                    label: 'enu.teacherDocList.plannedPoint2',
                 },
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
-                }, 
-
-                {
-                    key: 'techdescription',
-                    label:'enu.teacherDocList.Techdescription',
-                },
-                {
-                    key: 'subdivision',
-                    label:'enu.teacherDocList.agreesubdivision',
-                },
+                },                
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -600,7 +600,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                //alert(JSON.stringify(result));
+                alert(JSON.stringify(result));
                 return(result.items)
                 
             })
