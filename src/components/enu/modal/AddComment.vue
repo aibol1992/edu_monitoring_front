@@ -9,7 +9,7 @@
                             class="form-control" 
                             :placeholder="$t('enu.comment.agreetext')"  
                             id="floatingTextarea"
-                            v-model="agreeComment"                                                  
+                            v-model="commentForm.agreeComment"                                                  
                         ></textarea>
                                                     
                     </b-col>                
@@ -30,7 +30,7 @@
                             class="form-control" 
                             :placeholder="$t('enu.comment.desagreetext')" 
                             id="floatingTextarea"
-                            v-model="desagreeComment"
+                            v-model="commentForm.desagreeComment"
                         ></textarea>                    
                     </b-col>                
                 </b-form-row>
@@ -52,9 +52,11 @@ export default {
     props:['refreshRecordTable'],
     data(){
         return{
-            agreeForm:{
-               commentForm:"",
-                    desagreeComment:"",
+            commentForm:{
+               refType:'comment',
+               agreeComment:"",
+               desagreeComment:"",
+                refId:0
             }
         }
     },
@@ -63,7 +65,7 @@ export default {
         submitForm(evt){
             evt.preventDefault();
            
-            axios.post(apiDomain+'/admin/enu/kpibuisness/postteacherdocument',this.commentForm,{headers:getHeader()})
+            axios.post(apiDomain+'/admin/enu/ref/addref/',this.commentForm,{headers:getHeader()})
             .then(()=>{
                 let alertMsg = Vue.i18n.translate('system.successMsg');
                 this.$bvToast.toast(alertMsg, {
@@ -73,8 +75,10 @@ export default {
                 });  
                 this.$bvModal.hide('agreemodal')
                 this.commentForm={
+                    refType:'comment',
                     agreeComment:"",
                     desagreeComment:"",
+                     refId:0
                 }
                 this.refreshRecordTable();
             })

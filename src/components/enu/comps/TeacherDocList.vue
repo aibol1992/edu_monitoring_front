@@ -567,7 +567,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                alert(JSON.stringify(result));
+                //alert(JSON.stringify(result));
                 return(result.items)
                 
             })
