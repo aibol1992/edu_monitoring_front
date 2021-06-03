@@ -392,6 +392,10 @@ export default {
                     label:'enu.teacherDocList.agreesubdivision',
                 },
                 {
+                    key: 'comment',
+                    label:'enu.teacherDocList.agreesubdivision',
+                },
+                {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
                 },
@@ -576,7 +580,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                //alert(JSON.stringify(result));
+                // alert(JSON.stringify(result));
                 return(result.items)
                 
             })

@@ -331,16 +331,7 @@ export default {
                 })    
                 return ;
              }
-            //  if(!this.teacherForm.docDetails.docFile || this.teacherForm.docDetails.docFile.length==0){
-            //      this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.noFileError'), {
-            //         variant:'danger',
-            //         title: Vue.i18n.translate('system.errorTitle'),
-            //         autoHideDelay: 5000
-            //     })   
-            //      return ;
-            //  }
-
-            //main for checker 
+          
             var formData = new FormData();
             
             if(this.teacherForm.docDetails.docFile.name){
@@ -378,8 +369,8 @@ export default {
             formData.append("docFile", this.teacherForm.docDetails.docFile);
             formData.append("docDetails",JSON.stringify(this.teacherForm));
             this.overlayShow=true;  
-            let endPointUrl = this.teacherForm.docDetails.docFile.name ? apiDomain+'/admin/enu/kpibuisness/postteacherdocument' :
-                apiDomain+'/admin/enu/kpibuisness/postteacherdocumentnofile'; 
+                let endPointUrl = this.teacherForm.docDetails.docFile.name ? apiDomain+'/admin/enu/kpibuisness/postteacherdocument' :
+                    apiDomain+'/admin/enu/kpibuisness/postteacherdocumentnofile'; 
 
             axios.post(endPointUrl,formData,{headers:getMultipartHeader()})
             .then((response)=>{
