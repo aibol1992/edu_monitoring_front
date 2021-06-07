@@ -196,13 +196,14 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" v-b-modal.agreeComment >
+                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" v-b-modal.agreeModal >
                                                     {{$t('commissionList.agree')}}
-                                                </b-button>                                                
+                                                </b-button>
+                                                 <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>                                                
                                                                                              
                                                 <br>
                                                 <br>
-                                                <b-button variant="danger" size="sm" class="mr-2" v-b-modal.desagreeComment>
+                                                <b-button variant="danger" size="sm" class="mr-2" v-b-modal.desagreeModal>
                                                     {{$t('commissionList.disagree')}}
                                                 </b-button>
                                                 
@@ -475,6 +476,27 @@ export default {
 
 
     methods:{
+        updateRecord(){
+            if(this.selectedRows.userId==1){
+                let id = this.selectedRows[0].docId;
+                if(id && id>0){
+                    axios.post(apiDomain+'/admin/enu/ref/getrefcomment',{refType:'comment',refId:id},{headers:getHeader()})
+                    .then(response=>{
+                        let rData = response.data;
+                        EventBus.$emit('updateDocument',rData);
+                        
+                    })
+                    .catch(error => {
+                        //console.log(error.message)
+                        this.$bvToast.toast(error.message, {
+                            title: 'алдаа',
+                            autoHideDelay: 5000
+                        })
+                    }) 
+                }
+            }
+        
+        },
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){

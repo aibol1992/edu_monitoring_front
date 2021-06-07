@@ -105,7 +105,7 @@
                         </option>
                     </select>
 
-                </b-col>                        
+                </b-col>                      
 
 
                  <b-col sm="auto" md="12">
@@ -220,27 +220,27 @@ export default {
         },
 
         submitForm(evt){
-            evt.preventDefault();
-            if(this.documentForm.isTeamF){
-                this.documentForm.isTeam=1;
-            }
-            else{
-                this.documentForm.isTeam=0;
-            }
-            if(this.documentForm.blockId==5  
-                || this.documentForm.docCatId==5 ){
+            // evt.preventDefault();
+            // if(this.documentForm.isTeamF){
+            //     this.documentForm.isTeam=1;
+            // }
+            // else{
+            //     this.documentForm.isTeam=0;
+            // }
+            // if(this.documentForm.blockId==5  
+            //     || this.documentForm.docCatId==5 ){
 
-                this.$bvToast.toast(Vue.i18n.translate('system.error.chooseBlockOrDocCat'), {
-                    variant:'danger',
-                    title: Vue.i18n.translate('system.errorTitle'),
-                    autoHideDelay: 5000
-                })
-                return ;
-            }
-            if(this.documentForm.docType==0){
-                alert("hate msj");
-                return ;
-            } 
+            //     this.$bvToast.toast(Vue.i18n.translate('system.error.chooseBlockOrDocCat'), {
+            //         variant:'danger',
+            //         title: Vue.i18n.translate('system.errorTitle'),
+            //         autoHideDelay: 5000
+            //     })
+            //     return ;
+            // }
+            // if(this.documentForm.docType==0){
+            //     alert("hate msj");
+            //     return ;
+            // } 
            
             axios.post(apiDomain+'/admin/enu/kpi/postdocument',this.documentForm,{headers:getHeader()})
             .then(()=>{

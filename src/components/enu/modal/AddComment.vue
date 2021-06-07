@@ -1,6 +1,6 @@
 <template>
     <b-row>
-        <b-modal id="agreeComment" :title="$t('system.newComment')"  hide-footer >
+        <b-modal id="agreeModal" :title="$t('system.newComment')"  hide-footer >
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3" >
                             
@@ -21,7 +21,7 @@
 
         </b-modal>
 
-        <b-modal id="desagreeComment" :title="$t('system.newComment')" hide-footer >
+        <b-modal id="desagreeModal" :title="$t('system.newComment')" hide-footer >
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3">
                             
@@ -53,10 +53,11 @@ export default {
     data(){
         return{
             commentForm:{
-               refType:'comment',
+               
+
                agreeComment:"",
                desagreeComment:"",
-                 refId:0
+              
             }
         }
     },
@@ -68,14 +69,24 @@ export default {
             this.commentForm.agreeComment=rData.departmentNameRu;
             this.$bvModal.show('agreemodal');
         },
-       
+        
+        clearForm(){
+            this.commentForm={
+               agreeComment:"",
+               desagreeComment:"",
+              
+            }
+        },
         submitForm(evt){
             evt.preventDefault();
            
-           axios.post(apiDomain+'/admin/enu/kpibuisness/postteacherdocument',this.commentForm,{headers:getHeader()})
+            alert("comment form "+JSON.stringify(this.commentForm));
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertcomment',this.commentForm,{headers:getHeader()})
             .then(()=>{
+             
+                this.$bvModal.hide('agreeModal')
+                this.$bvModal.hide('desagreeModal')
                 this.clearForm();
-                this.$bvModal.hide('documentModal')
                 this.refreshRecordTable();
             })
             .catch(error => {
@@ -89,49 +100,7 @@ export default {
             ) 
             
         },
-        //   submitForm(evt){
-                
-        //         evt.preventDefault(); 
-
-        //         var formData = new FormData();
-                           
-               
-        //         formData.append(JSON.stringify(this.commentForm));
-        //         this.overlayShow=true;  
-        //            axios.post(apiDomain+'/admin/enu/kpibuisness/postteacherdocument',formData,{headers:getMultipartHeader()})
-        //     .then((response)=>{
-                
-        //         let alertMsg = Vue.i18n.translate('system.successMsg');
-        //         let r=response.data;
-        //         if(r.operationResult=='success'){
-        //              this.$bvToast.toast(alertMsg, {
-        //                 variant:'success',
-        //                 title: Vue.i18n.translate('system.successTitle'),
-        //                 autoHideDelay: 5000
-        //             });
-        //             this.commentForm={
-                
-        //                 agreeComment:"",
-        //                 desagreeComment:""
-               
-        //                 }
-                       
-        //             }          
-                    
-        //             this.refreshRecordTable();
-        //             this.$bvModal.hide('agreemodal')
-        //         })
-        //         .catch(() => {
-        //                 this.overlayShow=false;
-        //                 //console.log(error.message)
-        //                 this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.networkOrFileError'), {
-        //                     variant:'danger',
-        //                     title: Vue.i18n.translate('system.errorTitle'),
-        //                     autoHideDelay: 5000
-        //                 })
-        //             }
-        //         ) 
-        //     },
+        
     
     },
     created(){

@@ -391,10 +391,10 @@ export default {
                     key: 'subdivision',
                     label:'enu.teacherDocList.agreesubdivision',
                 },
-                {
-                    key: 'comment',
-                    label:'enu.teacherDocList.agreesubdivision',
-                },
+                // {
+                //     key: 'comment',
+                //     label:'enu.teacherDocList.agreesubdivision',
+                // },
                 {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
