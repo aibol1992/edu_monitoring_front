@@ -23,7 +23,7 @@
                                 <select @change="docChange('docCat')" 
                                     v-model="teacherForm.docDetails.docCatId" id='docCatId' class="form-control-sm w-100">
                                     <option value=0>{{$t('comboChooseText')}}</option>
-                                    <option v-for="(dc,k) in docCats.filter(d=>d.blockId==teacherForm.docDetails.blockId)" :key="k" :value="dc.docCatId">
+                                    <option v-for="(dc,k) in docCats.filter(d=>d.blockId==teacherForm.docDetails.blockId )" :key="k" :value="dc.docCatId">
                                         {{$i18n.locale()=='kz' ? dc.docCatName : dc.docCatNameRu}}
                                     </option>
                                 </select>
@@ -218,26 +218,59 @@ export default {
     },    
 
     methods:{
-        selectDocument(selectedItem){
+        getFirstTwoDigitsOfDoc(docName){
+            try{
+                //alert("called");
+                let mainArr=docName.split(" ")[0].split(".");
 
-            this.selectedDoc=selectedItem;
-            if (selectedItem.docType == 3){
-              
-                if (Vue.i18n.locale()=='kz'){
-                    this.getParametersOfFormula(selectedItem.formula);
-                }
-                else{
-                    this.getParametersOfFormula(selectedItem.formulaRu);
-                }
-                                 
+                return mainArr[0]+"."+mainArr[1];
             }
-               
-            else
-                 this.parameters = [];
-
-            this.selectedDoc.formula=selectedItem.formula;
-            this.selectedDoc.formulaRu=selectedItem.formulaRu; 
-            this.selectedDoc.docType=selectedItem.docType;  
+            catch(err){
+                alert(err.Message)
+                return "nodigit";
+            }
+        },
+        selectDocument(selectedItem){
+            let digits = this.getFirstTwoDigitsOfDoc(selectedItem.docName);
+            if (digits!="nodigit"){
+               // alert("alert digits = = = "+digits)
+                axios.get(apiDomain+'/admin/enu/kpibuisness/checkdocument/'+digits,{headers:getHeader()})
+                .then(res=>{
+                    //alert(JSON.stringify(res));
+                    if(res.data=="no"){
+                        //alert(JSON.stringify(selectedItem))
+                        this.selectedDoc=selectedItem;
+                        if (selectedItem.docType == 3){
+                        
+                            if (Vue.i18n.locale()=='kz'){
+                                this.getParametersOfFormula(selectedItem.formula);
+                            }
+                            else{
+                                this.getParametersOfFormula(selectedItem.formulaRu);
+                            }
+                                            
+                        }
+                        
+                        else{   
+                            this.parameters = [];
+                        }
+                        this.selectedDoc.formula=selectedItem.formula;
+                        this.selectedDoc.formulaRu=selectedItem.formulaRu; 
+                        this.selectedDoc.docType=selectedItem.docType;    
+                    }
+                    if(res.data=="yes"){
+                        alert("siz bul docummentterden engizgen ekensiz");
+                    }
+                    
+                })
+                .catch(err=>{
+                    alert("server error "+JSON.stringify(err));
+                })  
+            }
+            else{
+                alert("something went wrong");
+            }
+            
         },          
 
         getParametersOfFormula(formula) {
@@ -278,7 +311,7 @@ export default {
              
         },
         docChange(type){
-           
+            //alert("doc has changed");
             if(type=='block'){
                 if(parseInt(this.teacherForm.docDetails.blockId)==0){
                     this.teacherForm.docDetails.docCatId=0;

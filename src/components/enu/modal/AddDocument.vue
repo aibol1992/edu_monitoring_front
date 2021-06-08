@@ -220,7 +220,7 @@ export default {
         },
 
         submitForm(evt){
-            // evt.preventDefault();
+            evt.preventDefault();
             // if(this.documentForm.isTeamF){
             //     this.documentForm.isTeam=1;
             // }
@@ -313,8 +313,7 @@ export default {
     },
     created(){
 
-        var vm = this;
-        
+        var vm = this;        
 
         EventBus.$on("updateDocument", (rData)=> vm.updateRecord(rData));
     }

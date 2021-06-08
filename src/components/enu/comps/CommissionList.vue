@@ -199,7 +199,7 @@
                                                  <b-button id=agree variant="info"  size="sm" class="mr-2" v-b-modal.agreeModal >
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>
-                                                 <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>                                                
+                                                 <b-button variant="info"  size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>                                                
                                                                                              
                                                 <br>
                                                 <br>
@@ -474,16 +474,15 @@ export default {
         }
     },
 
-
     methods:{
         updateRecord(){
-            if(this.selectedRows.userId==1){
+            if(this.selectedRows.length==1){
                 let id = this.selectedRows[0].docId;
-                if(id && id>0){
-                    axios.post(apiDomain+'/admin/enu/ref/getrefcomment',{refType:'comment',refId:id},{headers:getHeader()})
+                if(docId>0){
+                    axios.post(apiDomain+'/admin/enu/ref/getrefcomment/'+docId,{headers:getHeader()})
                     .then(response=>{
                         let rData = response.data;
-                        EventBus.$emit('updateDocument',rData);
+                        EventBus.$emit('updateComment',rData);
                         
                     })
                     .catch(error => {
@@ -497,6 +496,7 @@ export default {
             }
         
         },
+        
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){

@@ -53,8 +53,6 @@ export default {
     data(){
         return{
             commentForm:{
-               
-
                agreeComment:"",
                desagreeComment:"",
               
@@ -62,12 +60,11 @@ export default {
         }
     },
     methods:{
-         updateRecord(rData){
-            this.commentForm.refType="comment";
-            this.commentForm.refId=rData.teacherDocRelId;
-            this.commentForm.agreeComment=rData.departmentName;
-            this.commentForm.agreeComment=rData.departmentNameRu;
-            this.$bvModal.show('agreemodal');
+           updateRecord(rData){
+            this.commentForm=rData;
+            rData.isTeam==1 ? this.commentForm.isTeamF=true : this.commentForm.isTeamF=false;
+            // this.commentForm.maxValue = rData.maxPoint;
+            this.$bvModal.show('agreeModal');
         },
         
         clearForm(){
@@ -80,7 +77,7 @@ export default {
         submitForm(evt){
             evt.preventDefault();
            
-            alert("comment form "+JSON.stringify(this.commentForm));
+           // alert("comment form "+JSON.stringify(this.commentForm));
             axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertcomment',this.commentForm,{headers:getHeader()})
             .then(()=>{
              
