@@ -30,7 +30,7 @@
                             class="form-control" 
                             :placeholder="$t('enu.comment.desagreetext')" 
                             id="floatingTextarea"
-                            v-model="commentForm.desagreeComment"
+                            v-model="commentForm.disAgreeComment"
                         ></textarea>                    
                     </b-col>                
                 </b-form-row>
@@ -51,59 +51,72 @@ export default {
     name : "AddComment",
     props:['refreshRecordTable'],
     data(){
+
         return{
             commentForm:{
-               agreeComment:"",
-               desagreeComment:"",
-              
+               agreeComment : "",
+               disAgreeComment:"",
+               teacherDocRelId: 0,
+               isAgree:0
             }
         }
+
     },
     methods:{
-           updateRecord(rData){
-            this.commentForm=rData;
-            rData.isTeam==1 ? this.commentForm.isTeamF=true : this.commentForm.isTeamF=false;
-            // this.commentForm.maxValue = rData.maxPoint;
-            this.$bvModal.show('agreeModal');
+        changeConfirm(teacherDocRelId,isAgree){
+            let result =  " the teacher doc rel id =  "+teacherDocRelId;
+            let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
+            let final = result + def;
+            alert(final);
+            this.commentForm.teacherDocRelId=teacherDocRelId;
+            this.commentForm.isAgree=isAgree;
+
+            isAgree==1 ? this.$bvModal.show('agreeModal') : this.$bvModal.show('desagreeModal');
         },
         
         clearForm(){
             this.commentForm={
-               agreeComment:"",
-               desagreeComment:"",
+               agreeComment : "",
+               disAgreeComment:"",
+               teacherDocRelId: 0,
+               isAgree:0
               
             }
         },
+
         submitForm(evt){
             evt.preventDefault();
            
-           // alert("comment form "+JSON.stringify(this.commentForm));
-            axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertcomment',this.commentForm,{headers:getHeader()})
-            .then(()=>{
-             
-                this.$bvModal.hide('agreeModal')
-                this.$bvModal.hide('desagreeModal')
-                this.clearForm();
-                this.refreshRecordTable();
-            })
-            .catch(error => {
-                    //console.log(error.message)
-                    this.$bvToast.toast(error.message, {
-                        variant:'danger',
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                }
-            ) 
+            if(Number(this.commentForm.teacherDocRelId)>0){ // haiken kunde bir document tandalu kerer
+
+                axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertcomment',this.commentForm,{headers:getHeader()})
+                .then(()=>{
+                
+                    this.$bvModal.hide('agreeModal')
+                    this.$bvModal.hide('desagreeModal')
+                    this.clearForm();
+                    this.refreshRecordTable();
+                })
+                .catch(error => {
+                        //console.log(error.message)
+                        this.$bvToast.toast(error.message, {
+                            variant:'danger',
+                            title: Vue.i18n.translate('system.errorTitle'),
+                            autoHideDelay: 5000
+                        })
+                    }
+                ) 
+            }
+            
             
         },
         
     
     },
     created(){
-        var vm = this;
 
-        EventBus.$on("updateComment", (rData)=> vm.updateRecord(rData));
+        var vm = this;
+        EventBus.$on("changeTeacherConfirm", (teacherDocRelId,isAgree)=> vm.changeConfirm(teacherDocRelId,isAgree));
     }
     
     

@@ -16,45 +16,40 @@
                 </b-button>  
                 </b-col>
                 <b-col lg="2" class="mb-3">
-                            <b-button @click="toDecans"  v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
-                                {{$t('enu.teacherDocList.OtherDecanList')}} 
-                         </b-button> 
-                        </b-col>
-                        <b-col lg="2" class="mb-3">
-                            <b-button @click="toFacultyEmployee" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                    <b-button @click="toDecans"  v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                        {{$t('enu.teacherDocList.OtherDecanList')}} 
+                    </b-button> 
+                </b-col>
+                    <b-col lg="2" class="mb-3">
+                        <b-button @click="toFacultyEmployee" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.Employe')}}  
-                            </b-button>  
-                        </b-col>
+                        </b-button>  
+                    </b-col>
                 <!-- <b-col>                  
                     <a href="Aibol\kpifrontend-main\kpiDoc.rar" download >Скачать файл</a>
                 </b-col> -->
                
             </b-row>
             <b-col lg="12">
-                    <b-row>
+                <b-row>
+                    <b-col lg="3" class="mb-3">
+                        <b-button @click="toDecans" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
+                        {{$t('enu.teacherDocList.OtherCathedra')}} 
+                        </b-button> 
+                    </b-col>
+                    <b-col lg="3" class="mb-3">
+                        <b-button @click="toFacultyEmployee" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.cathedraEmploye')}}  
+                        </b-button>  
+                    </b-col>
+                    <!-- <b-col lg="2" class="mb-3">
+                        <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.appeal')}}  
+                        </b-button>  
+                    </b-col> -->
+                </b-row>
                     
-                        
-
-                         <b-col lg="3" class="mb-3">
-                            <b-button @click="toDecans" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
-                            {{$t('enu.teacherDocList.OtherCathedra')}} 
-                            </b-button> 
-                         </b-col>
-                        <b-col lg="3" class="mb-3">
-                            <b-button @click="toFacultyEmployee" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
-                                {{$t('enu.teacherDocList.cathedraEmploye')}}  
-                         </b-button>  
-                        </b-col>
-                        <!-- <b-col lg="2" class="mb-3">
-                            <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
-                                {{$t('enu.teacherDocList.appeal')}}  
-                            </b-button>  
-                        </b-col> -->
-                    </b-row>
-                    
-            </b-col>               
-              
-            
+            </b-col> 
            
           <b-row>
             <b-col lg="2" class="text-left">
@@ -73,14 +68,12 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
-
                     :per-page="perPage"
                     :filter="filter"
                     :select-mode="'multi'"
-                    
-                    
                     selected-variant="danger"
                    @row-selected="onSelected">
+
                     <!-- block ashatin icon -->
 
                     <template #head(blockActions)="row">
@@ -333,9 +326,8 @@ import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 
 import ComplaintList from "@/components/enu/comps/ComplaintList";
-import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
-import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
+import {TeacherFillDoc} from "@/components/enu/comps/TeacherFillDoc";
 
 //import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
@@ -345,8 +337,6 @@ export default {
 
     components:{
         AddTeacherDocument,
-       
-        CommissionList,
         ComplaintList,
         TeacherFillDoc
     },
@@ -561,26 +551,22 @@ export default {
             this.$refs['confirm-modal'].show();
             this.delTeacherDocRelId=teacherDocRelId;
             
-       
         },
         onSelected(items){
             this.selectedRows=items;
-          
-            
         },
       
         recordProvider(ctx){
            
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/kpibuisness/currentteacherdoclist',ctx,{headers:getHeader()});
-        
+            let promise = axios.post(apiDomain+'/admin/enu/kpibuisness/currentteacherdoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                // alert(JSON.stringify(result));
+                alert(JSON.stringify(result));
                 return(result.items)
                 
             })

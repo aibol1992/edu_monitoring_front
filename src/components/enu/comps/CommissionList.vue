@@ -196,14 +196,14 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" v-b-modal.agreeModal >
+                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>
-                                                 <b-button variant="info"  size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>                                                
+                                                 <!-- <b-button variant="info"  size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>                                                 -->
                                                                                              
                                                 <br>
                                                 <br>
-                                                <b-button variant="danger" size="sm" class="mr-2" v-b-modal.desagreeModal>
+                                                <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
                                                     {{$t('commissionList.disagree')}}
                                                 </b-button>
                                                 
@@ -332,7 +332,7 @@ import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
 import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
 
-//import {EventBus} from '@/EventBus.js';
+import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 //import Vue from 'vue';
 export default {
@@ -392,10 +392,10 @@ export default {
                 
                 },
                
-                {
-                    key: 'plannedPoint',
-                    label: 'enu.teacherDocList.plannedPoint2',
-                },
+                // {
+                //     key: 'plannedPoint',
+                //     label: 'enu.teacherDocList.plannedPoint2',
+                // },
                
                 {
                     key: 'takenPoint',
@@ -475,26 +475,8 @@ export default {
     },
 
     methods:{
-        updateRecord(){
-            if(this.selectedRows.length==1){
-                let id = this.selectedRows[0].docId;
-                if(docId>0){
-                    axios.post(apiDomain+'/admin/enu/ref/getrefcomment/'+docId,{headers:getHeader()})
-                    .then(response=>{
-                        let rData = response.data;
-                        EventBus.$emit('updateComment',rData);
-                        
-                    })
-                    .catch(error => {
-                        //console.log(error.message)
-                        this.$bvToast.toast(error.message, {
-                            title: 'алдаа',
-                            autoHideDelay: 5000
-                        })
-                    }) 
-                }
-            }
-        
+        changeConfirm(docRow,isAgree){
+            EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
         },
         
         hasRole(roleName){
@@ -608,8 +590,9 @@ export default {
         
       
         recordProvider(ctx){
+            
             ctx.departmentId=this.departmentId;
-           // alert(JSON.stringify(departmentId));
+            //alert(JSON.stringify(departmentId));
              ctx.roleId=this.roleId;
             
            

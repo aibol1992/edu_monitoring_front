@@ -75,8 +75,7 @@
                                         <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                          
                                          <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label>
-                                         <input class="form-control" v-model=p.value>
-                                          
+                                         <input class="form-control" v-model=p.value>                                        
 
                                         </b-col> 
                                         <b-col sm="auto" md="12" >
@@ -183,8 +182,8 @@ export default {
         return{
             teacherForm:{
                 relId : 0,
-                description : "",
-                descriptionRu : "",
+                description :"",
+                descriptionRu :"",
                 
                 docDetails:{
                     
@@ -210,68 +209,97 @@ export default {
             overlayShow:false,
             selectedDoc:{},
             parameters: [],
-            
-           
-           
+
         }
         
     },    
 
     methods:{
-        getFirstTwoDigitsOfDoc(docName){
-            try{
-                //alert("called");
-                let mainArr=docName.split(" ")[0].split(".");
+        // getFirstTwoDigitsOfDoc(docName){
+        //     try{
+        //         //alert("called");
+        //         let mainArr=docName.split(" ")[0].split(".");
 
-                return mainArr[0]+"."+mainArr[1];
-            }
-            catch(err){
-                alert(err.Message)
-                return "nodigit";
-            }
-        },
-        selectDocument(selectedItem){
-            let digits = this.getFirstTwoDigitsOfDoc(selectedItem.docName);
-            if (digits!="nodigit"){
-               // alert("alert digits = = = "+digits)
-                axios.get(apiDomain+'/admin/enu/kpibuisness/checkdocument/'+digits,{headers:getHeader()})
-                .then(res=>{
-                    //alert(JSON.stringify(res));
-                    if(res.data=="no"){
-                        //alert(JSON.stringify(selectedItem))
-                        this.selectedDoc=selectedItem;
-                        if (selectedItem.docType == 3){
+        //         return mainArr[0]+"."+mainArr[1];
+        //     }
+        //     catch(err){
+        //         alert(err.Message)
+        //         return "nodigit";
+        //     }
+        // },
+        // selectDocument(selectedItem){
+        //     let digits = this.getFirstTwoDigitsOfDoc(selectedItem.docName);
+        //     if (digits!="nodigit"){
+        //        // alert("alert digits = = = "+digits)
+        //         axios.get(apiDomain+'/admin/enu/kpibuisness/checkdocument/'+digits,{headers:getHeader()})
+        //         .then(res=>{
+        //             //alert(JSON.stringify(res));
+        //             if(res.data=="no"){
+        //                 //alert(JSON.stringify(selectedItem))
+        //                 this.selectedDoc=selectedItem;
+        //                 if (selectedItem.docType == 3){
                         
-                            if (Vue.i18n.locale()=='kz'){
-                                this.getParametersOfFormula(selectedItem.formula);
-                            }
-                            else{
-                                this.getParametersOfFormula(selectedItem.formulaRu);
-                            }
+        //                     if (Vue.i18n.locale()=='kz'){
+        //                         this.getParametersOfFormula(selectedItem.formula);
+        //                     }
+        //                     else{
+        //                         this.getParametersOfFormula(selectedItem.formulaRu);
+        //                     }
                                             
-                        }
+        //                 }
                         
-                        else{   
-                            this.parameters = [];
-                        }
-                        this.selectedDoc.formula=selectedItem.formula;
-                        this.selectedDoc.formulaRu=selectedItem.formulaRu; 
-                        this.selectedDoc.docType=selectedItem.docType;    
-                    }
-                    if(res.data=="yes"){
-                        alert("siz bul docummentterden engizgen ekensiz");
-                    }
+        //                 else{   
+        //                     this.parameters = [];
+        //                 }
+        //                 this.selectedDoc.formula=selectedItem.formula;
+        //                 this.selectedDoc.formulaRu=selectedItem.formulaRu; 
+        //                 this.selectedDoc.docType=selectedItem.docType;    
+        //             }
+        //             if(res.data=="yes"){
+        //                 this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fileRepeatError'),
+                        
+        //                 {
+        //                 variant:'danger',
+        //                 position:'center',
+        //                 title: Vue.i18n.translate('system.errorTitle'),
+        //                 autoHideDelay: 2000
+        //                 })    
+        //                  return ;    
+        //             }
                     
-                })
-                .catch(err=>{
-                    alert("server error "+JSON.stringify(err));
-                })  
-            }
-            else{
-                alert("something went wrong");
-            }
+        //         })
+        //         .catch(err=>{
+        //             alert("server error "+JSON.stringify(err));
+        //         })  
+        //     }
+        //     else{
+        //         alert("something went wrong");
+        //     }
             
+        // }, 
+          selectDocument(selectedItem){
+
+            this.selectedDoc=selectedItem;
+            if (selectedItem.docType == 3){
+              
+                if (Vue.i18n.locale()=='kz'){
+                    this.getParametersOfFormula(selectedItem.formula);
+                }
+                else{
+                    this.getParametersOfFormula(selectedItem.formulaRu);
+                }
+                                 
+            }
+               
+            else
+                 this.parameters = [];
+
+            this.selectedDoc.formula=selectedItem.formula;
+            this.selectedDoc.formulaRu=selectedItem.formulaRu; 
+            this.selectedDoc.docType=selectedItem.docType;  
         },          
+
+                
 
         getParametersOfFormula(formula) {
 
@@ -472,8 +500,8 @@ export default {
      
         
         onModalShow(){
-            
-            this.getRefs('block');
+            this.getRefs('blockTeacher');
+            // this.getRefs('block');
             this.getRefs('docCat');
             this.getRefs('doc');
             this.teacherForm={
@@ -501,7 +529,7 @@ export default {
            
             axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
                 .then(response=>{
-                    if(refType=='block'){
+                    if(refType=='blockTeacher'){
                         this.blocks=response.data;
                     }
                     if(refType=='docCat'){
