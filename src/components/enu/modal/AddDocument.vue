@@ -21,6 +21,14 @@
                     </select>
                  </b-col>
                  <b-col sm="auto" md="12">
+                    <label for="indexTypeId">{{$t('enu.docList.indexType')}}</label>
+                    <select v-model="documentForm.docTypeIndex" class="form-control">
+                        <option value=0>{{$t('comboChooseText')}}</option>
+                        <option value=1>{{$t('enu.addDoc.positive')}}</option> 
+                        <option value=-1>{{$t('enu.addDoc.negative')}}</option>
+                    </select>
+                </b-col>
+                 <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==1">
                     <label for="docName">{{$t('enu.docForm.docName')}}</label>
                     <b-form-input
                         id="docName"
@@ -31,8 +39,29 @@
                        
                     ></b-form-input>
                 </b-col>
-                <b-col sm="auto" md="12">
+                <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==1">
                     <label for="docNameRu">{{$t('enu.docForm.docNameRu')}}</label>
+                    <b-form-input
+                        id="docNameRu"
+                        v-model="documentForm.docNameRu"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.docForm.docNameRu')"
+                    ></b-form-input>
+                </b-col>
+                <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==-1">
+                    <label for="docName">{{$t('enu.docForm.docNameNegative')}}</label>
+                    <b-form-input
+                        id="docName"
+                        v-model="documentForm.docName"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.docForm.docName')"
+                       
+                    ></b-form-input>
+                </b-col>
+                <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==-1">
+                    <label for="docNameRu">{{$t('enu.docForm.docNameRuNegative')}}</label>
                     <b-form-input
                         id="docNameRu"
                         v-model="documentForm.docNameRu"
@@ -153,8 +182,8 @@
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>
 
-                    <!-- <label for="isTeam">{{$t('enu.docCatForm.chooseIsTeam')}}</label>
-                    <b-form-checkbox
+                    <label for="isTeam">{{$t('enu.docCatForm.chooseIsTeam')}}</label>
+                    <!-- <b-form-checkbox
                         id="isTeam"
                         v-model="documentForm.isTeamF"
                     ></b-form-checkbox>     -->
@@ -192,13 +221,14 @@ export default {
                isTeam:0,
                docType:0,
                docInfo:0,
+               docTypeIndex:0,
                formula:"",
                formulaRu:"",
                docUrl:"",
                docUrlRu:"",
                docFiles:"",
-               docFilesRu:""
-               
+               docFilesRu:"",
+              
             },
             blocks:[],
             docCats:[],
@@ -221,26 +251,26 @@ export default {
 
         submitForm(evt){
             evt.preventDefault();
-            // if(this.documentForm.isTeamF){
-            //     this.documentForm.isTeam=1;
-            // }
-            // else{
-            //     this.documentForm.isTeam=0;
-            // }
-            // if(this.documentForm.blockId==5  
-            //     || this.documentForm.docCatId==5 ){
+            if(this.documentForm.isTeamF){
+                this.documentForm.isTeam=1;
+            }
+            else{
+                this.documentForm.isTeam=0;
+            }
+            if(this.documentForm.blockId==5  
+                || this.documentForm.docCatId==5 ){
 
-            //     this.$bvToast.toast(Vue.i18n.translate('system.error.chooseBlockOrDocCat'), {
-            //         variant:'danger',
-            //         title: Vue.i18n.translate('system.errorTitle'),
-            //         autoHideDelay: 5000
-            //     })
-            //     return ;
-            // }
-            // if(this.documentForm.docType==0){
-            //     alert("hate msj");
-            //     return ;
-            // } 
+                this.$bvToast.toast(Vue.i18n.translate('system.error.chooseBlockOrDocCat'), {
+                    variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000
+                })
+                return ;
+            }
+            if(this.documentForm.docType==0){
+                alert("hate msj");
+                return ;
+            } 
            
             axios.post(apiDomain+'/admin/enu/kpi/postdocument',this.documentForm,{headers:getHeader()})
             .then(()=>{
@@ -301,11 +331,13 @@ export default {
                 formulaRu:"",
                 docType:0,
                 docInfo:0,
+                docTypeIndex:0,
                 subdivisionId:0, 
                 docUrl:"",
                docUrlRu:"",
                docFiles:"",
                docFilesRu:"",
+             
             }
         }
 

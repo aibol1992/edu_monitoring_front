@@ -15,8 +15,7 @@
                         :placeholder="$t('system.searchText')"
                     ></b-form-input>
                 </b-col>
-                  
-                
+                                  
                 <b-col lg="4">                    
                     <select class="form-control-sw w-100"
                         id="departmentId"
@@ -52,6 +51,7 @@
         </b-col>
         
         <b-row>
+            
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"
@@ -80,7 +80,7 @@
                         </b-button>
                     </template>
                     <!-- blocktin ishindegi document categoyalari  -->
-                     <template v-slot:row-details="row">
+                    <template v-slot:row-details="row">
                         <b-card>
                             <b-row>
                                 <b-col lg="12">
@@ -219,13 +219,20 @@
                                 </template>
                             </b-table>
                             <b-row>
-                                <b-col lg="12" class="text-right py-2">
+                                <b-col lg="12" class="text-right py-2" >
+                                    <b-button   size="sm"  variant="outline-danger"  v-b-modal.modal>{{$t('teacherModule.docDownGrade')}}</b-button>                                    
+                                </b-col>
+                              <!-- show v-if="docTypeIndex==-1" -->
+                            </b-row>
+                            <b-row>                               
+                                <b-col lg="12" class="text-right py-2">                                   
                                     <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
                                 </b-col>
                             </b-row>
                         </b-card>
                     </template>
                     <!-- block name --> 
+                    
                     <template #head(blockName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -238,7 +245,7 @@
                      <template v-slot:cell(lastName)="row">
                         {{row.item.lastName}}
                     </template>
-                    <!--  -->
+                    <!-- Main  -->
                     <template #head(firstName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -250,7 +257,8 @@
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
-                    </template>
+                    </template>              
+                    
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -312,6 +320,7 @@
             </b-col>
            
           <AddComment :refreshRecordTable="refreshRecordTable"/>
+          <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
 
         </b-row>
        
@@ -324,7 +333,7 @@
 <script>
 
 import {apiDomain,getHeader} from "@/config/config";
-import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
+import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddComment from "@/components/enu/modal/AddComment";
 
 import ComplaintList from "@/components/enu/comps/ComplaintList";
@@ -339,7 +348,7 @@ export default {
     name : "CommissionList",
 
     components:{
-        AddTeacherDocument,
+        AddExpertDocument,
         AddComment,
         CommissionList,
         ComplaintList,
@@ -444,6 +453,7 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 },
+                
                 {
                     key: 'intervalPercent',
                     label: 'enu.teacherDocList.intervalPercent',
@@ -467,6 +477,8 @@ export default {
             departments:[],
             departmentId:0,
             roleId:0,
+            blockId:0,
+            docTypeIndex:0,
             
 
            

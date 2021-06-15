@@ -154,10 +154,40 @@
           <b-modal id="userModal" :title="$t('userList.userModal')" @hidden="resetUserForm" @show="onModalShown" hide-footer size="xl">
 
               <b-form v-on:submit.prevent="submitUser">
+
                     
-                    <b-form-row class="mb-3">
+                <b-form-row class="mb-3">
                         <b-col sm="auto" md="12">
-                            <label for="userType">{{$t('userList.userFormTypeText')}}</label>
+                              <label  for="userRoleName">{{$t('userList.role')}}</label>
+                              <select 
+                              class="form-control"
+                                id="userRoleName"
+                                v-model="userForm.userRoleId"  
+                                
+                                >
+                                <option value=0>{{$t('comboChooseText')}}</option>
+
+                                <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+                                {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+                                  </option>
+                              </select>                            
+                                
+                            </b-col>
+
+                            <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==15">
+
+                              <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>                    
+                              <select 
+                                v-model="userForm.subdivisionId" id="subdivisionId" class="form-control ">                                                                               
+                                    <option value=0>{{$t('comboChooseText')}}</option>
+                                    <option v-for="(sd,k) in subdivisions" :key="k" :value="sd.subdivisionId"> 
+                                        {{$i18n.locale()=='kz' ? sd.subdivisionName : sd.subdivisionNameRu}}    
+                                    </option>
+                              </select>
+
+                            </b-col>
+                        <b-col sm="auto" md="12">                                                   
+                          <label for="userType">{{$t('userList.userFormTypeText')}}</label>
                             <select class="form-control"
                                 id="userType"
                                 v-model="userForm.departmentId"  
@@ -231,7 +261,7 @@
                             ></b-form-input>
                         </b-col>
 
-                    <b-col sm="auto" md="12">
+                    <!-- <b-col sm="auto" md="12">
                       <label  for="userRoleName">{{$t('userList.role')}}</label>
                       <select 
                       class="form-control"
@@ -259,45 +289,42 @@
                             </option>
                       </select>
 
-                   </b-col> 
-                          
+                    </b-col>                           -->
 
-                        <!-- <b-col sm="auto" md="12">
-                            <label  for="userRoleId">{{$t('userList.role')}}</label>
-                            <b-form-select
-                                id="userRoleId"
-                                v-model="userForm.userRoleId"
-                                :options="userRoles"
-                                required
-                                :placeholder="$t('userList.role')"
-                            ></b-form-select>
-                        </b-col> -->
-                        <b-col sm="auto" md="12" class="pt-2" v-if="parseInt(userForm.userRoleId)==12">
-                              <b>{{$t('userList.userForm.chooseCatText')}}</b>
-                              <b-form-checkbox
-                                v-model="allSelected"
-                                @change="toggleAll"
-                                :indeterminate="indeterminate"
-                                
-                              >
-                                <span class="text-info">{{ allSelected ? $t('system.unSelectAll') : $t('system.selectAll')}}</span>
-                              </b-form-checkbox>
-  
-                              <b-row class="pl-3" v-for="(dc,k) in docCats" :key="k">
-                                  <b-col lg="12" >
-                                    <input
-                                      :id="'dc'+k" type="checkbox"
-                                      :value="parseInt(dc.docCatId)" 
-                                      @input="docCatChange(dc.docCatId,userForm.userId)"
-                                      @change="changeAllSelected"
-                                      v-model="userForm.docCats"
-                                    />
-                                    <label :for="'dc'+k">
-                                      {{dc.docCatName}}
-                                    </label>
-                                  </b-col>
-                              </b-row>
-                        </b-col>
+                    <!-- <b-col sm="auto" md="12">
+                      <label  for="userRoleId">{{$t('userList.role')}}</label>
+                      <b-form-select
+                          id="userRoleId"
+                          v-model="userForm.userRoleId"
+                          :options="userRoles"
+                          required
+                          :placeholder="$t('userList.role')"
+                      ></b-form-select>
+                    </b-col> -->
+
+                    <b-col sm="auto" md="12" class="pt-2" v-if="parseInt(userForm.userRoleId)==12">
+                      <b>{{$t('userList.userForm.chooseCatText')}}</b>
+                      <b-form-checkbox
+                        v-model="allSelected"
+                        @change="toggleAll"
+                        :indeterminate="indeterminate"                        
+                      >
+                      <span class="text-info">{{ allSelected ? $t('system.unSelectAll') : $t('system.selectAll')}}</span>
+                      </b-form-checkbox> 
+
+                      <b-row class="pl-3" v-for="(dc,k) in docCats" :key="k">
+                          <b-col lg="12" >
+                            <input
+                              :id="'dc'+k" type="checkbox"
+                              :value="parseInt(dc.docCatId)" 
+                              @input="docCatChange(dc.docCatId,userForm.userId)"
+                              @change="changeAllSelected"
+                              v-model="userForm.docCats"
+                            />
+                            <label :for="'dc'+k">{{dc.docCatName}}</label> 
+                          </b-col>
+                      </b-row>
+                    </b-col>
                     </b-form-row>
                     <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
                     <b-button type="reset" variant="danger">{{$t('system.cancelButtonText')}}</b-button>

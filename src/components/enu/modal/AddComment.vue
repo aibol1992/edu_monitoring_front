@@ -67,7 +67,7 @@ export default {
             let result =  " the teacher doc rel id =  "+teacherDocRelId;
             let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
             let final = result + def;
-            alert(final);
+           // alert(final);
             this.commentForm.teacherDocRelId=teacherDocRelId;
             this.commentForm.isAgree=isAgree;
 

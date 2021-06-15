@@ -31,7 +31,13 @@
                         :placeholder="$t('enu.docCatList.docCatNameRu')"
                     ></b-form-input>
                 </b-col>
-
+                <b-col sm="auto" md="12">
+                <label for="downGrade">{{$t('enu.docCatForm.downgrade')}}</label>
+                <b-form-checkbox
+                    id="downGrade"
+                    v-model="documentCategoryForm.downGrade1"
+                ></b-form-checkbox>    
+                </b-col>
                 <b-col sm="auto" md="12">
                     <label for="docCount">{{$t('enu.docCatList.insertableDocCount')}}</label>
                     <b-form-input
@@ -107,6 +113,8 @@ export default {
                docCatNameRu:"",
                maxValue:0,
                docCount:0,
+               downGrade1:false,
+               downGrade:0,
                isDecan:0,
                isRektor:0,
                isCathedra:0
@@ -122,8 +130,9 @@ export default {
             this.documentCategoryForm.docCatName=rData.docCatName;
             this.documentCategoryForm.docCatNameRu=rData.docCatNameRu;
             this.documentCategoryForm.maxValue=rData.maxPoint;
-            this.documentCategoryForm.docCount=rData.docCount;
-
+            this.documentCategoryForm.docCount=rData.docCount;  
+            this.documentCategoryForm=rData;        
+            rData.downGrade==1 ? this.documentCategoryForm.downGrade1=true : this.documentCategoryForm.downGrade1=false;
             this.documentCategoryForm.isDecan=rData.isDecan;
             this.documentCategoryForm.isRektor=rData.isRektor;
             this.documentCategoryForm.isCathedra=rData.isCathedra;
@@ -133,6 +142,12 @@ export default {
         },
         submitForm(evt){
             evt.preventDefault();
+             if(this.documentCategoryForm.downGrade1){
+                this.documentCategoryForm.downGrade=1;
+            }
+            else{
+                this.documentCategoryForm.downGrade=0;
+            }
             if(this.documentCategoryForm.blockId==0){
                 this.$bvToast.toast(Vue.i18n.translate('system.error.chooseBlock'), {
                     variant:'danger',
@@ -180,6 +195,7 @@ export default {
                 docCatNameRu:"",
                 maxValue:0,
                 docCount:1,
+                downGrade:false,
 
                 isDecan:0,
                 isRektor:0,
