@@ -174,7 +174,7 @@
                                 
                             </b-col>
 
-                            <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==15">
+                            <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==18">
 
                               <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>                    
                               <select 
