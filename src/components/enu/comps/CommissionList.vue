@@ -60,7 +60,7 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
-
+                   
                     :per-page="perPage"
                     :filter="filter"
                     :select-mode="'multi'"
@@ -226,15 +226,15 @@
                                    <!-- tomendetychi korsetkishter table  -->
                                <p  ><strong >{{$t('enu.downGradeTitle')}}</strong></p>                              
                                 
-                                <b-table striped :fields="downDocFields" hover
-                                    table-variant="success" :items="row.item.docs">
+                                <b-table striped :fields="docs" hover 
+                                table-variant="success" :items="downdocs">
 
                                     <!-- docCatName name --> 
-                                    <template #head(docName)="data">
+                                    <template #head(downDocName)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
-                                    <template v-slot:cell(docName)="row">
-                                        {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
+                                    <template v-slot:cell(downDocName)="row">
+                                        {{$i18n.locale()=='kz' ? row.downDocName : row.downDocNameRu}}
                                     </template>                                          
                                 
                                     <!-- maximum point ball -->
@@ -464,7 +464,7 @@ export default {
                 }
             ],
             docFields:[
-                  {
+                {
                     key: 'docName',
                     label: 'enu.docForm.docName',
                     
@@ -488,6 +488,36 @@ export default {
                 //     label: 'enu.teacherDocList.plannedPoint2',
                 // },
                
+                {
+                    key: 'takenPoint',
+                    label: 'enu.teacherDocList.takenPoint',
+                },                
+                {
+                    key: 'docActions',
+                    label: 'enu.teacherDocList.docActions',
+                }
+                
+            ],
+            downdocs:[
+                {
+                    key: 'downDocName',
+                    label: 'enu.docForm.docName',
+                    
+                },
+                {
+                    key: 'Subdivision',
+                    label:'enu.teacherDocList.agreesubdivision',
+                },
+                {
+                    key: 'techdescription',
+                    label:'enu.teacherDocList.Techdescription',
+                },
+                {
+                    key: 'maxPoint',
+                    label: 'enu.blockForm.maxPointWr',
+                
+                },               
+                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
@@ -547,36 +577,7 @@ export default {
                 
                 
             ],
-            downDocFields:[
-                {
-                    key: 'docName',
-                    label: 'enu.docForm.docName',
-                    
-                },
-                {
-                    key: 'subdivision',
-                    label:'enu.teacherDocList.agreesubdivision',
-                },
-                {
-                    key: 'techdescription',
-                    label:'enu.teacherDocList.Techdescription',
-                },
-                {
-                    key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',
-                
-                },               
-                
-                {
-                    key: 'takenPoint',
-                    label: 'enu.teacherDocList.takenPoint',
-                },                
-                {
-                    key: 'docActions',
-                    label: 'enu.teacherDocList.docActions',
-                }
-                
-            ],
+           
             isSmall:false,
             isBusy:false,
             totalRows:0,
@@ -591,6 +592,7 @@ export default {
             roleId:0,
             blockId:0,
             docTypeIndex:0,
+          
             
 
            
@@ -702,7 +704,11 @@ export default {
               }
               if(refType==16){
                   this.roles=response.data;
-              }              
+              }
+              if(refType==17){
+                  alert(JSON.stringify(response.data));
+                  this.downdocs=response.data;
+              }                           
                            
           })
           .catch(() => {
@@ -711,25 +717,25 @@ export default {
           }
         ) 
         },
+
+        
+      
         
       
         recordProvider(ctx){
             
             ctx.departmentId=this.departmentId;
             //alert(JSON.stringify(departmentId));
-             ctx.roleId=this.roleId;
-            
-           
+             ctx.roleId=this.roleId;                       
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});
-        
+            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                // alert(JSON.stringify(result));
+                //alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -743,12 +749,36 @@ export default {
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
         
-        }
+        },
+
+        //  getdownGradeDoc(ctx){
+        
+        //     let promise = axios.post(apiDomain+'/admin/enu/kpi/downgradelist',ctx,{headers:getHeader()});        
+
+        //     return promise.then((response) => {
+        //         const result = response.data;
+        //         this.isBusy = false;
+        //         this.totalRows=result.recordCount;
+                  
+        //          alert(JSON.stringify(result.items));
+        //         return(result.items)
+                
+        //     })
+        //     .catch(error => {
+        //         this.isBusy = false
+        //         alert(error.message);
+                
+        //         return [];
+        //     });
+        // },
 
     },
+
+   
        
 
-    created(){          
+    created(){
+    this.getRefs(17);        
     this.getRefs(3);
     this.getRefs(15);
     this.getRefs(16);      
