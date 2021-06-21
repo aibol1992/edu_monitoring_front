@@ -59,7 +59,7 @@
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>  
                 </b-col>
-                <!-- <b-col sm="auto" md="12">
+                <b-col sm="auto" md="12">
                     <label for="isCathedra">{{$t('enu.docCatForm.isCathedra')}}</label>
                     <select id="isCathedra" v-model="documentCategoryForm.isCathedra" class="form-control">
                        
@@ -71,9 +71,7 @@
 
                  <b-col sm="auto" md="12">
                     <label for="isDecan">{{$t('enu.docCatForm.isDecan')}}</label>
-                    <select id="isDecan" v-model="documentCategoryForm.isDecan" class="form-control">
-                       
-                        
+                    <select id="isDecan" v-model="documentCategoryForm.isDecan" class="form-control"> 
                         <option value=1>{{$t('system.yes')}}</option>
                         <option value=0>{{$t('system.no')}}</option>
                     </select>
@@ -81,13 +79,11 @@
 
                  <b-col sm="auto" md="12">
                     <label for="isRektor">{{$t('enu.docCatForm.isRektor')}}</label>
-                    <select id="isRektor" v-model="documentCategoryForm.isRektor" class="form-control">
-                       
-                        
+                    <select id="isRektor" v-model="documentCategoryForm.isRektor" class="form-control"> 
                         <option value=1>{{$t('system.yes')}}</option>
                         <option value=0>{{$t('system.no')}}</option>
                     </select>
-                </b-col> -->
+                </b-col>
                 
             </b-form-row>
             <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>

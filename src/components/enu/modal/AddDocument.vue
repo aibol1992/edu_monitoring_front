@@ -119,7 +119,30 @@
                     ></b-form-input>
                     
                     
-                </b-col> 
+                </b-col>
+                 <b-col sm="auto" lg="12" md="12" >
+                    
+                    <label for="docFiles">{{$t('enu.documentForm.docWarning')}}</label>
+                     <b-form-input
+                        id="docFiles"
+                        v-model="documentForm.docWarning"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.documentForm.docWarning')"
+                    ></b-form-input>
+                     <label for="docFilesRu">{{$t('enu.documentForm.docWarningRu')}}</label>
+                     <b-form-input
+                        id="docFilesRu"
+                        v-model="documentForm.docWarningRu"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.documentForm.docWarningRu')"
+                    ></b-form-input>
+                    
+                    
+                </b-col>  
+
+            
 
                  <b-col lg="12">
                     <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>
@@ -337,6 +360,8 @@ export default {
                docUrlRu:"",
                docFiles:"",
                docFilesRu:"",
+               docWarning:"",
+               docWarningRu:""
              
             }
         }

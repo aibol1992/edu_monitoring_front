@@ -54,6 +54,19 @@
                                 </list-select> 
                                
                             </b-col>
+
+                             <b-col lg="12" class="pt-3">
+                                
+                                 <b-alert variant="warning" show v-if="selectedDoc.docId>0" >
+                                 
+                                    <span> {{$t('enu.teacherForm.docwarning')+':' }} 
+                                        <strong>{{  $i18n.locale()=='kz' ? selectedDoc.docWarning : selectedDoc.docWarningRu }} </strong> </span><br>
+                                   
+                                                
+                                  </b-alert>           
+                                        
+                            </b-col> 
+                        
                             
                             <b-col lg="12" class="pt-3">
                                 
@@ -66,6 +79,8 @@
                                   </b-alert>           
                                         
                             </b-col> 
+
+                           
                             
                              
                             <b-col lg="12">
@@ -198,7 +213,9 @@ export default {
                     docUrlRu:"",
                     docFiles:"",
                     docFilesRu:"",
-                    docFile:null
+                    docFile:null,
+                    docWarning:"",
+                    docWarningRu:""
                 }
 
             },
@@ -328,7 +345,7 @@ export default {
                 axios.post(apiDomain+'/admin/enu/kpibuisness/getdocumentcountformation',{docCatId:docCatId},
                 {headers:getHeader()})
                     .then(response=>{
-                        //alert(JSON.stringify(response.data));
+                        // alert(JSON.stringify(response.data));
                         this.docCountInformation=response.data;
                     })
                     .catch(() => {
@@ -455,7 +472,8 @@ export default {
                             docFile:[],
                             teamCount:1,
                             maxBall:0,
-                            teacherForm:""
+                            teacherForm:"",
+                        
                             
                         }
                     },
@@ -519,6 +537,8 @@ export default {
                     docUrlRu:"",
                     docFiles:"",
                     docFilesRu:"",
+                    docWarning:"",
+                    docWarningRu:""
                     
                 }
             },
@@ -537,7 +557,7 @@ export default {
                         this.docCats=response.data;
                     }
                     if(refType=='doc'){
-                        // alert(JSON.stringify(response.data));
+                         alert(JSON.stringify(response.data));
                         this.docs=response.data;
                     }
                     
