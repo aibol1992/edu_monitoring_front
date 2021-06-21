@@ -20,14 +20,62 @@
                         {{$t('enu.teacherDocList.OtherDecanList')}} 
                     </b-button> 
                 </b-col>
-                    <b-col lg="2" class="mb-3">
-                        <b-button @click="toFacultyEmployee" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
-                            {{$t('enu.teacherDocList.Employe')}}  
-                        </b-button>  
-                    </b-col>
-                <!-- <b-col>                  
-                    <a href="Aibol\kpifrontend-main\kpiDoc.rar" download >Скачать файл</a>
-                </b-col> -->
+
+                <b-col lg="2" class="mb-3">
+                    <b-button @click="toFacultyEmployee" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                        {{$t('enu.teacherDocList.Employe')}}  
+                    </b-button>  
+                </b-col>
+
+                <b-col v-if="hasRole('DECAN')" > 
+                    <div > 
+                        <table class="table-bordered ">
+                            <tr>                               
+                                <th class="text-center" colspan="2" >{{$t('enu.teacherDocList.departmentInfo')}}</th>
+                            </tr>
+                            
+                            <tr>
+                                <th>{{$t('enu.teacherDocList.cathedraCount')}}</th>
+                                <th><b-input  class="form-control"> </b-input></th>
+                                
+                            </tr>
+                            <tr>
+                                <th  style="width:10%;">{{$t('enu.teacherDocList.countLowerCathedra')}}</th>
+                                <th  style="width:20%;"><b-input > </b-input></th>
+                                
+                            </tr>
+                             <tr>
+                                <th  style="width:10%;">{{$t('enu.teacherDocList.levelOfEducation')}}</th>
+                                <th  style="width:20%;"><b-input  > </b-input></th>
+                                
+                            </tr>
+                             <tr>
+                                <th  style="width:10%;">{{$t('enu.teacherDocList.bachelor')}}</th>
+                                <th  style="width:20%;"><b-input > </b-input></th>
+                                
+                            </tr> <tr>
+                                <th  style="width:10%;">{{$t('enu.teacherDocList.master')}}</th>
+                                <th  style="width:20%;"><b-input  > </b-input></th>
+                                
+                            </tr>
+                             <tr>
+                                <th  style="width:10%;">{{$t('enu.teacherDocList.doctoral')}}</th>
+                                <th  style="width:20%;"><b-input    > </b-input></th>
+                                
+                            </tr>
+                           
+                         
+                                
+                           
+                        </table>
+                        <br>
+                        <b-col >
+                        <b-button variant="outline-info" size="sm" class="float-right w-25 mr-2"  block>{{$t('system.submitButtonText')}}</b-button>
+                        </b-col>
+
+                    </div>                 
+                    
+                </b-col>
                
             </b-row>
             <b-col lg="12">
@@ -42,19 +90,19 @@
                             {{$t('enu.teacherDocList.cathedraEmploye')}}  
                         </b-button>  
                     </b-col>
-                    <!-- <b-col lg="2" class="mb-3">
+                    <b-col lg="2" class="mb-3">
                         <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.appeal')}}  
                         </b-button>  
-                    </b-col> -->
+                    </b-col>
                 </b-row>
                     
             </b-col> 
            
           <b-row>
-            <b-col lg="2" class="text-left">
+            <!-- <b-col lg="2" class="text-left">
                 <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
-            </b-col>
+            </b-col> -->
                
         </b-row>
         </b-col>
