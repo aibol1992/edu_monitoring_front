@@ -548,7 +548,7 @@ export default {
                 
             ],
 
-            docDownFields:[
+            downdocs:[
                 {
                     key: 'docName',
                     label: 'enu.docForm.docName',
@@ -719,10 +719,6 @@ export default {
         ) 
         },
 
-        
-      
-        
-      
         recordProvider(ctx){
             
                                    

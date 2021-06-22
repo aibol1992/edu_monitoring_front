@@ -43,8 +43,7 @@
                                     
                                     <td colspan="6">
                                         <span class="font-weight-bold">
-                                            {{$i18n.locale()=='kz' 
-                                                ? i+1 +'.'+r.categoryName : i+1 +'.'+r.categoryNameRu}}</span>    
+                                        {{$i18n.locale()=='kz' ? i+1 +'.'+r.categoryName : i+1 +'.'+r.categoryNameRu}}</span>    
                                     </td>      
                                 </tr>
                                 <tr v-for="(d,di) in r.dFocs" :key="di">
@@ -53,15 +52,12 @@
                                     <td>{{$i18n.locale()=='kz' ? d.docDescription : d.docDescriptionRu}}</td>
                                     <td>
                                         <textarea  v-model="fDocCats[i].dFocs[di].formDescription"
-                                             class="form-control"></textarea>
-                                       
+                                        class="form-control"></textarea>                                       
                                     </td>
                                     <td>
                                        
-                                        <datepicker format="dd-MM-yyyy"
-                                            :clear-button="true"
-                                            v-model="fDocCats[i].dFocs[di].beginDate"
-                                        ></datepicker>
+                                        <textarea  v-model="fDocCats[i].dFocs[di].formDescription"
+                                        class="form-control"></textarea>                                      
                                     </td>
                                     <td>
                                         <datepicker  format="dd-MM-yyyy"
