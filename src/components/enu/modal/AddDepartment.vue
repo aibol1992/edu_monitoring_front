@@ -36,6 +36,7 @@ import {apiDomain,getHeader} from "@/config/config";
 import axios from 'axios';
 import Vue from "vue";
 import {EventBus} from '@/EventBus.js';
+
 export default {
     name : "AddDepartment",
     props:['refreshRecordTable'],
