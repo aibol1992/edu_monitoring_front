@@ -65,8 +65,10 @@
                 </b-col>
                 
             </b-form-row>
+
             <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
             <b-button type="reset" variant="danger">{{$t('system.cancelButtonText')}}</b-button>
+        
         </b-form>    
     </b-modal>
 </template>
@@ -75,7 +77,8 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import {EventBus} from '@/EventBus.js';
+
+
 import axios from 'axios';
 import Vue from "vue";
 
@@ -102,17 +105,17 @@ export default {
 
 
     methods:{
-        updateRecord(rData){
-            this.depForm.refType="departmentInfo";
-            this.depForm.refId=userId;
-            this.depForm.cathedraCount=rData.cathedraCount;
-            this.depForm.countLowerCathedra=rData.countLowerCathedra;
-            this.depForm.levelOfEducation=rData.levelOfEducation;
-            this.depForm.bachelor=rData.bachelor;
-            this.depForm.magister=rData.magister;
-            this.depForm.doctoral=rData.doctoral;
-            this.$bvModal.show('depmodal');
-        },
+        // updateRecord(rData){
+        //     this.depForm.refType="departmentInfo";
+        //     this.depForm.refId=userId;
+        //     this.depForm.cathedraCount=rData.cathedraCount;
+        //     this.depForm.countLowerCathedra=rData.countLowerCathedra;
+        //     this.depForm.levelOfEducation=rData.levelOfEducation;
+        //     this.depForm.bachelor=rData.bachelor;
+        //     this.depForm.magister=rData.magister;
+        //     this.depForm.doctoral=rData.doctoral;
+        //     this.$bvModal.show('depmodal');
+        // },
 
         hideModal() {
             //alert("hide detected");
@@ -155,15 +158,12 @@ export default {
             ) 
                     
             
-        }
+        },
+         
       
     },
-    created(){
-        var vm = this;
-
-        EventBus.$on("updateInfoDep", (rData)=> vm.updateRecord(rData));
-    }
-
+  
+  
    
 }
 </script>

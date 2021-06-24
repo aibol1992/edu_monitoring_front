@@ -221,10 +221,9 @@
 
                             <b-row>
                                  <!-- tomendetychi korsetkishter table  -->
-                                                            
-                                
+                                 
                                     <b-table striped :docDownFields="docDownFields"
-                                    table-variant="warning" :items="row.docDownFields">                             
+                                    table-variant="warning" :items="docDownFields">                             
                                     >
 
                                         <!-- docCatName name --> 
@@ -746,33 +745,30 @@ export default {
         
         },
 
-        // downGradeCat(ctx){
+        downGradeCat(ctx){
             
                                
-        //     this.isBusy = true;
-        //     let promise = axios.post(apiDomain+'/admin/enu/expert/docmounted',ctx,{headers:getHeader()});        
+            this.isBusy = true;
+            let promise = axios.post(apiDomain+'/admin/enu/expert/docmounted',ctx,{headers:getHeader()});        
 
-        //     return promise.then((response) => {
-        //         const result = response.data;
-        //         this.isBusy = false;
-        //         this.totalRows=result.recordCount;
+            return promise.then((response) => {
+                const result = response.data;
+                this.isBusy = false;
+                this.totalRows=result.recordCount;
                   
-        //         alert(JSON.stringify(result));
-        //         return(result.items)
+                alert(JSON.stringify(result));
+                return(result.items)
                 
-        //     })
-        //     .catch(error => {
-        //         this.isBusy = false
-        //         alert(error.message);
+            })
+            .catch(error => {
+                this.isBusy = false
+                alert(error.message);
                 
-        //         return [];
-        //     });
-        // },
+                return [];
+            });
+        },
 
     },
-
-   
-       
 
     created(){
     // this.downGradeCat(ctx);

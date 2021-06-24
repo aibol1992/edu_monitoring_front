@@ -38,11 +38,11 @@
                         {{$t('enu.teacherDocList.cathedraEmploye')}}  
                     </b-button>  
                 </b-col>
-                <!-- <b-col lg="2" class="mb-3">
+                <b-col lg="2" class="mb-3">
                     <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.appeal')}}  
                     </b-button>  
-                </b-col> -->           
+                </b-col>           
                 
             </b-row>
             <br>
@@ -336,8 +336,6 @@ import AddaboutDepartament from "@/components/enu/modal/AddaboutDepartament";
 import AddaboutCathedra from "@/components/enu/modal/AddaboutCathedra";
 import ComplaintList from "@/components/enu/comps/ComplaintList";
 import {mapState} from 'vuex';
-import {EventBus} from '@/EventBus.js';
-
 import DecanTemplate from "@/components/enu/comps/DecanTemplate";
 import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
 //import {EventBus} from '@/EventBus.js';
@@ -472,8 +470,7 @@ export default {
                 {
                     key: 'sizeRewards',
                     label: 'enu.teacherDocList.sizeRewards',
-                }
-                
+                }                
                 
             ],
             isSmall:false,
@@ -486,7 +483,7 @@ export default {
             delTeacherDocRelId :null,
             delOverlay:false,
            
-            defInfos:[]
+           
            
         }
     },
@@ -494,24 +491,23 @@ export default {
 
     methods:{
 
-     
-        updateRecord(){
+        // updateRecord(){
             
-            axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'departmentInfo',refId:id},{headers:getHeader()})
-            .then(response=>{
-                let rData = response.data;
-                EventBus.$emit('updateInfoDep',rData);
+        //     axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'departmentInfo',refId:id},{headers:getHeader()})
+        //     .then(response=>{
+        //         let rData = response.data;
+        //         EventBus.$emit('updateInfoDep',rData);
                 
-            })
-            .catch(error => {
-                //console.log(error.message)
-                this.$bvToast.toast(error.message, {
-                    title: 'алдаа',
-                    autoHideDelay: 5000
-                })
-            }) 
+        //     })
+        //     .catch(error => {
+        //         //console.log(error.message)
+        //         this.$bvToast.toast(error.message, {
+        //             title: 'алдаа',
+        //             autoHideDelay: 5000
+        //         })
+        //     }) 
         
-        },
+        // },
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
@@ -593,10 +589,12 @@ export default {
         onSelected(items){
             this.selectedRows=items;
         },
-
-       
+         
+        refreshRecordTable(){
+            this.$refs.recordTable.refresh();
+        },
         
-      
+
         recordProvider(ctx){
            
             this.isBusy = true;
@@ -625,7 +623,7 @@ export default {
     },
 
     created(){
-        this.getRefs(19);
+        this.getRefs(19);  
          
        let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
             return promise.then((response) => {

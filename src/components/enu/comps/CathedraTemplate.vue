@@ -17,7 +17,7 @@
                     <td style="width:10%;"></td>                       
                 </tr>
                 <tr>
-                    <th  style="width:10%;" >{{$t('enu.teacherDocList.levelOfEducation')}}</th>
+                    <th  style="width:10%;">{{$t('enu.teacherDocList.levelOfEducation')}}</th>
                     <td style="width:10%;"></td>
                 </tr>
                 <tr>
@@ -36,7 +36,7 @@
             </table> 
             <br>
             <b-col >
-                <b-button variant="outline-info"  size="sm" class="float-right "  @click="updateRecord" >{{$t('system.updateButton')}}</b-button>
+                <!-- <b-button variant="outline-info"  size="sm" class="float-right "  @click="updateRecord" >{{$t('system.updateButton')}}</b-button> -->
                  <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.cathmodal>{{$t('system.newButton.adddata')}}</b-button>                
             </b-col>            
         </b-col>    

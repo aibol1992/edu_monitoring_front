@@ -3,7 +3,7 @@
         <b-form v-on:submit.prevent="submitForm">
             <b-form-row class="mb-3">
                 
-                <b-col sm="auto" md="12">
+                 <b-col sm="auto" md="12">
                     <label for="cathedraCount">{{$t('enu.teacherDocList.countProfessor')}}</label>
                     <b-form-input
                         id="cathedraCount"
@@ -38,7 +38,7 @@
                     <label for="levelOfEducation">{{$t('enu.teacherDocList.levelOfEducation')}}</label>
                     <b-form-input
                         id="levelOfEducation"
-                        v-model="cath.levelOfEducation"
+                        v-model="cathForm.levelOfEducation"
                         type="text"
                         required
                         
@@ -86,7 +86,6 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import Vue from "vue";
 
@@ -96,8 +95,8 @@ export default {
 
     data(){
         return{
-            depForm:{
-                refType:"departmentinfo",
+            cathForm:{
+                refType:"cathedrainfo",
                 refId:0,
                cathedraCount:"",
                countLowerCathedra:"",
@@ -106,25 +105,14 @@ export default {
                magister:"",
                doctoral:""            
             },
-            defInfos:[]
+            
            
         }
     },
 
 
     methods:{
-        updateRecord(rData){
-            this.cathFormrefType="cathedraInfo";
-            this.cathFormrefId=userId;
-            this.cathForm.countProfessor=rData.countProfessor;
-            this.cathForm.professorPercent=rData.professorPercent;
-            this.cathForm.scinsePercentt=rData.scinsePercent;
-            this.cathForm.levelOfEducation=rData.levelOfEducation;
-            this.cathForm.bachelor=rData.bachelor;
-            this.cathForm.magister=rData.magister;
-            this.cathForm.doctoral=rData.doctoral;
-            this.$bvModal.show('cathmodal');
-        },
+       
 
         hideModal() {
             //alert("hide detected");
@@ -141,12 +129,11 @@ export default {
             levelOfEducation:"",
             bachelor:"",
             magister:"",
-            doctoral:""        
-            
+            doctoral:""   
             }
         },
 
-        submitForm(evt){
+       submitForm(evt){
             evt.preventDefault();           
             
 
@@ -171,11 +158,7 @@ export default {
         }
       
     },
-    created(){
-        var vm = this;
-
-        EventBus.$on("updateInfoCath", (rData)=> vm.updateRecord(rData));
-    }
+    
 
    
 }
