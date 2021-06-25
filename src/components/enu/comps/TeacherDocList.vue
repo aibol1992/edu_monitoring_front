@@ -38,22 +38,22 @@
                         {{$t('enu.teacherDocList.cathedraEmploye')}}  
                     </b-button>  
                 </b-col>
-                <b-col lg="2" class="mb-3">
-                    <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
-                        {{$t('enu.teacherDocList.appeal')}}  
-                    </b-button>  
-                </b-col>           
+                    <!-- <b-col lg="2" class="mb-3">
+                        <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.appeal')}}  
+                        </b-button>  
+                    </b-col>            -->
                 
             </b-row>
             <br>
             <b-row>
                 <b-col>
                     <b-col  lg="12" v-if="hasRole('DECAN')">                                                  
-                        <DecanTemplate/>                        
+                        <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>
 
                     <b-col  lg="12" v-if="hasRole('HEADCATHEDRA')">                                               
-                        <CathedraTemplate/>                        
+                        <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>  
                 </b-col> 
             </b-row>
@@ -323,8 +323,7 @@
         </b-row>
         
         <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
-        <AddaboutDepartament :refreshRecordTable="refreshRecordTable"/>
-        <AddaboutCathedra :refreshRecordTable="refreshRecordTable"/>
+       
     </b-col>
         
 </template>
@@ -332,8 +331,6 @@
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
-import AddaboutDepartament from "@/components/enu/modal/AddaboutDepartament";
-import AddaboutCathedra from "@/components/enu/modal/AddaboutCathedra";
 import ComplaintList from "@/components/enu/comps/ComplaintList";
 import {mapState} from 'vuex';
 import DecanTemplate from "@/components/enu/comps/DecanTemplate";
@@ -349,8 +346,7 @@ export default {
     components:{
         AddTeacherDocument,
         ComplaintList,
-        AddaboutCathedra,
-        AddaboutDepartament,
+       
         DecanTemplate,
         CathedraTemplate
     },
@@ -589,11 +585,6 @@ export default {
         onSelected(items){
             this.selectedRows=items;
         },
-         
-        refreshRecordTable(){
-            this.$refs.recordTable.refresh();
-        },
-        
 
         recordProvider(ctx){
            
@@ -616,14 +607,14 @@ export default {
                 return [];
             });
         },
-        refreshRecordTable(){
+
+         refreshRecordTable(){
             this.$refs.recordTable.refresh();
-        
-        }
+        },
     },
 
     created(){
-        this.getRefs(19);  
+         
          
        let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
             return promise.then((response) => {
