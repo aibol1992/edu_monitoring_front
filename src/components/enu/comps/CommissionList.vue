@@ -88,36 +88,38 @@
                             <b-table striped :fields="docCatFields" hover
                                     table-variant="warning" :items="row.item.docCats">
 
-                                <template #head(docCatActions)="data">
-                                    <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
-                                </template>
-                                <template v-slot:cell(docCatActions)="row">
-                                    <b-button @click="row.toggleDetails" 
-                                        variant="outline-info"  size="sm" >
-                                        <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
-                                    </b-button>    
-                                </template>
-                                <!-- docCatName name --> 
-                                <template #head(docCatName)="data">
-                                    <span class="text-info">{{$t(data.label)}}</span>
-                                </template>
-                                <template v-slot:cell(docCatName)="row">
-                                    {{$i18n.locale()=='kz' ? row.item.docCatName : row.item.docCatNameRu}}
-                                </template>
-                            
-                                <!-- maximum point -->
-                                <template #head(maxPoint)="data">
-                                    <span class="text-info">{{$t(data.label)}}</span>
-                                </template>
-                                                             
-                                <!-- planned point -->
-                                <template #head(plannedPoint)="data">
-                                    <span class="text-info">{{$t(data.label)}}</span>
-                                </template>
-                                <!-- taken point -->
-                                <template #head(takenPoint)="data">
-                                    <span class="text-info">{{$t(data.label)}}</span>
-                                </template>
+                                    <template #head(docCatActions)="data">
+                                        <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
+                                    </template>
+
+                                    <template v-slot:cell(docCatActions)="row">
+                                        <b-button @click="row.toggleDetails" 
+                                            variant="outline-info"  size="sm" >
+                                            <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
+                                        </b-button>    
+                                     </template>
+
+                                    <!-- docCatName name --> 
+                                    <template #head(docCatName)="data">
+                                        <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
+                                    <template v-slot:cell(docCatName)="row">
+                                        {{$i18n.locale()=='kz' ? row.item.docCatName : row.item.docCatNameRu}}
+                                    </template>
+                                
+                                    <!-- maximum point -->
+                                    <template #head(maxPoint)="data">
+                                        <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
+                                                                
+                                    <!-- planned point -->
+                                    <template #head(plannedPoint)="data">
+                                        <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
+                                    <!-- taken point -->
+                                    <template #head(takenPoint)="data">
+                                        <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
                                                              
                                 <!-- categordin bashanda shigatin docummentter -->
                                 <template v-slot:row-details="row">
@@ -220,76 +222,51 @@
                             <p><strong >{{$t('enu.downGradeTitle')}}</strong></p> 
 
                             <b-row>
-                                 <!-- tomendetychi korsetkishter table  -->
+                                 <!-- tomendetychi korsetkishter table  -->                                 
                                  
-                                    <b-table striped :docDownFields="docDownFields"
-                                    table-variant="warning" :items="docDownFields">                             
+                                    <b-table 
+                                    striped :fields="downdocfields" hover
+                                    table-variant="warning" :items="row.item.downdocs"                                   
                                     >
-
-                                        <!-- docCatName name --> 
+                                        <!-- down block name --> 
+                                        <template #head(blockName)="data">
+                                            <span class="text-info">{{$t(data.label)}}</span>
+                                        </template>
+                                        <template v-slot:cell(blockName)="row">
+                                            {{$i18n.locale()=='kz' ? row.item.downBlockName : row.item.downBlockNameRu}}
+                                        </template>
+                                        <!-- down doc name --> 
                                         <template #head(docName)="data">
                                             <span class="text-info">{{$t(data.label)}}</span>
                                         </template>
                                         <template v-slot:cell(docName)="row">
-                                            {{$i18n.locale()=='kz' ? row.downDocName : row.downDocNameRu}}
-                                        </template>                                          
-                                    
+                                            {{$i18n.locale()=='kz' ? row.item.downDocName : row.item.downDocNameRu }}
+                                        </template> 
+
+                                        <!-- down subdivision name -->
+                                       
+                                        <template #head(subdivision)="data">
+                                            <span class="text-info">{{$t(data.label)}}</span>
+                                        </template>
+                                        <template v-slot:cell(subdivision)="row">
+                                            {{$i18n.locale()=='kz' ? row.item.downSubdivisionName : row.item.downSubdivisionNameRu}}
+                                        </template> 
+                                         
                                         <!-- maximum point ball -->
                                         <template #head(maxPoint)="data"> 
                                             <span class="text-info">{{$t(data.label)}}</span>
                                         </template>
 
                                         <template v-slot:cell(maxPoint)="row">
-                                            {{row.item.docType==1 ? row.item.maxPoint : 
+                                            {{row.item.docType==1 ? row.item.downMaxPoint : 
                                                     row.item.plannedPoint }} 
-                                        </template>
+                                        </template> 
 
-                                        <!-- planned point -->
-                                        <template #head(plannedPoint)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(plannedPoint)="row">
-                                            {{row.item.docType==1 ? row.item.maxPoint : 
-                                                    row.item.plannedPoint }} 
-                                        </template>  
-
-                                        <!-- URL and doc-->
-                                        <template #head(techdescription)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(techdescription)="row">
-                                            {{row.item.techdescription}}
-                                            <br>
-                                            <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                            <b-button variant="warning" size="sm" class="float-left" 
-                                                    @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
-
-                                                    {{$t('enu.teacherDocList.downloadDocument')}}
-                                            </b-button>
-                                                
-                                            <br>
-                                        </template>
-                                            <template #head(subdivision)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(dsubdivision)="row">
-                                            {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                                        </template>                                                
-                                        
-                                        <!-- taken point -->
-                                        <template #head(takenPoint)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(dtakenPoint)="row">
-                                            <span class="text-danger">{{row.item.docStatus==1 ? 
-                                                row.item.plannedPoint : '0'}}</span>
-                                        </template>
-                                        
-                                        <!-- docCatName name --> 
+                                            <!-- docActions -->
                                         <template #head(docActions)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(ddocActions)="row">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                        <template v-slot:cell(docActions)="row">
                                             <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">{{$t('commissionList.agree')}}  </b-button>                                                                 
                                             <br>
                                             <br>
@@ -300,9 +277,9 @@
 
                                     </b-table>
                                 
-                                <b-col lg="12" class="text-right py-2" >
-                                    <b-button   size="sm"  variant="outline-danger"  v-b-modal.modal>{{$t('teacherModule.docDownGrade')}}</b-button>                                    
-                                </b-col>                              
+                                    <b-col lg="12" class="text-right py-2" >
+                                         <b-button   size="sm"  variant="outline-danger"  v-b-modal.modal>{{$t('teacherModule.docDownGrade')}}</b-button>                                    
+                                    </b-col>                              
                             </b-row>
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
@@ -311,8 +288,8 @@
                             </b-row>
                         </b-card>
                     </template>
-                    <!-- block name --> 
-                    
+
+                    <!-- block name -->                     
                     <template #head(blockName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -547,7 +524,11 @@ export default {
                 
             ],
 
-            downdocs:[
+            downdocfields:[
+                {
+                    key: 'blockName',
+                    label: 'enu.documentCategory.blockListName',
+                },
                 {
                     key: 'docName',
                     label: 'enu.docForm.docName',
@@ -557,19 +538,13 @@ export default {
                     key: 'subdivision',
                     label:'enu.teacherDocList.agreesubdivision',
                 },
-                {
-                    key: 'techdescription',
-                    label:'enu.teacherDocList.Techdescription',
-                },
+               
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPointWr',
                 
                 }, 
-                {
-                    key: 'takenPoint',
-                    label: 'enu.teacherDocList.takenPoint',
-                },                
+                           
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -592,6 +567,9 @@ export default {
             roleId:0,
             blockId:0,
             docTypeIndex:0,
+            downdocs:[]
+            
+
           
             
 
@@ -706,8 +684,10 @@ export default {
                   this.roles=response.data;
               }
               if(refType==17){
-                 alert(JSON.stringify(response.data));
-                  this.downdocs=response.data;
+                // alert(JSON.stringify(response.data));
+                  this.isBusy = false;
+                  this.downdoc=response.data;
+                  return(result.items)
               }                           
                            
           })
@@ -729,7 +709,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                //alert(JSON.stringify(result));
+                alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -745,28 +725,7 @@ export default {
         
         },
 
-        downGradeCat(ctx){
-            
-                               
-            this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/expert/docmounted',ctx,{headers:getHeader()});        
-
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                  
-                alert(JSON.stringify(result));
-                return(result.items)
-                
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                
-                return [];
-            });
-        },
+       
 
     },
 
