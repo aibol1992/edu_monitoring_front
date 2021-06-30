@@ -1,17 +1,9 @@
 <template>
     <b-row>
         <b-col lg="12">
-            <h5 class="text-center text-info pl-2">{{$t('enu.teacherDocList.departmentInfo')}}</h5> 
+            <h5 class="text-center text-info pl-2">{{$t('enu.decanList.tittle')}}</h5> 
             
-            <table  ref="recordTable" class="table-bordered"   striped hover selectable
-                    :items="recordProvider" 
-                    :fields="fields"
-                    :busy.sync="isBusy"
-                    :current-page="currentPage"                   
-                    :per-page="perPage"
-                    :filter="filter"
-                    :select-mode="'multi'"            
-                    selected-variant="danger">                                                      
+            <table  ref="deparmentTable" class="table-bordered" >                                                      
                 <tr>
                     <th style="width:10%;">{{$t('enu.teacherDocList.cathedraCount')}}</th>
                     <td style="width:10%;" v-for="(r,i) in deps" :key="i" class="text-center" > {{r.cathedraCount}}</td>                                                                
@@ -142,7 +134,7 @@ export default {
                magister:"",
                doctoral:""            
             },
-            defInfos:[]
+            
            
         
         }
@@ -168,6 +160,10 @@ export default {
             }
         },
 
+        refreshRecordTable(){
+            this.$refs.deparmentTable.refresh();
+        },
+
         submitForm(evt){
             evt.preventDefault();           
             
@@ -191,6 +187,8 @@ export default {
                     
             
         },
+
+        
 
         getRefs(refType){
             this.isBusy = true;

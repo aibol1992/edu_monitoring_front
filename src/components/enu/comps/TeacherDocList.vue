@@ -12,13 +12,13 @@
                 </b-col>
                 
                 <b-col  >
-                    <b-button @click="toDecans"  v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                    <b-button @click="toDecanList"  v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.OtherDecanList')}} 
                     </b-button> 
                 </b-col>                
 
                 <b-col  >
-                    <b-button @click="toFacultyEmployee" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                    <b-button @click="toDepartmentEmployeeList" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.Employe')}}  
                     </b-button>  
                 </b-col> 
@@ -29,12 +29,12 @@
                 </b-col>
                 
                 <b-col >
-                    <b-button @click="toDecans" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
+                    <b-button @click="toHeadCathedraList" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
                     {{$t('enu.teacherDocList.OtherCathedra')}} 
                     </b-button> 
                 </b-col>
                 <b-col  >
-                    <b-button @click="toFacultyEmployee" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
+                    <b-button @click="toCathedraEmployeeList" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.cathedraEmploye')}}  
                     </b-button>  
                 </b-col>
@@ -519,11 +519,17 @@ export default {
             }
         
         },
-        toDecans(){
-            this.$router.push({name:"CommissionList"});
+        toDecanList(){
+            this.$router.push({name:"DecanList"});
         },
-        toFacultyEmployee(){
-            this.$router.push({name:"CommissionList"});
+        toHeadCathedraList(){
+            this.$router.push({name:"HeadCathedraList"});
+        },
+        toDepartmentEmployeeList(){
+            this.$router.push({name:"DepartmentEmployeeList"});
+        },
+        toCathedraEmployeeList(){
+            this.$router.push({name:"CathedraEmployeeList"});
         },
         toComplaintList(){
             this.$router.push({name:"ComplaintList"});

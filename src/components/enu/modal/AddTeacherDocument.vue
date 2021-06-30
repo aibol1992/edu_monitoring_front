@@ -187,7 +187,7 @@ import Vue from "vue";
 import {EventBus} from '@/EventBus.js';
 import { ListSelect } from 'vue-search-select';
 export default {
-    name : "AddTeacherDocument",
+    name : "DecanList",
 
     props:['refreshRecordTable'],
     components:{
@@ -557,7 +557,7 @@ export default {
                         this.docCats=response.data;
                     }
                     if(refType=='doc'){
-                         alert(JSON.stringify(response.data));
+                         //alert(JSON.stringify(response.data));
                         this.docs=response.data;
                     }
                     

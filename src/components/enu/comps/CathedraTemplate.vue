@@ -209,7 +209,7 @@ export default {
             if(refType==20){
                 
                 this.cathinfos=response.data;
-                alert(JSON.stringify(response.data));
+                //alert(JSON.stringify(response.data));
             }
                 
                         

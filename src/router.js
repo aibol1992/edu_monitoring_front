@@ -10,8 +10,9 @@ import TeacherDocList from '@/components/enu/comps/TeacherDocList';
 import CommissionList from '@/components/enu/comps/CommissionList';
 import DecanList from '@/components/enu/comps/DecanList';
 import ComplaintList from "@/components/enu/comps/ComplaintList";
-
-
+import HeadCathedraList from '@/components/enu/comps/HeadCathedraList';
+import DepartmentEmployeeList from '@/components/enu/comps/DepartmentEmployeeList';
+import CathedraEmployeeList from '@/components/enu/comps/CathedraEmployeeList';
 
 import Home from '@/components/enu/landing/Home';
 import ContactUs from '@/components/enu/landing/ContactUs';
@@ -87,6 +88,24 @@ export default new Router({
                     path: '/DecanList',
                     name: 'DecanList',
                     component: DecanList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/HeadCathedraList',
+                    name: 'HeadCathedraList',
+                    component: HeadCathedraList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/DepartmentEmployeeList',
+                    name: 'DepartmentEmployeeList',
+                    component: DepartmentEmployeeList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/CathedraEmployeeList',
+                    name: 'CathedraEmployeeList',
+                    component: CathedraEmployeeList,
                     meta:{requiresAuth:true}
                 },
                 {
