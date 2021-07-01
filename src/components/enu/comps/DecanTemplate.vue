@@ -117,7 +117,7 @@ import {apiDomain,getHeader} from "@/config/config";
 import axios from 'axios';
 export default {
     name : "DecanTemplate",
-
+    props:['refreshRecordTable'],
 
     data(){
 

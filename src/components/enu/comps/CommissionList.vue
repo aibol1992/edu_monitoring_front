@@ -314,6 +314,12 @@
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                    </template> 
+                     <template #head(cathedraName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>           
+                    <template v-slot:cell(cathedraName)="row">
+                         {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
                     </template>              
                     
                     <!-- maximum point -->
@@ -490,6 +496,10 @@ export default {
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
+                },
+                {
+                 key: 'cathedraName',
+                 label: 'userList.cathedraName',
                 },
 
                 {

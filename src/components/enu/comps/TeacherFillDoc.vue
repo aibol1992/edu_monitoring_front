@@ -254,7 +254,7 @@ export default {
     },
     mounted(){
         this.isBusy = true;
-        axios.post(apiDomain+'/admin/enu/kpibuisness/departmentlist',{},{headers:getHeader()})
+        axios.post(apiDomain+'/admin/enu/kpibuisness/filldoccats',{},{headers:getHeader()})
         .then((response) => {
             this.isBusy=false;
            this.fDocCats=response.data;

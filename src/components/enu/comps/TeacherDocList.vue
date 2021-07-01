@@ -38,11 +38,11 @@
                         {{$t('enu.teacherDocList.cathedraEmploye')}}  
                     </b-button>  
                 </b-col>
-                    <!-- <b-col lg="2" class="mb-3">
+                    <b-col lg="2" class="mb-3">
                         <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.appeal')}}  
                         </b-button>  
-                    </b-col>            -->
+                    </b-col>           
                 
             </b-row>
             <br>
@@ -616,6 +616,9 @@ export default {
 
          refreshRecordTable(){
             this.$refs.recordTable.refresh();
+        },
+          refreshRecordTable(){
+            this.$refs.deparmentTable.refresh();
         },
     },
 

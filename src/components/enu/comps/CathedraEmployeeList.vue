@@ -314,7 +314,13 @@
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
-                    </template>              
+                    </template> 
+                     <template #head(cathedraName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>           
+                    <template v-slot:cell(cathedraName)="row">
+                         {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
+                    </template>             
                     
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
@@ -490,6 +496,10 @@ export default {
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
+                },
+                {
+                 key: 'cathedraName',
+                 label: 'userList.cathedraName',
                 },
 
                 {
@@ -702,7 +712,7 @@ export default {
             
                                    
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
+            let promise = axios.post(apiDomain+'/admin/enu/thedecan/decandoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;

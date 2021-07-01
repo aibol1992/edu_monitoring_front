@@ -3,9 +3,9 @@
        <br>
         <b-col lg="12" >
                 <h4> <span class="text-center">{{$t('enu.DepartmentEmployeeList.tittle')}}</span> </h4>          
-                          
-            <!-- <b-row>
-                
+                <br>          
+            <b-row>
+                <!-- 
                 <b-col lg="4" class="form-control-sw w-100"  >
                     <b-form-input                       
                         v-model="filter"
@@ -30,9 +30,11 @@
                         {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
                         </option>
                     </select>                
-                </b-col>
-                <b-col lg="3">
-                    <select class="form-control-sw w-100"
+                </b-col>  -->
+                
+                <b-col lg="3" >
+                    <select class="form-control-sw w-100 "
+                   
                         id="departmentId"
                         v-model="roleId"  
                         @change="refreshTable()">                  
@@ -45,7 +47,7 @@
                 <b-col>
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
-            </b-row>                    -->
+            </b-row>                  
                      
            
         </b-col>
@@ -314,7 +316,13 @@
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
-                    </template>              
+                    </template>
+                     <template #head(cathedraName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>           
+                    <template v-slot:cell(cathedraName)="row">
+                         {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
+                    </template>               
                     
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
@@ -490,6 +498,10 @@ export default {
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
+                },
+                {
+                 key: 'cathedraName',
+                 label: 'userList.cathedraName',
                 },
 
                 {
@@ -702,7 +714,7 @@ export default {
             
                                    
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
+            let promise = axios.post(apiDomain+'/admin/enu/thedecan/decandoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;
