@@ -66,74 +66,57 @@
                     <template v-slot:cell(doctoral)="row">
                         {{row.item.doctoral}}
                     </template>
-                    <!-- <tr>
-                    <th  style="width:10%;">{{$t('enu.teacherDocList.countProfessor')}}</th>
-                    <td  style="width:10%;" class="text-center" v-for="(r,i) in cathinfos" :key="i">{{r.countProfessor}}</td>
-                </tr>
-                <tr>
-                    <th  style="width:10%;">{{$t('enu.teacherDocList.ProfessorPercent')}}</th>
-                    <td  style="width:10%;" class="text-center" v-for="(r,i) in cathinfos" :key="i">{{r.professorPercent}}</td>
-                </tr>
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.scinsePercent')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in cathinfos" :key="i">{{r.scinsePercent}}</td>                       
-                </tr>
-                <tr>
-                    <th  style="width:10%;">{{$t('enu.teacherDocList.levelOfEducation')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in cathinfos" :key="i">{{r.levelOfEducation}}</td>
-                </tr>
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.bachelor')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in cathinfos" :key="i">{{r.bachelor}}</td>
-                </tr>
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.magister')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in cathinfos" :key="i">{{r.magister}}</td>
-                </tr>
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.doctoral')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in cathinfos" :key="i">{{r.doctoral}}</td>
-                </tr> -->
-
+                   
   
                 </b-table>
                 <br>
 
             
                 <b-button variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.depmodal>{{$t('system.newButton.adddata')}}</b-button>
+                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.cathmodal>{{$t('system.newButton.adddata')}}</b-button>              
             </b-col>          
         </b-col>
         
-        <b-modal id="depmodal" :title="$t('about.department.info')" hide-footer >
-        <b-form v-on:submit.prevent="submitForm" >
+        <b-modal id="cathmodal" :title="$t('about.department.info')" hide-footer >
+        <b-form v-on:submit.prevent="submitForm">
             <b-form-row class="mb-3">
                 
-                <b-col sm="auto" md="12">
-                    <label for="cathedraCount">{{$t('enu.teacherDocList.cathedraCount')}}</label>
+                 <b-col sm="auto" md="12">
+                    <label for="cathedraCount">{{$t('enu.teacherDocList.countProfessor')}}</label>
                     <b-form-input
                         id="cathedraCount"
-                        v-model="depForm.cathedraCount" 
+                        v-model="cathForm.countProfessor" 
                         type="text"
                         required
                         
                     ></b-form-input>
                 </b-col>
                 <b-col sm="auto" md="12">
-                    <label for="countLowerCathedra">{{$t('enu.teacherDocList.countLowerCathedra')}}</label>
+                    <label for="countLowerCathedra">{{$t('enu.teacherDocList.ProfessorPercent')}}</label>
                     <b-form-input
                         id="countLowerCathedra"
-                        v-model="depForm.countLowerCathedra" 
+                        v-model="cathForm.professorPercent" 
                         type="text"
                         required
                         
                     ></b-form-input>
-                </b-col>               
+                </b-col> 
+               
+                <b-col sm="auto" md="12">
+                    <label for="countLowerCathedra">{{$t('enu.teacherDocList.scinsePercent')}}</label>
+                    <b-form-input
+                        id="countLowerCathedra"
+                        v-model="cathForm.scinsePercent" 
+                        type="text"
+                        required
+                        
+                    ></b-form-input>
+                </b-col>                             
                 <b-col sm="auto" md="12">
                     <label for="levelOfEducation">{{$t('enu.teacherDocList.levelOfEducation')}}</label>
                     <b-form-input
                         id="levelOfEducation"
-                        v-model="depForm.levelOfEducation"
+                        v-model="cathForm.levelOfEducation"
                         type="text"
                         required
                         
@@ -143,7 +126,7 @@
                     <label for="bachelor">{{$t('enu.teacherDocList.bachelor')}}</label>
                     <b-form-input
                         id="bachelor"
-                        v-model="depForm.bachelor" 
+                        v-model="cathForm.bachelor" 
                         type="text"
                         required
                        
@@ -153,7 +136,7 @@
                     <label for="magister">{{$t('enu.teacherDocList.magister')}}</label>
                     <b-form-input
                         id="magister"
-                        v-model="depForm.magister"
+                        v-model="cathForm.magister"
                         type="text"
                         required
                      
@@ -163,7 +146,7 @@
                     <label for="doctoral">{{$t('enu.teacherDocList.doctoral')}}</label>
                     <b-form-input
                         id="doctoral"
-                        v-model="depForm.doctoral"
+                        v-model="cathForm.doctoral"
                         type="text"
                         required
                      
@@ -171,12 +154,10 @@
                 </b-col>
                 
             </b-form-row>
-
             <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
             <b-button type="reset" variant="danger">{{$t('system.cancelButtonText')}}</b-button>
-        
         </b-form>    
-    </b-modal>  
+    </b-modal>    
         
           
     </b-row>
@@ -185,15 +166,12 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import AddDepartment from "@/components/enu/modal/AddDepartment";
-import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
-import Vue from 'vue';
+import Vue from "vue";
 export default {
-    name : "DecanTemplate",
-    components:{
-        AddDepartment
-    },
+    name : "CathedraTemplate",  
+
+    props:['refreshRecordTable'],
     data(){
         return{
             fields: [
@@ -208,7 +186,7 @@ export default {
                 },
                 {
                     key: 'scinsePercent',
-                    label: 'enu.teacherDocList.scinsePercent',
+                    label: 'enu.teacherDocList.ProfessorPercent',
                 },
 
                  {
@@ -235,15 +213,15 @@ export default {
             currentPage: 1,
             perPage: 20, 
             filter:"",
-             depForm:{
-                refType:"departmentinfo",
+             cathForm:{
+                refType:"cathedrainfo",
                 refId:0,
-               cathedraCount:"",
-               countLowerCathedra:"",
-               levelOfEducation:"",
-               bachelor:"",
-               magister:"",
-               doctoral:""            
+                cathedraCount:"",
+                countLowerCathedra:"",
+                levelOfEducation:"",
+                bachelor:"",
+                magister:"",
+                doctoral:""            
             },
             
         }
@@ -279,55 +257,36 @@ export default {
         
         },
 
-        deleteDocument() {
-            // alert("do something "+this.delTeacherDocRelId);  
-            this.delOverlay=true;
-            axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',
-            {'teacherDocRelId':this.delTeacherDocRelId},
-            {headers:getHeader()})
-            .then(()=>{
-                this.delOverlay=false;
-                this.$refs.recordTable.refresh(); 
-                this.hideModal();   
-            })
-            .catch(error => {
-                this.delOverlay=false;
-                alert(error.message);
-            });
-            
+        hideModal() {
+            //alert("hide detected");
+            this.delTeacherDocRelId=null;
+            this.$refs['confirm-modal'].hide();
         },
-
-
-       clearForm(){
-           this.depForm={  
-            refType:"departmentinfo",
+        clearForm(){
+        this.cathForm={  
+            refType:"cathedrainfo",
             refId:0,                  
-            cathedraCount:"",
-            countLowerCathedra:"",
+            countProfessor:"",
+            professorPercent:"",
+            scinsePercent:"",
             levelOfEducation:"",
             bachelor:"",
             magister:"",
-            doctoral:""        
-            
+            doctoral:""   
             }
-        },
-        
-
-        refreshRecordTable(){
-            this.$refs.deparmentTable.refresh();
-            
         },
 
         submitForm(evt){
             evt.preventDefault();           
             
 
-            axios.post(apiDomain+'/admin/enu/ref/depinfo/',this.depForm,{headers:getHeader()})
+            axios.post(apiDomain+'/admin/enu/ref/cathinfo/',this.cathForm,{headers:getHeader()})
             .then(()=>{
             
-                this.$bvModal.hide('depmodal')                
-                this.clearForm();                
+                this.$bvModal.hide('cathmodal')                
+                this.clearForm();
                 this.refreshRecordTable();
+                
             })
             .catch(error => {
                     //console.log(error.message)
@@ -341,11 +300,12 @@ export default {
                     
             
         },
+     
 
         recordProvider(ctx){
             //alert("yes");
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/kpi/departmentInfo',ctx,{headers:getHeader()});
+            let promise = axios.post(apiDomain+'/admin/enu/kpi/cathedraInfo',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
