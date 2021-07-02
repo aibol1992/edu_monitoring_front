@@ -168,7 +168,7 @@
                                                 <br>
                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">
                                                 <b-button variant="warning" size="sm" class="float-left" 
-                                                     @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>

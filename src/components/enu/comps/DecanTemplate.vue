@@ -1,42 +1,75 @@
-<template>
+<template>    
     <b-row>
         <b-col lg="12">
-            <h5 class="text-center text-info pl-2">{{$t('enu.decanList.tittle')}}</h5> 
-            
-            <table  ref="deparmentTable" class="table-bordered" >                                                      
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.cathedraCount')}}</th>
-                    <td style="width:10%;" v-for="(r,i) in deps" :key="i" class="text-center" > {{r.cathedraCount}}</td>                                                                
-                </tr>
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.countLowerCathedra')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in deps" :key="i">{{r.countLowerCathedra}}</td>                       
-                </tr>
-                <tr>    
-                    <th style="width:10%;" >{{$t('enu.teacherDocList.levelOfEducation')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in deps" :key="i">{{r.levelOfEducation}}</td>
-                </tr>
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.bachelor')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in deps" :key="i">{{r.bachelor}}</td>
-                </tr>                
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.magister')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in deps" :key="i">{{r.magister}}</td>
-                </tr>
-                <tr>
-                    <th style="width:10%;">{{$t('enu.teacherDocList.doctoral')}}</th>
-                    <td style="width:10%;" class="text-center" v-for="(r,i) in deps" :key="i" >{{r.doctoral }}</td>
-                </tr>
-                
-            </table> 
-            <br>
-            <b-col >
-                <!-- <b-button variant="outline-info" size="sm" class="float-right "  @click="updateRecord" >{{$t('system.updateButton')}}</b-button> -->
-                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.depmodal>{{$t('system.newButton.adddata')}}</b-button>                
-            </b-col>          
-        </b-col>  
+            <h5 class="text-center text-info pl-2">{{$t('enu.teacherDocList.departmentInfo')}}</h5>
+       
+        
+            <b-col lg="12" class="pt-2">
+                <b-table 
+                 ref="recordTable"
+                    striped hover selectable
+                    :items="recordProvider" 
+                    :fields="fields"
+                    :busy.sync="isBusy"
+                    :current-page="currentPage"
 
+                    :per-page="perPage"
+                    :filter="filter"
+                    :select-mode="'multi'"
+                    
+                    
+                    selected-variant="danger"
+                    @row-selected="onSelected"
+                  
+                    class="table-bordered"
+                                       
+                   >  
+                   <template #head(cathedraCount)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(cathedraCount)="row">
+                        {{row.item.cathedraCount}}
+                    </template>
+                     <template #head(countLowerCathedra)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(countLowerCathedra)="row">
+                        {{row.item.countLowerCathedra}}
+                    </template>
+                     <template #head(levelOfEducation)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(levelOfEducation)="row">
+                        {{row.item.levelOfEducation}}
+                    </template>
+                     <template #head(bachelor)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(bachelor)="row">
+                        {{row.item.bachelor}}
+                    </template>
+                     <template #head(magister)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                     <template v-slot:cell(magister)="row">
+                        {{row.item.magister}}
+                    </template>
+                     <template #head(doctoral)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(doctoral)="row">
+                        {{row.item.doctoral}}
+                    </template>
+  
+                </b-table>
+                <br>
+
+            
+                <b-button variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.depmodal>{{$t('system.newButton.adddata')}}</b-button>
+            </b-col>          
+        </b-col>
+        
         <b-modal id="depmodal" :title="$t('about.department.info')" hide-footer >
         <b-form v-on:submit.prevent="submitForm" >
             <b-form-row class="mb-3">
@@ -109,22 +142,60 @@
         
         </b-form>    
     </b-modal>  
-    </b-row> 
+        
+          
+    </b-row>
+    
 </template>
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
+import AddDepartment from "@/components/enu/modal/AddDepartment";
+import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
+import Vue from 'vue';
 export default {
     name : "DecanTemplate",
-    props:['refreshRecordTable'],
-
+    components:{
+        AddDepartment
+    },
     data(){
-
-        return{        
-            deps :[],
-            isBusy:true,
-            depForm:{
+        return{
+            fields: [
+             
+                {
+                    key: 'cathedraCount',
+                    label: 'enu.teacherDocList.cathedraCount',
+                },
+                 {
+                    key: 'countLowerCathedra',
+                    label: 'enu.teacherDocList.countLowerCathedra',
+                },
+                 {
+                    key: 'levelOfEducation',
+                    label: 'enu.teacherDocList.levelOfEducation',
+                },
+                 {
+                    key: 'bachelor',
+                    label: 'enu.teacherDocList.bachelor',
+                },
+                 {
+                    key: 'magister',
+                    label: 'enu.teacherDocList.magister',
+                },
+                {
+                    key: 'doctoral',
+                    label: 'enu.teacherDocList.doctoral',
+                },
+                
+            ],
+            isSmall:false,
+            isBusy:false,
+            totalRows:0,
+            currentPage: 1,
+            perPage: 20, 
+            filter:"",
+             depForm:{
                 refType:"departmentinfo",
                 refId:0,
                cathedraCount:"",
@@ -135,18 +206,59 @@ export default {
                doctoral:""            
             },
             
-           
-        
         }
     },
-
-    methods:{       
-         hideModal() {
-            //alert("hide detected");
-            this.delTeacherDocRelId=null;
-            this.$refs['confirm-modal'].hide();
+    methods:{
+         onSelected(items){
+            this.selectedRows=items;
         },
-        clearForm(){
+
+        deleteRecord(){
+            let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
+
+            if(warn){
+                if(this.selectedRows.length>0){
+                    let o = new Object();
+
+                    o.selectedRows=this.selectedRows;
+                    o.type='enu_about_department';
+                    axios.post(apiDomain+'/admin/delivery/deleteInfo',o,{headers:getHeader()})
+                    .then(()=>{
+                        this.refreshRecordTable();
+                    
+                    })
+                    .catch(error => {
+                        //console.log(error.message)
+                        this.$bvToast.toast(error.message, {
+                            title: 'қате',
+                            autoHideDelay: 5000
+                        })
+                    }) 
+                }
+            }
+        
+        },
+
+        deleteDocument() {
+            // alert("do something "+this.delTeacherDocRelId);  
+            this.delOverlay=true;
+            axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',
+            {'teacherDocRelId':this.delTeacherDocRelId},
+            {headers:getHeader()})
+            .then(()=>{
+                this.delOverlay=false;
+                this.$refs.recordTable.refresh(); 
+                this.hideModal();   
+            })
+            .catch(error => {
+                this.delOverlay=false;
+                alert(error.message);
+            });
+            
+        },
+
+
+       clearForm(){
            this.depForm={  
             refType:"departmentinfo",
             refId:0,                  
@@ -159,9 +271,11 @@ export default {
             
             }
         },
+        
 
         refreshRecordTable(){
             this.$refs.deparmentTable.refresh();
+            
         },
 
         submitForm(evt){
@@ -188,35 +302,29 @@ export default {
             
         },
 
-        
-
-        getRefs(refType){
+        recordProvider(ctx){
+            //alert("yes");
             this.isBusy = true;
-            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-          .then(response=>{
-              this.isBusy = false;
-              if(refType==19){
-                 
-                  this.deps=response.data;
-                  //alert(JSON.stringify(response.data));
-              }
-                   
-                           
-          })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }
-        ) 
+            let promise = axios.post(apiDomain+'/admin/enu/kpi/departmentInfo',ctx,{headers:getHeader()});
+            return promise.then((response) => {
+                const result = response.data;
+                this.isBusy = false;
+                this.totalRows=result.recordCount;
+                alert(JSON.stringify(result));
+                return(result.items)
+            })
+            .catch(error => {
+                this.isBusy = false
+                alert(error.message);
+                return [];
+            });
         },
-    
-    },
-    
-    created(){
-      this.getRefs(19);
-    },
-   
-     
-}   
-
+        refreshRecordTable(){
+            this.$refs.recordTable.refresh();
+        }
+    }
+}
 </script>
+<style scoped>
+
+</style>

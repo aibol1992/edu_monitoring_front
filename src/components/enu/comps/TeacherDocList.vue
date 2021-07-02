@@ -38,11 +38,11 @@
                         {{$t('enu.teacherDocList.cathedraEmploye')}}  
                     </b-button>  
                 </b-col>
-                    <b-col lg="2" class="mb-3">
+                    <!-- <b-col lg="2" class="mb-3">
                         <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.appeal')}}  
                         </b-button>  
-                    </b-col>           
+                    </b-col>            -->
                 
             </b-row>
             <br>
@@ -342,7 +342,7 @@ import axios from 'axios';
 
 export default {
     name : "TeacherDocList",
-
+    props:['refreshRecordTable'],
     components:{
         AddTeacherDocument,
         ComplaintList,
@@ -616,10 +616,9 @@ export default {
 
          refreshRecordTable(){
             this.$refs.recordTable.refresh();
+            this.$refs.recTable.refresh();
         },
-          refreshRecordTable(){
-            this.$refs.deparmentTable.refresh();
-        },
+       
     },
 
     created(){

@@ -168,7 +168,7 @@
                                                 <br>
                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">
                                                 <b-button variant="warning" size="sm" class="float-left" 
-                                                     @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>
@@ -202,12 +202,13 @@
                                 </template>
                             </b-table>
                           
-                            <p><strong >{{$t('enu.downGradeTitle')}}</strong></p> 
+                            <p><strong>{{$t('enu.downGradeTitle')}}</strong></p> 
 
                             <b-row>
                                  <!-- tomendetychi korsetkishter table  -->                                 
                                  
-                                    <b-table 
+                                    <b-table
+
                                     striped :fields="downdocfields" hover
                                     table-variant="warning" :items="row.item.downdocs"                                   
                                     >
@@ -670,7 +671,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                // alert(JSON.stringify(result));
+                 alert(JSON.stringify(result));
                 return(result.items)
                 
             })
