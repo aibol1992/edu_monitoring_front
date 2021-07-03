@@ -1,7 +1,7 @@
 export const  apiDomain = "http://localhost:8080";
 //export const apiDomain="";
 
-export const loginUrl = apiDomain+"/oauth/token";
+export const loginUrl = apiDomain+"/api/login";
 export const getHeader = function(){
   const tokenData = JSON.parse(window.localStorage.getItem("authUser"));
   if(tokenData){
@@ -9,6 +9,7 @@ export const getHeader = function(){
         'Accept':'application/json',
         'Authorization':'Bearer ' + tokenData.access_token
     }
+    //alert(tokenData.access_token)
     return headers;
   }
   else {

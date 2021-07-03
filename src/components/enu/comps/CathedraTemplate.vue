@@ -6,7 +6,7 @@
         
             <b-col lg="12" class="pt-2">
                 <b-table 
-                 ref="recordTable"
+                 ref="recTable"
                     striped hover selectable
                     :items="recordProvider" 
                     :fields="fields"
@@ -30,11 +30,11 @@
                     <template v-slot:cell(countProfessor)="row">
                         {{row.item.countProfessor}}
                     </template>
-                     <template #head(ProfessorPercent="data">
+                     <template #head(ProfessorPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(ProfessorPercent)="row">
-                        {{row.item.ProfessorPercent}}
+                        {{row.item.professorPercent}}
                     </template>
                     <template #head(scinsePercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -92,9 +92,9 @@
                     ></b-form-input>
                 </b-col>
                 <b-col sm="auto" md="12">
-                    <label for="countLowerCathedra">{{$t('enu.teacherDocList.ProfessorPercent')}}</label>
+                    <label for="professorPercent">{{$t('enu.teacherDocList.ProfessorPercent')}}</label>
                     <b-form-input
-                        id="countLowerCathedra"
+                        id="professorPercent"
                         v-model="cathForm.professorPercent" 
                         type="text"
                         required
@@ -103,9 +103,9 @@
                 </b-col> 
                
                 <b-col sm="auto" md="12">
-                    <label for="countLowerCathedra">{{$t('enu.teacherDocList.scinsePercent')}}</label>
+                    <label for="scinsePercent">{{$t('enu.teacherDocList.scinsePercent')}}</label>
                     <b-form-input
-                        id="countLowerCathedra"
+                        id="scinsePercent"
                         v-model="cathForm.scinsePercent" 
                         type="text"
                         required
@@ -171,7 +171,7 @@ import Vue from "vue";
 export default {
     name : "CathedraTemplate",  
 
-    props:['refreshRecordTable'],
+   
     data(){
         return{
             fields: [
@@ -214,14 +214,17 @@ export default {
             perPage: 20, 
             filter:"",
              cathForm:{
-                refType:"cathedrainfo",
-                refId:0,
-                cathedraCount:"",
-                countLowerCathedra:"",
-                levelOfEducation:"",
-                bachelor:"",
-                magister:"",
-                doctoral:""            
+                refType:"departmentinfo",
+            refId:0,
+            cathedraCount:"",
+            countLowerCathedra:"",
+            scinsePercent:"",
+            levelOfEducation:"",                  
+            countProfessor:"",
+            professorPercent:"", 
+            bachelor:"",
+            magister:"",
+            doctoral:""         
             },
             
         }
@@ -264,23 +267,28 @@ export default {
         },
         clearForm(){
         this.cathForm={  
-            refType:"cathedrainfo",
-            refId:0,                  
-            countProfessor:"",
-            professorPercent:"",
+            refType:"departmentinfo",
+            refId:0,
+            cathedraCount:"",
+            countLowerCathedra:"",
             scinsePercent:"",
-            levelOfEducation:"",
+            levelOfEducation:"",                  
+            countProfessor:"",
+            professorPercent:"", 
             bachelor:"",
             magister:"",
             doctoral:""   
             }
+        },
+         refreshRecordTable(){
+            this.$refs.recTable.refresh();
         },
 
         submitForm(evt){
             evt.preventDefault();           
             
 
-            axios.post(apiDomain+'/admin/enu/ref/cathinfo/',this.cathForm,{headers:getHeader()})
+            axios.post(apiDomain+'/admin/enu/ref/depinfo/',this.cathForm,{headers:getHeader()})
             .then(()=>{
             
                 this.$bvModal.hide('cathmodal')                
@@ -305,12 +313,12 @@ export default {
         recordProvider(ctx){
             //alert("yes");
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/kpi/cathedraInfo',ctx,{headers:getHeader()});
+            let promise = axios.post(apiDomain+'/admin/enu/kpi/departmentInfo',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                alert(JSON.stringify(result));
+                // alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {
@@ -319,9 +327,7 @@ export default {
                 return [];
             });
         },
-        refreshRecordTable(){
-            this.$refs.recordTable.refresh();
-        }
+       
     }
 }
 </script>

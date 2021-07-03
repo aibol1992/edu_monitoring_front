@@ -333,8 +333,8 @@ import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 import ComplaintList from "@/components/enu/comps/ComplaintList";
 import {mapState} from 'vuex';
-import DecanTemplate from "@/components/enu/comps/DecanTemplate";
-import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
+// import DecanTemplate from "@/components/enu/comps/DecanTemplate";
+// import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
 //import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 
@@ -342,13 +342,13 @@ import axios from 'axios';
 
 export default {
     name : "TeacherDocList",
-    props:['refreshRecordTable'],
+   
     components:{
         AddTeacherDocument,
         ComplaintList,
        
-        DecanTemplate,
-        CathedraTemplate
+        // DecanTemplate,
+        // CathedraTemplate
     },
     data(){
   
@@ -487,23 +487,7 @@ export default {
 
     methods:{
 
-        // updateRecord(){
-            
-        //     axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'departmentInfo',refId:id},{headers:getHeader()})
-        //     .then(response=>{
-        //         let rData = response.data;
-        //         EventBus.$emit('updateInfoDep',rData);
-                
-        //     })
-        //     .catch(error => {
-        //         //console.log(error.message)
-        //         this.$bvToast.toast(error.message, {
-        //             title: 'алдаа',
-        //             autoHideDelay: 5000
-        //         })
-        //     }) 
         
-        // },
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
@@ -616,7 +600,7 @@ export default {
 
          refreshRecordTable(){
             this.$refs.recordTable.refresh();
-            this.$refs.recTable.refresh();
+            
         },
        
     },

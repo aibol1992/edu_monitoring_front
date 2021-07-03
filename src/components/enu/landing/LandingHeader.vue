@@ -19,11 +19,12 @@
 
                 <!-- Right aligned nav items -->
                 <b-navbar-nav class="ml-auto">
+                    <b-button size="info" class="mr-2" v-b-modal.loginModal>{{$t('system.loginTxt')}}</b-button>
                      <b-nav-item class="ml-auto" href="/#/contactus">
                         <span class="text-uppercase text-light h5">{{$t('enu.system.contactUsTxt')}}</span>
                     </b-nav-item>
-                    <b-button size="info" class="mr-2" v-b-modal.loginModal>{{$t('system.loginTxt')}}</b-button>
-                    <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button>
+                    
+                    <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->
                     <b-nav-item-dropdown right :text="$t('mainMenu.currentLang')">
                     <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
                         @click="$i18n.set(locale)" v-if="$i18n.locale() !== locale">{{locale}}</b-dropdown-item>
@@ -311,7 +312,7 @@
   import axios from 'axios';
   import {apiDomain,loginUrl,getHeader} from "@/config/config";
   import Vue from 'vue'
-  const cl = btoa("devglan-client:devglan-secret");
+  const cl = btoa("mysecretistoosecuresonoecanguessit");
   import Datepicker from 'vuejs-datepicker';
   const moment = require('moment')
   const authUser = {};
@@ -378,60 +379,7 @@
                     })
                     return ;
                 }
-                // if(this.userForm.dateOfBirth==""){
-                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDateOfBirthTxt'), {
-                //         variant:'danger',
-
-                //         title: Vue.i18n.translate('system.errorTitle'),
-                //         autoHideDelay: 5000
-                //     })
-                //     return ;
-                // }
-                // if(this.userForm.positionId==0){
-                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingPositionTxt'), {
-                //         variant:'danger',
-
-                //         title: Vue.i18n.translate('system.errorTitle'),
-                //         autoHideDelay: 5000
-                //     })
-                //     return ;
-                // }
-                // if(this.userForm.educationDegreeId==0){
-                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDegreeTxt'), {
-                //         variant:'danger',
-
-                //         title: Vue.i18n.translate('system.errorTitle'),
-                //         autoHideDelay: 5000
-                //     })
-                //     return ;
-                // }
-                // if(this.userForm.idCardDate==""){
-                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingIdCardDateTxt'), {
-                //         variant:'danger',
-
-                //         title: Vue.i18n.translate('system.errorTitle'),
-                //         autoHideDelay: 5000
-                //     })
-                //     return ;
-                // }
-                // if(isNaN(this.userForm.passwordNumber)){
-                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.wrongInTxt'), {
-                //         variant:'danger',
-
-                //         title: Vue.i18n.translate('system.errorTitle'),
-                //         autoHideDelay: 5000
-                //     })
-                //     return ;
-                // }
-                // if(isNaN(this.userForm.idCardNumber)){
-                //     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.wrongIdCardTxt'), {
-                //         variant:'danger',
-
-                //         title: Vue.i18n.translate('system.errorTitle'),
-                //         autoHideDelay: 5000
-                //     })
-                //     return ;
-                // }
+               
                 if(this.userForm.userPassword.trim()!=this.userForm.reuserPassword.trim()){
                     this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.notSamePasswordMsg'), {
                         variant:'danger',
@@ -564,37 +512,27 @@
             axios.request({
                 baseURL: apiDomain,
                 url: loginUrl,
-                withCredentials: true,
+                withCredentials: false,
                 method: "post",
 
                 crossdomain: true,
-                data: "username="+this.login.username+"&password="+this.login.password+"&grant_type=password",
+                data: {"username":this.login.username,"password":this.login.password},
 
                 headers: {
-                'Authorization': 'Basic ' +cl,
-                'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'
+                
+                'Content-Type': 'application/json;charset=UTF-8',
+                "Access-Control-Allow-Origin": "*"
                 }
             }).then(response=> {
-                if(response.status===200){
-                    authUser.access_token=response.data.access_token;
-                    authUser.refresh_token = response.data.refresh_token;
-
+                
+                    //alert(response.data.token);
+                    authUser.access_token=response.data.token;
+                   //authUser.refresh_token = response.data.refresh_token;
                     window.localStorage.setItem('authUser',JSON.stringify(authUser));
                     this.$router.push({name:'AfterAuth'});
-                    
-                }
+                
 
             })
-            .catch(function (error) {
-                //console.log(error);
-                //alert(JSON.stringify(error));
-                if(error.response.status===400){
-                    alert("Сіз енгізген ақпарат дұрыс емес.");
-                }
-                else {
-                    console.log("Server de hatelikter shihti");
-                }
-          });
         }
       }        
     } 
