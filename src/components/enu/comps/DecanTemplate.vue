@@ -6,7 +6,7 @@
         
             <b-col lg="12" class="pt-2">
                 <b-table 
-                 ref="recordTable"
+                 ref="deparmentTable"
                     striped hover selectable
                     :items="recordProvider" 
                     :fields="fields"
@@ -201,6 +201,9 @@ export default {
                cathedraCount:"",
                countLowerCathedra:"",
                levelOfEducation:"",
+               countProfessor:"",
+                professorPercent:"",
+                scinsePercent:"", 
                bachelor:"",
                magister:"",
                doctoral:""            
@@ -265,6 +268,9 @@ export default {
             cathedraCount:"",
             countLowerCathedra:"",
             levelOfEducation:"",
+            countProfessor:"",
+            professorPercent:"", 
+            scinsePercent:"",
             bachelor:"",
             magister:"",
             doctoral:""        
@@ -310,7 +316,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                alert(JSON.stringify(result));
+                 // alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {
@@ -319,9 +325,7 @@ export default {
                 return [];
             });
         },
-        refreshRecordTable(){
-            this.$refs.recordTable.refresh();
-        }
+      
     }
 }
 </script>

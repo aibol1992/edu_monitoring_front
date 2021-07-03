@@ -14,7 +14,7 @@
             getLoginedUser(result){
                 axios.post(apiDomain+'/admin/delivery/getlogineduser',{},{headers:getHeader()})
                 .then(response=>{
-                    //alert("gol yum maani hezee ireheer bna ");
+                    alert("gol yum maani hezee ireheer bna ");
                     //state.loginedUser=response.data;
                     window.localStorage.setItem("loginedUser",JSON.stringify(response.data));
                      //alert("mina hota "+ window.localStorage.getItem("loginedUser"));
@@ -87,17 +87,17 @@
                 })   
             }
         },
-        created(){
-            let promise = axios.get(apiDomain+'/admin/login/getlogineduser',{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.getLoginedUser(result);
-                //alert(JSON.stringify(result));
+        // created(){
+        //     let promise = axios.get(apiDomain+'/admin/login/getlogineduser',{headers:getHeader()});
+        //     return promise.then((response) => {
+        //         const result = response.data;
+        //         this.getLoginedUser(result);
+        //         //alert(JSON.stringify(result));
                
-            }).catch(error => {
-                alert(error.message);
-                this.$router.push({name:'Login'});
-            });
-        }
+        //     }).catch(error => {
+        //         alert(error.message);
+        //         this.$router.push({name:'Login'});
+        //     });
+        // }
     }
 </script>
