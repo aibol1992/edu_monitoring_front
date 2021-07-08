@@ -7,12 +7,12 @@
 
     <b-collapse id="nav-collapse" is-nav>
       <b-navbar-nav>  
-        <b-nav-item v-if="hasRole('ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>
 
-        <b-nav-item v-if="hasRole('ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('TEACHER') || hasRole('DECAN') || hasRole('HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>
    
-        <b-nav-item v-if="hasRole('CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
         
       
 
@@ -72,15 +72,19 @@ export default {
     logOut : function(){
       //alert("Server taliin token arilgahaa martavaa Bek chuhal shvv!!! ");
      
-      axios.get(apiDomain+'/admin/logout',{headers:getHeader()})
-      .then(()=>{
-          window.localStorage.removeItem("authUser");
-          window.localStorage.clear();
-          this.$router.push({name:'Home'});
-      })
-      .catch(() => {
-          
-      })
+      axios.post(apiDomain+'/logout')
+     .then(function (res) {
+        //alert("logout success");
+        window.localStorage.removeItem("authUser");
+        window.localStorage.clear();
+        window.location.href = "/#/home";    
+     })
+     .catch(function (err) {
+        //alert(err)
+        window.localStorage.removeItem("authUser");
+        window.localStorage.clear();
+        window.location.href = "/#/home";
+     })
        
     },
     ...mapActions([

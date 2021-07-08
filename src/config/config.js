@@ -1,7 +1,7 @@
-export const  apiDomain = "http://localhost:8080";
-//export const apiDomain="";
+//export const  apiDomain = "https://localhost";
+export const apiDomain="";
 
-export const loginUrl = apiDomain+"/api/login";
+export const loginUrl = apiDomain+"/login";
 export const getHeader = function(){
   const tokenData = JSON.parse(window.localStorage.getItem("authUser"));
   if(tokenData){

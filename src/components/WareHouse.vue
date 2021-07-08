@@ -111,7 +111,7 @@
             ref="detailModal"
             @hide="onDetailModalClose"
             hide-footer>
-            <b-form v-on:submit.prevent="addProductToWareHouse1" v-if="hasRole('ADMIN')">
+            <b-form v-on:submit.prevent="addProductToWareHouse1" v-if="hasRole('ROLE_ADMIN')">
                     <b-form-row class="mb-3">
                         <b-col lg="4" sm="auto" md="3">
                             <label for="productCat">Төрөл</label>
@@ -274,7 +274,7 @@
                     </b-form-row>
                 </b-form>    
             </b-modal>
-            <WareHouseChargeOffModal v-if="hasRole('ADMIN')" v-on:refreshTrigger="listRefresher"
+            <WareHouseChargeOffModal v-if="hasRole('ROLE_ADMIN')" v-on:refreshTrigger="listRefresher"
                 :choosenWareHouseId="chargeOffWareHouseId" 
                 :choosenWareHouseName="chargeOffWareHouseName"
                 :productCats = "productCats"
@@ -400,7 +400,7 @@
                     :pWareHouses="wareHouses" 
                     :pProductName="choosenProductName"
 
-                    v-if="hasRole('ADMIN')"></ProductInOut>
+                    v-if="hasRole('ROLE_ADMIN')"></ProductInOut>
             </b-form-row>    
         </b-col>
     </b-row>

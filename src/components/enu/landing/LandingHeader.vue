@@ -327,23 +327,7 @@
                 },
                 //begining of the form submission
                 userForm:{
-                    // thirdName : "",
-                    // positionId:0,
-                    // dateOfBirth:"",
-                    // workExperience:"",
-                    // isFifteen:0,
-                    // educationInfo:"",
-                    // educationDegreeId:0,
-                    // constAdress:"",
-
-
-                    // givenOrg:0,
-                    // passwordNumber:0,
-                    // idCardNumber:0,
-                    // idCardDate:"",
-
-                    // prize:"",
-
+                   
                     userId:0,
                     lastName:"",
                     firstName:"",
@@ -501,29 +485,8 @@
             },
             handleLoginFormSubmit () {
 
-            // axios.get(apiDomain+'/login/setpassword',{},{headers:getHeader()})
-            // .then(response=>{
-            //   alert("zayada bi hairtai bsan ");
-
-            // });
-
-
-            //alert("the form submit handled");
-            axios.request({
-                baseURL: apiDomain,
-                url: loginUrl,
-                withCredentials: false,
-                method: "post",
-
-                crossdomain: true,
-                data: {"username":this.login.username,"password":this.login.password},
-
-                headers: {
-                
-                'Content-Type': 'application/json;charset=UTF-8',
-                "Access-Control-Allow-Origin": "*"
-                }
-            }).then(response=> {
+              axios.post(apiDomain+'/login',{"username":this.login.username,"password":this.login.password},{headers:getHeader()})   
+             .then(response=> {
                 
                     //alert(response.data.token);
                     authUser.access_token=response.data.token;

@@ -11,14 +11,14 @@
                     <b-button  size="sm" class="mr-2"    block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
                 </b-col>
                 
-                <b-col  >
-                    <b-button @click="toDecanList"  v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                <!-- <b-col  >
+                    <b-button @click="toDecanList"  v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.OtherDecanList')}} 
                     </b-button> 
                 </b-col>                
 
                 <b-col  >
-                    <b-button @click="toDepartmentEmployeeList" v-if="hasRole('DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                    <b-button @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.Employe')}}  
                     </b-button>  
                 </b-col> 
@@ -29,15 +29,15 @@
                 </b-col>
                 
                 <b-col >
-                    <b-button @click="toHeadCathedraList" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
+                    <b-button @click="toHeadCathedraList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
                     {{$t('enu.teacherDocList.OtherCathedra')}} 
                     </b-button> 
                 </b-col>
                 <b-col  >
-                    <b-button @click="toCathedraEmployeeList" variant="outline-info" v-if="hasRole('HEADCATHEDRA')" size="sm" class="mr-2" block>
+                    <b-button @click="toCathedraEmployeeList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.cathedraEmploye')}}  
                     </b-button>  
-                </b-col>
+                </b-col> -->
                     <!-- <b-col lg="2" class="mb-3">
                         <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.appeal')}}  
@@ -48,11 +48,11 @@
             <br>
             <b-row>
                 <b-col>
-                    <b-col  lg="12" v-if="hasRole('DECAN')">                                                  
+                    <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">                                                  
                         <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>
 
-                    <b-col  lg="12" v-if="hasRole('HEADCATHEDRA')">                                               
+                    <b-col  lg="12" v-if="hasRole('ROLE_HEADCATHEDRA')">                                               
                         <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>  
                 </b-col> 
@@ -333,9 +333,9 @@ import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 import ComplaintList from "@/components/enu/comps/ComplaintList";
 import {mapState} from 'vuex';
-// import DecanTemplate from "@/components/enu/comps/DecanTemplate";
-// import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
-//import {EventBus} from '@/EventBus.js';
+import DecanTemplate from "@/components/enu/comps/DecanTemplate";
+import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
+import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 
 
@@ -347,8 +347,8 @@ export default {
         AddTeacherDocument,
         ComplaintList,
        
-        // DecanTemplate,
-        // CathedraTemplate
+        DecanTemplate,
+        CathedraTemplate
     },
     data(){
   

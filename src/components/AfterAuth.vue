@@ -14,54 +14,54 @@
             getLoginedUser(result){
                 axios.post(apiDomain+'/admin/delivery/getlogineduser',{},{headers:getHeader()})
                 .then(response=>{
-                    alert("gol yum maani hezee ireheer bna ");
+                    
                     //state.loginedUser=response.data;
                     window.localStorage.setItem("loginedUser",JSON.stringify(response.data));
                      //alert("mina hota "+ window.localStorage.getItem("loginedUser"));
                      this.setLoginedUser();
                      result.roles.forEach(r => {
-                        if(r.roleName=='ADMIN'){
+                        if(r.roleName=='ROLE_ADMIN'){
                             //this.$router.push({name:'Deliveries'});
                             window.location.href = "/#/users";         
                             return;
                         }
-                        if(r.roleName=='TEACHER'){
+                        if(r.roleName=='ROLE_TEACHER'){
+                            // alert("ROLE");
+                            this.$router.push({name:'TeacherDocList'});
+                            //window.location.href = "/#/teacherdoclist";         
+                            //return;
+                        }
+                           if(r.roleName=='ROLE_SENIORTEACHER'){
                             //alert("keldi goy");
                             this.$router.push({name:'TeacherDocList'});
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }
-                           if(r.roleName=='SENIORTEACHER'){
+                           if(r.roleName=='ROLE_ASPROFESSOR'){
                             //alert("keldi goy");
                             this.$router.push({name:'TeacherDocList'});
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }
-                           if(r.roleName=='ASPROFESSOR'){
+                           if(r.roleName=='ROLE_PROFESSOR'){
                             //alert("keldi goy");
                             this.$router.push({name:'TeacherDocList'});
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }
-                           if(r.roleName=='PROFESSOR'){
+                           if(r.roleName=='ROLE_DECAN'){
                             //alert("keldi goy");
                             this.$router.push({name:'TeacherDocList'});
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }
-                           if(r.roleName=='DECAN'){
+                           if(r.roleName=='ROLE_HEADCATHEDRA'){
                             //alert("keldi goy");
                             this.$router.push({name:'TeacherDocList'});
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }
-                           if(r.roleName=='HEADCATHEDRA'){
-                            //alert("keldi goy");
-                            this.$router.push({name:'TeacherDocList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
-                        }
-                        if(r.roleName=='CHECKER'){
+                        if(r.roleName=='ROLE_CHECKER'){
                             //alert("keldi goy");
                             this.$router.push({name:'CommissionList'});
                             //window.location.href = "/#/teacherdoclist";         
@@ -69,7 +69,7 @@
                         }
                       
                         
-                        if(r.roleName=='ASRECTOR'){
+                        if(r.roleName=='ROLE_ASRECTOR'){
                             //alert("keldi goy");
                             this.$router.push({name:'CommissionList'});
                             //window.location.href = "/#/teacherdoclist";         
@@ -87,17 +87,17 @@
                 })   
             }
         },
-        // created(){
-        //     let promise = axios.get(apiDomain+'/admin/login/getlogineduser',{headers:getHeader()});
-        //     return promise.then((response) => {
-        //         const result = response.data;
-        //         this.getLoginedUser(result);
-        //         //alert(JSON.stringify(result));
+        created(){
+            let promise = axios.get(apiDomain+'/admin/login/getlogineduser',{headers:getHeader()});
+            return promise.then((response) => {
+                const result = response.data;
+                this.getLoginedUser(result);
+                //alert(JSON.stringify(result));
                
-        //     }).catch(error => {
-        //         alert(error.message);
-        //         this.$router.push({name:'Login'});
-        //     });
-        // }
+            }).catch(error => {
+                alert(error.message);
+                this.$router.push({name:'Home'});
+            });
+        }
     }
 </script>
