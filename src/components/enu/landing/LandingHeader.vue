@@ -352,151 +352,164 @@
             }  
         },
         methods:{
-             submitUser(evt){
-                evt.preventDefault();
-                if(this.userForm.departmentId==0){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDepartmentMsg'), {
-                        variant:'danger',
+            submitUser(evt){
+            evt.preventDefault();
+            if(this.userForm.departmentId==0){
+                this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDepartmentMsg'), {
+                    variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
-               
-                if(this.userForm.userPassword.trim()!=this.userForm.reuserPassword.trim()){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.notSamePasswordMsg'), {
-                        variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000
+                })
+                return ;
+            }
+            
+            if(this.userForm.userPassword.trim()!=this.userForm.reuserPassword.trim()){
+                this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.notSamePasswordMsg'), {
+                    variant:'danger',
 
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                    return ;
-                }
-                if(!this.userForm.docCats){
-                    this.userForm.docCats=[];
-                }
-                this.isPost=true;
-                this.userForm.dateOfBirth=moment(this.userForm.dateOfBirth).format('DD-MM-YYYY');
-                this.userForm.idCardDate=moment(this.userForm.idCardDate).format('DD-MM-YYYY');
-                axios.post(apiDomain+'/login/enu/landing/postuser',this.userForm,{headers:getHeader()})
-                    .then(response=>{
-                        this.isPost=false;
-                        let localVariant = "info";
-                        let alertMsg = Vue.i18n.translate('system.successMsg');
-                        if(response.data==='dublicated'){
-                            alertMsg=Vue.i18n.translate('system.dublicationMsg');
-                            localVariant="danger";
-                        }
-                        else{
-                            this.$bvModal.hide('userModal')
-                        }
-                        this.resetUserForm();
-                        this.$bvToast.toast(alertMsg, {
-                            variant:localVariant,
-                            title: Vue.i18n.translate('system.successTitle'),
-                            autoHideDelay: 5000
-                        });
-
-                    })
-                    .catch(error => {
-                        //console.log(error.message)
-                        this.isPost=false;
-                        this.$bvToast.toast(error.message, {
-                            variant:'danger',
-
-                            title: Vue.i18n.translate('system.errorTitle'),
-                            autoHideDelay: 5000
-                        })
-                    }
-                ) 
-            },
-            resetUserForm(){
-                this.userForm={
-                    thirdName : "",
-                    positionId:0,
-                    dateOfBirth:"",
-                    workExperience:"",
-                    isFifteen:0,
-                    educationInfo:"",
-                    educationDegreeId:0,
-                    constAdress:"",
-
-
-                    givenOrg:0,
-                    passwordNumber:0,
-                    idCardNumber:0,
-                    idCardDate:"",
-
-                    prize:"",
-                    userId:0,
-                    lastName:"",
-                    firstName:"",
-                    userEmail:"",
-                    userPhone:"",
-                    userPassword:"",
-                    userRoleId:7,
-                    userType:0,
-                    loanLimit:0,
-
-                    cathedraId:0,
-                    departmentId : 0,
-                    docCats:[],
-                    reuserPassword:""
-                }
-            },
-            onModalShown(){
-                this.getRefData("department");
-                this.getRefData("cathedra");
-                this.getRefData("workPosition");
-                this.getRefData("educationDegree");
-           
-
-            },
-            getRefData(refName){
-                    axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:refName},{headers:getHeader()})
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000
+                })
+                return ;
+            }
+            if(!this.userForm.docCats){
+                this.userForm.docCats=[];
+            }
+            this.isPost=true;
+            this.userForm.dateOfBirth=moment(this.userForm.dateOfBirth).format('DD-MM-YYYY');
+            this.userForm.idCardDate=moment(this.userForm.idCardDate).format('DD-MM-YYYY');
+            axios.post(apiDomain+'/login/enu/landing/postuser',this.userForm,{headers:getHeader()})
                 .then(response=>{
-                    if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
+                    this.isPost=false;
+                    let localVariant = "info";
+                    let alertMsg = Vue.i18n.translate('system.successMsg');
+                    if(response.data==='dublicated'){
+                        alertMsg=Vue.i18n.translate('system.dublicationMsg');
+                        localVariant="danger";
                     }
-                    if(refName=='department'){
-                        this.departments=response.data;
+                    else{
+                        this.$bvModal.hide('userModal')
                     }
-                    
-                    if(refName=='cathedra'){
-                        this.cathedraes=response.data;
-                    }
-                    if(refName=='workPosition'){
-                        this.workPositions=response.data;
-                    }
-                     if(refName=='educationDegree'){
+                    this.resetUserForm();
+                    this.$bvToast.toast(alertMsg, {
+                        variant:localVariant,
+                        title: Vue.i18n.translate('system.successTitle'),
+                        autoHideDelay: 5000
+                    });
 
-                        this.educations=response.data;
-                    }
-                    
                 })
                 .catch(error => {
                     //console.log(error.message)
+                    this.isPost=false;
                     this.$bvToast.toast(error.message, {
-                        title: 'алдаа',
+                        variant:'danger',
+
+                        title: Vue.i18n.translate('system.errorTitle'),
                         autoHideDelay: 5000
                     })
-                }) 
-            },
-            handleLoginFormSubmit () {
+                }
+            ) 
+        },
+        resetUserForm(){
+            this.userForm={
+                thirdName : "",
+                positionId:0,
+                dateOfBirth:"",
+                workExperience:"",
+                isFifteen:0,
+                educationInfo:"",
+                educationDegreeId:0,
+                constAdress:"",
 
-              axios.post(apiDomain+'/login',{"username":this.login.username,"password":this.login.password},{headers:getHeader()})   
-             .then(response=> {
-                
-                    //alert(response.data.token);
-                    authUser.access_token=response.data.token;
-                   //authUser.refresh_token = response.data.refresh_token;
-                    window.localStorage.setItem('authUser',JSON.stringify(authUser));
-                    this.$router.push({name:'AfterAuth'});
-                
 
+                givenOrg:0,
+                passwordNumber:0,
+                idCardNumber:0,
+                idCardDate:"",
+
+                prize:"",
+                userId:0,
+                lastName:"",
+                firstName:"",
+                userEmail:"",
+                userPhone:"",
+                userPassword:"",
+                userRoleId:7,
+                userType:0,
+                loanLimit:0,
+
+                cathedraId:0,
+                departmentId : 0,
+                docCats:[],
+                reuserPassword:""
+            }
+        },
+        onModalShown(){
+            this.getRefData("department");
+            this.getRefData("cathedra");
+            this.getRefData("workPosition");
+            this.getRefData("educationDegree");
+        
+
+        },
+        getRefData(refName){
+                axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:refName},{headers:getHeader()})
+            .then(response=>{
+                if(refType==3){
+                this.userRoles=this.userRoles.concat(response.data);
+                }
+                if(refName=='department'){
+                    this.departments=response.data;
+                }
+                
+                if(refName=='cathedra'){
+                    this.cathedraes=response.data;
+                }
+                if(refName=='workPosition'){
+                    this.workPositions=response.data;
+                }
+                    if(refName=='educationDegree'){
+
+                    this.educations=response.data;
+                }
+                
             })
+            .catch(error => {
+                //console.log(error.message)
+                this.$bvToast.toast(error.message, {
+                    title: 'алдаа',
+                    autoHideDelay: 5000
+                })
+            }) 
+        },
+
+        handleLoginFormSubmit () {
+
+            axios.post(apiDomain+'/login',{"username":this.login.username,"password":this.login.password},{headers:getHeader()})   
+            .then(response=> {
+            
+                //alert(response.data.token);
+                authUser.access_token=response.data.token;
+                //authUser.refresh_token = response.data.refresh_token;
+                window.localStorage.setItem('authUser',JSON.stringify(authUser));
+                this.$router.push({name:'AfterAuth'});
+            
+
+        
+            })
+            .catch(() => {
+                   
+                this.$bvToast.toast(Vue.i18n.translate('enu.systemlog.logpassError'), {
+                    variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 2000
+                })
+            }) 
+                
+            
         }
+
       }        
     } 
     

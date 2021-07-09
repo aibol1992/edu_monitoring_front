@@ -98,6 +98,9 @@
             <template #head(firstName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
+            <template #head(thirdName)="data">
+              <span class="text-info">{{$t(data.label)}}</span>
+            </template>
             <template #head(userEmail)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
@@ -227,6 +230,15 @@
                                 v-model="userForm.firstName"
                                 required
                                 :placeholder="$t('userList.firstName')"
+                            ></b-form-input>
+                        </b-col>
+                        <b-col sm="auto" md="12">
+                            <label  for="thirdName">{{$t('userList.thirdName')}}</label>
+                            <b-form-input
+                                id="thirdName"
+                                v-model="userForm.thirdName"
+                                required
+                                :placeholder="$t('userList.thirdName')"
                             ></b-form-input>
                         </b-col>
                         <b-col sm="auto" md="12">
@@ -364,6 +376,10 @@ export default {
             label: 'userList.firstName',
           },
           {
+            key: 'thirdName',
+            label: 'userList.thirdName',
+          },
+          {
             key: 'userEmail',
             label: 'userList.email',
           },
@@ -399,6 +415,7 @@ export default {
         cathedraId:0,
         lastName:"",
         firstName:"",
+        thirdName:"",
         userEmail:"",
         userPhone:"",
         userPassword:"",
@@ -492,6 +509,7 @@ export default {
         userId:0,
         lastName:"",
         firstName:"",
+        thirdName:"",
         userEmail:"",
         userPhone:"",
         userPassword:"",
@@ -563,7 +581,7 @@ export default {
           const result = response.data;
           this.isBusy = false
           this.totalRows=result.recordCount;
-          //alert(JSON.stringify(result));
+          // alert(JSON.stringify(result));
           return(result.items)
         }).catch(() => {
           this.isBusy = false

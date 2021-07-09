@@ -2,7 +2,12 @@
     <b-col lg="12">
         <b-col lg="12 my-3" >
             <h4>
-                <span class="bd-content-title">{{$t('teacherModule.myDocuments')}}</span>
+                <span class="bd-content-title" v-if="hasRole('ROLE_DECAN')">{{$t('teacherModule.decanPage')}}</span>
+                <span class="bd-content-title" v-if="hasRole('ROLE_HEADCATHEDRA')">{{$t('teacherModule.headcathedra')}}</span>
+                <span class="bd-content-title" v-if="hasRole('ROLE_TEACHER')">{{$t('teacherModule.teacherPage')}}</span>
+                <span class="bd-content-title" v-if="hasRole('ROLE_PROFESSOR')">{{$t('teacherModule.professorPage')}}</span>
+                <span class="bd-content-title" v-if="hasRole('ROLE_ASPROFESSOR')">{{$t('teacherModule.asprofessorPage')}}</span>
+                <span class="bd-content-title" v-if="hasRole('ROLE_SENIORTEACHER')">{{$t('teacherModule.seniorTeacherPage')}}</span>
             </h4>
         </b-col>
         <b-col lg="12">
@@ -57,11 +62,11 @@
                     </b-col>  
                 </b-col> 
             </b-row>
+            
             <b-row>
-                <!-- <b-col lg="2" class="text-left">
-                    <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
-                </b-col> -->
-               
+                <b-col lg="12">
+                    <a href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
+                </b-col>
             </b-row>
         </b-col>
         
@@ -253,6 +258,12 @@
                     <template v-slot:cell(fistName)="row">
                         {{row.item.firstName}}
                     </template> 
+                    <template #head(thirdName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                     </template>
+                     <template v-slot:cell(thirdName)="row">
+                        {{row.item.thirdName}}
+                    </template> 
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
@@ -433,7 +444,11 @@ export default {
                 },
                 {
                    key: 'firstName',
-                    label: 'userList.firstName',
+                   label: 'userList.firstName',
+                },
+                {
+                   key: 'thirdName',
+                   label: 'userList.thirdName',
                 },
                 {
                  key: 'departmentName',
@@ -586,7 +601,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                // alert(JSON.stringify(result));
+            //  alert(JSON.stringify(result));
                 return(result.items)
                 
             })
