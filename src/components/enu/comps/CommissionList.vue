@@ -33,7 +33,7 @@
                 </b-col>
                 <b-col lg="3">
                     <select class="form-control-sw w-100"
-                        id="departmentId"
+                        id="roleId"
                         v-model="roleId"  
                         @change="refreshTable()">                  
                         <option value=0>{{$t('comboChooseText.roles')}}</option>
@@ -719,7 +719,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                alert(JSON.stringify(result));
+                // alert(JSON.stringify(result));
                 return(result.items)
                 
             })

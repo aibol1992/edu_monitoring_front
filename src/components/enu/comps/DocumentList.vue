@@ -2,9 +2,10 @@
     <b-col lg="12">
         <b-col lg="12">
             <h5>
-                <span class="bd-content-title">{{$t('enu.document.title')}}</span>
+                <span class="bd-content-title">{{$t('enu.document.documents')}}</span>
             </h5>
         </b-col>
+
         <b-col lg="12" class="mb-3">
         
             <b-button variant="success" size="sm" class="mr-2" v-b-modal.documentModal>{{$t('system.newButton')}}</b-button>

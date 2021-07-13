@@ -42,12 +42,12 @@
                     <b-button @click="toCathedraEmployeeList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.cathedraEmploye')}}  
                     </b-button>  
-                </b-col> -->
+                </b-col>  -->
                     <!-- <b-col lg="2" class="mb-3">
                         <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.appeal')}}  
                         </b-button>  
-                    </b-col>            -->
+                    </b-col>     -->      
                 
             </b-row>
             <br>
@@ -66,6 +66,9 @@
             <b-row>
                 <b-col lg="12">
                     <a href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
+                </b-col>
+                 <b-col lg="12">
+                    <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>
                 </b-col>
             </b-row>
         </b-col>

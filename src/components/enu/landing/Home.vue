@@ -1,6 +1,15 @@
 <template>
     
   <div>
+     <b-row>
+                <b-col lg="12">
+                    <a href="https://youtu.be/H9Mr6L-S0f4"  >{{$t('kpi.home.guidekaz')}}</a>
+                </b-col>
+                  <b-col lg="12">
+                    <a href="https://youtu.be/rjdrpyf3-7M"  >{{$t('kpi.home.guiderus')}}</a>
+                </b-col>
+            </b-row>
+      <hr>
     <h4 class="mb-2">Хабарландыру</h4>
     <b-card bg-variant="light" text-variant="black">
         <b-card-text>

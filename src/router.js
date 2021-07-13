@@ -17,7 +17,7 @@ import CathedraEmployeeList from '@/components/enu/comps/CathedraEmployeeList';
 import Home from '@/components/enu/landing/Home';
 import ContactUs from '@/components/enu/landing/ContactUs';
 import TeacherFillDoc from '@/components/enu/comps/TeacherFillDoc';
-
+import AllRealTeachForAdmin from '@/components/enu/comps/AllRealTeachForAdmin';
 
 Vue.use(Router);
 export default new Router({
@@ -112,6 +112,12 @@ export default new Router({
                 path: '/ComplaintList',
                     name: 'ComplaintList',
                     component: ComplaintList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                path: '/AllRealTeachForAdmin',
+                    name: 'AllRealTeachForAdmin',
+                    component: AllRealTeachForAdmin,
                     meta:{requiresAuth:true}
                 },
                
