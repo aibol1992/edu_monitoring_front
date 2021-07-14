@@ -28,7 +28,7 @@
           <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
 			      @click="$i18n.set(locale)" v-if="$i18n.locale() !== locale">{{locale}}</b-dropdown-item>
         </b-nav-item-dropdown> 
-        <b-nav-item-dropdown right :text="loginedUser.firstName">
+        <b-nav-item-dropdown right :text="loginedUser.lastName + ' ' + loginedUser.firstName" >
           <!-- <b-dropdown-item href="javascript:void(0)">Құпия сөз</b-dropdown-item> -->
           <b-dropdown-item href="javascript:void(0)" @click="logOut">{{$t('logOut')}}</b-dropdown-item>
         </b-nav-item-dropdown>

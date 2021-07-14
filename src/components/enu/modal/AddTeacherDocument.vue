@@ -90,7 +90,7 @@
                                         <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                          
                                          <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label>
-                                         <input class="form-control" v-model=p.value>                                        
+                                         <input type="number" class="form-control" v-model=p.value>                                        
 
                                         </b-col> 
                                         <b-col sm="auto" md="12" >
@@ -200,11 +200,9 @@ export default {
                 description :"",
                 descriptionRu :"",
                 
-                docDetails:{
-                    
+                docDetails:{                    
                     docCatId:0,
-                    docId:0,
-                    
+                    docId:0,                    
                     teamCount:1,
                     maxBall:0,
                     formula:"",
@@ -232,18 +230,18 @@ export default {
     },    
 
     methods:{
-        // getFirstTwoDigitsOfDoc(docName){
-        //     try{
-        //         //alert("called");
-        //         let mainArr=docName.split(" ")[0].split(".");
+        getFirstTwoDigitsOfDoc(docName){
+            try{
+                //alert("called");
+                let mainArr=docName.split(" ")[0].split(".");
 
-        //         return mainArr[0]+"."+mainArr[1];
-        //     }
-        //     catch(err){
-        //         alert(err.Message)
-        //         return "nodigit";
-        //     }
-        // },
+                return mainArr[0]+"."+mainArr[1];
+            }
+            catch(err){
+                alert(err.Message)
+                return "nodigit";
+            }
+        },
         // selectDocument(selectedItem){
         //     let digits = this.getFirstTwoDigitsOfDoc(selectedItem.docName);
         //     if (digits!="nodigit"){
@@ -286,7 +284,7 @@ export default {
                     
         //         })
         //         .catch(err=>{
-        //             alert("server error "+JSON.stringify(err));
+        //             // alert("server error "+JSON.stringify(err));
         //         })  
         //     }
         //     else{

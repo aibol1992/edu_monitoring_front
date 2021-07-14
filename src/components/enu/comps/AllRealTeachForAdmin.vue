@@ -2,10 +2,9 @@
     <b-col lg="12">
        <br>
         <b-col lg="12" >
-                <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
+            <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
                           
-            <b-row>
-                
+            <b-row>                
                 <b-col lg="4" class="form-control-sw w-100"  >
                     <b-form-input                       
                         v-model="filter"
@@ -14,44 +13,15 @@
                         size="sm"
                         :placeholder="$t('system.searchText')"
                     ></b-form-input>
-                </b-col>
-                                  
-                <!-- <b-col lg="4">                    
-                    <select class="form-control-sw w-100"
-                        id="departmentId"
-                        v-model="departmentId"  
-                        @change="refreshTable()"
-                        :placeholder="$t('system.searchText')"
-                        
-                        >
-                        <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
-
-                        <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
-                        {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
-                        </option>
-                    </select>                
-                </b-col>
-                <b-col lg="3">
-                    <select class="form-control-sw w-100"
-                        id="departmentId"
-                        v-model="roleId"  
-                        @change="refreshTable()">                  
-                        <option value=0>{{$t('comboChooseText.roles')}}</option>
-                        <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
-                        {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
-                        </option>
-                    </select>  
-                </b-col> -->
+                </b-col>                                  
+         
                 <b-col>
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
-            </b-row>                   
-                     
-           
+            </b-row> 
         </b-col>
         
         <b-row>
-            
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"
@@ -122,7 +92,7 @@
                                     </template>
                                                              
                                 <!-- categordin bashanda shigatin docummentter -->
-                                <template v-slot:row-details="row">
+                                    <template v-slot:row-details="row">
                                     <b-card>
                                         <h6>{{$t('enu.documentList.title')}}</h6>
                                         <b-table striped :fields="docFields" hover
@@ -168,7 +138,7 @@
                                                 <br>
                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">
                                                 <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>
@@ -191,23 +161,7 @@
                                                     row.item.plannedPoint : '0'}}</span>
                                             </template>
                                             
-                                            <!-- docCatName name --> 
-                                            <!-- <template #head(docActions)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
-                                            <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
-                                                    {{$t('commissionList.agree')}}
-                                                </b-button>
-                                                                                             
-                                                <br>
-                                                <br>
-                                                <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
-                                                    {{$t('commissionList.disagree')}}
-                                                </b-button>
-                                                
-                                               
-                                            </template> -->
+                                          
                                         </b-table>
                                         <b-row>
                                             <b-col lg="12" class="text-right py-2">
@@ -380,13 +334,11 @@
                 </b-modal>
                 
             </b-col>
-           
+
           <AddComment :refreshRecordTable="refreshRecordTable"/>
           <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
 
-        </b-row>
-       
-        
+        </b-row>    
         
     </b-col>
         
@@ -396,23 +348,15 @@
 
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
-import AddComment from "@/components/enu/modal/AddComment";
 import ComplaintList from "@/components/enu/comps/ComplaintList";
-import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
-import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
-import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
-//import Vue from 'vue';
 export default {
-    name : "CommissionList",
+    name : "AllRealTeachForAdmin",
 
     components:{
-        AddExpertDocument,
-        AddComment,
-        CommissionList,
-        ComplaintList,
-        TeacherFillDoc
+        AddExpertDocument,      
+        ComplaintList,      
     },
     data(){
         return{
@@ -459,12 +403,8 @@ export default {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPointWr',
                 
-                },
-               
-                // {
-                //     key: 'plannedPoint',
-                //     label: 'enu.teacherDocList.plannedPoint2',
-                // },
+                },              
+           
                
                 {
                     key: 'takenPoint',
@@ -528,33 +468,7 @@ export default {
                 
             ],
 
-            // downdocfields:[
-            //     {
-            //         key: 'blockName',
-            //         label: 'enu.documentCategory.blockListName',
-            //     },
-            //     {
-            //         key: 'docName',
-            //         label: 'enu.docForm.docName',
-                    
-            //     },
-            //     {
-            //         key: 'subdivision',
-            //         label:'enu.teacherDocList.agreesubdivision',
-            //     },
-               
-            //     {
-            //         key: 'maxPoint',
-            //         label: 'enu.blockForm.maxPointWr',
-                
-            //     }, 
-                           
-            //     {
-            //         key: 'docActions',
-            //         label: 'enu.teacherDocList.docActions',
-            //     }
-                
-            // ],
+          
             
            
             isSmall:false,
@@ -573,19 +487,11 @@ export default {
             docTypeIndex:0,
             downdocs:[]
             
-
-          
-            
-
-           
            
         }
     },
 
-    methods:{
-        changeConfirm(docRow,isAgree){
-            EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
-        },
+    methods:{      
         
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
@@ -601,41 +507,30 @@ export default {
                 return false;
             }
         
-        },
-        toDecans(){
-            this.$router.push({name:"CommissionList"});
-        },
-        toFacultyEmployee(){
-            this.$router.push({name:"CommissionList"});
-        },
-        toComplaintList(){
-            this.$router.push({name:"ComplaintList"});
-        },
-        toYearPlan(){
-            this.$router.push({name:"TeacherFillDoc"});
-        },         
+        },      
        
-        downloadDoc(teacherDocRelId,fileName){
+        downloadDoc(row,fileName){
+            console.log(JSON.stringify(row));
             //alert("here ");
-            axios.post(apiDomain+'/admin/enu/expert/downloaddoc',
-                {
-                    'teacherDocRelId':teacherDocRelId
-                },
-                {
-                  responseType: 'blob', // important
-                  headers:getHeader()
-                }
-            )
-            .then((response) => {
-                //alert(JSON.stringify(response.data));
-                const url = window.URL.createObjectURL(new Blob([response.data]));
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', fileName);
+            // axios.post(apiDomain+'/admin/enu/expert/downloaddoc',
+            //     {
+            //         'teacherDocRelId':teacherDocRelId
+            //     },
+            //     {
+            //       responseType: 'blob', // important
+            //       headers:getHeader()
+            //     }
+            // )
+            // .then((response) => {
+            //     //alert(JSON.stringify(response.data));
+            //     const url = window.URL.createObjectURL(new Blob([response.data]));
+            //     const link = document.createElement('a');
+            //     link.href = url;
+            //     link.setAttribute('download', fileName);
 
-                document.body.appendChild(link);
-                link.click();
-            });
+            //     document.body.appendChild(link);
+            //     link.click();
+            // });
         },
        
         hideModal() {
@@ -643,23 +538,7 @@ export default {
             this.delTeacherDocRelId=null;
             this.$refs['confirm-modal'].hide();
         },
-        deleteDocument() {
-            //alert("do something "+this.delTeacherDocRelId);  
-            this.delOverlay=true;
-            axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',
-            {'teacherDocRelId':this.delTeacherDocRelId},
-            {headers:getHeader()})
-            .then(()=>{
-                this.delOverlay=false;
-                this.$refs.recordTable.refresh(); 
-                this.hideModal();   
-            })
-            .catch(error => {
-                this.delOverlay=false;
-                alert(error.message);
-            });
-            
-        },
+       
         showConfirmModal(teacherDocRelId){
             this.$refs['confirm-modal'].show();
             this.delTeacherDocRelId=teacherDocRelId;
@@ -667,41 +546,12 @@ export default {
        
         },
         onSelected(items){
-            this.selectedRows=items;
-          
-            
+            this.selectedRows=items;                      
         },
         refreshTable(){
         this.$refs.recordTable.refresh();
          },
-        getRefs(refType){
-            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-          .then(response=>{
-              if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-              }
-              if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
-              }
-              if(refType==18){
-                  this.roles=response.data;
-              }
-              if(refType==17){
-                // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
-              }                           
-                           
-          })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }
-        ) 
-        },
-
+       
         recordProvider(ctx){
             
                                    
@@ -728,34 +578,9 @@ export default {
             this.$refs.recordTable.refresh();
         
         },
-
        
-
     },
-
-    created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);      
-         
-       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-
-    },
-
+   
     computed:{
     ...mapState([
             'loginedUser'

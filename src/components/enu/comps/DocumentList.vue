@@ -84,7 +84,13 @@
                     </template>
                     <template v-slot:cell(subdivision)="row">
                         {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                    </template>   
+                    </template> 
+                    <template #head(docwarning)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(docwarning)="row">
+                        {{$i18n.locale()=='kz' ? row.item.docWarning : row.item.docWarningRu}}
+                    </template>  
                                   
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
@@ -182,7 +188,15 @@ export default {
                     label: 'enu.addDoc.subdivision',
                     variant:'info'
                     
+                },
+                {
+                    key: 'docwarning',
+                    label: 'enu.addDoc.docwarning',
+                    variant:'info'
+                    
                 }
+
+            
             ],
             isSmall:false,
             isBusy:false,
@@ -260,7 +274,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                // alert(JSON.stringify(result));
+                //  alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {

@@ -1,6 +1,42 @@
 <template>    
-    <b-col lg="12">
-        <b-col lg="12 my-3" >
+    <b-col lg="12 ">
+       
+        <!-- <b-col lg="12 my-1">       
+                <b-row>
+                    
+                    <b-col  >
+                        <b-button @click="toDecanList"  v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.OtherDecanList')}} 
+                        </b-button> 
+                    </b-col>                
+
+                    <b-col  >
+                        <b-button @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.Employe')}}  
+                        </b-button>  
+                    </b-col> 
+                    <b-col  >
+                        <b-button @click="toComplaintList" variant="outline-info"  size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.appeal')}}  
+                        </b-button>  
+                    </b-col>
+                
+                    <b-col >
+                        <b-button @click="toHeadCathedraList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
+                        {{$t('enu.teacherDocList.OtherCathedra')}} 
+                        </b-button> 
+                    </b-col>
+                    <b-col  >
+                        <b-button @click="toCathedraEmployeeList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.cathedraEmploye')}}  
+                        </b-button>  
+                    </b-col> 
+                      
+                    
+                                    
+                </b-row>
+          </b-col> -->
+        <b-col lg="12 my-1" >
             <h4>
                 <span class="bd-content-title" v-if="hasRole('ROLE_DECAN')">{{$t('teacherModule.decanPage')}}</span>
                 <span class="bd-content-title" v-if="hasRole('ROLE_HEADCATHEDRA')">{{$t('teacherModule.headcathedra')}}</span>
@@ -15,42 +51,27 @@
                 <b-col lg="4" >
                     <b-button  size="sm" class="mr-2"    block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
                 </b-col>
-                
-                <!-- <b-col  >
-                    <b-button @click="toDecanList"  v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
-                        {{$t('enu.teacherDocList.OtherDecanList')}} 
-                    </b-button> 
-                </b-col>                
-
-                <b-col  >
-                    <b-button @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
-                        {{$t('enu.teacherDocList.Employe')}}  
-                    </b-button>  
-                </b-col> 
-                <b-col  >
-                <b-button @click="toComplaintList" variant="outline-info"  size="sm" class="mr-2" block>
-                    {{$t('enu.teacherDocList.appeal')}}  
-                </b-button>  
+                  
+                <b-col lg="2">
+                    <b-row>
+                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/BdKoNeBhGls" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                             
+                        
+                            <iframe v-if="$i18n.locale()=='ru'" width="300" height="120" src="https://www.youtube.com/embed/hXae4OGaUVQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </b-row>
                 </b-col>
+                <b-col gl="4"  >
+                        <b-row>
+                            <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
+                        </b-row>
+                        <b-row>
+                            <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>  
+                        </b-row>                        
+                    </b-col>
                 
-                <b-col >
-                    <b-button @click="toHeadCathedraList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
-                    {{$t('enu.teacherDocList.OtherCathedra')}} 
-                    </b-button> 
-                </b-col>
-                <b-col  >
-                    <b-button @click="toCathedraEmployeeList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
-                        {{$t('enu.teacherDocList.cathedraEmploye')}}  
-                    </b-button>  
-                </b-col>  -->
-                    <!-- <b-col lg="2" class="mb-3">
-                        <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
-                            {{$t('enu.teacherDocList.appeal')}}  
-                        </b-button>  
-                    </b-col>     -->      
                 
             </b-row>
-            <br>
+
+           <hr>
             <b-row>
                 <b-col>
                     <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">                                                  
@@ -63,16 +84,13 @@
                 </b-col> 
             </b-row>
             
-            <b-row>
-                <b-col lg="12">
-                    <a href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
-                </b-col>
-                 <b-col lg="12">
-                    <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>
-                </b-col>
-            </b-row>
+           
         </b-col>
-        
+         <!-- <b-col lg="2" class="mb-3">
+            <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
+                {{$t('enu.teacherDocList.appeal')}}  
+            </b-button>  
+        </b-col>     -->
         <b-row>
             <b-col lg="12" class="pt-2">
                 <b-table 
