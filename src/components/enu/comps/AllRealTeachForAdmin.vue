@@ -509,28 +509,37 @@ export default {
         
         },      
        
-        downloadDoc(row,fileName){
-            console.log(JSON.stringify(row));
-            //alert("here ");
-            // axios.post(apiDomain+'/admin/enu/expert/downloaddoc',
-            //     {
-            //         'teacherDocRelId':teacherDocRelId
-            //     },
-            //     {
-            //       responseType: 'blob', // important
-            //       headers:getHeader()
-            //     }
-            // )
-            // .then((response) => {
-            //     //alert(JSON.stringify(response.data));
-            //     const url = window.URL.createObjectURL(new Blob([response.data]));
-            //     const link = document.createElement('a');
-            //     link.href = url;
-            //     link.setAttribute('download', fileName);
+        downloadDoc(row){
+            
+            let teacherDocRelId = row.item.teacherDocRelId;
+            let userId = row.item.userId;
+            let fileName = row.item.fileName;
 
-            //     document.body.appendChild(link);
-            //     link.click();
-            // });
+            //  alert(teacherDocRelId + " "+userId);
+            if(Number(teacherDocRelId)>0 && Number(userId)>0){
+                
+                axios.post(apiDomain+'/admin/enu/expert/admindownload',
+                    {
+                        'teacherDocRelId':teacherDocRelId,
+                        'userId':userId
+                    },
+                    {
+                    responseType: 'blob', // important
+                    headers:getHeader()
+                    }
+                )
+                .then((response) => {
+                    //alert(JSON.stringify(response.data));
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', fileName);
+
+                    document.body.appendChild(link);
+                    link.click();
+                });
+            }
+            
         },
        
         hideModal() {

@@ -168,7 +168,7 @@
                                                 <br>
                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">
                                                 <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>
@@ -621,27 +621,37 @@ export default {
             this.$router.push({name:"TeacherFillDoc"});
         },
        
-        downloadDoc(teacherDocRelId,fileName){
-            //alert("here ");
-            axios.post(apiDomain+'/admin/enu/expert/downloaddoc',
-                {
-                    'teacherDocRelId':teacherDocRelId
-                },
-                {
-                  responseType: 'blob', // important
-                  headers:getHeader()
-                }
-            )
-            .then((response) => {
-                //alert(JSON.stringify(response.data));
-                const url = window.URL.createObjectURL(new Blob([response.data]));
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', fileName);
+        downloadDoc(row){
+            
+            let teacherDocRelId = row.item.teacherDocRelId;
+            let userId = row.item.userId;
+            let fileName = row.item.fileName;
 
-                document.body.appendChild(link);
-                link.click();
-            });
+            // alert(teacherDocRelId + " "+userId);
+            if(Number(teacherDocRelId)>0 && Number(userId)>0){
+                
+                axios.post(apiDomain+'/admin/enu/expert/admindownload',
+                    {
+                        'teacherDocRelId':teacherDocRelId,
+                        'userId':userId
+                    },
+                    {
+                    responseType: 'blob', // important
+                    headers:getHeader()
+                    }
+                )
+                .then((response) => {
+                    //alert(JSON.stringify(response.data));
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', fileName);
+
+                    document.body.appendChild(link);
+                    link.click();
+                });
+            }
+            
         },
        
         hideModal() {
@@ -719,7 +729,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                // alert(JSON.stringify(result));
+                //   alert(JSON.stringify(result));
                 return(result.items)
                 
             })

@@ -122,22 +122,23 @@
                 </b-col>
                  <b-col sm="auto" lg="12" md="12" >
                     
-                    <label for="docFiles">{{$t('enu.documentForm.docWarning')}}</label>
-                     <b-form-input
-                        id="docFiles"
+                    <label for="docWarning">{{$t('enu.documentForm.docWarning')}}</label>
+                     <b-form-textarea
+                        id="docWarning"
                         v-model="documentForm.docWarning"
-                        type="text"
+                        
                         required
                         :placeholder="$t('enu.documentForm.docWarning')"
-                    ></b-form-input>
-                     <label for="docFilesRu">{{$t('enu.documentForm.docWarningRu')}}</label>
-                     <b-form-input
-                        id="docFilesRu"
+                    ></b-form-textarea>
+
+                     <label for="docWarningRu">{{$t('enu.documentForm.docWarningRu')}}</label>
+                     <b-form-textarea
+                        id="docWarningRu"
                         v-model="documentForm.docWarningRu"
-                        type="text"
                         required
+
                         :placeholder="$t('enu.documentForm.docWarningRu')"
-                    ></b-form-input>
+                    ></b-form-textarea>
                     
                     
                 </b-col>  
@@ -266,7 +267,11 @@ export default {
     
     methods:{
         updateRecord(rData){
+            
             this.documentForm=rData;
+            if(!rData.docTypeIndex){
+                this.documentForm.docTypeIndex= 0;
+            }
             rData.isTeam==1 ? this.documentForm.isTeamF=true : this.documentForm.isTeamF=false;
             this.documentForm.maxValue = rData.maxPoint;
             this.$bvModal.show('documentModal');
@@ -294,7 +299,7 @@ export default {
                 alert("hate msj");
                 return ;
             } 
-           
+            //console.log(this.documentForm);
             axios.post(apiDomain+'/admin/enu/kpi/postdocument',this.documentForm,{headers:getHeader()})
             .then(()=>{
                 this.clearForm();
@@ -357,11 +362,11 @@ export default {
                 docTypeIndex:0,
                 subdivisionId:0, 
                 docUrl:"",
-               docUrlRu:"",
-               docFiles:"",
-               docFilesRu:"",
-               docWarning:"",
-               docWarningRu:""
+                docUrlRu:"",
+                docFiles:"",
+                docFilesRu:"",
+                docWarning:"",
+                docWarningRu:""
              
             }
         }
