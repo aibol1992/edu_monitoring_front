@@ -242,77 +242,77 @@ export default {
                 return "nodigit";
             }
         },
-        // selectDocument(selectedItem){
-        //     let digits = this.getFirstTwoDigitsOfDoc(selectedItem.docName);
-        //     if (digits!="nodigit"){
-        //        // alert("alert digits = = = "+digits)
-        //         axios.get(apiDomain+'/admin/enu/kpibuisness/checkdocument/'+digits,{headers:getHeader()})
-        //         .then(res=>{
-        //             //alert(JSON.stringify(res));
-        //             if(res.data=="no"){
-        //                 //alert(JSON.stringify(selectedItem))
-        //                 this.selectedDoc=selectedItem;
-        //                 if (selectedItem.docType == 3){
+        selectDocument(selectedItem){
+            let digits = this.getFirstTwoDigitsOfDoc(selectedItem.docName);
+            if (digits!="nodigit"){
+               // alert("alert digits = = = "+digits)
+                axios.get(apiDomain+'/admin/enu/kpibuisness/checkdocument/'+digits,{headers:getHeader()})
+                .then(res=>{
+                    // alert(JSON.stringify(res));
+                    if(res.data=="no"){
+                        // alert(JSON.stringify(selectedItem))
+                        this.selectedDoc=selectedItem;
+                        if (selectedItem.docType == 3){
                         
-        //                     if (Vue.i18n.locale()=='kz'){
-        //                         this.getParametersOfFormula(selectedItem.formula);
-        //                     }
-        //                     else{
-        //                         this.getParametersOfFormula(selectedItem.formulaRu);
-        //                     }
+                            if (Vue.i18n.locale()=='kz'){
+                                this.getParametersOfFormula(selectedItem.formula);
+                            }
+                            else{
+                                this.getParametersOfFormula(selectedItem.formulaRu);
+                            }
                                             
-        //                 }
+                        }
                         
-        //                 else{   
-        //                     this.parameters = [];
-        //                 }
-        //                 this.selectedDoc.formula=selectedItem.formula;
-        //                 this.selectedDoc.formulaRu=selectedItem.formulaRu; 
-        //                 this.selectedDoc.docType=selectedItem.docType;    
-        //             }
-        //             if(res.data=="yes"){
-        //                 this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fileRepeatError'),
+                        else{   
+                            this.parameters = [];
+                        }
+                        this.selectedDoc.formula=selectedItem.formula;
+                        this.selectedDoc.formulaRu=selectedItem.formulaRu; 
+                        this.selectedDoc.docType=selectedItem.docType;    
+                    }
+                    if(res.data=="yes"){
+                        this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fileRepeatError'),
                         
-        //                 {
-        //                 variant:'danger',
-        //                 position:'center',
-        //                 title: Vue.i18n.translate('system.errorTitle'),
-        //                 autoHideDelay: 2000
-        //                 })    
-        //                  return ;    
-        //             }
+                        {
+                        variant:'danger',
+                        position:'center',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 2000
+                        })    
+                         return ;    
+                    }
                     
-        //         })
-        //         .catch(err=>{
-        //             // alert("server error "+JSON.stringify(err));
-        //         })  
-        //     }
-        //     else{
-        //         alert("something went wrong");
-        //     }
-            
-        // }, 
-          selectDocument(selectedItem){
-
-            this.selectedDoc=selectedItem;
-            if (selectedItem.docType == 3){
-              
-                if (Vue.i18n.locale()=='kz'){
-                    this.getParametersOfFormula(selectedItem.formula);
-                }
-                else{
-                    this.getParametersOfFormula(selectedItem.formulaRu);
-                }
-                                 
+                })
+                .catch(err=>{
+                    // alert("server error "+JSON.stringify(err));
+                })  
             }
-               
-            else
-                 this.parameters = [];
+            else{
+                alert("something went wrong");
+            }
+            
+        }, 
+        //   selectDocument(selectedItem){
 
-            this.selectedDoc.formula=selectedItem.formula;
-            this.selectedDoc.formulaRu=selectedItem.formulaRu; 
-            this.selectedDoc.docType=selectedItem.docType;  
-        },          
+        //     this.selectedDoc=selectedItem;
+        //     if (selectedItem.docType == 3){
+              
+        //         if (Vue.i18n.locale()=='kz'){
+        //             this.getParametersOfFormula(selectedItem.formula);
+        //         }
+        //         else{
+        //             this.getParametersOfFormula(selectedItem.formulaRu);
+        //         }
+                                 
+        //     }
+               
+        //     else
+        //          this.parameters = [];
+
+        //     this.selectedDoc.formula=selectedItem.formula;
+        //     this.selectedDoc.formulaRu=selectedItem.formulaRu; 
+        //     this.selectedDoc.docType=selectedItem.docType;  
+        // },          
 
                 
 

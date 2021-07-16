@@ -262,6 +262,12 @@
                     <template v-slot:cell(fistName)="row">
                         {{row.item.firatName}}
                     </template> 
+                     <template #head(thirName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                     </template>
+                     <template v-slot:cell(thirName)="row">
+                        {{row.item.thirName}}
+                    </template>
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
@@ -428,6 +434,10 @@ export default {
                     label: 'userList.firstName',
                 },
                 {
+                   key: 'thirName',
+                   label: 'userList.thirName',
+                },
+                {
                  key: 'departmentName',
                  label: 'userList.departmentName',
                 },
@@ -572,7 +582,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                // alert(JSON.stringify(result));
+                 alert(JSON.stringify(result));
                 return(result.items)
                 
             })

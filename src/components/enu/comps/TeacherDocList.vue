@@ -71,14 +71,17 @@
                 
             </b-row>
 
-           <hr>
+           
             <b-row>
                 <b-col>
-                    <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">                                                  
+
+                    <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">  
+                        <hr>                                                
                         <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>
 
-                    <b-col  lg="12" v-if="hasRole('ROLE_HEADCATHEDRA')">                                               
+                    <b-col  lg="12" v-if="hasRole('ROLE_HEADCATHEDRA')">  
+                        <hr>                                             
                         <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>  
                 </b-col> 
@@ -117,8 +120,9 @@
                            <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                         </b-button>
                     </template>
+
                     <!-- blocktin ishindegi document categoyalari  -->
-                     <template v-slot:row-details="row">
+                    <template v-slot:row-details="row">
                         <b-card>
                             <b-row>
                                 <b-col lg="12">
@@ -166,8 +170,9 @@
                                 <template v-slot:row-details="row">
                                     <b-card>
                                         <h6>{{$t('enu.documentList.title')}}</h6>
-                                        <b-table striped :fields="docFields" hover
+                                        <b-table  striped :fields="docFields" hover
                                             table-variant="success" :items="row.item.docs">
+
                                             <!-- docCatName name --> 
                                             <template #head(docName)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -186,8 +191,7 @@
                                                      row.item.plannedPoint }}
                                             </template>
 
-
-                                             <!-- <template #head(maxBall)="data">
+                                            <!-- <template #head(maxBall)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template> -->
 
@@ -279,17 +283,23 @@
                     <template v-slot:cell(fistName)="row">
                         {{row.item.firstName}}
                     </template> 
-                    <template #head(thirdName)="data">
+                    <template #head(thirName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                      </template>
-                     <template v-slot:cell(thirdName)="row">
-                        {{row.item.thirdName}}
+                     <template v-slot:cell(thirName)="row">
+                        {{row.item.thirName}}
                     </template> 
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                    </template>
+                    <template #head(cathedraName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(cathedraName)="row">
+                        {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
                     </template>
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
@@ -468,12 +478,16 @@ export default {
                    label: 'userList.firstName',
                 },
                 {
-                   key: 'thirdName',
-                   label: 'userList.thirdName',
+                   key: 'thirName',
+                   label: 'userList.thirName',
                 },
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
+                },
+                {
+                    key: 'cathedraName',
+                    label: 'userList.cathedraName',
                 },
 
                 {
@@ -622,7 +636,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-            //  alert(JSON.stringify(result));
+            //   alert(JSON.stringify(result));
                 return(result.items)
                 
             })

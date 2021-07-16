@@ -98,7 +98,7 @@
             <template #head(firstName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
-            <template #head(thirdName)="data">
+            <template #head(thirName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
             <template #head(userEmail)="data">
@@ -233,12 +233,12 @@
                             ></b-form-input>
                         </b-col>
                         <b-col sm="auto" md="12">
-                            <label  for="thirdName">{{$t('userList.thirdName')}}</label>
+                            <label  for="thirName">{{$t('userList.thirName')}}</label>
                             <b-form-input
-                                id="thirdName"
-                                v-model="userForm.thirdName"
+                                id="thirName"
+                                v-model="userForm.thirName"
                                 required
-                                :placeholder="$t('userList.thirdName')"
+                                :placeholder="$t('userList.thirName')"
                             ></b-form-input>
                         </b-col>
                         <b-col sm="auto" md="12">
@@ -376,8 +376,8 @@ export default {
             label: 'userList.firstName',
           },
           {
-            key: 'thirdName',
-            label: 'userList.thirdName',
+            key: 'thirName',
+            label: 'userList.thirName',
           },
           {
             key: 'userEmail',
@@ -415,7 +415,7 @@ export default {
         cathedraId:0,
         lastName:"",
         firstName:"",
-        thirdName:"",
+        thirName:"",
         userEmail:"",
         userPhone:"",
         userPassword:"",
@@ -509,7 +509,7 @@ export default {
         userId:0,
         lastName:"",
         firstName:"",
-        thirdName:"",
+        thirName:"",
         userEmail:"",
         userPhone:"",
         userPassword:"",
