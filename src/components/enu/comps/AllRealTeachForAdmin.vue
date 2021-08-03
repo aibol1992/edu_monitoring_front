@@ -13,7 +13,33 @@
                         size="sm"
                         :placeholder="$t('system.searchText')"
                     ></b-form-input>
-                </b-col>                                  
+                </b-col> 
+                <b-col lg="4">                    
+                    <select class="form-control-sw w-100"
+                        id="departmentId"
+                        v-model="departmentId"  
+                        @change="refreshTable()"
+                        :placeholder="$t('system.searchText')"
+                        
+                        >
+                        <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
+
+                        <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
+                        {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
+                        </option>
+                    </select>                
+                </b-col>
+                <b-col lg="3">
+                    <select class="form-control-sw w-100"
+                        id="roleId"
+                        v-model="roleId"  
+                        @change="refreshTable()">                  
+                        <option value=0>{{$t('comboChooseText.roles')}}</option>
+                        <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+                        {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+                        </option>
+                    </select>  
+                </b-col>                                 
          
                 <b-col>
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
@@ -570,11 +596,38 @@ export default {
         refreshTable(){
         this.$refs.recordTable.refresh();
          },
+          getRefs(refType){
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+          .then(response=>{
+            
+              if(refType==15){
+                  this.departments=response.data;
+                  // alert(JSON.stringify(response.data));
+              }
+              if(refType==18){
+                  this.roles=response.data;
+              }
+              if(refType==17){
+                // alert(JSON.stringify(response.data));
+                  this.isBusy = false;
+                  this.downdoc=response.data;
+                  return(result.items)
+              }                           
+                           
+          })
+          .catch(() => {
+              //console.log(error.message)
+              //alert("server dr aldaa uuslee");
+          }
+        ) 
+        },
        
         recordProvider(ctx){
             
                                    
             this.isBusy = true;
+            ctx.departmentId=this.departmentId;
+            ctx.roleId=this.roleId;
             let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
@@ -582,7 +635,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                 alert(JSON.stringify(result));
+                //  alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -597,6 +650,15 @@ export default {
             this.$refs.recordTable.refresh();
         
         },
+       
+    },
+     created(){
+    // this.downGradeCat(ctx);
+    this.getRefs(17);        
+    this.getRefs(3);
+    this.getRefs(15);
+    this.getRefs(18);      
+         
        
     },
    

@@ -90,7 +90,7 @@
                                         <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                          
                                          <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label>
-                                         <input type="number" class="form-control" v-model=p.value>                                        
+                                         <input  type="number" min="0" class="form-control" v-model=p.value>                                        
 
                                         </b-col> 
                                         <b-col sm="auto" md="12" >
@@ -230,25 +230,27 @@ export default {
     },    
 
     methods:{
-        getFirstTwoDigitsOfDoc(docName){
+        getTwoOfDoc(docName){
             try{
                 //alert("called");
-                let mainArr=docName.split(" ")[0].split(".");
+                let mainArr=docName;
 
-                return mainArr[0]+"."+mainArr[1];
+                return mainArr;
             }
             catch(err){
                 alert(err.Message)
-                return "nodigit";
+                return "nodocs";
             }
         },
+
         selectDocument(selectedItem){
-            let digits = this.getFirstTwoDigitsOfDoc(selectedItem.docName);
-            if (digits!="nodigit"){
-               // alert("alert digits = = = "+digits)
-                axios.get(apiDomain+'/admin/enu/kpibuisness/checkdocument/'+digits,{headers:getHeader()})
+            // alert("i am called");
+            let selectDocs = this.getTwoOfDoc(selectedItem.docName);
+            if (selectDocs!="nodocs"){
+                // alert("alert selectDocs = = = "+selectDocs)
+                axios.post(apiDomain+'/admin/enu/kpibuisness/checkdocument',{"selectDocs":selectDocs},{headers:getHeader()})
                 .then(res=>{
-                    // alert(JSON.stringify(res));
+                    //   alert(JSON.stringify(res));
                     if(res.data=="no"){
                         // alert(JSON.stringify(selectedItem))
                         this.selectedDoc=selectedItem;
@@ -284,7 +286,7 @@ export default {
                     
                 })
                 .catch(err=>{
-                    // alert("server error "+JSON.stringify(err));
+                     alert("server error "+JSON.stringify(err));
                 })  
             }
             else{
@@ -292,27 +294,7 @@ export default {
             }
             
         }, 
-        //   selectDocument(selectedItem){
-
-        //     this.selectedDoc=selectedItem;
-        //     if (selectedItem.docType == 3){
-              
-        //         if (Vue.i18n.locale()=='kz'){
-        //             this.getParametersOfFormula(selectedItem.formula);
-        //         }
-        //         else{
-        //             this.getParametersOfFormula(selectedItem.formulaRu);
-        //         }
-                                 
-        //     }
-               
-        //     else
-        //          this.parameters = [];
-
-        //     this.selectedDoc.formula=selectedItem.formula;
-        //     this.selectedDoc.formulaRu=selectedItem.formulaRu; 
-        //     this.selectedDoc.docType=selectedItem.docType;  
-        // },          
+        
 
                 
 

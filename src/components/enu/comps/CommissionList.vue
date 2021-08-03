@@ -569,6 +569,8 @@ export default {
             currentPage: 1,
             perPage: 20, 
             filter:"",
+            filter:"",
+            selectMode:'multi',      
             selectedRows:[],
             delTeacherDocRelId :null,
             delOverlay:false,
@@ -721,7 +723,9 @@ export default {
         recordProvider(ctx){
             
                                    
-            this.isBusy = true;
+            this.isBusy = false;
+            ctx.departmentId=this.departmentId;
+            ctx.roleId=this.roleId;
             let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {

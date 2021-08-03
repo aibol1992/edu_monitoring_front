@@ -52,7 +52,7 @@
                     <b-button  size="sm" class="mr-2"    block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
                 </b-col>
                   
-                <b-col lg="2">
+                <b-col lg="3">
                     <b-row>
                             <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/BdKoNeBhGls" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                             
                         
@@ -651,29 +651,8 @@ export default {
          refreshRecordTable(){
             this.$refs.recordTable.refresh();
             
-        },
-       
+        }, 
     },
-
-    created(){
-         
-         
-       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-
-    },
-
     computed:{
     ...mapState([
             'loginedUser'

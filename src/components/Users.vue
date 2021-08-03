@@ -62,7 +62,7 @@
               </b-col>
               <b-col lg="6">
                 <select class="form-control-sm w-100"
-                      id="departmentId"
+                      id="roleId"
                       v-model="roleId"  
                       @change="refreshTable()"
                   >
@@ -112,6 +112,12 @@
             </template>
             <template v-slot:cell(roleName)="row">
                 {{$i18n.locale()=='kz' ? row.item.roleName :row.item.roleNameRu}}
+            </template> 
+            <template #head(subdivisionName)="data">
+              <span class="text-info">{{$t(data.label)}}</span>
+            </template>
+            <template v-slot:cell(subdivisionName)="row">
+                {{$i18n.locale()=='kz' ? row.item.subdivisionName :row.item.subdivisionNameRu}}
             </template>      
             <template #head(departmentName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
@@ -163,7 +169,7 @@
                         <b-col sm="auto" md="12">
                               <label  for="userRoleName">{{$t('userList.role')}}</label>
                               <select 
-                              class="form-control"
+                                class="form-control"
                                 id="userRoleName"
                                 v-model="userForm.userRoleId"  
                                 
@@ -175,7 +181,7 @@
                                   </option>
                               </select>                            
                                 
-                            </b-col>
+                        </b-col>
 
                             <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==18">
 
@@ -237,7 +243,7 @@
                             <b-form-input
                                 id="thirName"
                                 v-model="userForm.thirName"
-                                required
+                                
                                 :placeholder="$t('userList.thirName')"
                             ></b-form-input>
                         </b-col>
@@ -398,6 +404,10 @@ export default {
           {
             key: 'roleName',
             label:'userList.role',
+          },
+           {
+            key: 'subdivisionName',
+            label:'userList.subdivisionName',
           }
       ],
       isBusy:false,
