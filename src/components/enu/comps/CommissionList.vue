@@ -6,7 +6,7 @@
                           
             <b-row>
                 
-                <b-col lg="4" class="form-control-sw w-100"  >
+                <b-col lg="3" class="form-control-sw w-100"  >
                     <b-form-input                       
                         v-model="filter"
                         type="search"
@@ -16,7 +16,7 @@
                     ></b-form-input>
                 </b-col>
                                   
-                <b-col lg="4">                    
+                <b-col lg="3">                    
                     <select class="form-control-sw w-100"
                         id="departmentId"
                         v-model="departmentId"  
@@ -29,6 +29,21 @@
                         <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
                         {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
                         </option>
+                    </select>                
+                </b-col>
+                <b-col lg="3">                    
+                    <select class="form-control-sw w-100"
+                        id="cathedraId"
+                        v-model="cathedraId"  
+                        @change="refreshTable()"
+                        :placeholder="$t('system.searchText')"
+                        >
+                        <option value=0>{{$t('comboChooseText.cathedra')}}</option>
+                        <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
+                            :key="k" :value=c.cathedraId>
+                            {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}
+                        </option> 
+                           
                     </select>                
                 </b-col>
                 <b-col lg="3">
@@ -167,7 +182,7 @@
                                                 {{row.item.techdescription}}
                                                 <br>
                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                                <b-button variant="warning" size="sm" class="float-left" 
+                                                 <b-button variant="warning" size="sm" class="float-left" 
                                                      v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
@@ -187,8 +202,8 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <span class="text-danger">{{row.item.docStatus==1 ? 
-                                                    row.item.plannedPoint : '0'}}</span>
+                                                <strong class="text-info">{{row.item.docStatus==1 ? 
+                                                    row.item.plannedPoint : '0'}}</strong>
                                             </template>
                                             
                                             <!-- docCatName name --> 
@@ -575,9 +590,12 @@ export default {
             delTeacherDocRelId :null,
             delOverlay:false,
             departments:[],
+            cathedraes:[],
             departmentId:0,
             roleId:0,
+            userId:"",
             blockId:0,
+            cathedraId:0,
             docTypeIndex:0,
             downdocs:[]
             
@@ -623,13 +641,13 @@ export default {
             this.$router.push({name:"TeacherFillDoc"});
         },
        
-        downloadDoc(row){
+       downloadDoc(row){
             
             let teacherDocRelId = row.item.teacherDocRelId;
             let userId = row.item.userId;
             let fileName = row.item.fileName;
 
-            // alert(teacherDocRelId + " "+userId);
+             alert("teachrealId "+teacherDocRelId + " " +"userId "+userId);
             if(Number(teacherDocRelId)>0 && Number(userId)>0){
                 
                 axios.post(apiDomain+'/admin/enu/expert/admindownload',
@@ -702,6 +720,10 @@ export default {
                   this.departments=response.data;
                   // alert(JSON.stringify(response.data));
               }
+              if(refType==21){
+                this.cathedraes=response.data;
+            //    alert(JSON.stringify(response.data));
+              }
               if(refType==18){
                   this.roles=response.data;
               }
@@ -725,6 +747,7 @@ export default {
                                    
             this.isBusy = false;
             ctx.departmentId=this.departmentId;
+            ctx.cathedraId=this.cathedraId;
             ctx.roleId=this.roleId;
             let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
 
@@ -733,7 +756,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                //   alert(JSON.stringify(result));
+                //    alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -758,7 +781,8 @@ export default {
     this.getRefs(17);        
     this.getRefs(3);
     this.getRefs(15);
-    this.getRefs(18);      
+    this.getRefs(18);
+     this.getRefs(21);       
          
        let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
             return promise.then((response) => {

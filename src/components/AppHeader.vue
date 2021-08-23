@@ -11,11 +11,12 @@
 
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/AllRealTeachForAdmin">{{$t('mainMenu.AllRealTeachForAdmin')}}</b-nav-item>
+         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>
         
         <b-nav-item v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>
    
         <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
-        
+        <b-nav-item v-if="hasRole('ROLE_ASRECTOR') " href="/#/ProRecktorPage">{{$t('mainMenu.ProRecktorPage')}}</b-nav-item>
       
 
         

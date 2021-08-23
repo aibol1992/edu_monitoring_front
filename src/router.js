@@ -18,7 +18,8 @@ import Home from '@/components/enu/landing/Home';
 import ContactUs from '@/components/enu/landing/ContactUs';
 import TeacherFillDoc from '@/components/enu/comps/TeacherFillDoc';
 import AllRealTeachForAdmin from '@/components/enu/comps/AllRealTeachForAdmin';
-
+import logTeacher from '@/components/enu/comps/logTeacher';
+import ProRecktorPage from '@/components/enu/comps/ProRecktorPage';
 Vue.use(Router);
 export default new Router({
    
@@ -119,6 +120,18 @@ export default new Router({
                     name: 'AllRealTeachForAdmin',
                     component: AllRealTeachForAdmin,
                     meta:{requiresAuth:true}
+                },
+                {
+                path: '/logTeacher',
+                name: 'logTeacher',
+                component: logTeacher,
+                meta:{requiresAuth:true}
+                },
+                {
+                path: '/ProRecktorPage',
+                name: 'ProRecktorPage',
+                component: ProRecktorPage,
+                meta:{requiresAuth:true}
                 },
                
             ]

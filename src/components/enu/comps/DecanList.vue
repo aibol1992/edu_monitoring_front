@@ -664,7 +664,7 @@ export default {
             
                                    
             this.isBusy = true;
-            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
+            let promise = axios.post(apiDomain+'/admin/enu/thedecan/decandoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;

@@ -18,7 +18,8 @@
           <b-col lg="12">
               <b-button variant="success" size="sm" class="mr-2" v-b-modal.userModal>{{$t('system.newButton')}}</b-button>
               <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
-              <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+              <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button> 
+
           </b-col>
           <b-col lg="6">
             <b-form-group

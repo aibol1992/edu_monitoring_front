@@ -67,13 +67,11 @@
                             //window.location.href = "/#/teacherdoclist";         
                             //return;
                         }
-                      
-                        
                         if(r.roleName=='ROLE_ASRECTOR'){
-                            //alert("keldi goy");
-                            this.$router.push({name:'CommissionList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
+                            // alert("recktorga keldi goy");
+                            this.$router.push({name:'ProRecktorPage'});
+                            // window.location.href = "/#/ProRecktorPage";         
+                            // return;
                         }
                         
                     });

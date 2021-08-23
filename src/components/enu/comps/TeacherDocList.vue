@@ -1,7 +1,7 @@
 <template>    
     <b-col lg="12 ">
        
-        <!-- <b-col lg="12 my-1">       
+        <b-col lg="12 my-1">       
                 <b-row>
                     
                     <b-col  >
@@ -35,7 +35,7 @@
                     
                                     
                 </b-row>
-          </b-col> -->
+          </b-col>
         <b-col lg="12 my-1" >
             <h4>
                 <span class="bd-content-title" v-if="hasRole('ROLE_DECAN')">{{$t('teacherModule.decanPage')}}</span>
@@ -446,10 +446,7 @@ export default {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPointWr',
                 
-                },
-               
-               
-               
+                },               
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
