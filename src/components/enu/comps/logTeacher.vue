@@ -29,7 +29,7 @@
                         </option>
                     </select>                
                 </b-col>
-                <b-col lg="3">
+                <!-- <b-col lg="3">
                     <select class="form-control-sw w-100"
                         id="roleId"
                         v-model="roleId"  
@@ -39,7 +39,7 @@
                         {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
                         </option>
                     </select>  
-                </b-col>                                 
+                </b-col>                                  -->
          
                 <b-col>
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
@@ -101,11 +101,17 @@
                                     <template v-slot:cell(createdDate)="row">
                                         <span class="text-danger">{{row.item.createdDate}}</span>
                                     </template>
-                                        <template #head(modiDate)="data">
+                                    <template #head(modiDate)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
                                     <template v-slot:cell(modiDate)="row">
                                         <span class="text-danger">{{row.item.modiDate}}</span>
+                                    </template>
+                                     <template #head(ipAddress)="data">
+                                        <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
+                                    <template v-slot:cell(ipAddress)="row">
+                                        <span class="text-danger">{{row.item.ipAddress}}</span>
                                     </template>
                                      <template #head(checkedUser)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
@@ -254,7 +260,11 @@ export default {
                 {
                     key: 'modiDate',
                     label: 'enu.teacherDocList.modiDate',
-                },   
+                }, 
+                {
+                    key: 'ipAddress',
+                    label: 'enu.teacherDocList.ipAddress',
+                },  
                  {
                     key: 'checkedUser',
                     label: 'enu.teacherDocList.checkedUser',
@@ -292,15 +302,8 @@ export default {
                  label: 'userList.cathedraName',
                 },
 
-               
-             
-             
-                
                 
             ],
-
-          
-            
            
             isSmall:false,
             isBusy:false,
@@ -314,6 +317,7 @@ export default {
             departments:[],
             departmentId:0,
             roleId:0,
+            cathedraId:0,
             blockId:0,
             docTypeIndex:0,
             downdocs:[]
@@ -422,6 +426,7 @@ export default {
                                    
             this.isBusy = true;
             ctx.departmentId=this.departmentId;
+            ctx.cathedraId=this.cathedraId;
             ctx.roleId=this.roleId;
             let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
 
@@ -430,7 +435,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                 alert(JSON.stringify(result));
+                // alert(JSON.stringify(result));
                 return(result.items)
                 
             })

@@ -61,7 +61,14 @@
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
             </b-row>                   
-                     
+             <b-row>
+                  <b-col >
+                    <b-row>                          
+                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/5qIxr52KmIw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
+                            <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/3VNUEdODI4w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    </b-row>
+                </b-col>
+             </b-row>        
            
         </b-col>
         
@@ -82,6 +89,7 @@
                    @row-selected="onSelected">
                     <!-- block ashatin icon -->
 
+
                     <template #head(blockActions)="row">
                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>
@@ -96,9 +104,20 @@
                         <b-card>
                             <b-row>
                                 <b-col lg="12">
+                                    
                                     <h6>{{$t('enu.teacherDocListSunDocCatListTitle')}}</h6>
                                 </b-col>
                             </b-row>
+                             <!-- <b-col>
+                                <b-col  lg="12" >  
+                                    <hr>                                                
+                                    <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
+                                </b-col>
+                                <b-col  lg="12" >  
+                                    <hr>                                             
+                                    <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
+                                </b-col>  
+                            </b-col> -->
 
                             <b-table striped :fields="docCatFields" hover
                                     table-variant="warning" :items="row.item.docCats">
@@ -134,57 +153,54 @@
                                     <!-- taken point -->
                                     <template #head(takenPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
-                                    </template>
-                                                             
+                                    </template> 
+
                                 <!-- categordin bashanda shigatin docummentter -->
-                                <template v-slot:row-details="row">
+                                <template v-slot:row-details="doc">
                                     <b-card>
                                         <h6>{{$t('enu.documentList.title')}}</h6>
+
                                         <b-table striped :fields="docFields" hover
-                                            table-variant="success" :items="row.item.docs">
-                                            <!-- docCatName name --> 
+                                            table-variant="success" :items="doc.item.docs">
+                                           
                                             <template #head(docName)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
-                                            <template v-slot:cell(docName)="row">
-                                                {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
+                                            <template v-slot:cell(docName)="cd">
+                                                {{$i18n.locale()=='kz' ? cd.item.docName : cd.item.docNameRu}}
                                             </template>                                          
                                         
-                                            <!-- maximum point ball -->
+                                           
                                             <template #head(maxPoint)="data"> 
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
 
-                                            <template v-slot:cell(maxPoint)="row">
-                                               {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
+                                            <template v-slot:cell(maxPoint)="cd">
+                                               {{cd.item.docType==1 ? cd.item.maxPoint : 
+                                                     cd.item.plannedPoint }} 
                                             </template>
 
 
-                                             <!-- <template #head(maxBall)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template> -->
-
-                                            <!-- planned point -->
+                                           
                                             <template #head(plannedPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
-                                            <template v-slot:cell(plannedPoint)="row">
-                                                {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
+                                            <template v-slot:cell(plannedPoint)="cd">
+                                                {{cd.item.docType==1 ? cd.item.maxPoint : 
+                                                     cd.item.plannedPoint }} 
                                             </template>  
 
-                                            <!-- URL and doc-->
+                                            
                                             <template #head(techdescription)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
-                                            <template v-slot:cell(techdescription)="row">
-                                                {{row.item.techdescription}}
-                                                <br>
-                                                <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                                 <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
 
+                                            <template v-slot:cell(techdescription)="dow">
+                                                {{dow.item.techdescription}}
+                                                <br>
+                                                <hr v-if="dow.item.fileName!='' && dow.item.fileName">
+                                                 <b-button variant="warning" size="sm" class="float-left" 
+                                                     v-if="dow.item.fileName!='' && dow.item.fileName" @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)">
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>
                                                  
@@ -197,7 +213,7 @@
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
                                             </template>                                                
                                            
-                                            <!-- taken point -->
+                                            
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -206,7 +222,7 @@
                                                     row.item.plannedPoint : '0'}}</strong>
                                             </template>
                                             
-                                            <!-- docCatName name --> 
+                                            
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -214,7 +230,7 @@
                                                  <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>
-                                                 <!-- <b-button variant="info"  size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>                                                 -->
+                                                 
                                                                                              
                                                 <br>
                                                 <br>
@@ -234,68 +250,7 @@
                                 </template>
                             </b-table>
                           
-                            <p><strong >{{$t('enu.downGradeTitle')}}</strong></p> 
-
-                            <b-row>
-                                 <!-- tomendetychi korsetkishter table  -->                                 
-                                 
-                                    <b-table 
-                                    striped :fields="downdocfields" hover
-                                    table-variant="warning" :items="row.item.downdocs"                                   
-                                    >
-                                        <!-- down block name --> 
-                                        <template #head(blockName)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(blockName)="row">
-                                            {{$i18n.locale()=='kz' ? row.item.downBlockName : row.item.downBlockNameRu}}
-                                        </template>
-                                        <!-- down doc name --> 
-                                        <template #head(docName)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(docName)="row">
-                                            {{$i18n.locale()=='kz' ? row.item.downDocName : row.item.downDocNameRu }}
-                                        </template> 
-
-                                        <!-- down subdivision name -->
-                                       
-                                        <template #head(subdivision)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(subdivision)="row">
-                                            {{$i18n.locale()=='kz' ? row.item.downSubdivisionName : row.item.downSubdivisionNameRu}}
-                                        </template> 
-                                         
-                                        <!-- maximum point ball -->
-                                        <template #head(maxPoint)="data"> 
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-
-                                        <template v-slot:cell(maxPoint)="row">
-                                            {{row.item.docType==1 ? row.item.downMaxPoint : 
-                                                    row.item.plannedPoint }} 
-                                        </template> 
-
-                                            <!-- docActions -->
-                                        <template #head(docActions)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
-                                        <template v-slot:cell(docActions)="row">
-                                            <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">{{$t('commissionList.agree')}}  </b-button>                                                                 
-                                            <br>
-                                            <br>
-                                            <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
-                                                {{$t('commissionList.disagree')}}
-                                            </b-button>                                                                            
-                                        </template>
-
-                                    </b-table>
-                                
-                                    <b-col lg="12" class="text-right py-2" >
-                                         <b-button   size="sm"  variant="outline-danger"  v-b-modal.modal>{{$t('teacherModule.docDownGrade')}}</b-button>                                    
-                                    </b-col>                              
-                            </b-row>
+                           
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
                                     <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
@@ -418,6 +373,8 @@ import ComplaintList from "@/components/enu/comps/ComplaintList";
 import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
 import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
+import DecanTemplate from "@/components/enu/comps/DecanTemplate";
+import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
 
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
@@ -430,7 +387,9 @@ export default {
         AddComment,
         CommissionList,
         ComplaintList,
-        TeacherFillDoc
+        TeacherFillDoc,
+        DecanTemplate,
+        CathedraTemplate
     },
     data(){
         return{
@@ -549,33 +508,7 @@ export default {
                 
             ],
 
-            downdocfields:[
-                {
-                    key: 'blockName',
-                    label: 'enu.documentCategory.blockListName',
-                },
-                {
-                    key: 'docName',
-                    label: 'enu.docForm.docName',
-                    
-                },
-                {
-                    key: 'subdivision',
-                    label:'enu.teacherDocList.agreesubdivision',
-                },
-               
-                {
-                    key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',
-                
-                }, 
-                           
-                {
-                    key: 'docActions',
-                    label: 'enu.teacherDocList.docActions',
-                }
-                
-            ],
+            
             
            
             isSmall:false,
@@ -593,14 +526,11 @@ export default {
             cathedraes:[],
             departmentId:0,
             roleId:0,
-            userId:"",
             blockId:0,
             cathedraId:0,
             docTypeIndex:0,
             downdocs:[]
-            
-
-          
+                 
             
 
            
@@ -641,13 +571,9 @@ export default {
             this.$router.push({name:"TeacherFillDoc"});
         },
        
-       downloadDoc(row){
-            
-            let teacherDocRelId = row.item.teacherDocRelId;
+        downloadDoc(row,teacherDocRelId,fileName){
             let userId = row.item.userId;
-            let fileName = row.item.fileName;
-
-             alert("teachrealId "+teacherDocRelId + " " +"userId "+userId);
+            //alert(teacherDocRelId + " "+userId+ " "+fileName );
             if(Number(teacherDocRelId)>0 && Number(userId)>0){
                 
                 axios.post(apiDomain+'/admin/enu/expert/admindownload',
@@ -661,7 +587,7 @@ export default {
                     }
                 )
                 .then((response) => {
-                    //alert(JSON.stringify(response.data));
+                    // alert(JSON.stringify(response.data));
                     const url = window.URL.createObjectURL(new Blob([response.data]));
                     const link = document.createElement('a');
                     link.href = url;
@@ -673,6 +599,8 @@ export default {
             }
             
         },
+
+     
        
         hideModal() {
             //alert("hide detected");
@@ -756,7 +684,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                //    alert(JSON.stringify(result));
+                // alert(JSON.stringify(result));
                 return(result.items)
                 
             })

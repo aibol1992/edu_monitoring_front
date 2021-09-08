@@ -189,7 +189,7 @@ export default {
                     .catch(error => {
                         //console.log(error.message)
                         this.$bvToast.toast(error.message, {
-                            title: 'алдаа',
+                            title: 'қате',
                             autoHideDelay: 5000
                         })
                     }) 
@@ -215,7 +215,7 @@ export default {
                     .catch(error => {
                         //console.log(error.message)
                         this.$bvToast.toast(error.message, {
-                            title: 'алдаа',
+                            title: 'қате',
                             autoHideDelay: 5000
                         })
                     }) 

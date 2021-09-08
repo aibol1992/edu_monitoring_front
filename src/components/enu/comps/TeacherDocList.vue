@@ -4,11 +4,11 @@
         <b-col lg="12 my-1">       
                 <b-row>
                     
-                    <b-col  >
+                    <!-- <b-col  >
                         <b-button @click="toDecanList"  v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.OtherDecanList')}} 
                         </b-button> 
-                    </b-col>                
+                    </b-col>                 -->
 
                     <b-col  >
                         <b-button @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
@@ -16,16 +16,25 @@
                         </b-button>  
                     </b-col> 
                     <b-col  >
+                        <b-button @click="toDecanAssessHeadCathedra" v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
+                            {{$t('teacherModule.assessHaedCathedra')}}  
+                        </b-button>  
+                    </b-col> 
+                    <!-- <b-col  >
                         <b-button @click="toComplaintList" variant="outline-info"  size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.appeal')}}  
                         </b-button>  
-                    </b-col>
-                
-                    <b-col >
+                    </b-col> -->
+                     <b-col >
+                        <b-button @click="toHeadCathedraRelTeacher" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
+                        {{$t('enu.teacherDocList.CathedraRelTeacher')}} 
+                        </b-button> 
+                    </b-col>               
+                    <!-- <b-col >
                         <b-button @click="toHeadCathedraList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.OtherCathedra')}} 
                         </b-button> 
-                    </b-col>
+                    </b-col> -->
                     <b-col  >
                         <b-button @click="toCathedraEmployeeList" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.cathedraEmploye')}}  
@@ -48,18 +57,33 @@
         </b-col>
         <b-col lg="12">
             <b-row>
-                <b-col lg="4" >
-                    <b-button  size="sm" class="mr-2"    block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
+                <b-col  >
+                    <b-button  size="sm" class="mr-2"  v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA') " block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
                 </b-col>
                   
-                <b-col lg="3">
+                <b-col >
                     <b-row>
                             <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/BdKoNeBhGls" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                             
                         
                             <iframe v-if="$i18n.locale()=='ru'" width="300" height="120" src="https://www.youtube.com/embed/hXae4OGaUVQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </b-row>
                 </b-col>
-                <b-col gl="4"  >
+                 <b-col  v-if="hasRole('ROLE_DECAN')">
+                    <b-row>
+                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120"  src="https://www.youtube.com/embed/VMKtuzcIAUI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/kpmrtHS1J3Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                                     
+                    </b-row>
+                </b-col>
+                <b-col  v-if="hasRole('ROLE_HEADCATHEDRA')">
+                    <b-row>
+                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/ZSNvO1_ZC8c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/bhDMvguMCLs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                                                                
+                    </b-row>
+                </b-col>
+
+                <b-col >
                         <b-row>
                             <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
                         </b-row>
@@ -74,7 +98,6 @@
            
             <b-row>
                 <b-col>
-
                     <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">  
                         <hr>                                                
                         <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
@@ -187,6 +210,7 @@
                                             </template>
 
                                             <template v-slot:cell(maxPoint)="row">
+                                                
                                                 {{row.item.docType==1 ? row.item.maxPoint : 
                                                      row.item.plannedPoint }}
                                             </template>
@@ -232,8 +256,16 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
+                                                <!-- {{row.item}} -->
                                                 <span class="text-danger">{{row.item.docStatus==1 ? 
                                                     row.item.plannedPoint : '0'}}</span>
+                                            </template>
+
+                                            <template #head(agreeComment)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(agreeComment)="row">
+                                                {{row.item.agreeComment||row.item.desagreeComment}}
                                             </template>
                                             
                                             <!-- docCatName name --> 
@@ -241,10 +273,9 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <b-button variant="danger" size="sm" class="float-left"
-                                                     @click="showConfirmModal(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}</b-button>
-
-                                                
+                                                <b-button variant="danger" size="sm" class="float-left" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')" 
+                                                     @click="showConfirmModal(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}
+                                                </b-button>                                              
                                                
                                             </template>
                                         </b-table>
@@ -419,10 +450,7 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 },
-                {
-                    key: 'appeal2',
-                    label: 'enu.teacherDocList.appeal',
-                }
+              
             ],
             docFields:[
                 {
@@ -451,10 +479,11 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 }, 
-                {
-                    key: 'appeal3',
-                    label: 'enu.teacherDocList.appeal',
-                },               
+                 {
+                    key: 'agreeComment',
+                    label: 'enu.teacherDocList.agreeComment',
+                }, 
+                            
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
@@ -556,6 +585,9 @@ export default {
         toHeadCathedraList(){
             this.$router.push({name:"HeadCathedraList"});
         },
+        toHeadCathedraRelTeacher(){
+            this.$router.push({name:"HeadCathedraRelTeacher"});
+        },
         toDepartmentEmployeeList(){
             this.$router.push({name:"DepartmentEmployeeList"});
         },
@@ -567,6 +599,9 @@ export default {
         },
         toYearPlan(){
             this.$router.push({name:"TeacherFillDoc"});
+        },
+        toDecanAssessHeadCathedra(){
+            this.$router.push({name:"DecanAssessHeadCathedra"});
         },
        
         downloadDoc(teacherDocRelId,fileName){

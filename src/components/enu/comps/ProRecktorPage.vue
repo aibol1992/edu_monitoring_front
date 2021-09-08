@@ -2,13 +2,61 @@
     <b-col lg="12">
        <br>
         <b-col lg="12" >
-            <h4>
-            <span class="bd-content-title" v-if="hasRole('ROLE_ASRECTOR')">{{$t('teacherModule.asProrectorPage')}}</span>        
-            </h4> 
+           <b-col lg="12" >
+                
+                <b-row>
+                    <b-col  >
+                        <b-button @click="toProRectorAssessDecan"  variant="outline-info" size="sm" class="mr-2" block>
+                            {{$t('enu.ProRectorPage.AssessDecan')}}  
+                        </b-button>  
+                    </b-col>
+                    <b-col>
+                        <b-button @click="toProRectorAssessHeadCathedra"  variant="outline-info" size="sm" class="mr-2" block>
+                        {{$t('enu.ProRectorPage.AssessHeadcatedra')}}  
+                    </b-button> 
+                    </b-col> 
+                    
+                    
+                </b-row>
+             
+            </b-col>
+            <b-col lg="12" >
+                <br>                
+         
+                <b-row>
+                    <b-col  >
+                         <h4>
+                            <span class="bd-content-title" v-if="hasRole('ROLE_ASRECTOR')">{{$t('teacherModule.asProrectorPage')}}</span>        
+                        </h4>
+                    </b-col> 
+                     <b-col >
+                        <b-row>
+                                <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/BE2UOQARbc8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                
+                                <iframe v-if="$i18n.locale()=='ru'" width="300" height="120" src="https://www.youtube.com/embed/rOp7WEdTl7c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                                
+                        </b-row>
+                     </b-col> 
+                </b-row>                     
+                <b-row> 
+                    
+                    <b-col lg="3" class="form-control-sw w-100"  >
+                            <b-form-input                       
+                                v-model="filter"
+                                type="search"
+                                id="colorInput"
+                                size="sm"
+                                :placeholder="$t('system.searchText')"
+                            ></b-form-input>
+                    </b-col> 
+                    <b-col >
+                    <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
+                    </b-col>
+                </b-row> 
+            </b-col>
         </b-col>
         
         <b-row>
-            
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"
@@ -79,7 +127,7 @@
                                     </template>
                                                              
                                 <!-- categordin bashanda shigatin docummentter -->
-                                <template v-slot:row-details="row">
+                                    <template v-slot:row-details="row">
                                     <b-card>
                                         <h6>{{$t('enu.documentList.title')}}</h6>
                                         <b-table striped :fields="docFields" hover
@@ -125,7 +173,7 @@
                                                 <br>
                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">
                                                 <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
                                                 </b-button>
@@ -147,8 +195,8 @@
                                                 <span class="text-danger">{{row.item.docStatus==1 ? 
                                                     row.item.plannedPoint : '0'}}</span>
                                             </template>
-                                               
-                                           
+                                            
+                                          
                                         </b-table>
                                         <b-row>
                                             <b-col lg="12" class="text-right py-2">
@@ -159,24 +207,23 @@
                                 </template>
                             </b-table>
                           
-                            <p><strong>{{$t('enu.downGradeTitle')}}</strong></p> 
+                            <!-- <p><strong >{{$t('enu.downGradeTitle')}}</strong></p>  -->
 
-                            <b-row>
-                                 <!-- tomendetychi korsetkishter table  -->                                 
+                            <!-- <b-row>
+                                                             
                                  
-                                    <b-table
-
+                                    <b-table 
                                     striped :fields="downdocfields" hover
                                     table-variant="warning" :items="row.item.downdocs"                                   
                                     >
-                                        <!-- down block name --> 
+                                      
                                         <template #head(blockName)="data">
                                             <span class="text-info">{{$t(data.label)}}</span>
                                         </template>
                                         <template v-slot:cell(blockName)="row">
                                             {{$i18n.locale()=='kz' ? row.item.downBlockName : row.item.downBlockNameRu}}
                                         </template>
-                                        <!-- down doc name --> 
+                                     
                                         <template #head(docName)="data">
                                             <span class="text-info">{{$t(data.label)}}</span>
                                         </template>
@@ -184,7 +231,7 @@
                                             {{$i18n.locale()=='kz' ? row.item.downDocName : row.item.downDocNameRu }}
                                         </template> 
 
-                                        <!-- down subdivision name -->
+                                    
                                        
                                         <template #head(subdivision)="data">
                                             <span class="text-info">{{$t(data.label)}}</span>
@@ -193,7 +240,7 @@
                                             {{$i18n.locale()=='kz' ? row.item.downSubdivisionName : row.item.downSubdivisionNameRu}}
                                         </template> 
                                          
-                                        <!-- maximum point ball -->
+                                       
                                         <template #head(maxPoint)="data"> 
                                             <span class="text-info">{{$t(data.label)}}</span>
                                         </template>
@@ -203,7 +250,7 @@
                                                     row.item.plannedPoint }} 
                                         </template> 
 
-                                            <!-- docActions -->
+                                         
                                         <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -221,7 +268,7 @@
                                     <b-col lg="12" class="text-right py-2" >
                                          <b-button   size="sm"  variant="outline-danger"  v-b-modal.modal>{{$t('teacherModule.docDownGrade')}}</b-button>                                    
                                     </b-col>                              
-                            </b-row>
+                            </b-row> -->
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
                                     <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
@@ -250,17 +297,23 @@
                     <template v-slot:cell(fistName)="row">
                         {{row.item.firatName}}
                     </template> 
-                      <template #head(thirName)="data">
+                     <template #head(thirName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                      </template>
                      <template v-slot:cell(thirName)="row">
                         {{row.item.thirName}}
-                    </template> 
+                    </template>
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                    </template> 
+                     <template #head(cathedraName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>           
+                    <template v-slot:cell(cathedraName)="row">
+                         {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
                     </template>              
                     
                     <!-- maximum point -->
@@ -322,13 +375,11 @@
                 </b-modal>
                 
             </b-col>
-           
+
           <AddComment :refreshRecordTable="refreshRecordTable"/>
           <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
 
-        </b-row>
-       
-        
+        </b-row>    
         
     </b-col>
         
@@ -338,25 +389,15 @@
 
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
-import AddComment from "@/components/enu/modal/AddComment";
-
 import ComplaintList from "@/components/enu/comps/ComplaintList";
-import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
-import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
-
-import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
-//import Vue from 'vue';
 export default {
     name : "ProRecktorPage",
 
     components:{
-        AddExpertDocument,
-        AddComment,
-        CommissionList,
-        ComplaintList,
-        TeacherFillDoc
+        AddExpertDocument,      
+        ComplaintList,      
     },
     data(){
         return{
@@ -403,18 +444,14 @@ export default {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPointWr',
                 
-                },
-               
-                // {
-                //     key: 'plannedPoint',
-                //     label: 'enu.teacherDocList.plannedPoint2',
-                // },
+                },              
+           
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 },                
-                
+               
                 
             ],
            
@@ -438,6 +475,10 @@ export default {
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
+                },
+                {
+                 key: 'cathedraName',
+                 label: 'userList.cathedraName',
                 },
 
                 {
@@ -472,33 +513,9 @@ export default {
                 
             ],
 
-            downdocfields:[
-                {
-                    key: 'blockName',
-                    label: 'enu.documentCategory.blockListName',
-                },
-                {
-                    key: 'docName',
-                    label: 'enu.docForm.docName',
-                    
-                },
-                {
-                    key: 'subdivision',
-                    label:'enu.teacherDocList.agreesubdivision',
-                },
-               
-                {
-                    key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',
-                
-                }, 
-                           
-                {
-                    key: 'docActions',
-                    label: 'enu.teacherDocList.docActions',
-                }
-                
-            ],
+          
+            
+           
             isSmall:false,
             isBusy:false,
             totalRows:0,
@@ -510,18 +527,17 @@ export default {
             delOverlay:false,
             departments:[],
             departmentId:0,
+            cathedraId:0,
             roleId:0,
             blockId:0,
             docTypeIndex:0,
             downdocs:[]
             
+           
         }
     },
 
-    methods:{
-        changeConfirm(docRow,isAgree){
-            EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
-        },
+    methods:{      
         
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
@@ -537,30 +553,39 @@ export default {
                 return false;
             }
         
-        },
+        },      
        
-       
-        downloadDoc(teacherDocRelId,fileName){
-            //alert("here ");
-            axios.post(apiDomain+'/admin/enu/expert/downloaddoc',
-                {
-                    'teacherDocRelId':teacherDocRelId
-                },
-                {
-                  responseType: 'blob', // important
-                  headers:getHeader()
-                }
-            )
-            .then((response) => {
-                //alert(JSON.stringify(response.data));
-                const url = window.URL.createObjectURL(new Blob([response.data]));
-                const link = document.createElement('a');
-                link.href = url;
-                link.setAttribute('download', fileName);
+        downloadDoc(row){
+            
+            let teacherDocRelId = row.item.teacherDocRelId;
+            let userId = row.item.userId;
+            let fileName = row.item.fileName;
 
-                document.body.appendChild(link);
-                link.click();
-            });
+            //  alert(teacherDocRelId + " "+userId);
+            if(Number(teacherDocRelId)>0 && Number(userId)>0){
+                
+                axios.post(apiDomain+'/admin/enu/expert/admindownload',
+                    {
+                        'teacherDocRelId':teacherDocRelId,
+                        'userId':userId
+                    },
+                    {
+                    responseType: 'blob', // important
+                    headers:getHeader()
+                    }
+                )
+                .then((response) => {
+                    //alert(JSON.stringify(response.data));
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download', fileName);
+
+                    document.body.appendChild(link);
+                    link.click();
+                });
+            }
+            
         },
        
         hideModal() {
@@ -568,23 +593,7 @@ export default {
             this.delTeacherDocRelId=null;
             this.$refs['confirm-modal'].hide();
         },
-        deleteDocument() {
-            //alert("do something "+this.delTeacherDocRelId);  
-            this.delOverlay=true;
-            axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',
-            {'teacherDocRelId':this.delTeacherDocRelId},
-            {headers:getHeader()})
-            .then(()=>{
-                this.delOverlay=false;
-                this.$refs.recordTable.refresh(); 
-                this.hideModal();   
-            })
-            .catch(error => {
-                this.delOverlay=false;
-                alert(error.message);
-            });
-            
-        },
+       
         showConfirmModal(teacherDocRelId){
             this.$refs['confirm-modal'].show();
             this.delTeacherDocRelId=teacherDocRelId;
@@ -592,22 +601,22 @@ export default {
        
         },
         onSelected(items){
-            this.selectedRows=items;
-          
-            
+            this.selectedRows=items;                      
         },
         refreshTable(){
         this.$refs.recordTable.refresh();
          },
-        getRefs(refType){
+          getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
-              if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-              }
+            
               if(refType==15){
                   this.departments=response.data;
                   // alert(JSON.stringify(response.data));
+              }
+              if(refType==21){
+                this.cathedraes=response.data;
+            //    alert(JSON.stringify(response.data));
               }
               if(refType==18){
                   this.roles=response.data;
@@ -626,11 +635,20 @@ export default {
           }
         ) 
         },
-
+        toProRectorAssessDecan(){
+            this.$router.push({name:"ProRectorAssessDecan"});
+        },
+        toProRectorAssessHeadCathedra(){
+            this.$router.push({name:"ProRectorAssessHeadCathedra"});
+        },
+       
         recordProvider(ctx){
             
                                    
             this.isBusy = true;
+            ctx.departmentId=this.departmentId;
+            ctx.cathedraId=this.cathedraId;
+            ctx.roleId=this.roleId;
             let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
@@ -638,7 +656,7 @@ export default {
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
                   
-                 alert(JSON.stringify(result));
+                //  alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -653,34 +671,19 @@ export default {
             this.$refs.recordTable.refresh();
         
         },
-
        
-
     },
-
-    created(){
+     created(){
     // this.downGradeCat(ctx);
-    this.getRefs(17);        
+    this.getRefs(17);
+    this.getRefs(21);        
     this.getRefs(3);
     this.getRefs(15);
     this.getRefs(18);      
          
-       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-
+       
     },
-
+   
     computed:{
     ...mapState([
             'loginedUser'

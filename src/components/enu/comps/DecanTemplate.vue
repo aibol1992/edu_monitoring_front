@@ -65,8 +65,8 @@
                 <br>
 
             
-                <b-button variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.depmodal>{{$t('system.newButton.adddata')}}</b-button>
+                <!-- <b-button  variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.depmodal>{{$t('system.newButton.adddata')}}</b-button> -->
             </b-col>          
         </b-col>
         
@@ -316,7 +316,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                 // alert(JSON.stringify(result));
+                //  alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {

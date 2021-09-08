@@ -184,7 +184,7 @@
                                 
                         </b-col>
 
-                            <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==18">
+                            <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==18 || userForm.userRoleId==14 || userForm.userRoleId==15">
 
                               <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>                    
                               <select 
@@ -432,6 +432,8 @@ export default {
         userPassword:"",
         userType:0,
         loanLimit:0,
+        cathedraId:0,
+        departmentId:0,
         subdivisionName:"",
         subdivisionNameRu:"",
         subdivisionId:0,
@@ -447,6 +449,7 @@ export default {
       cathedraId:0,
       departmentId:0,
       roleId:0,
+      subdivisionId:0,
     
       
       
@@ -485,7 +488,7 @@ export default {
           .catch(error => {
               //console.log(error.message)
               this.$bvToast.toast(error.message, {
-                  title: 'алдаа',
+                  title: 'қате',
                   autoHideDelay: 5000
               })
           }) 
@@ -506,7 +509,7 @@ export default {
           .catch(error => {
               //console.log(error.message)
               this.$bvToast.toast(error.message, {
-                  title: 'алдаа',
+                  title: 'қате',
                   autoHideDelay: 5000
               })
           }) 

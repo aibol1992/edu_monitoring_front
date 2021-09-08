@@ -20,6 +20,10 @@ import TeacherFillDoc from '@/components/enu/comps/TeacherFillDoc';
 import AllRealTeachForAdmin from '@/components/enu/comps/AllRealTeachForAdmin';
 import logTeacher from '@/components/enu/comps/logTeacher';
 import ProRecktorPage from '@/components/enu/comps/ProRecktorPage';
+import ProRectorAssessDecan from '@/components/enu/comps/ProRectorAssessDecan';
+import ProRectorAssessHeadCathedra from '@/components/enu/comps/ProRectorAssessHeadCathedra';
+import DecanAssessHeadCathedra from '@/components/enu/comps/DecanAssessHeadCathedra';
+import HeadCathedraRelTeacher from '@/components/enu/comps/HeadCathedraRelTeacher';
 Vue.use(Router);
 export default new Router({
    
@@ -110,28 +114,52 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
-                path: '/ComplaintList',
+                     path: '/ComplaintList',
                     name: 'ComplaintList',
                     component: ComplaintList,
                     meta:{requiresAuth:true}
                 },
                 {
-                path: '/AllRealTeachForAdmin',
+                    path: '/AllRealTeachForAdmin',
                     name: 'AllRealTeachForAdmin',
                     component: AllRealTeachForAdmin,
                     meta:{requiresAuth:true}
                 },
                 {
-                path: '/logTeacher',
-                name: 'logTeacher',
-                component: logTeacher,
-                meta:{requiresAuth:true}
+                    path: '/logTeacher',
+                    name: 'logTeacher',
+                    component: logTeacher,
+                    meta:{requiresAuth:true}
                 },
                 {
-                path: '/ProRecktorPage',
-                name: 'ProRecktorPage',
-                component: ProRecktorPage,
-                meta:{requiresAuth:true}
+                    path: '/ProRecktorPage',
+                    name: 'ProRecktorPage',
+                    component: ProRecktorPage,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ProRectorAssessDecan',
+                    name: 'ProRectorAssessDecan',
+                    component: ProRectorAssessDecan,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ProRectorAssessHeadCathedra',
+                    name: 'ProRectorAssessHeadCathedra',
+                    component: ProRectorAssessHeadCathedra,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/DecanAssessHeadCathedra',
+                    name: 'DecanAssessHeadCathedra',
+                    component: DecanAssessHeadCathedra,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/HeadCathedraRelTeacher',
+                    name: 'HeadCathedraRelTeacher',
+                    component: HeadCathedraRelTeacher,
+                    meta:{requiresAuth:true}
                 },
                
             ]

@@ -734,7 +734,7 @@ export default {
       }
       else{
         this.$bvToast.toast("Іздеу мәндері енгiзнiз !!!", {
-            title: 'Алдаа',
+            title: 'Қате',
             autoHideDelay: 5000,
             variant:"danger"
         })  

@@ -72,8 +72,8 @@
                 <br>
 
             
-                <b-button variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.cathmodal>{{$t('system.newButton.adddata')}}</b-button>              
+                <b-button v-if="hasRole('ROLE_HEADCATHEDRA')" variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+                <b-button v-if="hasRole('ROLE_HEADCATHEDRA')" variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.cathmodal>{{$t('system.newButton.adddata')}}</b-button>              
             </b-col>          
         </b-col>
         
@@ -186,7 +186,7 @@ export default {
                 },
                 {
                     key: 'scinsePercent',
-                    label: 'enu.teacherDocList.ProfessorPercent',
+                    label: 'enu.teacherDocList.scinsePercent',
                 },
 
                  {

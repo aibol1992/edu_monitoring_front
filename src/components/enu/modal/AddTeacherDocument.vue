@@ -90,7 +90,7 @@
                                         <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                          
                                          <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label>
-                                         <input  type="number" min="0" class="form-control" v-model=p.value>                                        
+                                         <input required  type="number" min="0" class="form-control" v-model=p.value>                                        
 
                                         </b-col> 
                                         <b-col sm="auto" md="12" >
