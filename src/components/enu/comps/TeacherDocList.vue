@@ -4,6 +4,7 @@
         <b-col lg="12 my-1">       
                 <b-row>
                     
+                    
                     <!-- <b-col  >
                         <b-button @click="toDecanList"  v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.OtherDecanList')}} 
@@ -20,11 +21,17 @@
                             {{$t('teacherModule.assessHaedCathedra')}}  
                         </b-button>  
                     </b-col> 
-                    <!-- <b-col  >
+                     
+                    <b-col>
+                        <b-button @click="toComplaintListForExpert" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')" variant="outline-info"  size="sm" class="mr-2" block>
+                            {{$t('enu.teacherDocList.appeals')}}  
+                        </b-button>  
+                    </b-col>
+                    <b-col  >
                         <b-button @click="toComplaintList" variant="outline-info"  size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.appeal')}}  
                         </b-button>  
-                    </b-col> -->
+                    </b-col>
                      <b-col >
                         <b-button @click="toHeadCathedraRelTeacher" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.CathedraRelTeacher')}} 
@@ -57,15 +64,16 @@
         </b-col>
         <b-col lg="12">
             <b-row>
-                <b-col  >
-                    <b-button  size="sm" class="mr-2"  v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA') " block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
-                </b-col>
+                <!-- <b-col  >
+                    <b-button  size="sm" class="mr-2"   block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
+                </b-col> -->
                   
                 <b-col >
                     <b-row>
-                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/BdKoNeBhGls" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                             
-                        
-                            <iframe v-if="$i18n.locale()=='ru'" width="300" height="120" src="https://www.youtube.com/embed/hXae4OGaUVQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/C6cMvyY8OKk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            
+                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/1lkwBlhCOA8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            
                     </b-row>
                 </b-col>
                  <b-col  v-if="hasRole('ROLE_DECAN')">
@@ -241,7 +249,7 @@
                                             </template>  
 
                                             <template v-slot:cell(techdescription)="row">
-                                                {{row.item.techdescription}}
+                                                {{row.item}}
                                                 <br>
                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">
                                                 <b-button variant="info" v-if="row.item.fileName!='' && row.item.fileName" size="sm" class="float-left" 
@@ -257,8 +265,8 @@
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
                                                 <!-- {{row.item}} -->
-                                                <span class="text-danger">{{row.item.docStatus==1 ? 
-                                                    row.item.plannedPoint : '0'}}</span>
+                                                <span class="text-danger">{{ 
+                                                    row.item.takenPoint }}</span>
                                             </template>
 
                                             <template #head(agreeComment)="data">
@@ -273,9 +281,9 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <b-button variant="danger" size="sm" class="float-left" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')" 
+                                                <!-- <b-button variant="danger" size="sm" class="float-left"  
                                                      @click="showConfirmModal(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}
-                                                </b-button>                                              
+                                                </b-button>                                               -->
                                                
                                             </template>
                                         </b-table>
@@ -339,11 +347,19 @@
                     <!-- planned point -->
                     <template #head(plannedPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
+                    </template>                    
                     <!-- taken point -->
                     <template #head(takenPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
+                    <template #head(complaintList)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                     <template v-slot:cell(complaintList)="row">
+                      <b-button class="mt-2" size="sm" variant="warning">
+                          {{$t("enu.teacherDocList.showComplaintList")}}
+                      </b-button>
+                    </template> 
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -396,7 +412,7 @@
         </b-row>
         
         <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
-       
+        <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
     </b-col>
         
 </template>
@@ -405,6 +421,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 import ComplaintList from "@/components/enu/comps/ComplaintList";
+import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert";
 import {mapState} from 'vuex';
 import DecanTemplate from "@/components/enu/comps/DecanTemplate";
 import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
@@ -419,7 +436,7 @@ export default {
     components:{
         AddTeacherDocument,
         ComplaintList,
-       
+       ComplaintListForExpert,
         DecanTemplate,
         CathedraTemplate
     },
@@ -529,12 +546,16 @@ export default {
                 {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
-                },
-               
+                },               
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
-                },
+                }, 
+                // {
+                //     key: 'complaintList',
+                //     label: 'enu.teacherDocList.complaintList',
+                // },              
+               
                 {
                     key: 'intervalPercent',
                     label: 'enu.teacherDocList.intervalPercent',
@@ -603,6 +624,9 @@ export default {
         toDecanAssessHeadCathedra(){
             this.$router.push({name:"DecanAssessHeadCathedra"});
         },
+         toComplaintListForExpert(){
+            this.$router.push({name:"ComplaintListForExpert"});
+        },
        
         downloadDoc(teacherDocRelId,fileName){
             //alert("here ");
@@ -649,11 +673,11 @@ export default {
             });
             
         },
-        showConfirmModal(teacherDocRelId){
-            this.$refs['confirm-modal'].show();
-            this.delTeacherDocRelId=teacherDocRelId;
+        // showConfirmModal(teacherDocRelId){
+        //     this.$refs['confirm-modal'].show();
+        //     this.delTeacherDocRelId=teacherDocRelId;
             
-        },
+        // },
         onSelected(items){
             this.selectedRows=items;
         },

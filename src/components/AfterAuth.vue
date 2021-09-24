@@ -73,6 +73,12 @@
                             // window.location.href = "/#/ProRecktorPage";         
                             // return;
                         }
+                        if(r.roleName=='ROLE_QUALITYCHECK'){
+                            // alert("recktorga keldi goy");
+                            this.$router.push({name:'QualityCheckPage'});
+                            // window.location.href = "/#/ProRecktorPage";         
+                            // return;
+                        }
                      
                         
                     });

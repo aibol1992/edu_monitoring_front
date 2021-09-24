@@ -10,6 +10,7 @@ import TeacherDocList from '@/components/enu/comps/TeacherDocList';
 import CommissionList from '@/components/enu/comps/CommissionList';
 import DecanList from '@/components/enu/comps/DecanList';
 import ComplaintList from "@/components/enu/comps/ComplaintList";
+import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert";
 import HeadCathedraList from '@/components/enu/comps/HeadCathedraList';
 import DepartmentEmployeeList from '@/components/enu/comps/DepartmentEmployeeList';
 import CathedraEmployeeList from '@/components/enu/comps/CathedraEmployeeList';
@@ -24,6 +25,7 @@ import ProRectorAssessDecan from '@/components/enu/comps/ProRectorAssessDecan';
 import ProRectorAssessHeadCathedra from '@/components/enu/comps/ProRectorAssessHeadCathedra';
 import DecanAssessHeadCathedra from '@/components/enu/comps/DecanAssessHeadCathedra';
 import HeadCathedraRelTeacher from '@/components/enu/comps/HeadCathedraRelTeacher';
+import QualityCheckPage from '@/components/enu/comps/QualityCheckPage';
 Vue.use(Router);
 export default new Router({
    
@@ -120,6 +122,12 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
+                   path: '/ComplaintListForExpert',
+                   name: 'ComplaintListForExpert',
+                   component: ComplaintListForExpert,
+                   meta:{requiresAuth:true}
+               },
+                {
                     path: '/AllRealTeachForAdmin',
                     name: 'AllRealTeachForAdmin',
                     component: AllRealTeachForAdmin,
@@ -135,6 +143,12 @@ export default new Router({
                     path: '/ProRecktorPage',
                     name: 'ProRecktorPage',
                     component: ProRecktorPage,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/QualityCheckPage',
+                    name: 'QualityCheckPage',
+                    component: QualityCheckPage,
                     meta:{requiresAuth:true}
                 },
                 {

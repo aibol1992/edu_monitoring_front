@@ -184,8 +184,8 @@
                                 
                         </b-col>
 
-                            <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==18 || userForm.userRoleId==14 || userForm.userRoleId==15">
-
+                            <b-col sm="auto" md="12">
+                            <!-- <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==18 || userForm.userRoleId==14 || userForm.userRoleId==15 || userForm.userRoleId==20"> -->
                               <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>                    
                               <select 
                                 v-model="userForm.subdivisionId" id="subdivisionId" class="form-control ">                                                                               

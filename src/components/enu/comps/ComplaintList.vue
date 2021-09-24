@@ -1,80 +1,264 @@
-<template>
-    <b-col> 
-     
+<template>    
+    <b-col lg="12">
         <b-row>
-            <b-col lg="12" class="text-center">
-                <div class="d-inline-block  text-center " >
-                    <h3>
-                        <span >{{$t('enu.teacherDocList.fillTitle')}}</span>
-                    </h3>
-                </div>
-            </b-col>
-            <b-col lg="12" class="pt-2">
-                   
-                <div>
-                    <table class="table table-bordered">
-                        <tr>
-                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.blockName')}}</th>
-                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.docName')}}</th>
-                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.departmentName')}}</th>
-                            <th class="align-middle text-center" >{{$t('enu.ComplaintList.explanation')}}</th>
-                        </tr>
-                            
-                    </table>
-                    <tbody >
-                                
-                               
-                    </tbody>
+        <b-col lg="11">
+            <br>
+            <h3>
+                <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
+            </h3>
+        </b-col>
+        <b-col lg="1"> 
+            <br>
+                <b-button  @click="toTeacherDocList" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button> 
+        </b-col> 
+        </b-row>
+        <hr>
 
-                    <b-row>
-                        <b-col class="float-right w-25 mr-2 ">
-
-                                <b-button class="float-right w-25 mr-2" variant="outline-success">{{$t('enu.teacherDocList.AddRow')}}</b-button>
-                                <br> 
-                                <br>
-                                
-                                <b-form-input
-                                    id="email"                               
-                                    type="text"  
-                                    class="form-control"
-                                    :placeholder="$t('enu.ComplaintList.email')"
-                                ></b-form-input>
-                                <br>
-
-                                <b-form-input
-                                    id="contact"
-                                    type="text"                                    
-                                    class="form-control"
-                                    :placeholder="$t('enu.ComplaintList.contact')"
-                                ></b-form-input>
-                                <br>
-
-                                 <b-button class="float-right w-25 mr-2" variant="outline-info">{{$t('system.submitButtonText')}}</b-button>
-                            
-                        </b-col>
-                    </b-row>
- 
-                </div>
-               
+        <b-col lg="12" class="mb-3">
+        
+            <b-button variant="success"  class="mr-2" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
+            <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+        </b-col>
+        <b-row>
+          
+            <b-col class="text-right">
+                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
             </b-col>
         </b-row>
-        
+        <b-row>
+            <b-col lg="12" class="pt-2">
+                <b-table 
+                    ref="recordTable"
+                    striped hover selectable
+                    :items="recordProvider" 
+                    :fields="fields"
+                    :busy.sync="isBusy"
+                    :current-page="currentPage"
+
+                    :per-page="perPage"
+                    :filter="filter"
+                    :select-mode="'multi'"
+                    
+                    
+                    selected-variant="danger"
+                    @row-selected="onSelected">
+                    
+
+                    <template #head(blockName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(blockName)="row">
+                        {{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}
+                    </template>
+                    <template #head(docCatName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(docCatName)="row">
+                        {{ row.item.docCatName }}
+                    </template>
+                    <template #head(docName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(docName)="row">
+                        {{row.item.docName}}
+                    </template>                    
+                  
+                    <template #head(subdivision)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(subdivision)="row">
+                        {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
+                    </template> 
+                    <template #head(docwarning)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(docwarning)="row">
+                        {{row.item.docWarning }}
+                    </template> 
+                     <template #head(docActions)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(docActions)="row">
+                       
+                            <b-button variant="info" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
+                                @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">
+                                {{$t('enu.teacherDocList.downloadDocument')}}                                
+                            </b-button>
+                        
+                    </template> 
+                                  
+                   
+                </b-table>
+            </b-col>
+            <b-col lg="12">
+                <b-pagination
+                    v-model="currentPage"
+                    :total-rows="totalRows"
+                    :per-page="perPage"
+                    align="fill"
+                    size="sm"
+                    class="my-0"
+                    
+                ></b-pagination>
+            </b-col>
+        </b-row>
+        <AddDocToComplaint :refreshRecordTable="refreshRecordTable"/>
     </b-col>    
 </template>
 
 <script>
-
-    export default {
-       
-        name : "ComplaintList",
-        data(){
-            return{
-               
-            }
-        },
+import {apiDomain,getHeader} from "@/config/config";
+import AddDocToComplaint from "@/components/enu/modal/AddDocToComplaint";
+import {EventBus} from '@/EventBus.js';
+import axios from 'axios';
+import Vue from 'vue';
+export default {
+    name : "ComplaintList",
+    components:{
+        AddDocToComplaint
+    },
+    data(){
+        return{
         
-      
-    }
+            fields: [
+                
+                {
+                    key: 'blockName',
+                    label: 'enu.documentCategory.blockListName',
+                    
+                },
+                {
+                    key: 'docCatName',
+                    label: 'enu.teacherDocList.categoryName',
+                  
+                },
+                {
+                    key: 'docName',
+                    label: 'enu.docForm.docName',
+                    
+                },
+               
+                {
+                    key: 'subdivision',
+                    label: 'enu.teacherDocList.agreesubdivision',
+                  
+                    
+                },
+                {
+                    key: 'docwarning',
+                    label: 'enu.addDoc.description',
+                    
+                    
+                },
+                {
+                    key: 'docActions',
+                    label: 'enu.teacherDocList.docActions',
+                }
 
-    
+            
+            ],
+            isSmall:false,
+            isBusy:false,
+            totalRows:0,
+            currentPage: 1,
+            perPage: 20, 
+            filter:"",
+            selectedRows:[],
+         
+
+
+        }
+    },
+    methods:{
+       deleteRecord(){
+            let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
+            if(warn){
+                if(this.selectedRows.length>0){
+                    let o = new Object();
+                    let delIndexes = [];
+                    this.selectedRows.forEach(r=>{
+                        delIndexes.push(r.complaintId);
+                    })
+                    o.indexes=delIndexes;
+                    o.name='enu_complaint';
+                    o.unique='complaint_id';
+
+                    axios.post(apiDomain+'/admin/enu/ref/deletecompdoc',o,{headers:getHeader()})
+                    .then(()=>{
+                        this.refreshRecordTable();
+                    
+                    })
+                    .catch(error => {
+                        //console.log(error.message)
+                        this.$bvToast.toast(error.message, {
+                            title: 'қате',
+                            autoHideDelay: 5000
+                        })
+                    }) 
+                }
+            }
+        
+        },
+        onSelected(items){
+            this.selectedRows=items;
+        },
+        downloadCompDoc(comaplaintId,fileName,userId){
+            // alert(comaplaintId +" "+ fileName+" "+ userId );
+            //  let userId = row.item.userId;
+            
+            axios.post(apiDomain+'/admin/enu/kpibuisness/downloadcompdoc',
+                {
+                    'complaintId':comaplaintId,
+                    'userId':userId
+                },
+                {
+                  responseType: 'blob', // important
+                  headers:getHeader()
+                }
+            )
+            .then((response) => {
+                //alert(JSON.stringify(response.data));
+                const url = window.URL.createObjectURL(new Blob([response.data]));
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', fileName);
+
+                document.body.appendChild(link);
+                link.click();
+            });
+        },
+
+     
+
+        
+        recordProvider(ctx){
+            // alert("yes");
+            this.isBusy = true;
+            let promise = axios.post(apiDomain+'/admin/enu/kpi/complaintlist',ctx,{headers:getHeader()});
+            return promise.then((response) => {
+                const result = response.data;
+                this.isBusy = false;
+                this.totalRows=result.recordCount;
+                //    alert(JSON.stringify(result));
+                return(result.items)
+            })
+            .catch(error => {
+                this.isBusy = false
+                alert(error.message);
+                return [];
+            });
+        },
+        refreshRecordTable(){
+            this.$refs.recordTable.refresh();
+        },
+        toTeacherDocList(){
+            this.$router.push({name:"TeacherDocList"});
+        }
+        
+    },
+   
+}
 </script>
+<style scoped>
+
+</style>

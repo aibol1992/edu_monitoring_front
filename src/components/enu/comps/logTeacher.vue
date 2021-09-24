@@ -117,7 +117,7 @@
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
                                     <template v-slot:cell(checkedUser)="row">
-                                        {{row.item.firstName+" "+row.item.lastName}}
+                                        {{row.item.firstName+" "+row.item.lastName+" "+row.item.subdivisionNameRu}}
                                     </template> 
                                     <template #head(subdivision)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>

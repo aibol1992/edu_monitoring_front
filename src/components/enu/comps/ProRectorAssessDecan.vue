@@ -156,7 +156,7 @@
                                             <template v-slot:cell(takenPoint)="row">
                                                 <span class="text-danger">{{row.item.takenPoint}}</span>
                                             </template>
-                                               <template #head(docActions)="data">
+                                            <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">

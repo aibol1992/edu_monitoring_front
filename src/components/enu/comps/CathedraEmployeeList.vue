@@ -153,8 +153,7 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <span class="text-danger">{{row.item.docStatus==1 ? 
-                                                    row.item.plannedPoint : '0'}}</span>
+                                                <span class="text-danger">{{row.item.takenPoint}}</span>
                                             </template>
                                             
                                             <!-- docCatName name --> 

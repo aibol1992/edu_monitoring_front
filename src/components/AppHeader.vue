@@ -17,6 +17,7 @@
    
         <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ASRECTOR') " href="/#/ProRecktorPage">{{$t('mainMenu.ProRecktorPage')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/QualityCheckPage">{{$t('mainMenu.QualityCheckPage')}}</b-nav-item>
       
          
       
@@ -132,7 +133,7 @@ export default {
       let roleNames = this.loginedUser.roles;
      
       if(roleNames.length>0){
-        //alert(JSON.stringify(roleNames));
+        // alert(JSON.stringify(roleNames));
         for(let r=0;r<roleNames.length;r++){
           
           if(roleNames[r].roleName===roleName){

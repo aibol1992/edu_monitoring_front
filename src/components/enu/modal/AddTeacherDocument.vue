@@ -79,9 +79,6 @@
                                   </b-alert>           
                                         
                             </b-col> 
-
-                           
-                            
                              
                             <b-col lg="12">
 

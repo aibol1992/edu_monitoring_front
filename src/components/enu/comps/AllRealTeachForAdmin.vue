@@ -127,10 +127,16 @@
                                     <template #head(plannedPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
+                                     <template v-slot:cell(plannedPoint)="row">
+                                        {{Math.round(row.item.plannedPoint)}}
+                                    </template>
                                     <!-- taken point -->
                                     <template #head(takenPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
+                                    <template v-slot:cell(takenPoint)="row">
+                                        {{Math.round(row.item.takenPoint)}}
+                                    </template> 
                                                              
                                 <!-- categordin bashanda shigatin docummentter -->
                                     <template v-slot:row-details="row">
@@ -155,22 +161,7 @@
                                                {{row.item.docType==1 ? row.item.maxPoint : 
                                                      row.item.plannedPoint }} 
                                             </template>
-
-
-                                             <!-- <template #head(maxBall)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template> -->
-
-                                            <!-- planned point -->
-                                            <template #head(plannedPoint)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
-                                            <template v-slot:cell(plannedPoint)="row">
-                                                {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
-                                            </template>  
-
-                                            <!-- URL and doc-->
+                                              <!-- URL and doc-->
                                             <template #head(techdescription)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -191,15 +182,34 @@
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                                            </template>                                                
+                                            </template>  
+
+
+                                            
+                                            <template #head(agreeComment)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(agreeComment)="row">
+                                                {{row.item.agreeComment||row.item.desagreeComment}}
+                                            </template>
+
+                                            <!-- planned point -->
+                                            <template #head(plannedPoint)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(plannedPoint)="row">
+                                                {{row.item.docType==1 ? row.item.maxPoint : 
+                                                     row.item.plannedPoint }} 
+                                            </template>  
+
+                                                                                        
                                            
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <span class="text-danger">{{row.item.docStatus==1 ? 
-                                                    row.item.plannedPoint : '0'}}</span>
+                                                <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>
                                             </template>
                                             
                                           
@@ -213,68 +223,7 @@
                                 </template>
                             </b-table>
                           
-                            <!-- <p><strong >{{$t('enu.downGradeTitle')}}</strong></p>  -->
-
-                            <!-- <b-row>
-                                                             
-                                 
-                                    <b-table 
-                                    striped :fields="downdocfields" hover
-                                    table-variant="warning" :items="row.item.downdocs"                                   
-                                    >
-                                      
-                                        <template #head(blockName)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(blockName)="row">
-                                            {{$i18n.locale()=='kz' ? row.item.downBlockName : row.item.downBlockNameRu}}
-                                        </template>
-                                     
-                                        <template #head(docName)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(docName)="row">
-                                            {{$i18n.locale()=='kz' ? row.item.downDocName : row.item.downDocNameRu }}
-                                        </template> 
-
-                                    
-                                       
-                                        <template #head(subdivision)="data">
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-                                        <template v-slot:cell(subdivision)="row">
-                                            {{$i18n.locale()=='kz' ? row.item.downSubdivisionName : row.item.downSubdivisionNameRu}}
-                                        </template> 
-                                         
-                                       
-                                        <template #head(maxPoint)="data"> 
-                                            <span class="text-info">{{$t(data.label)}}</span>
-                                        </template>
-
-                                        <template v-slot:cell(maxPoint)="row">
-                                            {{row.item.docType==1 ? row.item.downMaxPoint : 
-                                                    row.item.plannedPoint }} 
-                                        </template> 
-
-                                         
-                                        <template #head(docActions)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
-                                        <template v-slot:cell(docActions)="row">
-                                            <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">{{$t('commissionList.agree')}}  </b-button>                                                                 
-                                            <br>
-                                            <br>
-                                            <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
-                                                {{$t('commissionList.disagree')}}
-                                            </b-button>                                                                            
-                                        </template>
-
-                                    </b-table>
-                                
-                                    <b-col lg="12" class="text-right py-2" >
-                                         <b-button   size="sm"  variant="outline-danger"  v-b-modal.modal>{{$t('teacherModule.docDownGrade')}}</b-button>                                    
-                                    </b-col>                              
-                            </b-row> -->
+                            
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
                                     <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
@@ -326,13 +275,20 @@
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
+                    <!-- {{row.item}} -->
                     <!-- planned point -->
                     <template #head(plannedPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>                    
+                      <template v-slot:cell(plannedPoint)="row">
+                         {{Math.round(row.item.plannedPoint)}}
                     </template>
                     <!-- taken point -->
                     <template #head(takenPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                     <template v-slot:cell(takenPoint)="row">
+                         {{Math.round(row.item.takenPoint)}}
                     </template>
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -445,6 +401,10 @@ export default {
                 {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
+                },
+                {
+                    key: 'agreeComment',
+                    label: 'enu.teacherDocList.agreeComment',
                 },
                 {
                     key: 'maxPoint',

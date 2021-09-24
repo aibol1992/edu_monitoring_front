@@ -172,6 +172,12 @@
                                                 <span class="text-success"><strong>{{row.item.docStatus==1 ? 
                                                     row.item.plannedPoint : '0'}}</strong></span>
                                             </template>
+                                            <template #head(agreeComment)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(agreeComment)="row">
+                                                {{row.item.agreeComment||row.item.desagreeComment}}
+                                            </template>
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -394,6 +400,10 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 }, 
+                {
+                    key: 'agreeComment',
+                    label: 'enu.teacherDocList.agreeComment',
+                },  
                  {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
