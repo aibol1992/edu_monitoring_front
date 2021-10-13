@@ -1,0 +1,450 @@
+<template>    
+    <b-col lg="12">
+        <b-row>
+            <b-col lg="11">
+                <br>
+                <h3>
+                    <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
+                </h3>
+            </b-col>
+            <b-col lg="1"> 
+                <br>
+                    <b-button   @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>
+                    <b-button   @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>  
+            </b-col> 
+        </b-row>
+     
+        <br>
+        <b-row>
+            <!-- <b-col lg="3" class="form-control-sw w-100"  >
+                <b-form-input                       
+                    v-model="filter"
+                    type="search"
+                    id="colorInput"
+                    size="sm"
+                    :placeholder="$t('system.searchText')"
+                ></b-form-input>
+            </b-col> -->
+                                  
+            <b-col lg="3">                    
+                <select class="form-control-sw w-100"
+                    id="departmentId"
+                    v-model="departmentId"  
+                    @change="refreshTable()"
+                    :placeholder="$t('system.searchText')"
+                    
+                    >
+                    <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
+
+                    <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
+                    {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
+                    </option>
+                </select>                
+            </b-col>
+            <!-- <b-col lg="3">                    
+                <select class="form-control-sw w-100"
+                    id="cathedraId"
+                    v-model="cathedraId"  
+                    @change="refreshTable()"
+                    :placeholder="$t('system.searchText')"
+                    >
+                    <option value=0>{{$t('comboChooseText.cathedra')}}</option>
+                    <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
+                        :key="k" :value=c.cathedraId>
+                        {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}
+                    </option> 
+                        
+                </select>                
+            </b-col> -->
+        
+            <b-col class="text-right">
+                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
+            </b-col>
+        </b-row>
+        <b-row>
+            <b-col lg="12" class="pt-2">
+                <b-table 
+                    ref="recordTable"
+                    striped hover selectable
+                    :items="recordProvider" 
+                    :fields="fields"
+                    :busy.sync="isBusy"
+                    
+                    :current-page="currentPage"
+                    @change="refreshTable()"
+                    :per-page="perPage"
+                    :filter="filter"
+                    :select-mode="'multi'"
+                    
+                    
+                    selected-variant="danger"
+                    @row-selected="onSelected">
+                    <template #head(lastName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                     <template v-slot:cell(lastName)="row">
+                        {{row.item.lastName}}
+                    </template>
+                    <!--  -->
+                    <template #head(firstName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(fistName)="row">
+                        {{row.item.firstName}}
+                    </template> 
+                    <template #head(thirName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                     </template>
+                     <template v-slot:cell(thirName)="row">
+                        {{row.item.thirName}}
+                    </template> 
+                     <template #head(departmentName)="data">
+                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>           
+                    <template v-slot:cell(departmentName)="row">
+                         {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                    </template>
+                    <template #head(cathedraName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>                  
+
+                    <template #head(blockName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(blockName)="row">
+                        {{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}
+                    </template>
+                    <template #head(docCatName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(docCatName)="row">
+                        {{ row.item.docCatName }}
+                    </template>
+                    <template #head(docName)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(docName)="row">
+                        {{row.item.docName}}
+                    </template>                    
+                  
+                    <template #head(subdivision)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(subdivision)="row">
+                        {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
+                    </template> 
+                    <template #head(docwarning)="data">
+                        <span class="text-info" >{{$t(data.label)}}</span>
+                    </template>
+                    <template  v-slot:cell(docwarning)="row">
+                         
+                       <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
+                            {{row.item.docWarning }}
+                            <hr v-if="row.item.fileName!='' && row.item.fileName">
+                        <b-button variant="warning" size="sm" class="float-left" 
+                                v-if="row.item.fileName!='' && row.item.fileName" @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">                                
+                                {{$t('enu.teacherDocList.downloadDocument')}}
+                        </b-button>
+                        <br>
+                       </span>
+                        
+                       
+                    </template>
+                     <template #head(agreeComment)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(agreeComment)="row">
+                        {{row.item.desagreeComment}}
+                    </template>                                                  
+                   
+                </b-table>
+            </b-col>
+            <b-col lg="12">
+                <b-pagination
+                    v-model="currentPage"
+                    :total-rows="totalRows"
+                    :per-page="perPage"
+                    align="fill"
+                    size="sm"
+                    class="my-0"
+                    
+                ></b-pagination>
+            </b-col>
+        </b-row>        
+     
+    </b-col>    
+</template>
+
+<script>
+import {apiDomain,getHeader} from "@/config/config";
+import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
+import AddStatusCommentForComplaint from "@/components/enu/modal/AddStatusCommentForComplaint";
+import CommissionList from "@/components/enu/comps/CommissionList";
+import TeacherDocList from "@/components/enu/comps/TeacherDocList";
+import {EventBus} from '@/EventBus.js';
+import axios from 'axios';
+import {mapState} from 'vuex';
+import Vue from 'vue';
+
+export default {
+    name : "AllComplaintList",
+    components:{
+        AddDocRelComplaint,
+        CommissionList,
+        TeacherDocList,
+        AddStatusCommentForComplaint
+        
+    },
+    
+    data(){
+        return{
+        
+            fields: [
+                {
+                   key: 'lastName',
+                   label: 'userList.lastName',
+                },
+                {
+                   key: 'firstName',
+                   label: 'userList.firstName',
+                },
+                {
+                   key: 'thirName',
+                   label: 'userList.thirName',
+                },
+                {
+                 key: 'departmentName',
+                 label: 'userList.departmentName',
+                },
+                {
+                    key: 'cathedraName',
+                    label: 'userList.cathedraName',
+                },
+               
+                {
+                    key: 'blockName',
+                    label: 'enu.documentCategory.blockListName',
+                    
+                },
+                {
+                    key: 'docCatName',
+                    label: 'enu.teacherDocList.categoryName',
+                  
+                },
+                {
+                    key: 'docName',
+                    label: 'enu.docForm.docName',
+                    
+                },
+               
+                {
+                    key: 'subdivision',
+                    label: 'enu.teacherDocList.agreesubdivision',
+                  
+                    
+                },
+                {
+                    key: 'docwarning',
+                    label: 'enu.addDoc.description',
+                    thStyle:{"overflow-wrap":"anywhere"}
+                   
+                },
+                {
+                    key: 'agreeComment',
+                    label: 'enu.teacherDocList.agreeComment',
+                }, 
+            
+            ],
+            isSmall:false,
+            isBusy:false,
+            totalRows:0,
+            currentPage:1,
+            perPage: 20, 
+            filter:"",
+            selectedRows:[],
+            departments:[],
+            departmentId:0,
+        }
+    },
+    methods:{
+        
+      
+        onSelected(items){
+        this.selectedRows=items;
+        },
+        postConfirm(docRow,isExpert){ 
+            //alert(JSON.stringify(docRow));   
+        EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
+        },         
+          
+        changeConfirm(docRow){
+            EventBus.$emit('changeTeacherConfirm',docRow.item.complaintId);
+        },
+        
+         hasRole(roleName){
+            let roleNames = this.loginedUser.roles;
+            if(roleNames.length>0){
+                //alert(JSON.stringify(roleNames));
+                for(let r=0;r<roleNames.length;r++){
+                    if(roleNames[r].roleName===roleName){
+                        return true;
+                    }
+                }
+            }
+            else{
+                return false;
+            }
+        
+        },
+       
+
+        deleteRecord(){
+            let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
+
+            if(warn){
+                if(this.selectedRows.length>0){
+                    let o = new Object();
+
+                    o.selectedRows=this.selectedRows;
+                    o.type='enu_complaint';
+                    axios.post(apiDomain+'/admin/delivery/deleteref',o,{headers:getHeader()})
+                    .then(()=>{
+                        this.refreshRecordTable();
+                    
+                    })
+                    .catch(error => {
+                        //console.log(error.message)
+                        this.$bvToast.toast(error.message, {
+                            title: 'қате',
+                            autoHideDelay: 5000
+                        })
+                    }) 
+                }
+            }
+        
+        },
+       
+        downloadCompDoc(comaplaintId,fileName,userId){
+            //   alert(comaplaintId +" "+ fileName+" "+ userId );
+            //  let userId = row.item.userId;
+            
+            axios.post(apiDomain+'/admin/enu/kpibuisness/downloadcompdoc',
+                {
+                    'complaintId':comaplaintId,
+                    'userId':userId
+                },
+                {
+                  responseType: 'blob', // important
+                  headers:getHeader()
+                }
+            )
+            .then((response) => {
+                //alert(JSON.stringify(response.data));
+                const url = window.URL.createObjectURL(new Blob([response.data]));
+                const link = document.createElement('a');
+                link.href = url;
+                link.setAttribute('download', fileName);
+
+                document.body.appendChild(link);
+                link.click();
+            });
+        },
+
+        refreshTable(){
+        this.$refs.recordTable.refresh();
+        },
+
+        getRefs(refType){
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+            .then(response=>{
+                if(refType==3){
+                    this.userRoles=this.userRoles.concat(response.data);
+                }
+                if(refType==15){
+                    this.departments=response.data;
+                    // alert(JSON.stringify(response.data));
+                }
+                if(refType==21){
+                    this.cathedraes=response.data;
+                //    alert(JSON.stringify(response.data));
+                }
+                if(refType==18){
+                    this.roles=response.data;
+                }
+                if(refType==17){
+                    // alert(JSON.stringify(response.data));
+                    this.isBusy = false;
+                    this.downdoc=response.data;
+                    return(result.items)
+                }                           
+                            
+            })
+            .catch(() => {
+                //console.log(error.message)
+                //alert("server dr aldaa uuslee");
+            }
+        ) 
+        },
+        
+        recordProvider(ctx){
+            // alert("yes");
+            this.isBusy = true;
+            ctx.departmentId=this.departmentId;
+            let promise = axios.post(apiDomain+'/admin/enu/kpi/complaintlistforsuperviser',ctx,{headers:getHeader()});
+            return promise.then((response) => {
+                const result = response.data;
+                this.isBusy = false;
+                this.totalRows=result.recordCount;
+                //   alert(JSON.stringify(result));
+                return(result.items)
+            })
+            .catch(error => {
+                this.isBusy = false
+                alert(error.message);
+                return [];
+            });
+        },
+        refreshRecordTable(){
+            this.$refs.recordTable.refresh();
+        },
+        toCommissionList(){
+            this.$router.push({name:"CommissionList"});
+        },
+        toTeacherDocList(){
+            this.$router.push({name:"TeacherDocList"});
+        }
+        
+    },
+     created(){
+    // this.downGradeCat(ctx);
+    this.getRefs(17);        
+    this.getRefs(3);
+    this.getRefs(15);
+    this.getRefs(18);
+     this.getRefs(21);       
+         
+       
+
+    },
+     computed:{
+    ...mapState([
+            'loginedUser'
+        ])
+    } 
+   
+}
+</script>
+<style scoped>
+    .extra-width {
+        max-width: 300px;
+        background: yellow;
+    }
+
+    .truncate {
+    width: 250px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    }
+</style>
+

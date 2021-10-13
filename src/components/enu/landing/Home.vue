@@ -2,16 +2,16 @@
     
   <div>
    
-    <h4 class="mb-2 text-center" v-if="$i18n.locale()=='kz'" >Хабарландыру</h4>
+    <h4  v-if="$i18n.locale()=='kz'" >Хабарландыру</h4>
     <b-card  v-if="$i18n.locale()=='kz'"  bg-variant="light" text-variant="black">
         <b-card-text>
-            <span ><strong class="text-danger"><h2 class="text-center">Құрметті оқытушылар!</h2></strong></span><br>
-            <span> <strong class="text-success"><h5>Аппеляцияға өтінімдер kpi.enu.kz сайты арқылы беріледі. </h5></strong></span>
-            <span> <strong class="text-danger"><h5> Техникалық себептерге байланысты апелляциялық өтініш беру уақыты 2021 жылдың 22 қыркүйек сағат 14-00-ден 23 қыркүйегі сағат 14-00-ге ауыстырылды. </h5></strong></span>
-            <span> <strong class="text-success"><h5>Өтінім беру алгоритмі жеке парақшаңызда видео түрінде көрсетіледі.</h5></strong></span><br>
+            <span ><strong class="text-primary "><h2 class="text-center">Құрметті оқытушылар!</h2></strong></span><br>
+            <span> <strong class="text-primary mr-5"><h5>Қазіргі уақытта апелляцияға берген өтініштеріңіз қарастырылуда. </h5></strong></span>
+            <span> <strong class="text-primary mr-5"><h5>Апелляцияларды қарастыру алдын ала нәтижелері Сіздің жеке кабинетіңізде 2021 жылғы 1 қазанда қолжетімді болады. </h5></strong></span>
+            <span> <strong class="text-primary mr-5"><h5>KPI соңғы қорытындысын Комиссия шығарады..</h5></strong></span><br>
             <!-- <span class="text-danger"><strong> Құрметті оқытушылар!</strong></span> -->
             <!-- <span class="mr-5"> </span>   Университеттің профессорлық -оқытушылық құрамының көптеген сұраныстарына байланысты және Университет басшылығының шешіміне сәйкес KPI картасына деректерді енгізу мерзімі 2021 жылдың <strong> 31 тамызынан 5 қыркүйегіне дейін ұзартылды.</strong>
-            <br><span class="mr-5"> </span>    Тиісінше, қалған мерзімдер ауыстырылды:
+            <br><span class="mr-5" class="mb-2 text-center"> </span>    Тиісінше, қалған мерзімдер ауыстырылды:
             <br><strong > <span class="mr-5"> </span>2021 жылдың 6-10 қыркүйегі аралығында </strong> – Кафедра меңгерушілері бес жұмыс күні ішінде кафедра оқытушыларына профессорлық -оқытушылық құрамның KPI карталарына сәйкес сәйкес көрсеткіш бойынша балл береді. 
             <br><strong class="text-danger"> <span class="mr-5"></span>5-КРИТЕРИЙ КӨРСЕТКІШТЕРІНЕ ЕСКЕРТПЕ: ПОҚ өз картасында бұл критериді кафедра отырысының хаттамасына сәйкес өзі толтырады!!!</strong>
             <br><strong ><span class="mr-5"> </span>2021 жылдың 6-10 қыркүйегі аралығында</strong> – Факультет декандары бес жұмыс күні ішінде кафедра меңгерушілерінің KPI картасына сәйкес «декан кафедра меңгерушісінің қызметін бағалау» критерий бойынша кафедра көрсеткіш бойынша балл береді. 
@@ -30,10 +30,10 @@
     <h4 class="mb-2 mt-3 text-center"  v-if="$i18n.locale()=='ru'">Объявление</h4>
     <b-card  v-if="$i18n.locale()=='ru'" bg-variant="light" text-variant="black">
         <b-card-text>
-            <span ><strong class="text-danger"><h2 class="text-center">Уважаемые преподаватели!</h2></strong></span><br>
-            <span> <strong class="text-success"><h5>Заявление на апелляцию подаётся на сайте kpi.enu.kz. </h5></strong></span>
-            <span> <strong class="text-danger"><h5>По техническим причинам срок подачи заявления на апелляцию изменился с 14-00 часов 22 сентября до 14-00 часов 23  сентября 2021 года. </h5></strong></span>
-            <span> <strong class="text-success"><h5>Алгоритм подачи заявления представлен на видео на вашей личной странице. </h5></strong></span><br>
+            <span ><strong class="text-primary mr-5"><h2 class="text-center">Уважаемые преподаватели!</h2></strong></span><br>
+            <span> <strong class="text-primary mr-5"><h5>В настоящее время заявления на апелляцию находятся на рассмотрении. </h5></strong></span>
+            <span> <strong class="text-primary mr-5"><h5>Предварительные результаты рассмотрения будут доступны в Вашем личном кабинете 1 октября 2021 года. </h5></strong></span>
+            <span> <strong class="text-primary mr-5"><h5>Окончательные итоги KPI будут подводиться Комиссией. </h5></strong></span><br>
          <!-- <span ><strong class="text-danger"><h class="text-center">Уважаемые преподаватели!</h></strong></span><br> -->
         
             <!-- <span class="mr-5"> </span>   В связи с многочисленными обращениями профессорско-преподавательского состава Университета и согласно решению Руководства Университета, сроки введения данных в Карты KPI продлены <strong> с 31 августа до 5 сентября 2021 года включительно.</strong>

@@ -7,7 +7,8 @@
                 <b-form-row class="mb-3" >
                     <b-col class="form-group" lg="4">
                     <label for="decanPoint">{{$t('teacherModule.assessHaedCathedraBall')}}</label>
-                    <select
+                     <input required id="decanPoint" type="number" min="0" max="100" class="form-control" v-model="commentForm.decanPoint" >  
+                    <!-- <select
                           
                         id="decanPoint"
                         v-model="commentForm.decanPoint" 
@@ -45,7 +46,7 @@
                         <option>28</option>
                         <option>29</option>
                         <option>30</option>                                                
-                    </select>
+                    </select> -->
                     </b-col> 
                             
                     <b-col lg="12" class="mb-3">                    

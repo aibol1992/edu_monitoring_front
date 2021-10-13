@@ -112,7 +112,7 @@
                                     </template>
                                     <template v-slot:cell(ipAddress)="row">
                                         <span class="text-danger">{{row.item.ipAddress}}</span>
-                                    </template>
+                                    </template>                                
                                      <template #head(checkedUser)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
@@ -264,8 +264,9 @@ export default {
                 {
                     key: 'ipAddress',
                     label: 'enu.teacherDocList.ipAddress',
-                },  
-                 {
+                },
+             
+                {
                     key: 'checkedUser',
                     label: 'enu.teacherDocList.checkedUser',
                 }, 
@@ -294,13 +295,18 @@ export default {
                    label: 'userList.thirName',
                 },
                 {
-                 key: 'departmentName',
-                 label: 'userList.departmentName',
+                    key: 'departmentName',
+                    label: 'userList.departmentName',
                 },
                 {
-                 key: 'cathedraName',
-                 label: 'userList.cathedraName',
+                    key: 'cathedraName',
+                    label: 'userList.cathedraName',
                 },
+                {
+                    key: 'blockName',
+                    label: 'enu.documentCategory.blockListName',
+                    
+                }
 
                 
             ],
@@ -428,7 +434,7 @@ export default {
             ctx.departmentId=this.departmentId;
             ctx.cathedraId=this.cathedraId;
             ctx.roleId=this.roleId;
-            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
+            let promise = axios.post(apiDomain+'/admin/enu/teachlogs/logdoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;

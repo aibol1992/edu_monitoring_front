@@ -125,9 +125,15 @@
                                     <template #head(plannedPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
+                                        <template v-slot:cell(plannedPoint)="row">
+                                    {{Math.round(row.item.plannedPoint)}}
+                                </template> 
                                     <!-- taken point -->
                                     <template #head(takenPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
+                                     <template v-slot:cell(takenPoint)="row">
+                                        {{Math.round(row.item.takenPoint)}}
                                     </template>
                                                              
                                 <!-- categordin bashanda shigatin docummentter -->
@@ -154,18 +160,12 @@
                                                      row.item.plannedPoint }} 
                                             </template>
 
-
-                                             <!-- <template #head(maxBall)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template> -->
-
                                             <!-- planned point -->
                                             <template #head(plannedPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(plannedPoint)="row">
-                                                {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
+                                                    {{Math.round(row.item.plannedPoint)}}
                                             </template>  
 
                                             <!-- URL and doc-->
@@ -195,29 +195,9 @@
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
-                                            <template v-slot:cell(takenPoint)="row">
-                                                <span class="text-danger">{{row.item.docStatus==1 ? 
-                                                    row.item.plannedPoint : '0'}}</span>
+                                             <template v-slot:cell(takenPoint)="row">
+                                                <strong class="text-info">{{ row.item.operationType!=2 && row.item.operationType!=1 ? Math.round(row.item.takenPoint) : 0}}</strong>
                                             </template>
-                                            
-                                            <!-- docCatName name --> 
-                                            <!-- <template #head(docActions)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
-                                            <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
-                                                    {{$t('commissionList.agree')}}
-                                                </b-button>
-                                                                                        
-                                                                                             
-                                                <br>
-                                                <br>
-                                                <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
-                                                    {{$t('commissionList.disagree')}}
-                                                </b-button>
-                                                
-                                               
-                                            </template> -->
                                         </b-table>
                                         <b-row>
                                             <b-col lg="12" class="text-right py-2">
@@ -226,10 +206,7 @@
                                         </b-row>
                                     </b-card>
                                 </template>
-                            </b-table>
-                          
-                           
-
+                            </b-table>                          
                         
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
@@ -280,9 +257,15 @@
                     <template #head(plannedPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
+                      <template v-slot:cell(plannedPoint)="row">
+                         {{Math.round(row.item.plannedPoint)}}
+                    </template> 
                     <!-- taken point -->
                     <template #head(takenPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                     <template v-slot:cell(takenPoint)="row">
+                         {{Math.round(row.item.takenPoint)}}
                     </template>
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>

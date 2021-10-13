@@ -182,17 +182,19 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                                 <!-- <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>
-                                                 <!-- <b-button variant="info"  size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>                                                 -->
                                                                                              
                                                 <br>
                                                 <br>
                                                 <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
                                                     {{$t('commissionList.disagree')}}
-                                                </b-button>                                          
-                                               
+                                                </b-button>                                           -->
+                                                   <b-button v-if="Number(row.item.isExpert)==1 "
+                                                     variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
+                                                    {{$t('commissionList.delete')}}
+                                                </b-button>  
                                             </template>
                                                
                                            
@@ -613,6 +615,7 @@ export default {
         toTeacherDocList(){
             this.$router.push({name:"TeacherDocList"});
         },
+      
 
         recordProvider(ctx){
             

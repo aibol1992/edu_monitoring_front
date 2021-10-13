@@ -111,7 +111,6 @@
                                                      row.item.plannedPoint }} 
                                             </template>
 
-
                                              <!-- <template #head(maxBall)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template> -->
@@ -153,15 +152,15 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <span class="text-danger">{{row.item.takenPoint}}</span>
+                                                <strong class="text-info">{{ row.item.operationType!=2 && row.item.operationType!=1 ? Math.round(row.item.takenPoint) : 0}}</strong>
                                             </template>
                                             
                                             <!-- docCatName name --> 
-                                            <!-- <template #head(docActions)="data">
+                                            <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                                 <!-- <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>
                                                                                           
@@ -170,10 +169,14 @@
                                                 <br>
                                                 <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
                                                     {{$t('commissionList.disagree')}}
-                                                </b-button>
+                                                </b-button> -->
+                                                 <b-button 
+                                                     variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
+                                                    {{$t('commissionList.delete')}}
+                                                </b-button>   
                                                 
                                                
-                                            </template> -->
+                                            </template>
                                         </b-table>
                                         <b-row>
                                             <b-col lg="12" class="text-right py-2">

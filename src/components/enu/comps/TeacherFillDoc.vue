@@ -1,18 +1,6 @@
 <template>    
     <b-col lg="12">
-        <b-col lg="12 my-3">
-            <h4>
-                <!-- <span class="bd-content-title">{{$t('enu.teacherDocList.yearPlanning')}}</span> -->
-            </h4>
-        </b-col>
-        <!-- <b-col lg="6" class="mb-3">
         
-            <b-button variant="outline-success" size="sm" @click="toTeaherDoc"
-                 class="mr-2" block>
-               {{$t('teacherModule.newDocument')}}
-            </b-button>
-            
-        </b-col> -->
      
         <b-row>
             <b-col lg="12" class="text-right">

@@ -68,7 +68,7 @@
                 </b-col>            
             </b-row>                   
              <b-row>                   
-                  <b-col >
+                <b-col >
                     <b-row>                          
                             <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/5qIxr52KmIw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
                             <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/3VNUEdODI4w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -199,6 +199,7 @@
                                             </template>
 
                                             <template v-slot:cell(techdescription)="dow">
+                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                 {{dow.item.techdescription}}
                                                 <br>
                                               
@@ -210,6 +211,7 @@
                                                 </b-button>
                                                 
                                                 <br>
+                                                 </span>
                                             </template>
                                               <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -237,17 +239,20 @@
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
+                                           
                                             <template v-slot:cell(docActions)="ac">
                                                  <!-- <b-button v-if="ac.item.poinType==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(ac,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button> -->
+                                                
                                                 <b-button v-if="ac.item.poinType==2 && ac.item.docStatus==0" id=downGrade  variant="btn btn-warning"  size="sm" class="mr-2" @click="addDownConfirm(ac,1)">
                                                     {{$t('commissionList.downGrade')}}
                                                 </b-button>
                                                 <br v-if="ac.item.poinType==2 ">
                                                 <br v-if="ac.item.poinType==2 ">
-                                                
-                                                <b-button v-if="Number(ac.item.catDownGrade)==1"
+                                                <br v-if="Number(ac.item.isExpert)==1 " >
+                                                <br v-if="Number(ac.item.isExpert)==1">
+                                                <b-button v-if="Number(ac.item.catDownGrade)==1 || Number(ac.item.isExpert)==1 "
                                                      variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
                                                 </b-button>                                                                                             
@@ -360,6 +365,7 @@
                     v-model="currentPage"
                     :total-rows="totalRows"
                     :per-page="perPage"
+                    :limit="20"
                     align="fill"
                     size="sm"
                     class="my-0"

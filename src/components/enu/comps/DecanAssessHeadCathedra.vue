@@ -143,9 +143,9 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                                 <!-- <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('teacherModule.assessHaedCathedraBall')}}
-                                                </b-button> 
+                                                </b-button>  -->
                                             </template>
                                                
                                            

@@ -63,16 +63,7 @@ export default {
 
     },
     methods:{
-        changeConfirm(teacherDocRelId,isAgree){
-            let result =  " the teacher doc rel id =  "+teacherDocRelId;
-            let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
-            let final = result + def;
-           // alert(final);
-            this.commentForm.teacherDocRelId=teacherDocRelId;
-            this.commentForm.isAgree=isAgree;
-
-            isAgree==1 ? this.$bvModal.show('agreeModal') : this.$bvModal.show('desagreeModal');
-        },
+       
         
         clearForm(){
             this.commentForm={
@@ -110,6 +101,16 @@ export default {
             
             
         },
+         changeConfirm(teacherDocRelId,isAgree){
+        //     let result =  " the teacher doc rel id =  "+teacherDocRelId;
+        //     let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
+        //     let final = result + def;
+        //    alert(final);
+            this.commentForm.teacherDocRelId=teacherDocRelId;
+            this.commentForm.isAgree=isAgree;
+            
+             isAgree==1 ? this.$bvModal.show('agreeModal') : this.$bvModal.show('desagreeModal');
+        }
         
     
     },

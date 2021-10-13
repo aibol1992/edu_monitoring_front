@@ -10,7 +10,8 @@ import TeacherDocList from '@/components/enu/comps/TeacherDocList';
 import CommissionList from '@/components/enu/comps/CommissionList';
 import DecanList from '@/components/enu/comps/DecanList';
 import ComplaintList from "@/components/enu/comps/ComplaintList";
-import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert";
+import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert"
+import AllComplaintList from "@/components/enu/comps/AllComplaintList";
 import HeadCathedraList from '@/components/enu/comps/HeadCathedraList';
 import DepartmentEmployeeList from '@/components/enu/comps/DepartmentEmployeeList';
 import CathedraEmployeeList from '@/components/enu/comps/CathedraEmployeeList';
@@ -26,6 +27,13 @@ import ProRectorAssessHeadCathedra from '@/components/enu/comps/ProRectorAssessH
 import DecanAssessHeadCathedra from '@/components/enu/comps/DecanAssessHeadCathedra';
 import HeadCathedraRelTeacher from '@/components/enu/comps/HeadCathedraRelTeacher';
 import QualityCheckPage from '@/components/enu/comps/QualityCheckPage';
+import AllShowPage from '@/components/enu/comps/AllShowPage';
+import RefortUniversity from '@/components/enu/comps/RefortUniversity';
+import ReportForDecan from '@/components/enu/comps/ReportForDecan';
+import ReportForHeadCathedra from '@/components/enu/comps/ReportForHeadCathedra';
+import SuperviserDecanForReport from '@/components/enu/comps/SuperviserDecanForReport';
+import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHeadCathedraForReport';
+
 Vue.use(Router);
 export default new Router({
    
@@ -175,6 +183,49 @@ export default new Router({
                     component: HeadCathedraRelTeacher,
                     meta:{requiresAuth:true}
                 },
+                {
+                    path: '/AllShowPage',
+                    name: 'AllShowPage',
+                    component: AllShowPage,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/AllComplaintList',
+                    name: 'AllComplaintList',
+                    component: AllComplaintList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/RefortUniversity',
+                    name: 'RefortUniversity',
+                    component: RefortUniversity,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ReportForDecan',
+                    name: 'ReportForDecan',
+                    component: ReportForDecan,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ReportForHeadCathedra',
+                    name: 'ReportForHeadCathedra',
+                    component: ReportForHeadCathedra,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/SuperviserDecanForReport',
+                    name: 'SuperviserDecanForReport',
+                    component: SuperviserDecanForReport,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/SuperviserHeadCathedraForReport',
+                    name: 'SuperviserHeadCathedraForReport',
+                    component: SuperviserHeadCathedraForReport,
+                    meta:{requiresAuth:true}
+                }
+               
                
             ]
         }

@@ -15,6 +15,11 @@
                         {{$t('enu.ProRectorPage.AssessHeadcatedra')}}  
                     </b-button> 
                     </b-col> 
+                     <b-col lg="5"  >
+                    <!-- <b-button @click="toComplaintListForExpert" variant="outline-info"  size="sm" class="mr-2" block>
+                        {{$t('enu.teacherDocList.appeals')}}  
+                    </b-button>   -->
+        </b-col>
                     
                     
                 </b-row>

@@ -14,11 +14,10 @@
         </b-row>
         <hr>
 
-        <b-col lg="12" class="mb-3">
-        
+        <!-- <b-col lg="12" class="mb-3" >        
             <b-button variant="success"  class="mr-2" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
             <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-        </b-col>
+        </b-col> -->
         <b-row>
           
             <b-col class="text-right">
@@ -74,17 +73,23 @@
                     </template>
                     <template v-slot:cell(docwarning)="row">
                         {{row.item.docWarning }}
-                    </template> 
+                    </template>                    
                      <template #head(docActions)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
+                    <template #head(agreeComment)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(agreeComment)="row">                        
+                        {{row.item.desagreeComment}}
+                    </template>
                     <template v-slot:cell(docActions)="row">
-                       
+                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                             <b-button variant="info" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
                                 @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">
                                 {{$t('enu.teacherDocList.downloadDocument')}}                                
                             </b-button>
-                        
+                        </span>
                     </template> 
                                   
                    
@@ -153,7 +158,11 @@ export default {
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
-                }
+                },
+                {
+                    key: 'agreeComment',
+                    label: 'enu.teacherDocList.agreeComment',
+                }, 
 
             
             ],
@@ -170,6 +179,7 @@ export default {
         }
     },
     methods:{
+        
        deleteRecord(){
             let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
             if(warn){
@@ -228,9 +238,7 @@ export default {
             });
         },
 
-     
-
-        
+             
         recordProvider(ctx){
             // alert("yes");
             this.isBusy = true;

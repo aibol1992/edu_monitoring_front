@@ -1,5 +1,5 @@
 <template>    
-    <b-col lg="12">
+    <b-col lg="12" >
        <br>
         <b-col lg="12" >
             <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
@@ -66,6 +66,7 @@
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"
+                    @change="refreshTable()"
                     striped hover selectable
                     :items="recordProvider" 
                     :fields="fields"
@@ -74,8 +75,9 @@
                     :per-page="perPage"
                     :filter="filter"
                     :select-mode="'multi'"            
-                    selected-variant="danger"
-                   @row-selected="onSelected">
+                    selected-variant="danger"                    
+                   @row-selected="onSelected"                 
+                   >
                     <!-- block ashatin icon -->
 
                     <template #head(blockActions)="row">
@@ -128,6 +130,7 @@
                                         <span class="text-info">{{$t(data.label)}}</span>
                                     </template>
                                      <template v-slot:cell(plannedPoint)="row">
+                                         <!-- {{row.item}} -->
                                         {{Math.round(row.item.plannedPoint)}}
                                     </template>
                                     <!-- taken point -->
@@ -166,14 +169,16 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(techdescription)="row">
-                                                {{row.item.techdescription}}
-                                                <br>
-                                                <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                                <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
-                                                       
-                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
+                                                <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
+                                                    {{row.item.techdescription}}
+                                                    <br>
+                                                    <hr v-if="row.item.fileName!='' && row.item.fileName">
+                                                    <b-button variant="warning" size="sm" class="float-left" 
+                                                        v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
+                                                        
+                                                        {{$t('enu.teacherDocList.downloadDocument')}}
+                                                    </b-button>
+                                                </span>
                                                  
                                                 <br>
                                             </template>
@@ -331,15 +336,13 @@
                         <!-- <div class="d-block text-center">
                             <h3>{{$t('system.confirmMsg')}}</h3>
                         </div> -->
-                        <b-button class="mt-3 " size="sm" variant="outline-danger" block @click="deleteDocument">Ok</b-button>
-                        <b-button class="mt-2" size="sm" variant="outline-warning" block @click="hideModal">Cancel</b-button>
+                       
                     </b-overlay>
                 </b-modal>
                 
             </b-col>
 
-          <AddComment :refreshRecordTable="refreshRecordTable"/>
-          <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
+        
 
         </b-row>    
         
@@ -492,6 +495,8 @@ export default {
             delTeacherDocRelId :null,
             delOverlay:false,
             departments:[],
+            cathedraes:[],
+            roles:[],
             departmentId:0,
             cathedraId:0,
             roleId:0,
@@ -504,7 +509,10 @@ export default {
     },
 
     methods:{      
+        refreshRecordTable(){
+            this.$refs.recordTable.refresh();
         
+        },
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
@@ -603,8 +611,7 @@ export default {
         },
        
         recordProvider(ctx){
-            
-                                   
+                
             this.isBusy = true;
             ctx.departmentId=this.departmentId;
             ctx.cathedraId=this.cathedraId;
@@ -627,10 +634,7 @@ export default {
                 return [];
             });
         },
-        refreshRecordTable(){
-            this.$refs.recordTable.refresh();
         
-        },
        
     },
      created(){

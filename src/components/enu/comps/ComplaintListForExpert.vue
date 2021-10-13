@@ -9,12 +9,61 @@
         </b-col>
         <b-col lg="1"> 
             <br>
-                <b-button  @click="toCommissionList" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button> 
+                <b-button   @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>
+                <b-button   @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>  
         </b-col> 
         </b-row>
-        
+         <b-row>                   
+            <b-col >
+                <b-row>   
+                    <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/i8H2D1xm7i0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/8g1XpbVpj6M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </b-row>
+            </b-col>
+        </b-row> 
+        <br>
         <b-row>
-          
+            <!-- <b-col lg="3" class="form-control-sw w-100"  >
+                <b-form-input                       
+                    v-model="filter"
+                    type="search"
+                    id="colorInput"
+                    size="sm"
+                    :placeholder="$t('system.searchText')"
+                ></b-form-input>
+            </b-col> -->
+                                  
+            <b-col lg="3">                    
+                <select class="form-control-sw w-100"
+                    id="departmentId"
+                    v-model="departmentId"  
+                    @change="refreshTable()"
+                    :placeholder="$t('system.searchText')"
+                    
+                    >
+                    <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
+
+                    <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
+                    {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
+                    </option>
+                </select>                
+            </b-col>
+            <!-- <b-col lg="3">                    
+                <select class="form-control-sw w-100"
+                    id="cathedraId"
+                    v-model="cathedraId"  
+                    @change="refreshTable()"
+                    :placeholder="$t('system.searchText')"
+                    >
+                    <option value=0>{{$t('comboChooseText.cathedra')}}</option>
+                    <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
+                        :key="k" :value=c.cathedraId>
+                        {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}
+                    </option> 
+                        
+                </select>                
+            </b-col> -->
+        
             <b-col class="text-right">
                 <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
             </b-col>
@@ -28,7 +77,7 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
-
+                    @change="refreshTable()"
                     :per-page="perPage"
                     :filter="filter"
                     :select-mode="'multi'"
@@ -93,32 +142,38 @@
                     <template #head(docwarning)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                    <template v-slot:cell(docwarning)="row">
+                    <template  v-slot:cell(docwarning)="row">
+                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                         {{row.item.docWarning }}
                         <!-- {{row.item}} -->
                         <br>
                         <hr v-if="row.item.fileName!='' && row.item.fileName">
                         <b-button variant="warning" size="sm" class="float-left" 
-                                v-if="row.item.fileName!='' && row.item.fileName" @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">
-                                
+                                v-if="row.item.fileName!='' && row.item.fileName" @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">                                
                                 {{$t('enu.teacherDocList.downloadDocument')}}
                         </b-button>
-                            
+                        </span>   
                         <br>
+                    </template>
+                     <template #head(agreeComment)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(agreeComment)="row">
+                        {{row.item.desagreeComment}}
                     </template>
                     <template #head(docActions)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                    <template v-slot:cell(docActions)="ac">
-                            <b-button  block v-b-modal.modal id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(ac,1)">
+                    <template v-slot:cell(docActions)="row">
+<!--                        
+                        <b-button   block  variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
                             {{$t('commissionList.agree')}}
-                        </b-button>  
+                        </b-button>                          
+                        <br> -->
                         <br>
-                        <br>
-                        <b-button variant="danger" size="sm" class="mr-2" @click="changeConfirm(ac,0)">
-                            {{$t('commissionList.disagree')}}
-                        </b-button>
-                        
+                        <b-button variant="primary" size="sm" class="mr-2" @click="changeConfirm(row)">
+                            {{$t('commissionList.agreeOrdisagree')}}
+                        </b-button>                        
                         
                     </template>  
                                   
@@ -138,21 +193,27 @@
             </b-col>
         </b-row>        
         <AddDocRelComplaint :refreshRecordTable="refreshRecordTable"/>
+        <AddStatusCommentForComplaint :refreshRecordTable="refreshRecordTable"/>
     </b-col>    
 </template>
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
+import AddStatusCommentForComplaint from "@/components/enu/modal/AddStatusCommentForComplaint";
 import CommissionList from "@/components/enu/comps/CommissionList";
+import TeacherDocList from "@/components/enu/comps/TeacherDocList";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
+import {mapState} from 'vuex';
 import Vue from 'vue';
 export default {
     name : "ComplaintList",
     components:{
         AddDocRelComplaint,
-        CommissionList
+        CommissionList,
+        TeacherDocList,
+        AddStatusCommentForComplaint
         
     },
     data(){
@@ -209,6 +270,11 @@ export default {
                     
                 },
                 {
+                    key: 'agreeComment',
+                    label: 'enu.teacherDocList.agreeComment',
+                }, 
+              
+                {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
                 }
@@ -222,12 +288,43 @@ export default {
             perPage: 20, 
             filter:"",
             selectedRows:[],
+            departments:[],
+            departmentId:0,
          
 
 
         }
     },
     methods:{
+      
+        onSelected(items){
+        this.selectedRows=items;
+        },
+        // postConfirm(docRow,isExpert){ 
+        //     //alert(JSON.stringify(docRow));   
+        // EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
+        // },         
+          
+        changeConfirm(docRow){
+            EventBus.$emit('changeTeacherConfirm',docRow.item.complaintId);
+        },
+        
+         hasRole(roleName){
+            let roleNames = this.loginedUser.roles;
+            if(roleNames.length>0){
+                //alert(JSON.stringify(roleNames));
+                for(let r=0;r<roleNames.length;r++){
+                    if(roleNames[r].roleName===roleName){
+                        return true;
+                    }
+                }
+            }
+            else{
+                return false;
+            }
+        
+        },
+       
 
         deleteRecord(){
             let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
@@ -254,11 +351,9 @@ export default {
             }
         
         },
-        onSelected(items){
-            this.selectedRows=items;
-        },
+       
         downloadCompDoc(comaplaintId,fileName,userId){
-            // alert(comaplaintId +" "+ fileName+" "+ userId );
+            //   alert(comaplaintId +" "+ fileName+" "+ userId );
             //  let userId = row.item.userId;
             
             axios.post(apiDomain+'/admin/enu/kpibuisness/downloadcompdoc',
@@ -282,12 +377,45 @@ export default {
                 link.click();
             });
         },
-      
-
+        refreshTable(){
+        this.$refs.recordTable.refresh();
+        },    
+         getRefs(refType){
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+          .then(response=>{
+              if(refType==3){
+                  this.userRoles=this.userRoles.concat(response.data);
+              }
+              if(refType==15){
+                  this.departments=response.data;
+                  // alert(JSON.stringify(response.data));
+              }
+              if(refType==21){
+                this.cathedraes=response.data;
+            //    alert(JSON.stringify(response.data));
+              }
+              if(refType==18){
+                  this.roles=response.data;
+              }
+              if(refType==17){
+                // alert(JSON.stringify(response.data));
+                  this.isBusy = false;
+                  this.downdoc=response.data;
+                  return(result.items)
+              }                           
+                           
+          })
+          .catch(() => {
+              //console.log(error.message)
+              //alert("server dr aldaa uuslee");
+          }
+        ) 
+        },
         
         recordProvider(ctx){
             // alert("yes");
             this.isBusy = true;
+            ctx.departmentId=this.departmentId;
             let promise = axios.post(apiDomain+'/admin/enu/kpi/complaintlistforcheck',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
@@ -307,9 +435,28 @@ export default {
         },
         toCommissionList(){
             this.$router.push({name:"CommissionList"});
+        },
+        toTeacherDocList(){
+            this.$router.push({name:"TeacherDocList"});
         }
         
     },
+     created(){
+    // this.downGradeCat(ctx);
+    this.getRefs(17);        
+    this.getRefs(3);
+    this.getRefs(15);
+    this.getRefs(18);
+     this.getRefs(21);       
+         
+       
+
+    },
+     computed:{
+    ...mapState([
+            'loginedUser'
+        ])
+    } 
    
 }
 </script>
