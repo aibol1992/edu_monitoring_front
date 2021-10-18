@@ -28,10 +28,11 @@ export default {
 		logTeacher:'Ic әрекет тарихы',
 		ProRecktorPage:'Проректор',
 		QualityCheckPage:'Cапаны бағалау',
-		AllShowPage:'| Карта толтырған ПОҚ қызметкерлер  |',
-		SuperviserDecanForReport:'Карта толтырған декандар  |',
-		SuperviserHeadCathedraForReport:'Карта толтырған кафедра меңгерушілері  |',
-		Complaintlist:' Апелляция  |',
+		AllShowPage:' Карта толтырған ПОҚ қызметкерлер  ',
+		SuperviserDecanForReport:'Карта толтырған декандар  ',
+		SuperviserHeadCathedraForReport:'Карта толтырған кафедра меңгерушілері ',
+		CountParticipant:'Қатысушылар саны ',
+		Complaintlist:' Апелляция  ',
 		
 		fillDocument : 'Құжатты толтыру'
 	},

@@ -191,9 +191,6 @@
                                                      cd.item.plannedPoint}} 
                                             </template>
                                            
-                                            
-
-                                            
                                             <template #head(techdescription)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -334,12 +331,7 @@
                      <template v-slot:cell(takenPoint)="row">
                          {{Math.round(row.item.takenPoint)}}
                     </template>
-                    <template #head(intervalPercent)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
-                    <template #head(sizeRewards)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
+                   
 
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
@@ -534,14 +526,7 @@ export default {
                     label: 'enu.teacherDocList.takenPoint',
                 },
                 
-                {
-                    key: 'intervalPercent',
-                    label: 'enu.teacherDocList.intervalPercent',
-                },
-                {
-                    key: 'sizeRewards',
-                    label: 'enu.teacherDocList.sizeRewards',
-                }
+              
                 
                 
             ],

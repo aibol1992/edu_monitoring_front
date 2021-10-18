@@ -316,10 +316,10 @@
                                         
                 </table>
                
-                    <div class="text-center text-info my-2">
+                    <!-- <div class="text-center text-info my-2 " >
                         <b-spinner class="align-middle"></b-spinner>
                         <strong> Жүктелуде...</strong>                  
-                    </div>
+                    </div> -->
 
                 <b-col lg="12">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
@@ -435,7 +435,7 @@ export default {
         },
 
         getReportData(){
-            
+            this.isBusy = true;
             axios.post(apiDomain+'/admin/enu/expert/repcalc',{depId:this.departmentId},{headers:getHeader()})
             .then(response=>{
               this.reportData=response.data;  

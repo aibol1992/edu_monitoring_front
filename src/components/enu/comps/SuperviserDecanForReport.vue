@@ -472,6 +472,7 @@ export default {
             fields: [
                 {
                     key: 'blockActions',
+                    thClass:'no-print'
                     
                 },
                 {

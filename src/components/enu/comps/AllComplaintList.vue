@@ -164,6 +164,7 @@
                     v-model="currentPage"
                     :total-rows="totalRows"
                     :per-page="perPage"
+                    :limit="20" 
                     align="fill"
                     size="sm"
                     class="my-0"
@@ -259,7 +260,8 @@ export default {
             isBusy:false,
             totalRows:0,
             currentPage:1,
-            perPage: 20, 
+            perPage: 20,
+             
             filter:"",
             selectedRows:[],
             departments:[],

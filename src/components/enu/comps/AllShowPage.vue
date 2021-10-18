@@ -478,64 +478,78 @@ export default {
             fields: [
                 {
                     key: 'blockActions',
+                    thClass:'no-print'
                     
                 },
                 {
                    key: 'lastName',
                    label: 'userList.lastName',
+                    
                 },
                 {
                    key: 'firstName',
-                    label: 'userList.firstName',
+                   label: 'userList.firstName',
+                   
+
                 },
                 {
                    key: 'thirName',
                    label: 'userList.thirName',
+                   
                 },
                 {
-                 key: 'departmentName',
-                 label: 'userList.departmentName',
+                    key: 'departmentName',
+                    label: 'userList.departmentName',
+                    
                 },
                 {
-                 key: 'cathedraName',
-                 label: 'userList.cathedraName',
+                    key: 'cathedraName',
+                    label: 'userList.cathedraName',
+                    
                 },
 
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
+                    
                 },
              
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',
+                    
+                    
                 },
                 
                 {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
-                    thClass:'no-print'
+                    thClass:'no-print',
+                   
                 },
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                   
                 },
                 {
                     key: 'extraPoint',
                     label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print'
-      
+                    thClass:'no-print',
+                   
         
                 },
                 
                 {
                     key: 'intervalPercent',
                     label: 'enu.teacherDocList.intervalPercent',
+                    
                 },
                 {
                     key: 'sizeRewards',
                     label: 'enu.teacherDocList.sizeRewards',
+                   
                 }
                 
                 

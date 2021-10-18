@@ -26,10 +26,11 @@ export default {
 		logTeacher:'История действий',
 		ProRecktorPage:'Проректор',
 		QualityCheckPage:'Оценить качество',
-		AllShowPage:'| ППС, заполнившие карту  |',
-		SuperviserDecanForReport:'Деканы, заполнившие карту |',
-		SuperviserHeadCathedraForReport:'Заведующий кафедры, заполнившие карту |',
-		Complaintlist:'Апелляция |',
+		AllShowPage:' ППС, заполнившие карту ',
+		SuperviserDecanForReport:'Деканы, заполнившие карту ',
+		SuperviserHeadCathedraForReport:'Заведующий кафедры, заполнившие карту ',
+		CountParticipant:'Число участников ',
+		Complaintlist:'Апелляция ',
 	
 			
 		fillDocument : "Заполнение документа",		

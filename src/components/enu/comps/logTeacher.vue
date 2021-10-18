@@ -196,6 +196,7 @@
                     v-model="currentPage"
                     :total-rows="totalRows"
                     :per-page="perPage"
+                    :limit="20"     
                     align="fill"
                     size="sm"
                     class="my-0"

@@ -33,6 +33,7 @@ import ReportForDecan from '@/components/enu/comps/ReportForDecan';
 import ReportForHeadCathedra from '@/components/enu/comps/ReportForHeadCathedra';
 import SuperviserDecanForReport from '@/components/enu/comps/SuperviserDecanForReport';
 import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHeadCathedraForReport';
+import CountParticipant from '@/components/enu/comps/CountParticipant';
 
 Vue.use(Router);
 export default new Router({
@@ -224,7 +225,13 @@ export default new Router({
                     name: 'SuperviserHeadCathedraForReport',
                     component: SuperviserHeadCathedraForReport,
                     meta:{requiresAuth:true}
-                }
+                },
+                {
+                    path: '/CountParticipant',
+                    name: 'CountParticipant',
+                    component: CountParticipant,
+                    meta:{requiresAuth:true}
+                }   
                
                
             ]
