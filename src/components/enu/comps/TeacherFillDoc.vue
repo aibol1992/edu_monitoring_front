@@ -27,13 +27,13 @@
                                 <th class="align-middle text-center" style="width:18%;">{{$t('enu.teacherDocList.fillDocEndDate')}}</th>
                             </tr>
                             <tbody v-for="(r,i) in fDocCats" :key="i">
-                                <tr>
+                                <!-- <tr>
                                     
                                     <td colspan="6">
                                         <span class="font-weight-bold">
                                         {{$i18n.locale()=='kz' ? i+1 +'.'+r.categoryName : i+1 +'.'+r.categoryNameRu}}</span>    
                                     </td>      
-                                </tr>
+                                </tr> -->
                                 <tr v-for="(d,di) in r.dFocs" :key="di">
                                     <td>{{d.rowCounter}}</td>
                                     <td>{{$i18n.locale()=='kz' ? d.docName : d.docNameRu}}</td>
