@@ -236,12 +236,12 @@
                     <template #head(takenPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                    <template #head(intervalPercent)="data">
+                    <!-- <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template #head(sizeRewards)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
+                    </template> -->
 
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
@@ -424,45 +424,19 @@ export default {
                     label: 'enu.teacherDocList.takenPoint',
                 },
                 
-                {
-                    key: 'intervalPercent',
-                    label: 'enu.teacherDocList.intervalPercent',
-                },
-                {
-                    key: 'sizeRewards',
-                    label: 'enu.teacherDocList.sizeRewards',
-                }
+                // {
+                //     key: 'intervalPercent',
+                //     label: 'enu.teacherDocList.intervalPercent',
+                // },
+                // {
+                //     key: 'sizeRewards',
+                //     label: 'enu.teacherDocList.sizeRewards',
+                // }
                 
                 
             ],
 
-            // downdocfields:[
-            //     {
-            //         key: 'blockName',
-            //         label: 'enu.documentCategory.blockListName',
-            //     },
-            //     {
-            //         key: 'docName',
-            //         label: 'enu.docForm.docName',
-                    
-            //     },
-            //     {
-            //         key: 'subdivision',
-            //         label:'enu.teacherDocList.agreesubdivision',
-            //     },
-               
-            //     {
-            //         key: 'maxPoint',
-            //         label: 'enu.blockForm.maxPointWr',
-                
-            //     }, 
-                           
-            //     {
-            //         key: 'docActions',
-            //         label: 'enu.teacherDocList.docActions',
-            //     }
-                
-            // ],
+            
             
            
             isSmall:false,

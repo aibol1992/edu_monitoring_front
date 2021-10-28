@@ -24,7 +24,7 @@
             <b-col lg="12" class="pt-2"> 
                 
                
-                <table class="table table-bordered" >  
+                <table busy.sync="isBusy" class="table table-bordered" >  
                   
                     <tr> 
                         <th class="align-middle text-center" colspan="4" >{{$t('enu.repUniver.dateTitle')}}</th>                          
@@ -313,13 +313,13 @@
                         </tr>
                         
                     </tbody>
-                                        
+                                                           
                 </table>
-               
-                    <!-- <div class="text-center text-info my-2 " >
-                        <b-spinner class="align-middle"></b-spinner>
-                        <strong> Жүктелуде...</strong>                  
-                    </div> -->
+                <div v-if="isBusy" class="d-flex justify-content-center">
+                    <div class="spinner-border text-info" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </div>
+                </div>
 
                 <b-col lg="12">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>

@@ -63,7 +63,7 @@ export default {
     methods:{
         addDowmConfirm(docId,isAgree,formula,userId){
             // alert(docId)
-            console.info(this.addDownDocForm);
+            // console.info(this.addDownDocForm);
             this.addDownDocForm.docId=docId;
             this.addDownDocForm.isAgree=isAgree;
             this.addDownDocForm.formula=formula;

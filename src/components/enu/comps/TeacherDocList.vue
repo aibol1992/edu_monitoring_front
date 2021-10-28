@@ -10,9 +10,9 @@
                         {{$t('enu.teacherDocList.OtherDecanList')}} 
                     </b-button> 
                 </b-col>                 -->
-                 <!-- <b-button @click="toYearPlan"  variant="outline-info" size="sm" class="mr-2" block>
+                 <b-button @click="toYearPlan"  variant="outline-info" size="sm" class="mr-2" block>
                             {{$t('enu.teacherDocList.ReportUniversity')}}  
-                        </b-button> -->
+                        </b-button>
 
                 <b-col  >
                     <b-button @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>

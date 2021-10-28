@@ -274,7 +274,7 @@
                         {{row.item.lastName}}
                     </template>
                     <!-- Main  -->
-                    <template #head(firstName)="data">
+                    <template #head(firstName) ="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(fistName)="row">

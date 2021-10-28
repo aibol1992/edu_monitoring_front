@@ -2,13 +2,14 @@
     
   <div>
    
-    <h4  v-if="$i18n.locale()=='kz'" >Хабарландыру</h4>
+    <h4 class="mb-2 mt-3 text-center" v-if="$i18n.locale()=='kz'" >Хабарландыру</h4>
     <b-card  v-if="$i18n.locale()=='kz'"  bg-variant="light" text-variant="black">
         <b-card-text>
             <span ><strong class="text-primary "><h2 class="text-center">Құрметті оқытушылар!</h2></strong></span><br>
-            <span> <strong class="text-primary mr-5"><h5>Қазіргі уақытта апелляцияға берген өтініштеріңіз қарастырылуда. </h5></strong></span>
-            <span> <strong class="text-primary mr-5"><h5>Апелляцияларды қарастыру алдын ала нәтижелері Сіздің жеке кабинетіңізде 2021 жылғы 1 қазанда қолжетімді болады. </h5></strong></span>
-            <span> <strong class="text-primary mr-5"><h5>KPI соңғы қорытындысын Комиссия шығарады..</h5></strong></span><br>
+            <span> <strong class="secondary"><h5>2020-2021 оқу жылына университет қызметкерлерінің KPI нәтижелері <a href="https://enu.kz/ru/info/novosti-enu/64377/">enu.kz</a> сайтында жарияланған. </h5></strong></span>
+           
+            <!-- <span> <strong class="text-primary mr-5"><h5>Апелляцияларды қарастыру алдын ала нәтижелері Сіздің жеке кабинетіңізде 2021 жылғы 1 қазанда қолжетімді болады. </h5></strong></span>
+            <span> <strong class="text-primary mr-5"><h5>KPI соңғы қорытындысын Комиссия шығарады..</h5></strong></span><br> -->
             <!-- <span class="text-danger"><strong> Құрметті оқытушылар!</strong></span> -->
             <!-- <span class="mr-5"> </span>   Университеттің профессорлық -оқытушылық құрамының көптеген сұраныстарына байланысты және Университет басшылығының шешіміне сәйкес KPI картасына деректерді енгізу мерзімі 2021 жылдың <strong> 31 тамызынан 5 қыркүйегіне дейін ұзартылды.</strong>
             <br><span class="mr-5" class="mb-2 text-center"> </span>    Тиісінше, қалған мерзімдер ауыстырылды:
@@ -22,7 +23,7 @@
         </b-card-text>
         <b-card-text>
             
-            <br><strong class="text-danger"><span class="mr-5 "> </span>Ақпараттарыңыз көрінбеген жағдайда Ctrl+F5 батырмаларын басыңыз, Google Chrom браузерін қолдануға кеңес береміз!!!</strong> 
+            <br><strong class="text-danger">Ақпараттарыңыз көрінбеген жағдайда Ctrl+F5 батырмаларын басыңыз, Google Chrom браузерін қолдануға кеңес береміз!!!</strong> 
            
         </b-card-text>
     </b-card>    
@@ -31,9 +32,9 @@
     <b-card  v-if="$i18n.locale()=='ru'" bg-variant="light" text-variant="black">
         <b-card-text>
             <span ><strong class="text-primary mr-5"><h2 class="text-center">Уважаемые преподаватели!</h2></strong></span><br>
-            <span> <strong class="text-primary mr-5"><h5>В настоящее время заявления на апелляцию находятся на рассмотрении. </h5></strong></span>
-            <span> <strong class="text-primary mr-5"><h5>Предварительные результаты рассмотрения будут доступны в Вашем личном кабинете 1 октября 2021 года. </h5></strong></span>
-            <span> <strong class="text-primary mr-5"><h5>Окончательные итоги KPI будут подводиться Комиссией. </h5></strong></span><br>
+            <span> <strong class="secondary"><h5>Результаты KPI работников университета за 2020-2021 учебный год опубликованы на сайте <a href="https://enu.kz/ru/info/novosti-enu/64377/">enu.kz</a> .</h5></strong></span>
+            <!-- <span> <strong class="text-primary mr-5"><h5>Предварительные результаты рассмотрения будут доступны в Вашем личном кабинете 1 октября 2021 года. </h5></strong></span>
+            <span> <strong class="text-primary mr-5"><h5>Окончательные итоги KPI будут подводиться Комиссией. </h5></strong></span><br> -->
          <!-- <span ><strong class="text-danger"><h class="text-center">Уважаемые преподаватели!</h></strong></span><br> -->
         
             <!-- <span class="mr-5"> </span>   В связи с многочисленными обращениями профессорско-преподавательского состава Университета и согласно решению Руководства Университета, сроки введения данных в Карты KPI продлены <strong> с 31 августа до 5 сентября 2021 года включительно.</strong>
@@ -46,7 +47,7 @@
             <br><strong ><span class="mr-5"> </span>20 сентября 2021 года </strong> – приём заявлений на апелляцию.  -->
 
             <b-card-text>
-                 <br><strong class="text-danger"><span class="mr-5 "> </span>Если ваша информация не отображается, нажмите Ctrl + F5, мы рекомендуем использовать браузер Google Chrom!!!</strong> 
+                 <br><strong class="text-danger">Если ваша информация не отображается, нажмите Ctrl + F5, мы рекомендуем использовать браузер Google Chrom!!!</strong> 
             </b-card-text>
 
         </b-card-text>
