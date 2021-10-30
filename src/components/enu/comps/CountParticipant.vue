@@ -1,45 +1,51 @@
 <template> 
   <b-row>
     <b-col lg="12" class="pt-2"> 
-      <h3 class="text-center">{{$t("enu.repUniver.title")}}</h3>
-      
-      <table class="table-bordered " style=" float: left; font-size: 16px; "  >  
+      <b-row>
+        <b-col lg="10">           
+          <h3 class="text-center">{{$t("enu.repUniver.title")}}</h3>
+        </b-col>
+        <b-col lg="2">
+          <b-button class="float-right  no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
+        </b-col>
+      </b-row>
+
+      <table class="table-bordered" style="float: left; font-size: 16px;"  >  
         
         <tr class="text-center-row">
-          <td rowspan="4"  style="max-width:60px; word-wrap:break-word;">{{$t('enu.repUniver.departament')}}</td>
-          <td rowspan="4"  style="max-width:80px; word-wrap:break-word;">{{$t('enu.repUniver.registerSum')}}</td>
-          <td colspan="2"  rowspan="3" style="max-width:80px; word-wrap:break-word;">{{$t("enu.repUniver.totalAis")}}</td>
+          <td rowspan="4"  style="max-width:60px; word-wrap:break-word;background-color:#E8FFE5">{{$t('enu.repUniver.departament')}}</td>
+          <td rowspan="4"  style="max-width:80px; word-wrap:break-word; background-color:#E8FFE5">{{$t('enu.repUniver.registerSum')}}</td>
+          <td colspan="2"  rowspan="3" style="max-width:80px; word-wrap:break-word; background-color:#E8FFE5">{{$t("enu.repUniver.totalAis")}}</td>
           <td colspan="8"  style="background-color:#CEFFC9"><strong>{{$t("enu.repUniver.professor")}}</strong></td>
           <td colspan="8"  style="background-color:#B0FFAD"><strong>{{$t("enu.repUniver.dosent")}}</strong></td>
           <td colspan="8"  style="background-color:#94FA92"><strong>{{$t("enu.repUniver.SeniorTeacher")}}</strong></td>
-          <td colspan="8"  style="background-color:#77DD77"><strong>{{$t("enu.repUniver.teacher")}}</strong></td>
-          
+          <td colspan="8"  style="background-color:#89EE89"><strong>{{$t("enu.repUniver.teacher")}}</strong></td>          
         </tr>
 
         <tr class="text-center-row" >
           <td colspan="2" rowspan="2" style="max-width:80px; word-wrap:break-word; background-color:#CEFFC9">{{$t("enu.repUniver.totalDepParticipat")}}</td>
           <td colspan="4"  style="background-color:#CEFFC9">{{$t("enu.repUniver.participated")}}</td>
           <td colspan="2" rowspan="2"  style="background-color:#CEFFC9">{{$t("enu.repUniver.noParticipated")}}</td>
-          <td colspan="2" rowspan="2" >{{$t("enu.repUniver.totalDepParticipat")}}</td>
-          <td colspan="4">{{$t("enu.repUniver.participated")}}</td>
-          <td colspan="2" rowspan="2">{{$t("enu.repUniver.noParticipated")}}</td>
-           <td colspan="2" rowspan="2" >{{$t("enu.repUniver.totalDepParticipat")}}</td>
-          <td colspan="4">{{$t("enu.repUniver.participated")}}</td>
-          <td colspan="2" rowspan="2">{{$t("enu.repUniver.noParticipated")}}</td>
-           <td colspan="2" rowspan="2" >{{$t("enu.repUniver.totalDepParticipat")}}</td>
-          <td colspan="4">{{$t("enu.repUniver.participated")}}</td>
-          <td colspan="2" rowspan="2">{{$t("enu.repUniver.noParticipated")}}</td>
+          <td colspan="2" rowspan="2" style=" background-color:#B0FFAD">{{$t("enu.repUniver.totalDepParticipat")}}</td>
+          <td colspan="4" style=" background-color:#B0FFAD">{{$t("enu.repUniver.participated")}}</td>
+          <td colspan="2" rowspan="2" style=" background-color:#B0FFAD">{{$t("enu.repUniver.noParticipated")}}</td>
+          <td colspan="2" rowspan="2" style="background-color:#94FA92" >{{$t("enu.repUniver.totalDepParticipat")}}</td>
+          <td colspan="4" style="background-color:#94FA92">{{$t("enu.repUniver.participated")}}</td>
+          <td colspan="2" rowspan="2" style="background-color:#94FA92">{{$t("enu.repUniver.noParticipated")}}</td>
+          <td colspan="2" rowspan="2" style="background-color:#89EE89">{{$t("enu.repUniver.totalDepParticipat")}}</td>
+          <td colspan="4" style="background-color:#89EE89">{{$t("enu.repUniver.participated")}}</td>
+          <td colspan="2" rowspan="2" style="background-color:#89EE89">{{$t("enu.repUniver.noParticipated")}}</td>
         </tr>
 
         <tr class="text-center-row">                       
           <td colspan="2" style="background-color:#CEFFC9">{{$t("enu.repUniver.reward")}}</td>
           <td colspan="2" style="background-color:#CEFFC9">{{$t("enu.repUniver.noReward")}}</td>
-          <td colspan="2">{{$t("enu.repUniver.reward")}}</td>
-          <td colspan="2">{{$t("enu.repUniver.noReward")}}</td>   
-          <td colspan="2">{{$t("enu.repUniver.reward")}}</td>
-          <td colspan="2">{{$t("enu.repUniver.noReward")}}</td>
-          <td colspan="2">{{$t("enu.repUniver.reward")}}</td>
-          <td colspan="2">{{$t("enu.repUniver.noReward")}}</td>                      
+          <td colspan="2" style=" background-color:#B0FFAD">{{$t("enu.repUniver.reward")}}</td>
+          <td colspan="2" style=" background-color:#B0FFAD">{{$t("enu.repUniver.noReward")}}</td>   
+          <td colspan="2" style="background-color:#94FA92">{{$t("enu.repUniver.reward")}}</td>
+          <td colspan="2" style="background-color:#94FA92">{{$t("enu.repUniver.noReward")}}</td>
+          <td colspan="2" style="background-color:#89EE89">{{$t("enu.repUniver.reward")}}</td>
+          <td colspan="2" style="background-color:#89EE89">{{$t("enu.repUniver.noReward")}}</td>                      
         </tr>
 
         <tr class="text-center-row " >
@@ -58,26 +64,25 @@
           <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD">{{$t("enu.repUniver.participat")}}</td>
           <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD">%</td>
           <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD ">%</td>
-          <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD ">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD ">%</td>                
-          <td style="max-width:20px; word-wrap:break-word;"> {{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;"> % </td>
-          <td style="max-width:20px; word-wrap:break-word;">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;">%</td>
-          <td style="max-width:20px; word-wrap:break-word;">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;">%</td>
-          <td style="max-width:20px; word-wrap:break-word;">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;">%</td>
-          <td style="max-width:20px; word-wrap:break-word;">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;">%</td>
-          <td style="max-width:20px; word-wrap:break-word;"> {{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;"> % </td>
-          <td style="max-width:20px; word-wrap:break-word;">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;">%</td>
-          <td style="max-width:20px; word-wrap:break-word;">{{$t("enu.repUniver.participat")}}</td>
-          <td style="max-width:20px; word-wrap:break-word;">%</td>
-         
+          <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD">%</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#B0FFAD">%</td>                
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92"> % </td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92">%</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92">%</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#94FA92">%</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89">%</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89"> % </td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89">%</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89">{{$t("enu.repUniver.participat")}}</td>
+          <td style="max-width:20px; word-wrap:break-word; background-color:#89EE89">%</td>         
         </tr>
 
        <tbody v-for="(da,d) in departments" :key="d">
@@ -86,14 +91,14 @@
             <td></td>
             <td></td>
             <td></td>           
-            <td ></td>
-            <td ></td>
-            <td ></td>
-            <td ></td>
-            <td ></td>
-            <td ></td>
-            <td ></td>
-            <td ></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
             <td></td>
             <td></td>
             <td></td>
@@ -122,11 +127,7 @@
         </tbody>
 
       </table>
-
-      <b-col lg="12">                   
-        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
-      </b-col>        
-        
+            
     </b-col>        
   </b-row>         
   
@@ -136,7 +137,6 @@
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import AddDepartment from "@/components/enu/modal/AddDepartment";
-import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import Vue from 'vue';
 export default {
@@ -146,85 +146,53 @@ export default {
     },
     data(){
       return{
-        departments:[]
-          
-        // items: [
-        //   { age: 40, first_name: 'Dickerson', last_name: 'Macdonald' },
-        //   { age: 21, first_name: 'Larsen', last_name: 'Shaw' },
-        //   { age: 89, first_name: 'Geneva', last_name: 'Wilson' },
-        //   { age: 38, first_name: 'Jami', last_name: 'Carney' }
-        // ]
-          
+        departments:[],
+                
       }
     },
     methods:{
-        printPage(){
-            // this.isBusy = true;
-            // axios.post(apiDomain+'/admin/enu/report/teacherlistForRep',{},{headers:getHeader()})
-            // .then((response) => {
-            //     this.isBusy=false;
-            //     // this.$htmlToPaper("printPage");
-            // })
-            // .catch(error => {
-            //     this.isBusy = false
-            //     alert(error.message);
-            //     return [];
-            // });
-            window.print();
-            
-        },
-       
 
-        toAllShowPage(){
-            this.$router.push({name:"AllShowPage"});
-        },
+      printPage(){
+        window.print();            
+      },       
 
-        refreshRecordTable(){
-            this.$refs.deparmentTable.refresh();
-            
-        },
-       
+      recordProvider(ctx){
+          
+        return [];
+      },
 
-        refreshTable(){
-            this.$refs.recordTable.refresh();
-        },
-
-        recordProvider(ctx){
-            
-            return [];
-        },
-
-        getReportData(){
-            this.isBusy = true;
-            axios.post(apiDomain+'/admin/enu/expert/repcalc',{depId:this.departmentId},{headers:getHeader()})
-            .then(response=>{
-              this.reportData=response.data;  
-              console.log("reportData",this.reportData)             
-            })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
+      getReportData(){
+          this.isBusy = true;
+          axios.post(apiDomain+'/admin/enu/expert/fullrepcalc',{depId:0},{headers:getHeader()})
+          .then(response=>{
+            this.reportData=response.data;  
+            console.log("reportData",this.reportData)             
           })
-        },
-         
-        getRefs(refType){
-            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-            .then(response=>{
+        .catch(() => {
+            console.log(error.message)
             
-              if(refType==15){
-                  this.departments=response.data;
-                    //  alert(JSON.stringify(response.data));
-              }
-             
-                           
-          })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }) 
-        },
+        })
+      },
+        
+      getRefs(refType){
+          axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+          .then(response=>{
+          
+            if(refType==15){
+                this.departments=response.data;
+                  //  alert(JSON.stringify(response.data));
+            }
+            
+                          
+        })
+        .catch(() => {
+            console.log(error.message)
+           
+        }) 
+      },
       
     },
+
     created(){    
         this.getRefs(15);
         this.getReportData();
@@ -234,6 +202,7 @@ export default {
 }
 
 </script>
+
 <style scoped>
     
     @media print
@@ -256,4 +225,5 @@ export default {
         text-align: center;
       }
     
+   
 </style>
