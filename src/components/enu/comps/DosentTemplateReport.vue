@@ -78,22 +78,6 @@ export default {
       }
     },  
 
-    mounted(){
-        this.isBusy = true;
-        axios.post(apiDomain+'/admin/enu/kpibuisness/filldoccats',{},{headers:getHeader()})
-        .then((response) => {
-            this.isBusy=false;
-           this.fDocCats=response.data;
-           alert(JSON.stringify(response.data));
-        })
-        .catch(error => {
-            this.isBusy = false
-            alert(error.message);
-            return [];
-        });
-    } 
-  
-    
     
 }
 

@@ -89,7 +89,7 @@ export default {
         axios.post(apiDomain+'/admin/enu/statictics/report',{},{headers:getHeader()})
         .then((response) => {            
            this.propesors=response.data;
-           alert(JSON.stringify(response.data));
+          //  alert(JSON.stringify(response.data));
         })
         .catch(error => {
             this.isBusy = false

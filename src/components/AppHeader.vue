@@ -22,7 +22,7 @@
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserDecanForReport">{{$t('mainMenu.SuperviserDecanForReport')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserHeadCathedraForReport">{{$t('mainMenu.SuperviserHeadCathedraForReport')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/PropessorTemplateReport">{{$t('mainMenu.PropessorTemplateReport')}}</b-nav-item>
+        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/PropessorTemplateReport">{{$t('mainMenu.PropessorTemplateReport')}}</b-nav-item> -->
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>
       

@@ -31,7 +31,7 @@ export default {
 		AllShowPage:' Карта толтырған ПОҚ қызметкерлер  ',
 		SuperviserDecanForReport:'Карта толтырған декандар  ',
 		SuperviserHeadCathedraForReport:'Карта толтырған кафедра меңгерушілері ',
-		CountParticipant:'Қатысушылар саны ',
+		CountParticipant:'Статистика ',
 		PropessorTemplateReport:'Профессор',
 		Complaintlist:' Апелляция  ',
 		

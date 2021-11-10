@@ -29,7 +29,7 @@ export default {
 		AllShowPage:' ППС, заполнившие карту ',
 		SuperviserDecanForReport:'Деканы, заполнившие карту ',
 		SuperviserHeadCathedraForReport:'Заведующий кафедры, заполнившие карту ',
-		CountParticipant:'Число участников ',
+		CountParticipant:'Статистика ',
 		Complaintlist:'Апелляция ',
 	
 			
