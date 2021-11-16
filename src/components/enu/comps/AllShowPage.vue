@@ -226,8 +226,7 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>
-                                                
+                                                <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>                                                
                                             </template>
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -249,14 +248,14 @@
                                         </b-row>
                                     </b-card>
                                 </template>
-                            </b-table>
-                          
+                            </b-table>                          
                             
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2  no-print">                                   
                                     <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
                                 </b-col>
                             </b-row>
+
                         </b-card>
                     </template>
 

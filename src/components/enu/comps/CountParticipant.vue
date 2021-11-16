@@ -95,9 +95,9 @@
             <td>{{da.professor}}</td>
             <td>100%</td>
             <td>{{da.rewProfessor}}</td>
-            <td></td>
+            <td>{{Math.round((da.rewProfessor)*100/(da.professor))}}%</td>
             <td>{{da.relProfessor-da.rewProfessor}}</td>
-            <td>{{Math.round((da.relProfessor-da.rewProfessor)*100/(da.relProfessor)) ? Math.round((da.relProfessor-da.rewProfessor)*100/(da.relProfessor)):0}}%</td>
+            <td>{{Math.round((da.relProfessor-da.rewProfessor)*100/da.professor)}}%</td>
             <td>{{da.professor-da.relProfessor}}</td>
             <td>{{Math.round((da.professor-da.relProfessor)*100/da.professor) ? Math.round((da.professor-da.relProfessor)*100/da.professor):0}}%</td>
 
@@ -105,9 +105,9 @@
             <td>{{da.asProfessor}}</td>
             <td>100%</td>
             <td>{{da.rewAsProfessor}}</td>
-            <td></td>
+            <td>{{Math.round(da.rewAsProfessor*100/da.asProfessor)}}%</td>
             <td>{{da.relAsProfessor-da.rewAsProfessor}}</td>
-            <td>{{Math.round((da.relAsProfessor-da.rewAsProfessor)*100/(da.relAsProfessor))}}%</td>
+            <td>{{Math.round((da.relAsProfessor-da.rewAsProfessor)*100/(da.asProfessor))}}%</td>
             <td>{{da.asProfessor-da.relAsProfessor}}</td>
             <td>{{Math.round((da.asProfessor-da.relAsProfessor)*100/da.asProfessor)}}%</td>
 
@@ -115,7 +115,7 @@
             <td>{{da.seniorTeacher}}</td>
             <td>100%</td>
             <td>{{da.rewSeniorTeacher}}</td>
-            <td></td>
+            <td>{{Math.round(da.rewSeniorTeacher*100/da.seniorTeacher)}}%</td>
             <td>{{da.relSeniorTeacher-da.rewSeniorTeacher}}</td>
             <td>{{Math.round((da.relAsProfessor-da.rewAsProfessor)*100/(da.relAsProfessor))}}%</td>
             <td>{{da.seniorTeacher-da.relSeniorTeacher}}</td>
