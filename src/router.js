@@ -34,7 +34,9 @@ import ReportForHeadCathedra from '@/components/enu/comps/ReportForHeadCathedra'
 import SuperviserDecanForReport from '@/components/enu/comps/SuperviserDecanForReport';
 import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHeadCathedraForReport';
 import CountParticipant from '@/components/enu/comps/CountParticipant';
-import PropessorTemplateReport from '@/components/enu/comps/PropessorTemplateReport';
+import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
+import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
+
 
 Vue.use(Router);
 export default new Router({
@@ -234,11 +236,18 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
-                    path: '/PropessorTemplateReport',
-                    name: 'PropessorTemplateReport',
-                    component: PropessorTemplateReport,
+                    path: '/DecanReportTemplate',
+                    name: 'DecanReportTemplate',
+                    component: DecanReportTemplate,
                     meta:{requiresAuth:true}
-                }  
+
+                } ,
+                {
+                    path: '/HeadCathReportTemplate',
+                    name: 'HeadCathReportTemplate',
+                    component: HeadCathReportTemplate,
+                    meta:{requiresAuth:true}
+                }
                
                
             ]
