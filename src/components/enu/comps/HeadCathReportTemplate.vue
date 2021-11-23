@@ -34,9 +34,6 @@
           <td style="max-width:20px; word-wrap:break-word; background-color:#CEFFC9">%</td>
           <td style="max-width:20px; word-wrap:break-word; background-color:#CEFFC9">{{$t("enu.repUniver.participat")}}</td>
           <td style="max-width:20px; word-wrap:break-word; background-color:#CEFFC9">%</td>
-        
-         
-                    
         </tr>
 
         <tbody v-for="(da,d) in departments" :key="d">
@@ -46,38 +43,41 @@
             <td style="background-color:#E8FFE5">{{$i18n.locale()=='kz' ? da.departmentName:da.departmentNameRu}}</td>
             <td style="background-color:#E8FFE5">{{da.headCath}}</td>
             <td style="background-color:#E8FFE5">{{da.relHeadCath}}</td>
-            <td style="background-color:#E8FFE5">{{Math.round(da.relHeadCath*100/da.headCath)}}%</td>  
+            <td style="background-color:#E8FFE5">{{rounded(da.relHeadCath*100/da.headCath)}}%</td>  
 
             <!-- Professor -->                  
             <td style="background-color:#CEFFC9">{{da.relHeadCath}}</td>
             <td style="background-color:#CEFFC9">100%</td>
             <td style="background-color:#CEFFC9">{{da.rewHeadCath}}</td>
-            <td style="background-color:#CEFFC9">{{Math.round((da.rewHeadCath)*100/(da.headCath))}}%</td>
+            <td style="background-color:#CEFFC9">{{rounded((da.rewHeadCath)*100/(da.relHeadCath))}}%</td>
             <td style="background-color:#CEFFC9">{{da.relHeadCath-da.rewHeadCath}}</td>
-            <td style="background-color:#CEFFC9">{{Math.round((da.relHeadCath-da.rewHeadCath)*100/da.headCath)}}%</td>
+            <td style="background-color:#CEFFC9">{{rounded((da.relHeadCath-da.rewHeadCath)*100/da.headCath)}}%</td>
             <td style="background-color:#CEFFC9">{{da.headCath-da.relHeadCath}}</td>
-            <td style="background-color:#CEFFC9">{{Math.round((da.headCath-da.relHeadCath)*100/da.headCath) ? Math.round((da.headCath-da.relHeadCath)*100/da.headCath):0}}%</td>
+            <td style="background-color:#CEFFC9">{{rounded((da.headCath-da.relHeadCath)*100/da.headCath) ? rounded((da.headCath-da.relHeadCath)*100/da.headCath):0}}%</td>
 
           </tr> 
-        </tbody>          
+        </tbody> 
 
         <tr class="text-center-row text-size-2" style="background-color:#ffe8b7" >
           <td><strong>{{$t("enu.repUniver.sum")}}</strong></td>
           <td>{{sumHeadCath=this.departments.reduce((total,department) =>total+department.headCath,0) }}</td>
           <td>{{sumRelCAth=this.departments.reduce((total,department) =>total+department.relHeadCath,0)}}</td>
-          <td>{{Math.round(sumRelCAth*100/sumHeadCath)}}%</td>
+          <td>{{rounded(sumRelCAth*100/sumHeadCath)}}%</td>
           <td>{{sumRelCAth}}</td>
           <td>100%</td>
           <td>{{sumRewCAth=this.departments.reduce((total,department) =>total+department.rewHeadCath,0)}}</td>
-          <td>{{Math.round(sumRewCAth*100/sumRelCAth)}}%</td>
+          <td>{{rounded(sumRewCAth*100/sumRelCAth)}}%</td>
           <td>{{sumRelCAth-sumRewCAth}}</td>
-          <td>{{Math.round((sumRelCAth-sumRewCAth)*100/sumRelCAth)}}%</td>
+          <td>{{rounded((sumRelCAth-sumRewCAth)*100/sumRelCAth)}}%</td>
           <td>{{sumHeadCath-sumRelCAth}}</td>
-          <td>{{Math.round((sumHeadCath-sumRelCAth)*100/sumRelCAth)}}%</td>        
+          <td>{{rounded((sumHeadCath-sumRelCAth)*100/sumRelCAth)}}%</td>        
         </tr>
-         
 
       </table> 
+        <br>
+        <div class="text-center" v-if="departments==0">
+            <b-spinner variant="info" label="Text Centered" ></b-spinner>
+        </div>  
        
     </b-col>
     
@@ -108,6 +108,9 @@ export default {
     printPage(){
       window.print();            
     },
+    rounded (number){
+    return Math.round(parseFloat(number) * 100) / 100;
+    }
 
    
   },

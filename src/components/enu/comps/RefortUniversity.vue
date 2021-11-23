@@ -1,9 +1,16 @@
-<template>    
-    <b-row>
+<template> 
+  
+    <b-row>   
+        <b-col class="text-center text-info my-2" v-if="countProfessor==null">           
+            <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;" ></b-spinner>              
+            <strong variant="info">Жүктелуде...</strong>              
+        </b-col> 
+
         <b-col lg="12">
             <b-col lg="1">                     
                 <br> <b-button  @click="toAllShowPage" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
-            </b-col> 
+            </b-col>
+
             <h5 class="text-center text-info pl-2">{{$t('enu.refUniver.reportUniversity')}}</h5><br>
             <b-col lg="3">                    
                 <select class="form-control-sw w-100"
@@ -20,11 +27,15 @@
                     </option>
                 </select>                
             </b-col>
+        </b-col>
+
+        <b-col lg="12">
+            
 
             <b-col lg="12" class="pt-2"> 
                 
-               
-                <table busy.sync="isBusy" class="table table-bordered" >  
+                
+                <table  class=" table-bordered" >  
                   
                     <tr> 
                         <th class="align-middle text-center" colspan="4" >{{$t('enu.repUniver.dateTitle')}}</th>                          
@@ -315,11 +326,7 @@
                     </tbody>
                                                            
                 </table>
-                <div v-if="isBusy" class="d-flex justify-content-center">
-                    <div class="spinner-border text-info" role="status">
-                        <span class="sr-only">Loading...</span>
-                    </div>
-                </div>
+                       
 
                 <b-col lg="12">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
@@ -341,9 +348,11 @@ import axios from 'axios';
 import Vue from 'vue';
 export default {
     name : "RefortUniversity",
+
     components:{
         AddDepartment
     },
+    
     data(){
         return{
             
@@ -413,8 +422,23 @@ export default {
             window.print();
             
         },
-       
 
+        getRefs(refType){
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+            .then(response=>{
+            
+              if(refType==15){
+                  this.departments=response.data;
+                //    alert(JSON.stringify(response.data));
+              }
+                       
+          })
+          .catch(() => {
+              //console.log(error.message)
+              //alert("server dr aldaa uuslee");
+          }) 
+        },
+       
         toAllShowPage(){
             this.$router.push({name:"AllShowPage"});
         },
@@ -434,8 +458,7 @@ export default {
             return [];
         },
 
-        getReportData(){
-            this.isBusy = true;
+        getReportData(){            
             axios.post(apiDomain+'/admin/enu/expert/repcalc',{depId:this.departmentId},{headers:getHeader()})
             .then(response=>{
               this.reportData=response.data;  
@@ -447,30 +470,15 @@ export default {
           })
         },
          
-        getRefs(refType){
-            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-            .then(response=>{
-            
-              if(refType==15){
-                  this.departments=response.data;
-                //    alert(JSON.stringify(response.data));
-              }
-             
-                           
-          })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }) 
-        },
+        
       
     },
     created(){    
         this.getRefs(15);
         this.getReportData();
+         
     },
-    
-    
+   
     
 }
 

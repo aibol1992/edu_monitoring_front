@@ -21,8 +21,7 @@
         </tr>
         <tr class="text-center-row text-size-1">                       
           <td colspan="2" style="background-color:#CEFFC9">{{$t("enu.repUniver.reward")}}</td>
-          <td colspan="2" style="background-color:#CEFFC9">{{$t("enu.repUniver.noReward")}}</td>
-                       
+          <td colspan="2" style="background-color:#CEFFC9">{{$t("enu.repUniver.noReward")}}</td>                       
         </tr>
         <tr class="text-center-row text-size-1 ">
           <td style=" background-color:#E8FFE5"> {{$t("enu.repUniver.participat")}}</td>
@@ -44,17 +43,17 @@
             <td style="background-color:#E8FFE5">{{$i18n.locale()=='kz' ? da.departmentName:da.departmentNameRu}}</td>
             <td style="background-color:#E8FFE5">{{da.decan}}</td>
             <td style="background-color:#E8FFE5">{{da.relDecan}}</td>
-            <td style="background-color:#E8FFE5">{{Math.round(da.relDecan*100/da.decan)}}%</td>  
+            <td style="background-color:#E8FFE5">{{rounded(da.relDecan*100/da.decan)}}%</td>  
 
             <!-- Professor -->                  
             <td style="background-color:#CEFFC9">{{da.relDecan}}</td>
             <td style="background-color:#CEFFC9">100%</td>
             <td style="background-color:#CEFFC9">{{da.rewDecan}}</td>
-            <td style="background-color:#CEFFC9">{{Math.round((da.rewDecan)*100/(da.decan))}}%</td>
+            <td style="background-color:#CEFFC9">{{rounded((da.rewDecan)*100/(da.decan))}}%</td>
             <td style="background-color:#CEFFC9">{{da.relDecan-da.rewDecan}}</td>
-            <td style="background-color:#CEFFC9">{{Math.round((da.relDecan-da.rewDecan)*100/da.decan)}}%</td>
+            <td style="background-color:#CEFFC9">{{rounded((da.relDecan-da.rewDecan)*100/da.decan)}}%</td>
             <td style="background-color:#CEFFC9">{{da.decan-da.relDecan}}</td>
-            <td style="background-color:#CEFFC9">{{Math.round((da.decan-da.relDecan)*100/da.decan) ? Math.round((da.decan-da.relDecan)*100/da.decan):0}}%</td>
+            <td style="background-color:#CEFFC9">{{rounded((da.decan-da.relDecan)*100/da.decan) ? rounded((da.decan-da.relDecan)*100/da.decan):0}}%</td>
 
           </tr> 
         </tbody>          
@@ -63,18 +62,23 @@
            <td><strong>{{$t("enu.repUniver.sum")}}</strong></td>
           <td>{{sumDecan=this.departments.reduce((total,department) =>total+department.decan,0) }}</td>
           <td>{{sumRelDecan=this.departments.reduce((total,department) =>total+department.relDecan,0)}}</td>
-          <td>{{Math.round(sumRelDecan*100/sumDecan)}}%</td>
+          <td>{{rounded(sumRelDecan*100/sumDecan)}}%</td>
           <td>{{sumRelDecan}}</td>
           <td>100%</td>
           <td>{{sumRewDecan=this.departments.reduce((total,department) =>total+department.rewDecan,0)}}</td>
-          <td>{{Math.round(sumRewDecan*100/sumRelDecan)}}%</td>
+          <td>{{rounded(sumRewDecan*100/sumRelDecan)}}%</td>
           <td>{{sumRelDecan-sumRewDecan}}</td>
-          <td>{{Math.round((sumRelDecan-sumRewDecan)*100/sumRelDecan)}}%</td>
+          <td>{{rounded((sumRelDecan-sumRewDecan)*100/sumRelDecan)}}%</td>
           <td>{{sumDecan-sumRelDecan}}</td>
-          <td>{{Math.round((sumDecan-sumRelDecan)*100/sumRelDecan)}}%</td>        
+          <td>{{rounded((sumDecan-sumRelDecan)*100/sumRelDecan)}}%</td>        
         </tr> 
 
-      </table>            
+      </table> 
+      <br>
+        <div class="text-center text-info my-2" v-if="departments==0">           
+              <b-spinner class="align-middle" ></b-spinner>              
+                           
+            </div>          
     </b-col>
     
   </b-row> 
@@ -96,7 +100,7 @@ export default {
   data(){
     return{
       departments:[],  
-      boses:[]      
+         
               
     }
   },
@@ -105,8 +109,9 @@ export default {
     printPage(){
       window.print();            
     },
-
-    
+    rounded (number){
+    return Math.round(parseFloat(number) * 100) / 100;
+    }   
       
   },
      
