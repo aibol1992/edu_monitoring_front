@@ -3,8 +3,7 @@
        
         <b-col lg="12 my-1">       
             <b-row>
-                
-                
+
                 <!-- <b-col  >
                     <b-button @click="toDecanList"  v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.OtherDecanList')}} 
@@ -68,9 +67,12 @@
         <br>
         <b-col lg="12">
             <b-row>
-                <!-- <b-col  >
-                    <b-button  size="sm" class="mr-2"   block v-b-modal.modal>{{$t('teacherModule.newDocument')}}</b-button>
-                </b-col> -->
+                <b-col lg="3" >
+                    <b-button  size="sm" class="mr-2" variant="outline-info"  v-if="addDocStatus==1"   block v-b-modal.modal>
+                        <b-icon icon="plus-square" aria-hidden="true" class="mr-3"></b-icon>
+                        {{$t('teacherModule.newDocument')}}
+                    </b-button>
+                </b-col>
                   
                 <b-col >
                     <b-row>
@@ -102,7 +104,6 @@
                 
                 
             </b-row>
-
            
             <b-row>
                 <b-col>
@@ -120,7 +121,7 @@
             
            
         </b-col>
-         <!-- <b-col lg="2" class="mb-3">
+        <!-- <b-col lg="2" class="mb-3">
             <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                 {{$t('enu.teacherDocList.appeal')}}  
             </b-button>  
@@ -226,10 +227,8 @@
 
                                             <template v-slot:cell(maxPoint)="row">
                                                 
-                                                {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }}
-                                                     
-                                                     <!-- {{row.item}} -->
+                                                {{row.item.docType==1 ? row.item.maxPoint : row.item.plannedPoint }}
+
                                             </template>                                         
 
                                             <!-- planned point -->
@@ -238,15 +237,9 @@
                                             </template> 
                                             
                                             <template v-slot:cell(plannedPoint)="row">
-                                                {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
+                                                {{row.item.docType==1 ? row.item.maxPoint : row.item.plannedPoint }} 
                                                     
                                             </template>  
-
-                                            <!-- URL and doc-->
-                                            <template #head(techdescription)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
 
                                             <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -254,14 +247,17 @@
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
                                             </template>  
-
+                                            <!-- URL and doc-->
+                                            <template #head(techdescription)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
                                             <template v-slot:cell(techdescription)="row">
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
-                                                    <br>
+                                                    {{row.item.techdescription}}
                                                     <hr v-if="row.item.fileName!='' && row.item.fileName">
                                                     <b-button variant="info" v-if="row.item.fileName!='' && row.item.fileName" size="sm" class="float-left" 
                                                         @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
-
+                                                        <b-icon icon="download" aria-hidden="true"></b-icon>
                                                         {{$t('enu.teacherDocList.downloadDocument')}}
                                                     </b-button>
                                                 </span>
@@ -272,7 +268,7 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <strong class="text-info">{{ row.item.operationType!=2 && row.item.operationType!=1 ? Math.round(row.item.takenPoint) : 0}}</strong>
+                                                <strong class="text-info" >{{ row.item.operationType!=2 && row.item.operationType!=1 ? Math.round(row.item.takenPoint) : 0}}</strong>
                                             </template>
 
                                             <template #head(agreeComment)="data">
@@ -280,17 +276,22 @@
                                             </template>
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{row.item.agreeComment||row.item.desagreeComment}}
-                                            </template>
-                                            
+                                            </template>                                            
                                             <!-- docCatName name --> 
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <!-- <b-button variant="danger" size="sm" class="float-left"  
-                                                     @click="showConfirmModal(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}
-                                                </b-button>                                               -->
-                                               
+                                                <b-button  size="sm" class="mr-2 " variant="info" @click="updateRecord(row.item.teacherDocRelId)">
+                                                    <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
+                                                    {{$t('system.updateButton')}}
+                                                </b-button><br><br>        
+                                                <b-button variant="danger" size="sm" class="float-left"
+                                                    v-if="addDocStatus==1"                                                        
+                                                    @click="showConfirmModal(row.item.teacherDocRelId)">
+                                                    <b-icon icon="x-circle" aria-hidden="true"></b-icon>
+                                                    {{$t('system.deleteButton')}}
+                                                </b-button> 
                                             </template>
                                         </b-table>
                                         <b-row>
@@ -369,6 +370,7 @@
                     </template>
                      <template v-slot:cell(complaintList)="row">
                       <b-button class="mt-2" size="sm" variant="warning" v-b-modal.Commodal >
+                          <!-- <b-icon icon="list-task" aria-hidden="true" class="mt-2" ></b-icon> -->
                           {{$t("enu.teacherDocList.showComplaintList")}}
                       </b-button>
                     </template> 
@@ -420,9 +422,7 @@
                 
             </b-col>
          
-
-        </b-row>
-        
+        </b-row>        
         <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
         <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
         <AfterComplainrList :refreshRecordTable="refreshRecordTable"/>
@@ -450,7 +450,7 @@ export default {
     components:{
         AddTeacherDocument,
         ComplaintList,
-       ComplaintListForExpert,
+        ComplaintListForExpert,
         DecanTemplate,
         CathedraTemplate,
         AfterComplainrList
@@ -590,15 +590,13 @@ export default {
             selectedRows:[],
             delTeacherDocRelId :null,
             delOverlay:false,
-           
-           
+            addDocStatus:0                   
            
         }
     },
 
 
     methods:{
-
         
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
@@ -615,6 +613,33 @@ export default {
             }
         
         },
+        changeConfirm(docRow,isExpert){ 
+            //alert(JSON.stringify(docRow));   
+        EventBus.$emit('postChangeConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
+        }, 
+        
+        getRefs(refType){          
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})          
+            .then(response=>{              
+                if(refType==23){
+                    this.years=response.data;
+                    //   alert(JSON.stringify(response.data));
+                } 
+                if(refType==26){
+                    const addStatus=response.data;
+                    this.addDocStatus=addStatus[0].configValue;
+                    EventBus.$emit('status',this.addDocStatus);
+                        // alert(addDocStatus);
+                }
+                
+            })
+            .catch(() => {
+                //console.log(error.message)
+                //alert("kate");
+            })
+        },
+
+
         toDecanList(){
             this.$router.push({name:"DecanList"});
         },
@@ -666,11 +691,13 @@ export default {
             });
         },
        
+        
         hideModal() {
             //alert("hide detected");
             this.delTeacherDocRelId=null;
             this.$refs['confirm-modal'].hide();
         },
+
         deleteDocument() {
             //alert("do something "+this.delTeacherDocRelId);  
             this.delOverlay=true;
@@ -688,15 +715,34 @@ export default {
             });
             
         },
-        // showConfirmModal(teacherDocRelId){
-        //     this.$refs['confirm-modal'].show();
-        //     this.delTeacherDocRelId=teacherDocRelId;
-            
-        // },
+
+        showConfirmModal(teacherDocRelId){
+            this.$refs['confirm-modal'].show();
+            this.delTeacherDocRelId=teacherDocRelId;            
+        },
+
         onSelected(items){
             this.selectedRows=items;
         },
 
+        updateRecord(relDocId){         
+            let id=relDocId;
+            axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'trDocRelUpdate',refId:id},{headers:getHeader()})
+            .then(response=>{
+                let rData = response.data;
+                // alert(JSON.stringify(rData));
+                EventBus.$emit('trDocRelUpdate',rData);
+                
+            })
+            .catch(error => {
+                //console.log(error.message)
+                this.$bvToast.toast(error.message, {
+                    title: 'қате',
+                    autoHideDelay: 5000
+                })
+            }) 
+              
+        },
         recordProvider(ctx){
            
             this.isBusy = true;
@@ -705,9 +751,8 @@ export default {
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
-                this.totalRows=result.recordCount;
-                  
-            //   alert(JSON.stringify(result));
+                this.totalRows=result.recordCount;                  
+                // alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -719,15 +764,27 @@ export default {
             });
         },
 
-         refreshRecordTable(){
+        refreshRecordTable(){
+            // alert("shakirdima?")
             this.$refs.recordTable.refresh();
             
         }, 
+
+    },
+    created(){        
+        this.getRefs(26);
+      
+    } ,
+    mounted(){
+        var vm = this; 
+        EventBus.$on("addDocStatus",()=> vm.getRefs(26));
+        
     },
     computed:{
     ...mapState([
             'loginedUser'
         ])
-    } 
+    }
+    
 }
 </script>

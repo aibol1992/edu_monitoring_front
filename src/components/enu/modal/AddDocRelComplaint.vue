@@ -8,7 +8,7 @@
                     <b-col sm="auto" md="12"> 
                         <b-row>              
                      
-                            <b-col lg="6">
+                            <!-- <b-col lg="6">
                                 <label for="blockId">{{$t('enu.docCatList.chooseBlock')}}</label>
                                 <select @change="docChange('block')" class="form-control-sm w-100" id="blockId"
                                     v-model="teacherForm.docDetails.blockId">
@@ -17,7 +17,7 @@
                                         {{$i18n.locale()=='kz' ? b.blockName : b.blockNameRu}}
                                     </option>
                                 </select>
-                            </b-col>    
+                            </b-col>     -->
                             <b-col lg="6">
                                 <label for="docCatId">{{$t('enu.docList.chooseDocCat')}}</label>
                                 <select @change="docChange('docCat')" 
@@ -203,8 +203,7 @@ export default {
        
         techConfirm(userId,blockId,userName,isExpert){
             
-            this.getRefs('block');
-           
+            this.getRefs('block');           
             this.getRefs('docCat');
             this.getRefs('docForExpert');
             this.teacherForm={
@@ -242,8 +241,7 @@ export default {
             this.teacherForm.docDetails.userId=userId;                       
             this.teacherForm.docDetails.userName=userName;
             this.teacherForm.docDetails.isExpert=isExpert;  
-            
-             this.$bvModal.show('modal');
+            this.$bvModal.show('modal');
         },
 
       

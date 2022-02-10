@@ -3,20 +3,16 @@ import App from './App.vue'
 
 Vue.config.productionTip = false
 
-
 //import i18n from '@/plugins/i18n';
-
 
 //for the bootstrap vue
 import 'bootstrap/dist/css/bootstrap.css'
 import 'bootstrap-vue/dist/bootstrap-vue.css'
 import 'vue-search-select/dist/VueSearchSelect.css' 
 import {BootstrapVue,IconsPlugin} from 'bootstrap-vue'
-import VueAnalytics from 'vue-analytics'
+// import VueAnalytics from 'vue-analytics'
 Vue.use(IconsPlugin)
 Vue.use(BootstrapVue)
-
-
 
 // This imports all the layout components such as <b-container>, <b-row>, <b-col>:
 import { LayoutPlugin } from 'bootstrap-vue'
@@ -34,7 +30,6 @@ Vue.use(CardPlugin)
 import { VBScrollspyPlugin } from 'bootstrap-vue'
 Vue.use(VBScrollspyPlugin)
 
-
 import { library } from '@fortawesome/fontawesome-svg-core'
 import { faWindowClose,faUserSecret,faCheck, faList, faPen } from '@fortawesome/free-solid-svg-icons'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
@@ -43,7 +38,6 @@ library.add(faUserSecret,faWindowClose,faCheck,faList,faPen)
 Vue.component('font-awesome-icon', FontAwesomeIcon)
 import VueMoment from 'vue-moment'
 import moment from 'moment-timezone'
-
 
 Vue.use(VueMoment, {
     moment,

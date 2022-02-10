@@ -2,15 +2,19 @@
     <b-col lg="12">
         <b-col lg="12">
             <h5>
+                <br>
                 <span class="bd-content-title">{{$t('enu.blockList.title')}}</span>
             </h5>
         </b-col>
-        <b-col lg="12" class="mb-3">
-        
-            <b-button variant="success" size="sm" class="mr-2" @click="clearForm()">{{$t('system.newButton')}}</b-button>
-            <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
-            <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-        </b-col>
+        <b-row>
+            <b-col  class="mb-3">                             
+                <b-button  variant="info" v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
+                <b-button  variant="danger"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>            
+            </b-col>
+            <b-col  class="text-right">
+                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
+            </b-col>            
+        </b-row>
         <b-row>
             <b-col lg="8">
                 <b-form-input
@@ -21,9 +25,13 @@
                     :placeholder="$t('system.searchText')"
                 ></b-form-input>
             </b-col>
-            <b-col lg="4" class="text-right">
-                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
+            <b-col lg="4"> 
+                <select  class="form-control" v-model="yearId"  @change="refreshTable()">
+                    <option value=0>{{$t('enu.blockForm.academicYear')}}</option>
+                    <option v-for="(y,k) in years" :key="k" :value="y.yearId">{{y.yearVal}}</option>  
+                </select>
             </b-col>
+            
         </b-row>
         <b-row>
             <b-col lg="12" class="pt-2">
@@ -34,7 +42,6 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
-
                     :per-page="perPage"
                     :filter="filter"
                     :select-mode="'multi'"
@@ -46,12 +53,15 @@
 
                     <template #head(blockName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
-                    <template #head(maxPoint)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
+                    </template>                   
                     <template v-slot:cell(blockName)="row">
                         {{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}
+                    </template>
+                     <template #head(maxPoint)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                     <template #head(yearVal)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
@@ -88,7 +98,6 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import Vue from 'vue';
@@ -110,14 +119,20 @@ export default {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',
                 },
+                {
+                    key: 'yearVal',
+                    label: 'enu.blockForm.academicYear',
+                },
             ],
             isSmall:false,
             isBusy:false,
             totalRows:0,
+            yearId:0,
             currentPage: 1,
             perPage: 20, 
             filter:"",
             selectedRows:[],
+            years:[]
         }
     },
     methods:{
@@ -135,6 +150,7 @@ export default {
                     o.indexes=delIndexes;
                     o.name='enu_block';
                     o.unique='block_id';
+                    o.relName='enu_role_block_rel'
                     axios.post(apiDomain+'/admin/enu/ref/deleterecords',o,{headers:getHeader()})
                     .then(()=>{
                         this.refreshRecordTable();
@@ -154,6 +170,9 @@ export default {
         onSelected(items){
             this.selectedRows=items;
         },
+        refreshTable(){
+        this.$refs.recordTable.refresh();
+        },
 
         updateRecord(){
             if(this.selectedRows.length==1){
@@ -162,6 +181,7 @@ export default {
                     axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'block',refId:id},{headers:getHeader()})
                     .then(response=>{
                         let rData = response.data;
+                       
                         EventBus.$emit('updateBlock',rData);
                         
                     })
@@ -177,9 +197,23 @@ export default {
         
         },
 
-        recordProvider(ctx){
-            //alert("yes");
+        getRefs(refType){          
+           axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})          
+          .then(response=>{              
+            if(refType==22){
+                this.years=response.data;
+                //   alert(JSON.stringify(response.data));
+            }            
+          })
+          .catch(() => {
+              //console.log(error.message)
+              //alert("kate");
+           })
+        },    
+
+        recordProvider(ctx){           
             this.isBusy = true;
+            ctx.yearId=this.yearId;           
             let promise = axios.post(apiDomain+'/admin/enu/kpi/blocklist',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
@@ -194,10 +228,16 @@ export default {
                 return [];
             });
         },
+
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
         }
+    },
+    created(){
+        this.getRefs(22);
+        this.getYears();
     }
+    
 }
 </script>
 <style scoped>

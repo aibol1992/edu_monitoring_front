@@ -32,12 +32,33 @@
                     ></b-form-input>
                 </b-col>
                 <b-col sm="auto" md="12">
-                <label for="downGrade">{{$t('enu.docCatForm.downgrade')}}</label>
-                <b-form-checkbox
-                    id="downGrade"
-                    v-model="documentCategoryForm.downGrade1"
-                ></b-form-checkbox>    
+                    <label for="downGrade">{{$t('enu.docCatForm.downgrade')}}</label>
+                    <b-form-checkbox
+                        id="downGrade"
+                        v-model="documentCategoryForm.downGrade1"
+                    ></b-form-checkbox>    
                 </b-col>
+                <b-col sm="auto" md="12">
+                     <label for="isCathedra">{{$t('enu.docCatForm.isCathedra')}}</label>
+                    <b-form-checkbox
+                        id="isCathedra"
+                        v-model="documentCategoryForm.isCathedra1"
+                    ></b-form-checkbox>    
+                </b-col>
+                <b-col sm="auto" md="12">
+                    <label for="isDecan">{{$t('enu.docCatForm.isDecan')}}</label>
+                    <b-form-checkbox
+                        id="isDecan"
+                        v-model="documentCategoryForm.isDecan1"
+                    ></b-form-checkbox>    
+                </b-col>
+                <b-col sm="auto" md="12">
+                    <label for="isRektor">{{$t('enu.docCatForm.isRektor')}}</label>
+                    <b-form-checkbox
+                        id="isRektor"
+                        v-model="documentCategoryForm.isRektor1"
+                    ></b-form-checkbox>    
+                </b-col>               
                 <b-col sm="auto" md="12">
                     <label for="docCount">{{$t('enu.docCatList.insertableDocCount')}}</label>
                     <b-form-input
@@ -50,41 +71,16 @@
                     ></b-form-input>
                 </b-col>
                 <b-col sm="auto" md="12">
-                    <label for="docCount">{{$t('enu.docCatList.maxPoint')}}</label>
+                    <label for="maxValue">{{$t('enu.docCatList.maxPoint')}}</label>
                     <b-form-input
-                        id="docCount"
+                        id="maxValue"
                         v-model="documentCategoryForm.maxValue"
                         type="number"
                         required
+                        step="any" 
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>  
-                </b-col>
-                <b-col sm="auto" md="12">
-                    <label for="isCathedra">{{$t('enu.docCatForm.isCathedra')}}</label>
-                    <select id="isCathedra" v-model="documentCategoryForm.isCathedra" class="form-control">
-                       
-                        
-                        <option value=1>{{$t('system.yes')}}</option>
-                        <option value=0>{{$t('system.no')}}</option>
-                    </select>
-                </b-col>
-
-                 <b-col sm="auto" md="12">
-                    <label for="isDecan">{{$t('enu.docCatForm.isDecan')}}</label>
-                    <select id="isDecan" v-model="documentCategoryForm.isDecan" class="form-control"> 
-                        <option value=1>{{$t('system.yes')}}</option>
-                        <option value=0>{{$t('system.no')}}</option>
-                    </select>
-                </b-col>
-
-                 <b-col sm="auto" md="12">
-                    <label for="isRektor">{{$t('enu.docCatForm.isRektor')}}</label>
-                    <select id="isRektor" v-model="documentCategoryForm.isRektor" class="form-control"> 
-                        <option value=1>{{$t('system.yes')}}</option>
-                        <option value=0>{{$t('system.no')}}</option>
-                    </select>
-                </b-col>
-                
+                </b-col>                
             </b-form-row>
             <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
             <b-button type="reset" variant="danger">{{$t('system.cancelButtonText')}}</b-button>
@@ -110,15 +106,32 @@ export default {
                maxValue:0,
                docCount:0,
                downGrade1:false,
-               downGrade:0,
+               downGrade:0, 
+               isDecan1:0,            
                isDecan:0,
-               isRektor:0,
-               isCathedra:0
+               isRektor1:false,
+               isRektor:false,
+               isCathedra1:false,
+               isCathedra:false
             },
             blocks:[]
         }
     },
     methods:{
+        clearForm(){
+            this.documentCategoryForm={
+                blockId:0,
+                docCatId : 0,
+                docCatName : "",
+                docCatNameRu:"",
+                maxValue:0,
+                docCount:0,
+                downGrade:false,
+                isDecan:false,
+                isRektor:false,
+                isCathedra:false
+            }
+        },
         updateRecord(rData){
             // alert(rData.blockId);
             this.documentCategoryForm.blockId=rData.blockId;
@@ -127,22 +140,39 @@ export default {
             this.documentCategoryForm.docCatNameRu=rData.docCatNameRu;
             this.documentCategoryForm.maxValue=rData.maxPoint;
             this.documentCategoryForm.docCount=rData.docCount;  
-            this.documentCategoryForm=rData;        
-            rData.downGrade==1 ? this.documentCategoryForm.downGrade1=true : this.documentCategoryForm.downGrade1=false;
-            this.documentCategoryForm.isDecan=rData.isDecan;
-            this.documentCategoryForm.isRektor=rData.isRektor;
-            this.documentCategoryForm.isCathedra=rData.isCathedra;
-
-            
+            // this.documentCategoryForm=rData;        
+            rData.downGrade==1 ?  this.documentCategoryForm.downGrade1=true : this.documentCategoryForm.downGrade1=false;
+            rData.isDecan==1 ?    this.documentCategoryForm.isDecan1=true : this.documentCategoryForm.isDecan1=false;
+            rData.isRector==1 ?   this.documentCategoryForm.isRektor1=true : this.documentCategoryForm.isRektor1=false;
+            rData.isCathedra==1 ? this.documentCategoryForm.isCathedra1=true : this.documentCategoryForm.isCathedra1=false;
+           
             this.$bvModal.show('modal');
         },
         submitForm(evt){
             evt.preventDefault();
-             if(this.documentCategoryForm.downGrade1){
+            if(this.documentCategoryForm.downGrade1){
                 this.documentCategoryForm.downGrade=1;
             }
             else{
                 this.documentCategoryForm.downGrade=0;
+            }
+            if(this.documentCategoryForm.isDecan1){
+            this.documentCategoryForm.isDecan=1;
+            }
+            else{
+                this.documentCategoryForm.isDecan=0;
+            }
+            if(this.documentCategoryForm.isRektor1){
+                this.documentCategoryForm.isRektor=1;
+            }
+            else{
+                this.documentCategoryForm.isRektor=0;
+            }
+            if(this.documentCategoryForm.isCathedra1){
+                this.documentCategoryForm.isCathedra=1;
+            }
+            else{
+                this.documentCategoryForm.isCathedra=0;
             }
             if(this.documentCategoryForm.blockId==0){
                 this.$bvToast.toast(Vue.i18n.translate('system.error.chooseBlock'), {
@@ -179,31 +209,16 @@ export default {
                 })
                 .catch(() => {
                     //console.log(error.message)
-                    //alert("server dr aldaa uuslee");
+                    alert("serverden kate");
                 }
             ) 
         },
-        clearForm(){
-            this.documentCategoryForm={
-                blockId:0,
-                docCatId : 0,
-                docCatName : "",
-                docCatNameRu:"",
-                maxValue:0,
-                docCount:1,
-                downGrade:false,
-
-                isDecan:0,
-                isRektor:0,
-                isCathedra:0
-            }
-        }
+        
 
 
     },
     created(){
         var vm = this;
-
         EventBus.$on("documentCategory", (rData)=> vm.updateRecord(rData));
     }
     

@@ -22,16 +22,7 @@
             </b-col>
         </b-row> 
         <br>
-        <b-row>
-            <!-- <b-col lg="3" class="form-control-sw w-100"  >
-                <b-form-input                       
-                    v-model="filter"
-                    type="search"
-                    id="colorInput"
-                    size="sm"
-                    :placeholder="$t('system.searchText')"
-                ></b-form-input>
-            </b-col> -->
+        <b-row>            
                                   
             <b-col lg="3">                    
                 <select class="form-control-sw w-100"
@@ -165,13 +156,13 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docActions)="row">
-<!--                        
-                        <b-button   block  variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
+                       
+                        <b-button  v-if="compExpertStatus==true" block  variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
                             {{$t('commissionList.agree')}}
                         </b-button>                          
-                        <br> -->
                         <br>
-                        <b-button variant="primary" size="sm" class="mr-2" @click="changeConfirm(row)">
+                        <br>
+                        <b-button v-if="compExpertStatus==true" variant="primary" size="sm" class="mr-2" @click="changeConfirm(row)">
                             {{$t('commissionList.agreeOrdisagree')}}
                         </b-button>                        
                         
@@ -290,6 +281,7 @@ export default {
             selectedRows:[],
             departments:[],
             departmentId:0,
+            compExpertStatus:false
          
 
 
@@ -300,10 +292,10 @@ export default {
         onSelected(items){
         this.selectedRows=items;
         },
-        // postConfirm(docRow,isExpert){ 
-        //     //alert(JSON.stringify(docRow));   
-        // EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
-        // },         
+        postConfirm(docRow,isExpert){ 
+            //alert(JSON.stringify(docRow));   
+        EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
+        },         
           
         changeConfirm(docRow){
             EventBus.$emit('changeTeacherConfirm',docRow.item.complaintId);
@@ -383,26 +375,31 @@ export default {
          getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
-              if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-              }
-              if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
-              }
-              if(refType==21){
-                this.cathedraes=response.data;
-            //    alert(JSON.stringify(response.data));
-              }
-              if(refType==18){
-                  this.roles=response.data;
-              }
-              if(refType==17){
-                // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
-              }                           
+                if(refType==3){
+                    this.userRoles=this.userRoles.concat(response.data);
+                }
+                if(refType==15){
+                    this.departments=response.data;
+                    // alert(JSON.stringify(response.data));
+                }
+                if(refType==21){
+                    this.cathedraes=response.data;
+                //    alert(JSON.stringify(response.data));
+                }
+                if(refType==18){
+                    this.roles=response.data;
+                }
+                if(refType==17){
+                    // alert(JSON.stringify(response.data));
+                    this.isBusy = false;
+                    this.downdoc=response.data;
+                    return(result.items)
+                } 
+                if(refType==29){
+                    const compExStatus=response.data;
+                    this.compExpertStatus=compExStatus[0].configValue;
+                        // alert(JSON.stringify(compExStatus[0].configValue));
+                }                          
                            
           })
           .catch(() => {
@@ -441,15 +438,13 @@ export default {
         }
         
     },
-     created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);
-     this.getRefs(21);       
-         
-       
+    created(){    
+        this.getRefs(17);        
+        this.getRefs(3);
+        this.getRefs(15);
+        this.getRefs(18);
+        this.getRefs(21);
+        this.getRefs(29);        
 
     },
      computed:{

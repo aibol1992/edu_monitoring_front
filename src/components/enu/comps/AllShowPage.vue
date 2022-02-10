@@ -701,7 +701,7 @@ export default {
         refreshTable(){
         this.$refs.recordTable.refresh();
          },
-          getRefs(refType){
+        getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             

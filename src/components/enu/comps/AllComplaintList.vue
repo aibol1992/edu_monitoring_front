@@ -83,18 +83,10 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(lastName)="row">
-                        {{row.item.lastName}}
+                        {{row.item.lastName+" "+row.item.firstName+" "+row.item.thirName}}
                     </template>
                     <!--  -->
-                    <template #head(firstName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
-                    <template v-slot:cell(fistName)="row">
-                        {{row.item.firstName}}
-                    </template> 
-                    <template #head(thirName)="data">
-                         <span class="text-info">{{$t(data.label)}}</span>
-                     </template>
+                    
                      <template v-slot:cell(thirName)="row">
                         {{row.item.thirName}}
                     </template> 
@@ -205,14 +197,14 @@ export default {
                    key: 'lastName',
                    label: 'userList.lastName',
                 },
-                {
-                   key: 'firstName',
-                   label: 'userList.firstName',
-                },
-                {
-                   key: 'thirName',
-                   label: 'userList.thirName',
-                },
+                // {
+                //    key: 'firstName',
+                //    label: 'userList.firstName',
+                // },
+                // {
+                //    key: 'thirName',
+                //    label: 'userList.thirName',
+                // },
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',

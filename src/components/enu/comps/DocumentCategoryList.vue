@@ -1,38 +1,113 @@
 <template> 
     <b-row>
-        <b-col lg="12" class="py-3">
-            <h3>
-                <span class="bd-content-title">{{$t('enu.documentModule.title')}}</span>
-            </h3>
+     
+        <b-col lg="2" class="py-3">            
+            <h4><span class="bd-content-title">{{$t('enu.documentModule.title')}}</span></h4>    
         </b-col>
+        
+        <b-col lg="2" class="py-3"> 
+             <b-form  v-on:submit.prevent="submitForm">           
+            <b-row>                           
+                <strong><span> {{$t('enu.blockForm.academicYear')}} </span></strong>
+                
+                    <b-col lg="6" >                               
+                        <select  class="form-control mr-2" v-model="commentForm.yearId" >                          
+                            <option v-for="(y,k) in years" :key="k" :value="y.yearId" variant="success">{{y.yearVal}}</option>  
+                        </select>                                 
+                    </b-col>
+                    <br>
+                    <b-button type="submit" variant="success"  size="sm" class="mr-2">                    
+                        {{$t('system.submitButtonText')}}
+                    </b-button>       
+                  
+            </b-row> 
+            </b-form>  
+        </b-col> 
+       
+        <b-col lg="8" class="py-3">
+            
+            <b-row>
+
+                <b-col lg="1" class="mr-4"> 
+                    <b-button  size="sm" variant="warning" v-b-modal.textEditerModal >
+                        <b-icon icon="chat-square-text" aria-hidden="true"></b-icon>
+                        {{$t("system.announcement")}}
+                    </b-button></b-col> 
+                <br><br>
+                <b-col lg="6"> 
+                    <b-row>
+                        
+                        <b-button class="mr-2" size="sm"  @click="addDocLock" v-if="addDocStatus==true" variant="outline-info">
+                        <b-icon icon="unlock" aria-hidden="true"></b-icon>
+                            <span>{{$t("system.addDocStatus")}} </span>                         
+                        </b-button>
+                        <b-button class="mr-2" size="sm"  @click="addDocLock" v-if="addDocStatus==false" variant="outline-danger">
+                            <b-icon icon="lock" aria-hidden="true"></b-icon> 
+                           <span>{{$t("system.addDocStatus")}} </span>                                                 
+                        </b-button>
+
+                        <b-button class="mr-2" size="sm"  @click="expertLock" v-if="expertStatus==true" variant="outline-info">
+                            <b-icon icon="unlock" aria-hidden="true"></b-icon>
+                            Сараптау                        
+                        </b-button> 
+                        <b-button class="mr-2" size="sm"  @click="expertLock" v-if="expertStatus==false" variant="outline-danger">
+                            <b-icon icon="lock" aria-hidden="true"></b-icon>
+                            Сараптау                        
+                        </b-button>
+
+                        <b-button class="mr-2" size="sm"  @click="complaintLock" v-if="complaintStatus==true" variant="outline-info">
+                            <b-icon icon="unlock" aria-hidden="true"></b-icon>Аппеляция
+                        </b-button>
+                        <b-button class="mr-2" size="sm"  @click="complaintLock" v-if="complaintStatus==false" variant="outline-danger">
+                            <b-icon icon="lock" aria-hidden="true"></b-icon>
+                            Аппеляция
+                        </b-button>
+
+                        <b-button class="mr-2" size="sm"  @click="complaintExpertLock"  v-if="compExpertStatus==true" variant="outline-info">
+                            <b-icon icon="unlock" aria-hidden="true"></b-icon>
+                            Аппеляция қарау
+                        </b-button>
+                        <b-button class="mr-2" size="sm"  @click="complaintExpertLock" v-if="compExpertStatus==false" variant="outline-danger">
+                            <b-icon icon="lock" aria-hidden="true"></b-icon>
+                            Аппеляция қарау
+                        </b-button>
+                    
+                    </b-row>
+                </b-col>
+            </b-row> 
+
+        </b-col> 
+
         <b-col lg="4">
             <b-col lg="12">
                 <h5>
                     <span class="bd-content-title">{{$t('enu.documentCategory.title')}}</span>
                 </h5>
             </b-col>
-            <b-col lg="12" class="mb-3">
+            <b-col lg="12" class="mb-2">
             
                 <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>{{$t('system.newButton')}}</b-button>
                 <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
                 <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-
                 <b-button variant="warning" size="sm" class="float-right" v-b-modal.blockModal>{{$t('enu.blockList.title')}}</b-button>
-            </b-col>
+
+            </b-col>            
             <b-row>
-                <b-col lg="8">
+                <b-col lg="8" class="mr-3">
                     <b-form-input
                         v-model="filter"
                         type="search"
                         id="colorInput"
                         size="sm"
                         :placeholder="$t('system.searchText')"
-                    ></b-form-input>
+                    ><span class="input-group-text" id="basic-addon1">@</span></b-form-input>
+                       
                 </b-col>
-                <b-col lg="4" class="text-right">
+                <b-col lg="3" class="text-right">
                     <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
                 </b-col>
             </b-row>
+            
             <b-row>
                 <b-col lg="10" class="pt-2">
                     <b-table 
@@ -42,12 +117,9 @@
                         :fields="fields"
                         :busy.sync="isBusy"
                         :current-page="currentPage"
-
                         :per-page="perPage"
                         :filter="filter"
                         :select-mode="'multi'"
-                        
-                        
                         selected-variant="danger"
                         @row-selected="onSelected">
                         
@@ -106,28 +178,34 @@
         <b-col lg="8">
             <DocumentList/>
         </b-col>
-         <AddDocumentCategory :refreshRecordTable="refreshRecordTable"/>    
-         <DocumentBlock/>    
+            <AddDocumentCategory :refreshRecordTable="refreshRecordTable"/>    
+            <DocumentBlock/> 
+            <TextEditer :refreshRecordTable="refreshRecordTable"/>   
     </b-row>
 
 </template>
 
 <script>
+
 import {apiDomain,getHeader} from "@/config/config";
 import DocumentList from "@/components/enu/comps/DocumentList";
 import AddDocumentCategory from "@/components/enu/modal/AddDocumentCategory";
+import TextEditer from "@/components/enu/modal/TextEditer";
 import DocumentBlock from "@/components/enu/comps/DocumentBlock";
-//import AddDocument from "@/components/enu/comps/DocumentBlock";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import Vue from 'vue';
+import { BootstrapVue, BootstrapVueIcons } from 'bootstrap-vue'
 export default {
     name : "DocumentCategoryList",
+    
     components:{
+
         AddDocumentCategory,
         DocumentList,
-        DocumentBlock
-        
+        DocumentBlock,
+        TextEditer
+
     },
     data(){
         return{
@@ -164,6 +242,16 @@ export default {
             perPage: 20, 
             filter:"",
             selectedRows:[],
+            activYears:[],
+            commentForm:{
+                yearId:0,
+                isActiveYear:1
+            },
+            addDocStatus:false,
+            expertStatus:false,
+            complaintStatus:false,
+            compExpertStatus:false
+           
         }
     },
     methods:{
@@ -200,8 +288,119 @@ export default {
         onSelected(items){
             this.selectedRows=items;
         },
+        getRefs(refType){          
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})          
+            .then(response=>{              
+                if(refType==23){
+                    this.years=response.data;
+                    //   alert(JSON.stringify(response.data));
+                } 
+                if(refType==26){
+                    const addStatus=response.data;
+                    this.addDocStatus=addStatus[0].configValue;
+                    //    alert(JSON.stringify(addStatus[0].configValue));
+                }
+                if(refType==27){
+                    const exStatus=response.data;
+                    this.expertStatus=exStatus[0].configValue;
+                    //    alert(JSON.stringify(addStatus[0].configValue));
+                }
+                if(refType==28){
+                    const compStatus=response.data;
+                    this.complaintStatus=compStatus[0].configValue;
+                    //    alert(JSON.stringify(addStatus[0].configValue));
+                }
+                if(refType==29){
+                    const compExStatus=response.data;
+                    this.compExpertStatus=compExStatus[0].configValue;
+                        // alert(JSON.stringify(compExStatus[0].configValue));
+                }
+                
+            })
+            .catch(() => {
+                //console.log(error.message)
+                //alert("kate");
+            })
+        },
+
+        addDocLock(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postadddoc',{},{headers:getHeader()})
+            .then(()=>{
+                this.getRefs(26);
+                EventBus.$emit('expertStatus');                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )             
+        },
+
+        expertLock(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertlock',{},{headers:getHeader()})
+            .then(()=>{
+                this.getRefs(27);
+                EventBus.$emit('addDocStatus');
+                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )  
+            
+        },
+        complaintLock(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/complaintLock',{},{headers:getHeader()})
+            .then(()=>{
+                 this.getRefs(28);
+                // EventBus.$emit('addDocStatus');
+                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )  
+            
+        },
+        complaintExpertLock(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postcompexpertLock',{},{headers:getHeader()})
+            .then(()=>{
+                 this.getRefs(29);
+                // EventBus.$emit('addDocStatus');
+                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )  
+            
+        },
 
         updateRecord(){
+
             if(this.selectedRows.length==1){
                 let id = this.selectedRows[0].docCatId;
                 if(id && id>0){
@@ -224,26 +423,55 @@ export default {
         
         },
 
-        recordProvider(ctx){
-            //alert("yes");
+        submitForm(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postActiveYear',this.commentForm,{headers:getHeader()})
+            .then(()=>{
+                this.refreshRecordTable();
+                EventBus.$emit('refreshDocList');
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            ) 
+            
+        },
+
+        recordProvider(ctx){            
             this.isBusy = true;
             let promise = axios.post(apiDomain+'/admin/enu/kpi/documentcatlist',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                // alert(JSON.stringify(result));
+                // alert(result.items);
+                this.commentForm.yearId=result.items[0].activYearId;
+            
                 return(result.items)
             })
             .catch(error => {
                 this.isBusy = false
-                alert(error.message);
+                alert(error.message +"\r\n\r\n"+" Құжат жоқ");
                 return [];
             });
         },
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
         }
+    },
+    created(){
+        this.getRefs(23);
+        this.getRefs(24);
+        this.getRefs(26);
+        this.getRefs(27);
+        this.getRefs(28);
+        this.getRefs(29);
+       
     }
 }
 </script>

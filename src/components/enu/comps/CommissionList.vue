@@ -114,7 +114,8 @@
                                     <h6>{{$t('enu.teacherDocListSunDocCatListTitle')}}</h6>
                                 </b-col>
                             </b-row>
-                             <!-- <b-col>
+                            
+                            <!-- <b-col>
                                 <b-col  lg="12" >  
                                     <hr>                                                
                                     <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
@@ -238,13 +239,14 @@
                                             </template>
                                            
                                             <template v-slot:cell(docActions)="ac">
-                                                 <!-- <b-button v-if="ac.item.poinType==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(ac,1)">
+                                                <!-- ac.item.poinType==1 bul korsetkish bagalaytinba alde rastaytinba  -->
+                                                <b-button v-if="expertStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(ac,1)">
                                                     {{$t('commissionList.agree')}}
-                                                </b-button> -->
-                                                
+                                                </b-button>                                                
                                                 <b-button v-if="ac.item.poinType==2 && ac.item.docStatus==0" id=downGrade  variant="btn btn-warning"  size="sm" class="mr-2" @click="addDownConfirm(ac,1)">
                                                     {{$t('commissionList.downGrade')}}
                                                 </b-button>
+                                                
                                                 <br v-if="ac.item.poinType==2 ">
                                                 <br v-if="ac.item.poinType==2 ">
                                                 <br v-if="Number(ac.item.isExpert)==1 " >
@@ -255,9 +257,10 @@
                                                 </b-button>                                                                                             
                                                 <br>
                                                 <br>
-                                                <!-- <b-button v-if="ac.item.poinType==1" variant="danger" size="sm" class="mr-2" @click="changeConfirm(ac,0)">
+                                            
+                                                <b-button v-if="ac.item.poinType==1 && expertStatus==1" variant="danger" size="sm" class="mr-2" @click="changeConfirm(ac,0)">
                                                     {{$t('commissionList.disagree')}}
-                                                </b-button> -->
+                                                </b-button>
                                                 
                                                
                                             </template>
@@ -490,20 +493,20 @@ export default {
                     
                 },
                 {
-                   key: 'lastName',
-                   label: 'userList.lastName',
+                    key: 'lastName',
+                    label: 'userList.lastName',
                 },
                 {
-                   key: 'firstName',
+                    key: 'firstName',
                     label: 'userList.firstName',
                 },
                 {
-                 key: 'departmentName',
-                 label: 'userList.departmentName',
+                    key: 'departmentName',
+                    label: 'userList.departmentName',
                 },
                 {
-                 key: 'cathedraName',
-                 label: 'userList.cathedraName',
+                    key: 'cathedraName',
+                    label: 'userList.cathedraName',
                 },
 
                 {
@@ -526,13 +529,8 @@ export default {
                     label: 'enu.teacherDocList.takenPoint',
                 },
                 
-              
-                
                 
             ],
-
-            
-            
            
             isSmall:false,
             isBusy:false,
@@ -553,8 +551,7 @@ export default {
             cathedraId:0,
             docTypeIndex:0,
             downdocs:[],
-                 
-            
+            expertStatus:0,
             
            expandedUsers:[],// ashilgan adamdar
            expandedCats:[], // ashilgan doc categorylar
@@ -603,6 +600,42 @@ export default {
                     }
                 });
             }
+        },
+        getRefs(refType){
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+          .then(response=>{
+                if(refType==3){
+                  this.userRoles=this.userRoles.concat(response.data);
+                }
+                if(refType==15){
+                  this.departments=response.data;
+                  // alert(JSON.stringify(response.data));
+                }
+                if(refType==21){
+                 this.cathedraes=response.data;
+                    //    alert(JSON.stringify(response.data));
+                }
+                if(refType==18){
+                  this.roles=response.data;
+                }
+                if(refType==17){
+                    // alert(JSON.stringify(response.data));
+                  this.isBusy = false;
+                  this.downdoc=response.data;
+                  return(result.items)
+                }  
+                if(refType==27){
+                    const exStatus=response.data;
+                    this.expertStatus=exStatus[0].configValue;
+                    // alert(JSON.stringify(exStatus[0].configValue));
+                }                         
+                           
+          })
+          .catch(() => {
+              //console.log(error.message)
+              //alert("server dr aldaa uuslee");
+          }
+        ) 
         },
         changeConfirm(docRow,isAgree){
             EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
@@ -714,43 +747,12 @@ export default {
             
         },
         refreshTable(){
-        this.$refs.recordTable.refresh();
-         },
-        getRefs(refType){
-            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-          .then(response=>{
-              if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-              }
-              if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
-              }
-              if(refType==21){
-                this.cathedraes=response.data;
-            //    alert(JSON.stringify(response.data));
-              }
-              if(refType==18){
-                  this.roles=response.data;
-              }
-              if(refType==17){
-                // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
-              }                           
-                           
-          })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }
-        ) 
+            this.$refs.recordTable.refresh();
         },
+        
 
         recordProvider(ctx){
-            
-                                   
+                                               
             this.isBusy = false;
             ctx.departmentId=this.departmentId;
             ctx.cathedraId=this.cathedraId;
@@ -798,12 +800,14 @@ export default {
     },
 
     created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);
-     this.getRefs(21);       
+        // this.downGradeCat(ctx);
+        this.getRefs(17);        
+        this.getRefs(3);
+        this.getRefs(15);
+        this.getRefs(18);
+        this.getRefs(21);
+        this.getRefs(27);   
+
          
        let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
             return promise.then((response) => {

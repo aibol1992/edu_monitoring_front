@@ -16,34 +16,30 @@
             </h5>
           </b-col>
           <b-col lg="12">
-              <b-button variant="success" size="sm" class="mr-2" v-b-modal.userModal>{{$t('system.newButton')}}</b-button>
-              <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
-              <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button> 
-
-          </b-col>
-          <b-col lg="6">
-            <b-form-group
-              :label="$t('system.defaultSearch')"
-              label-cols-sm="1"
-              label-align-sm="left"
-              label-size="sm"
-              label-for="filterInput"
-              class="mb-2 mt-3"
-            >
-              <b-input-group size="sm">
+            <b-row> 
+              <b-col lg="6">
+                <b-button variant="success" size="sm" class="mr-2" v-b-modal.userModal>{{$t('system.newButton')}}</b-button>
+                <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
+                <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button> 
+              </b-col>
+              <b-col lg="4">
                 <b-form-input
                   v-model="filter"
-                  type="search"
+                  type="search"                  
                   id="filterInput"
                   :placeholder="$t('system.searchText')"
-                ></b-form-input>
-                
-              </b-input-group>
-            </b-form-group>
+                  class="float-right"
+                >              
+                </b-form-input>
+              </b-col>
+              <b-col lg="2" class="pt-3 text-right">
+                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
+              </b-col>
+            </b-row>
+
           </b-col>
-          <b-col lg="6" class="pt-3 text-right">
-            <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
-          </b-col>
+         
+         
           <b-col lg="12">
             <b-row class="pb-3">
               <b-col lg="6">
@@ -422,8 +418,7 @@ export default {
 
       //begining of the form submission
       userForm:{
-        userId:0,
-        cathedraId:0,
+        userId:0,       
         lastName:"",
         firstName:"",
         thirName:"",
@@ -436,8 +431,7 @@ export default {
         departmentId:0,
         subdivisionName:"",
         subdivisionNameRu:"",
-        subdivisionId:0,
-       
+        subdivisionId:0,       
         docCats:[]
         
       },
@@ -450,10 +444,6 @@ export default {
       departmentId:0,
       roleId:0,
       subdivisionId:0,
-    
-      
-      
-
       docCats:[],
       allSelected:false,
       indeterminate:false,
@@ -461,7 +451,6 @@ export default {
     }
   },
   methods:{
-
   
     toggleAll(){
       if(this.allSelected){
@@ -496,13 +485,14 @@ export default {
       }
       
     },
+
     updateRecord(){
       if(this.selectedRows.length==1){
         let userId = this.selectedRows[0].userId;
         if(userId>0){
           axios.get(apiDomain+'/admin/getuser/'+userId,{headers:getHeader()})
           .then(response=>{
-            //alert(JSON.stringify(response.data));
+            // alert(JSON.stringify(response.data));
             this.userForm=response.data;
             this.$bvModal.show('userModal')    
           })
@@ -514,8 +504,7 @@ export default {
               })
           }) 
         }
-      }
-      
+      }      
     },
 
     resetUserForm(){
@@ -536,9 +525,11 @@ export default {
         
       }
     },
+
     refreshTable(){
       this.$refs.userTable.refresh();
     },
+
     submitUser(evt){
           evt.preventDefault();
           if(!this.userForm.docCats){
@@ -547,25 +538,23 @@ export default {
           
           axios.post(apiDomain+'/admin/core/postuser/',this.userForm,{headers:getHeader()})
             .then(response=>{
-                let localVariant = "info";
-                let alertMsg = Vue.i18n.translate('system.successMsg');
-                if(response.data==='dublicated'){
-                  alertMsg=Vue.i18n.translate('system.dublicationMsg');
-                  localVariant="danger";
-                }
-                else{
-                  this.$bvModal.hide('userModal')
-                  
-                  this.$refs.userTable.refresh()
-                }
-                this.resetUserForm();
-                this.$bvToast.toast(alertMsg, {
-                    variant:localVariant,
-                    title: Vue.i18n.translate('system.successTitle'),
-                    autoHideDelay: 5000
-                })
-
-
+              let localVariant = "info";
+              let alertMsg = Vue.i18n.translate('system.successMsg');
+              if(response.data==='dublicated'){
+                alertMsg=Vue.i18n.translate('system.dublicationMsg');
+                localVariant="danger";
+              }
+              else{
+                this.$bvModal.hide('userModal')
+                
+                this.$refs.userTable.refresh()
+              }
+              this.resetUserForm();
+              this.$bvToast.toast(alertMsg, {
+                  variant:localVariant,
+                  title: Vue.i18n.translate('system.successTitle'),
+                  autoHideDelay: 5000
+              })
 
             })
             .catch(error => {
@@ -585,41 +574,39 @@ export default {
       this.selectedRows=items;
     },
     userProvider(ctx){
-        //alert("yes");
+      //alert("yes");
+      this.isBusy = false
+      ctx.departmentId=this.departmentId;
+      ctx.roleId=this.roleId;
+      //alert(JSON.stringify(departmentId));
+      let promise = axios.post(apiDomain+'/admin/delivery/userlist',ctx,{headers:getHeader()});
+      return promise.then((response) => {
+        const result = response.data;
         this.isBusy = false
-        ctx.departmentId=this.departmentId;
-        ctx.roleId=this.roleId;
-        //alert(JSON.stringify(departmentId));
-        let promise = axios.post(apiDomain+'/admin/delivery/userlist',ctx,{headers:getHeader()});
-        return promise.then((response) => {
-          const result = response.data;
-          this.isBusy = false
-          this.totalRows=result.recordCount;
-          // alert(JSON.stringify(result));
-          return(result.items)
-        }).catch(() => {
-          this.isBusy = false
-          return []
-        })
+        this.totalRows=result.recordCount;
+        // alert(JSON.stringify(result));
+        return(result.items)
+      }).catch(() => {
+        this.isBusy = false
+        return []
+      })
     },
     
     getRefs(refType){
        axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
-              if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-              }
-              if(refType==15){
-                  this.departments=response.data;
-                  
-              }
-              if(refType==16){
-                  this.roles=response.data;
-                // alert(JSON.stringify(response.data));
+            if(refType==3){
+                this.userRoles=this.userRoles.concat(response.data);
+            }
+            if(refType==15){
+                this.departments=response.data;
+                
+            }
+            if(refType==16){
+                this.roles=response.data;
+              // alert(JSON.stringify(response.data));
 
-              }
-              
-             
+            }             
               
           })
           .catch(() => {
@@ -632,20 +619,19 @@ export default {
     getEnuRefs(refType){
         axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
             .then(response=>{
-                if(refType=='docCat'){
-                    //alert(JSON.stringify(response.data));
-                    this.docCats=response.data;
-                    this.docCats.forEach(d=>d.relId=0);
-                }
-                if(refType=='cathedra'){    
-                 this.cathedraes=response.data; 
-                // alert(JSON.stringify(this.cathedraes)); 
-                            
+              if(refType=='docCat'){
+                //alert(JSON.stringify(response.data));
+                this.docCats=response.data;
+                this.docCats.forEach(d=>d.relId=0);
+              }
+              if(refType=='cathedra'){    
+                this.cathedraes=response.data; 
+                // alert(JSON.stringify(this.cathedraes));                             
               } 
               if(refType=='subdivision'){
-                        //alert(JSON.stringify(response.data));
-                        this.subdivisions=response.data;
-                }
+                //alert(JSON.stringify(response.data));
+                this.subdivisions=response.data;
+              }
             })
             .catch(() => {
                 //console.log(error.message)

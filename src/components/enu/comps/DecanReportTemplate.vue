@@ -89,6 +89,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddDepartment from "@/components/enu/modal/AddDepartment";
 import axios from 'axios';
+import {EventBus} from '@/EventBus.js';
 import Vue from 'vue';
 export default {
 
@@ -99,9 +100,8 @@ export default {
   },
   data(){
     return{
-      departments:[],  
-         
-              
+      departments:[],
+      yearId:1 
     }
   },
   methods:{
@@ -111,27 +111,35 @@ export default {
     },
     rounded (number){
     return Math.round(parseFloat(number) * 100) / 100;
-    }   
-      
-  },
-     
-    
-  mounted(){
-      this.isBusy = true;
-      axios.post(apiDomain + '/admin/enu/statictics/reportdecan',{},{headers:getHeader()})
-      .then((response) => {
-          this.isBusy=false;
-          this.departments=response.data;
-          //  alert(JSON.stringify(response.data));
+    },  
+    getReportData(year){  
+      this.yearId=year;            
+      axios.post(apiDomain+'/admin/enu/statictics/reportdecan',{yearId:this.yearId},{headers:getHeader()})
+      .then(response=>{        
+        this.departments=response.data;
+        
+         // alert(this.yearId);
+        // console.log("reportData",this.departments)  
+                 
       })
-      .catch(error => {
-          this.isBusy = false
-          alert(error.message);
-          return [];
-      });
+      .catch(() => {
+          console.log(error.message)
+          alert("server kate");
+      })
+    }, 
+  },
+ 
+  mounted(){
+     var vm = this; 
+    EventBus.$on("changeYear",(year)=> vm.getReportData(year));
+  },
+
+  created(){ 
+    this. getReportData();
   }
         
 }
+
 
 </script>
 

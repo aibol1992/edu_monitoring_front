@@ -1,7 +1,6 @@
 <template>
   <b-row>  
-    <b-col lg="12" class="pt-2"> 
-           
+    <b-col lg="12" class="pt-2">            
              
       <table class="table-bordered" id="myTable">
         <th colspan="64" class="text-center" >{{$t("enu.repUniver.headCathedra")}}</th>
@@ -50,8 +49,8 @@
             <td style="background-color:#CEFFC9">100%</td>
             <td style="background-color:#CEFFC9">{{da.rewHeadCath}}</td>
             <td style="background-color:#CEFFC9">{{rounded((da.rewHeadCath)*100/(da.relHeadCath))}}%</td>
-            <td style="background-color:#CEFFC9">{{da.relHeadCath-da.rewHeadCath}}</td>
-            <td style="background-color:#CEFFC9">{{rounded((da.relHeadCath-da.rewHeadCath)*100/da.headCath)}}%</td>
+            <td style="background-color:#CEFFC9">{{da.rewNoHeadCath}}</td>
+            <td style="background-color:#CEFFC9">{{rounded((da.rewNoHeadCath)*100/da.headCath)}}%</td>
             <td style="background-color:#CEFFC9">{{da.headCath-da.relHeadCath}}</td>
             <td style="background-color:#CEFFC9">{{rounded((da.headCath-da.relHeadCath)*100/da.headCath) ? rounded((da.headCath-da.relHeadCath)*100/da.headCath):0}}%</td>
 
@@ -74,10 +73,10 @@
         </tr>
 
       </table> 
-        <br>
-        <div class="text-center" v-if="departments==0">
-            <b-spinner variant="info" label="Text Centered" ></b-spinner>
-        </div>  
+      <br>
+      <div class="text-center" v-if="departments==0">
+          <b-spinner variant="info" label="Text Centered" ></b-spinner>
+      </div>  
        
     </b-col>
     
@@ -89,6 +88,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddDepartment from "@/components/enu/modal/AddDepartment";
 import axios from 'axios';
+import {EventBus} from '@/EventBus.js';
 import Vue from 'vue';
 export default {
 
@@ -100,38 +100,45 @@ export default {
   data(){
     return{
       departments:[],  
-            
+      yearId:1
     }
   },
   methods:{
-
+    
     printPage(){
       window.print();            
     },
     rounded (number){
     return Math.round(parseFloat(number) * 100) / 100;
-    }
-
-   
+    },
+    
+    getReportData(year){  
+      this.yearId=year;            
+      axios.post(apiDomain+'/admin/enu/statictics/reportheadcath',{yearId:this.yearId},{headers:getHeader()})
+      .then(response=>{        
+        this.departments=response.data;
+        
+         // alert(this.yearId);
+        // console.log("reportData",this.departments)  
+                 
+      })
+      .catch(() => {
+          console.log(error.message)
+          alert("server kate");
+      })
+    }, 
+  },
+ 
+  mounted(){
+     var vm = this; 
+    EventBus.$on("changeYear",(year)=> vm.getReportData(year));
   },
 
-    mounted(){
-      this.isBusy = true;
-      axios.post(apiDomain + '/admin/enu/statictics/reportheadcath',{},{headers:getHeader()})
-      .then((response) => {
-          this.isBusy=false;
-          this.departments=response.data;
-        //   alert(JSON.stringify(response.data));
-      })
-      .catch(error => {
-          this.isBusy = false
-          alert(error.message);
-          return [];
-      });
-    }
+  created(){ 
+    this. getReportData();
+  }
         
 }
-
 </script>
 
 <style scoped>

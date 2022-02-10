@@ -1,11 +1,9 @@
-<template> 
-  
+<template>  
     <b-row>   
-        <b-col class="text-center text-info my-2" v-if="countProfessor==null">           
+        <b-col class="text-center text-info my-2" v-if="reportData.PROFESSOR.zerotoninetynine=null">           
             <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;" ></b-spinner>              
             <strong variant="info">Жүктелуде...</strong>              
-        </b-col> 
-
+        </b-col>
         <b-col lg="12">
             <b-col lg="1">                     
                 <br> <b-button  @click="toAllShowPage" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
@@ -18,10 +16,8 @@
                     v-model="departmentId"  
                     @change="getReportData()"
                     :placeholder="$t('system.searchText')"
-
                     >
                     <option value=0>{{$t('enu.docDepartmentList.reportListDefault')}}</option>
-
                     <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
                     {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
                     </option>
@@ -29,14 +25,9 @@
             </b-col>
         </b-col>
 
-        <b-col lg="12">
-            
-
-            <b-col lg="12" class="pt-2"> 
-                
-                
-                <table  class=" table-bordered" >  
-                  
+        <b-col lg="12"> 
+            <b-col lg="12" class="pt-2">
+                <table  class=" table-bordered" >                    
                     <tr> 
                         <th class="align-middle text-center" colspan="4" >{{$t('enu.repUniver.dateTitle')}}</th>                          
                         <th class="align-middle text-center" rowspan="2" >{{$t('enu.repUniver.intervalPercent')}}</th>
@@ -317,27 +308,20 @@
                                     Number(reportData.SENIORTEACHER.million ? reportData.SENIORTEACHER.million:0)+
                                     Number(reportData.TEACHER.million ? reportData.TEACHER.million:0)
                                     ) * 1000000
-                                }}
-                            
+                                }}                            
                                 
                             </td>                            
-                        </tr>
-                        
-                    </tbody>
-                                                           
-                </table>
-                       
+                        </tr>                        
+                    </tbody>                                                           
+                </table>                       
 
                 <b-col lg="12">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
                 </b-col>        
                
             </b-col>          
-        </b-col>
-        
-          
+        </b-col>  
     </b-row>
-    
 </template>
 
 <script>
@@ -425,8 +409,7 @@ export default {
 
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-            .then(response=>{
-            
+            .then(response=>{            
               if(refType==15){
                   this.departments=response.data;
                 //    alert(JSON.stringify(response.data));
@@ -441,22 +424,7 @@ export default {
        
         toAllShowPage(){
             this.$router.push({name:"AllShowPage"});
-        },
-
-        refreshRecordTable(){
-            this.$refs.deparmentTable.refresh();
-            
-        },
-       
-
-        refreshTable(){
-            this.$refs.recordTable.refresh();
-        },
-
-        recordProvider(ctx){
-            
-            return [];
-        },
+        }, 
 
         getReportData(){            
             axios.post(apiDomain+'/admin/enu/expert/repcalc',{depId:this.departmentId},{headers:getHeader()})
@@ -465,21 +433,18 @@ export default {
               console.log("reportData",this.reportData)             
             })
           .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
+              console.log(error.message)
+              alert("server kate");
           })
-        },
-         
-        
-      
+        },      
     },
-    created(){    
+
+    created(){          
         this.getRefs(15);
         this.getReportData();
          
-    },
+    }
    
-    
 }
 
 </script>

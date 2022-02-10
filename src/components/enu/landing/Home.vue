@@ -1,68 +1,59 @@
-<template>
+<template>    
+    <div>       
+        <h4 class="mb-2 mt-3 text-center" v-if="$i18n.locale()=='kz'" >Хабарландыру</h4>
+        <b-card  v-if="$i18n.locale()=='kz'"  bg-variant="light" text-variant="black" >
+            <b-card-text v-for="(d,i) in contents" :key="i">
+                <p v-html="d.contentText"></p>
+           
+                 
+                
+                   
+            </b-card-text>       
+        </b-card>    
     
-  <div>
-   
-    <h4 class="mb-2 mt-3 text-center" v-if="$i18n.locale()=='kz'" >Хабарландыру</h4>
-    <b-card  v-if="$i18n.locale()=='kz'"  bg-variant="light" text-variant="black">
-        <b-card-text>
-            <span ><strong class="text-primary "><h2 class="text-center">Құрметті оқытушылар!</h2></strong></span><br>
-            <span> <strong class="secondary"><h5>2020-2021 оқу жылына университет қызметкерлерінің KPI нәтижелері <a href="https://enu.kz/ru/info/novosti-enu/64377/">enu.kz</a> сайтында жарияланған. </h5></strong></span>
-           
-            <!-- <span> <strong class="text-primary mr-5"><h5>Апелляцияларды қарастыру алдын ала нәтижелері Сіздің жеке кабинетіңізде 2021 жылғы 1 қазанда қолжетімді болады. </h5></strong></span>
-            <span> <strong class="text-primary mr-5"><h5>KPI соңғы қорытындысын Комиссия шығарады..</h5></strong></span><br> -->
-            <!-- <span class="text-danger"><strong> Құрметті оқытушылар!</strong></span> -->
-            <!-- <span class="mr-5"> </span>   Университеттің профессорлық -оқытушылық құрамының көптеген сұраныстарына байланысты және Университет басшылығының шешіміне сәйкес KPI картасына деректерді енгізу мерзімі 2021 жылдың <strong> 31 тамызынан 5 қыркүйегіне дейін ұзартылды.</strong>
-            <br><span class="mr-5" class="mb-2 text-center"> </span>    Тиісінше, қалған мерзімдер ауыстырылды:
-            <br><strong > <span class="mr-5"> </span>2021 жылдың 6-10 қыркүйегі аралығында </strong> – Кафедра меңгерушілері бес жұмыс күні ішінде кафедра оқытушыларына профессорлық -оқытушылық құрамның KPI карталарына сәйкес сәйкес көрсеткіш бойынша балл береді. 
-            <br><strong class="text-danger"> <span class="mr-5"></span>5-КРИТЕРИЙ КӨРСЕТКІШТЕРІНЕ ЕСКЕРТПЕ: ПОҚ өз картасында бұл критериді кафедра отырысының хаттамасына сәйкес өзі толтырады!!!</strong>
-            <br><strong ><span class="mr-5"> </span>2021 жылдың 6-10 қыркүйегі аралығында</strong> – Факультет декандары бес жұмыс күні ішінде кафедра меңгерушілерінің KPI картасына сәйкес «декан кафедра меңгерушісінің қызметін бағалау» критерий бойынша кафедра көрсеткіш бойынша балл береді. 
-            <br><strong ><span class="mr-5"> </span>2021 жылдың 6-17 қыркүйегі аралығында</strong> – Бес жұмыс күні ішінде проректорлар, кафедра меңгерушілері мен декандар KPI картаcына сәйкес «проректорлардың бөлім басшысының қызметін бағалауы» және «проректорлардың деканның қызметін бағалауы» көрсеткіш бойынша балл береді.  
-            <br><strong ><span class="mr-5"> </span>2021 жылдың 6-17 қыркүйегі аралығында </strong> – Университет қызметінің бағыттары бойынша департаменттер мен бөлімдер, KPI карталарына сәйкес өз құзыреті шегінде, KPI ААЖ жабылған күннен бастап 10 (он) жұмыс күні ішінде қызметкерлердің KPI карталарына енгізген деректерді тексереді және растайды немесе оларды тиісті негіздемелермен қабылдамайды.
-            <br><strong ><span class="mr-5"> </span>2021 жылдың 20 қыркүйегінен </strong> – апелляцияға өтініштерді қабылданады.  -->
-           
-        </b-card-text>
-        <b-card-text>
-            
-            <br><strong class="text-danger">Ақпараттарыңыз көрінбеген жағдайда Ctrl+F5 батырмаларын басыңыз, Google Chrom браузерін қолдануға кеңес береміз!!!</strong> 
-           
-        </b-card-text>
-    </b-card>    
-   
-    <h4 class="mb-2 mt-3 text-center"  v-if="$i18n.locale()=='ru'">Объявление</h4>
-    <b-card  v-if="$i18n.locale()=='ru'" bg-variant="light" text-variant="black">
-        <b-card-text>
-            <span ><strong class="text-primary mr-5"><h2 class="text-center">Уважаемые преподаватели!</h2></strong></span><br>
-            <span> <strong class="secondary"><h5>Результаты KPI работников университета за 2020-2021 учебный год опубликованы на сайте <a href="https://enu.kz/ru/info/novosti-enu/64377/">enu.kz</a> .</h5></strong></span>
-            <!-- <span> <strong class="text-primary mr-5"><h5>Предварительные результаты рассмотрения будут доступны в Вашем личном кабинете 1 октября 2021 года. </h5></strong></span>
-            <span> <strong class="text-primary mr-5"><h5>Окончательные итоги KPI будут подводиться Комиссией. </h5></strong></span><br> -->
-         <!-- <span ><strong class="text-danger"><h class="text-center">Уважаемые преподаватели!</h></strong></span><br> -->
-        
-            <!-- <span class="mr-5"> </span>   В связи с многочисленными обращениями профессорско-преподавательского состава Университета и согласно решению Руководства Университета, сроки введения данных в Карты KPI продлены <strong> с 31 августа до 5 сентября 2021 года включительно.</strong>
-            <br><span class="mr-5"> </span>    Соответственно, передвинуты остальные сроки:
-            <br><strong > <span class="mr-5"> </span>6-10 сентября 2021 года </strong> – Заведующие кафедрами в течение пяти рабочих дней выставляют баллы преподавателям кафедры по соответствующему показателю согласно Картам KPI ППС. 
-            <br><strong class="text-danger"> <span class="mr-5"></span>ПРИМЕЧАНИЯ К ПОКАЗАТЕЛЯМ КРИТЕРИЯ 5: ППС сами заполняет этот критерий в своей карте в соответствии с протоколом заседания кафедры !!!</strong> 
-            <br><strong ><span class="mr-5"> </span>6-10 сентября 2021 года </strong> – Деканы факультетов в течение пяти рабочих дней выставляют баллы заведующим кафедрами по показателю «Оценка деятельности заведующего кафедрой деканом» согласно Карте KPI заведующих кафедрами. 
-            <br><strong ><span class="mr-5"> </span>6-17 сентября 2021 года </strong> – Проректоры в течение пяти рабочих дней выставляют баллы по показателям «Оценка деятельности заведующего кафедрой проректорами» и «Оценка деятельности декана проректорами» согласно Картам KPI заведующих кафедрами и деканов соответственно. 
-            <br><strong ><span class="mr-5"> </span>6-17 сентября 2021 года </strong> – Департаменты и Отделы по направлениям деятельности Университета в пределах своих компетенций согласно Картам KPI в течение 10 (десяти) рабочих дней со дня закрытия АИС KPI осуществляют проверку данных, введённых Работниками в свои Карты KPI, и их подтверждение или отклонение с соответствующим обоснованием.
-            <br><strong ><span class="mr-5"> </span>20 сентября 2021 года </strong> – приём заявлений на апелляцию.  -->
-
-            <b-card-text>
-                 <br><strong class="text-danger">Если ваша информация не отображается, нажмите Ctrl + F5, мы рекомендуем использовать браузер Google Chrom!!!</strong> 
+        <h4 class="mb-2 mt-3 text-center"  v-if="$i18n.locale()=='ru'">Объявление</h4>
+        <b-card  v-if="$i18n.locale()=='ru'" bg-variant="light" text-variant="black">
+            <b-card-text v-for="(d,i) in contents" :key="i">
+                <p v-html="d.contentTextRu"></p>
             </b-card-text>
-
-        </b-card-text>
-    </b-card>
-
- 
-      
-    
-  </div>
-  
-
-    
+        </b-card>
+    </div>
 </template>
 <script>
-    export default {
-        name :"Home"
+import {apiDomain,getHeader} from "@/config/config";
+import axios from 'axios';
+import { VueEditor } from "vue2-editor";
+export default {
+    name : "Home",
+    components:{
+        VueEditor
+    },
+    
+    data(){
+        return{        
+            contents:[]         
+            
+        }
+    },
+    created(){
+       
+        axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:'announcement'},{headers:getHeader()})
+        .then(response=>{
+            this.contents=response.data;
+            //  alert (JSON.stringify(response.data));
+        })
+        .catch(error => {
+            //console.log(error.message)
+            this.$bvToast.toast(error.message, {
+                title: 'қате',
+                autoHideDelay: 5000
+            })
+        }) 
     }
+   
+
+}
 </script>
+<style scoped>
+
+</style>

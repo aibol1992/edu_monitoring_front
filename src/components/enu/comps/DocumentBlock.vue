@@ -1,9 +1,37 @@
 <template>
+
     <b-modal id="blockModal" :title="$t('newRecord')" hide-footer size="lg">
         <b-row>
             <b-col lg="12">
                 <b-form v-on:submit.prevent="submitForm">
                     <b-form-row class="mb-3">
+                        <b-col sm="auto" md="12">
+                            <label for="academicYear">{{$t('enu.blockForm.academicYear')}}</label>
+                           
+                            <select class="form-control"  v-model="blockForm.yearId">
+                                <option value=0>{{$t('enu.blockForm.academicYear')}}</option>
+                                <option v-for="(y,k) in years" :key="k" :value="y.yearId">{{y.yearVal}}</option>  
+                            </select>
+                        </b-col>
+
+                        <b-col sm="auto" md="12">
+                            <label>{{$t('enu.block.blockType')}}</label>
+                            <select name="blockType"  v-model="blockForm.blockType" required id="blockType" class="form-control">
+                                <option value="0">{{$t('enu.block.blockType')}}</option>
+                                <option value="1">Декан</option>
+                                <option value="2">Завкафедра</option>
+                                <option value="3">ППС</option>
+                            </select>
+                        </b-col>
+                        <b-col lg="12">
+                            <label>{{$t('enu.block.role')}}</label>
+                            <select class="form-control" id="roleId"  v-model="blockForm.roleId">                  
+                                <option value=0>{{$t('enu.block.role')}}</option>
+                                <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+                                {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+                                </option>
+                            </select>  
+                        </b-col>        
                         
                         <b-col sm="auto" md="12">
                             <label for="blockName">{{$t('enu.blockForm.blockName')}}</label>
@@ -63,19 +91,48 @@
                     blockId:0,
                     blockName:'',
                     blockNameRu:"",
-                    maxValue:0
-                }
+                    maxValue:0,
+                    blockType:0,
+                    yearId:0,
+                    roleId:0                
+                    
+                },
+                years:[],
+                roles:[]
             }
         },
         methods:{
-             updateRecord(rData){
+           
+            updateRecord(rData){
                 //alert(JSON.stringify(rData));
                 this.blockForm.blockId=rData.blockId;
                 this.blockForm.blockName=rData.blockName;
                 this.blockForm.blockNameRu=rData.blockNameRu;
                 this.blockForm.maxValue=rData.maxPoint;
-                
+                this.blockForm.blockType=rData.blockType;
+                this.blockForm.yearId=rData.yearId;
+                this.blockForm.roleId=rData.roleId;
             },
+
+            
+            getRefs(refType){          
+                axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})          
+                .then(response=>{              
+                    if(refType==23){
+                        this.years=response.data;
+                        //   alert(JSON.stringify(response.data));
+                    } 
+                    if(refType==18){
+                        this.roles=response.data;
+                        // alert(JSON.stringify(response.data));
+                    }         
+                })
+                .catch(() => {
+                    //console.log(error.message)
+                    //alert("kate");
+                })
+            },
+            
             submitForm(evt){
                 evt.preventDefault();
             
@@ -106,13 +163,17 @@
                     blockId:0,
                     blockName:'',
                     blockNameRu:"",
-                    maxValue:0
+                    maxValue:0,
+                    blockType:0,
+                    yearId:0
                 }
             }
             
 
         },
         created(){
+            this.getRefs(23);
+            this.getRefs(18);
             var vm = this;
             EventBus.$on("updateBlock", (rData)=> vm.updateRecord(rData));
         }

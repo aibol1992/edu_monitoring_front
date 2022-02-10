@@ -9,6 +9,7 @@
                             class="form-control" 
                             :placeholder="$t('enu.comment.agreetext')"  
                             id="floatingTextarea"
+                            required
                             v-model="commentForm.agreeComment"                                                  
                         ></textarea>
                                                     
@@ -30,6 +31,7 @@
                             class="form-control" 
                             :placeholder="$t('enu.comment.desagreetext')" 
                             id="floatingTextarea"
+                            required
                             v-model="commentForm.disAgreeComment"
                         ></textarea>                    
                     </b-col>                

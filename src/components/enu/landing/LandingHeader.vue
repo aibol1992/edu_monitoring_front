@@ -1,6 +1,6 @@
 <template>
     <div>
-        <b-navbar toggleable="lg" type="dark" variant="primary" class="fixed-top">
+        <b-navbar toggleable="lg" type="dark" style="background: linear-gradient(90deg,#0388e5 0,#07bdf4)" class="fixed-top">
             <b-navbar-brand href="/#/home">
                 <b-navbar-brand href="/#/home">
                     <img width="136" src="@/assets/logo_w.png" alt="Kitten">
@@ -13,21 +13,23 @@
                 <b-navbar-nav>  
                     <b-nav-item href="/#/home">
                         <span class="text-uppercase text-light h5">{{$t('enu.landing.mainMenu.top100')}}</span>
-                    </b-nav-item>
-                   
+                    </b-nav-item>                   
                 </b-navbar-nav>
-
                 <!-- Right aligned nav items -->
                 <b-navbar-nav class="ml-auto">
-                    <b-button size="info" class="mr-2" v-b-modal.loginModal>{{$t('system.loginTxt')}}</b-button>
+                    <b-button size="light" class="mr-2" v-b-modal.loginModal>
+                        <b-icon icon="person" aria-hidden="true"></b-icon>
+                        {{$t('system.loginTxt')}}</b-button>
                      <b-nav-item class="ml-auto" href="/#/contactus">
-                        <span class="text-uppercase text-light h5">{{$t('enu.system.contactUsTxt')}}</span>
-                    </b-nav-item>
-                    
-                    <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->
-                    <b-nav-item-dropdown right :text="$t('mainMenu.currentLang')">
-                    <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
-                        @click="$i18n.set(locale)" v-if="$i18n.locale() !== locale">{{locale}}</b-dropdown-item>
+                        <b-icon icon="telephone" aria-hidden="true"></b-icon>
+                        <!-- <span class="text-uppercase text-light h5">{{$t('enu.system.contactUsTxt')}}</span> -->
+                    </b-nav-item>                    
+                    <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->                    
+                    <b-nav-item-dropdown right  :text="$t('mainMenu.currentLang')">
+                        
+                    <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-'  + locale"
+                        @click="$i18n.set(locale)">
+                        <b-icon icon="globe" aria-hidden="true"></b-icon>{{"  "+locale}}</b-dropdown-item>
                     </b-nav-item-dropdown>
                 </b-navbar-nav>
             </b-collapse>
@@ -42,12 +44,11 @@
                       <label  for="userRoleName">{{$t('userList.role')}}</label>
                       <select 
                       class="form-control"
-                        id="userRoleName"
-                        v-model="userForm.userRoleId"  
+                      id="userRoleName"
+                      v-model="userForm.userRoleId"  
                         
                         >
                         <option value=0>{{$t('comboChooseText')}}</option>
-
                         <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
                         {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
                           </option>

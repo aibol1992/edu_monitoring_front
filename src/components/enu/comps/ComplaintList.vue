@@ -12,12 +12,11 @@
                 <b-button  @click="toTeacherDocList" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button> 
         </b-col> 
         </b-row>
-        <hr>
-
-        <!-- <b-col lg="12" class="mb-3" >        
-            <b-button variant="success"  class="mr-2" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
-            <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-        </b-col> -->
+        
+        <b-col lg="12" class="mb-3" >        
+            <b-button variant="success"  v-if="complaintStatus==1" class="mr-2" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
+            <b-button variant="danger" v-if="selectedRows.length>0 && complaintStatus==1" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+        </b-col>
         <b-row>
           
             <b-col class="text-right">
@@ -174,12 +173,30 @@ export default {
             perPage: 20, 
             filter:"",
             selectedRows:[],
+            complaintStatus:0
          
 
 
         }
     },
     methods:{
+
+        getRefs(refType){          
+            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})          
+            .then(response=>{              
+               
+                if(refType==28){
+                    const compStatus=response.data;
+                    this.complaintStatus=compStatus[0].configValue;
+                    //    alert(JSON.stringify(compStatus[0].configValue));
+                }
+                
+            })
+            .catch(() => {
+                //console.log(error.message)
+                //alert("kate");
+            })
+        },
         
        deleteRecord(){
             let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
@@ -265,6 +282,11 @@ export default {
         }
         
     },
+    created(){
+        
+        this.getRefs(28);
+       
+    }
    
 }
 </script>

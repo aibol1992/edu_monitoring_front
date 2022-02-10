@@ -26,9 +26,13 @@
                         <option value=0>{{$t('comboChooseText')}}</option>
                         <option value=1>{{$t('enu.addDoc.positive')}}</option> 
                         <option value=-1>{{$t('enu.addDoc.negative')}}</option>
+                        <option value=2>{{$t('enu.docCatForm.isCathedra')}}</option>
+                        <option value=3>{{$t('enu.docCatForm.isDecan')}}</option>
+                        <option value=4>{{$t('enu.docCatForm.isRektor')}}</option>
+                        
                     </select>
                 </b-col>
-                 <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==1">
+                 <b-col sm="auto" md="12" >
                     <label for="docName">{{$t('enu.docForm.docName')}}</label>
                     <b-form-input
                         id="docName"
@@ -39,7 +43,7 @@
                        
                     ></b-form-input>
                 </b-col>
-                <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==1">
+                <b-col sm="auto" md="12">
                     <label for="docNameRu">{{$t('enu.docForm.docNameRu')}}</label>
                     <b-form-input
                         id="docNameRu"
@@ -49,7 +53,7 @@
                         :placeholder="$t('enu.docForm.docNameRu')"
                     ></b-form-input>
                 </b-col>
-                <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==-1">
+                <!-- <b-col sm="auto" md="12" v-if="documentForm.docTypeIndex==-1">
                     <label for="docName">{{$t('enu.docForm.docNameNegative')}}</label>
                     <b-form-input
                         id="docName"
@@ -69,7 +73,7 @@
                         required
                         :placeholder="$t('enu.docForm.docNameRu')"
                     ></b-form-input>
-                </b-col>
+                </b-col> -->
                 <b-col sm="auto" md="12">
                     <label for="docUrlId">{{$t('enu.docList.chooseInfo')}}</label>
                     <select v-model="documentForm.docInfo" class="form-control">
@@ -206,7 +210,7 @@
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>
 
-                    <label for="isTeam">{{$t('enu.docCatForm.chooseIsTeam')}}</label>
+                    <!-- <label for="isTeam">{{$t('enu.docCatForm.chooseIsTeam')}}</label> -->
                     <!-- <b-form-checkbox
                         id="isTeam"
                         v-model="documentForm.isTeamF"
@@ -215,7 +219,7 @@
                                               
                 
             </b-form-row>
-            <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
+            <b-button v-bind:disabled ="documentForm.blockId!=0 ? false:true" type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
             <b-button type="reset" variant="danger">{{$t('system.cancelButtonText')}}</b-button>
         </b-form>    
     </b-modal>
@@ -319,7 +323,7 @@ export default {
         },
         onModalShow(){
             this.getRefs('block');
-            this.getRefs('docCat');
+            this.getRefs('docCatForAdmin');
             this.getRefs('subdivision');
         },
         getRefs(refType){
@@ -328,7 +332,7 @@ export default {
                     if(refType=='block'){
                         this.blocks=response.data;
                     }
-                    if(refType=='docCat'){
+                    if(refType=='docCatForAdmin'){
                        // alert(JSON.stringify(response.data));
                         this.docCats=response.data;
                     }
@@ -374,7 +378,6 @@ export default {
 
     },
     created(){
-
         var vm = this;        
 
         EventBus.$on("updateDocument", (rData)=> vm.updateRecord(rData));

@@ -36,6 +36,8 @@ import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHe
 import CountParticipant from '@/components/enu/comps/CountParticipant';
 import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
+// import TextEditer from '@/components/enu/comps/TextEditer';
+
 
 
 Vue.use(Router);
@@ -247,7 +249,13 @@ export default new Router({
                     name: 'HeadCathReportTemplate',
                     component: HeadCathReportTemplate,
                     meta:{requiresAuth:true}
-                }
+                },
+                    // {
+                    //     path: '/TextEditer',
+                    //     name: 'TextEditer',
+                    //     component: TextEditer,
+                    //     meta:{requiresAuth:true}
+                    // }
                
                
             ]

@@ -33,8 +33,7 @@
                         id="departmentId"
                         v-model="departmentId"  
                         @change="refreshTable()"
-                        :placeholder="$t('system.searchText')"
-                        
+                        :placeholder="$t('system.searchText')"                        
                         >
                         <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
 
@@ -247,8 +246,7 @@
                                         </b-row>
                                     </b-card>
                                 </template>
-                            </b-table>
-                          
+                            </b-table>                          
                             
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
@@ -681,7 +679,7 @@ export default {
         refreshTable(){
         this.$refs.recordTable.refresh();
          },
-          getRefs(refType){
+        getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             

@@ -191,8 +191,7 @@ export default {
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
-                this.totalRows=result.recordCount;
-                
+                this.totalRows=result.recordCount;                
                 return(result.items)
             })
             .catch(error => {

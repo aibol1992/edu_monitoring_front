@@ -65,8 +65,11 @@
                 <br>
 
             
-                <!-- <b-button  variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                <b-button variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.depmodal>{{$t('system.newButton.adddata')}}</b-button> -->
+                <b-button v-if="selectedRows.length==1 && addDocStatus==1" variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">
+                    <b-icon icon="x-circle" aria-hidden="true"></b-icon>
+                    {{$t('system.deleteButton')}}
+                </b-button>
+                <b-button v-if="addDocStatus==1" variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.depmodal>{{$t('system.newButton.adddata')}}</b-button>
             </b-col>          
         </b-col>
         
@@ -195,25 +198,31 @@ export default {
             currentPage: 1,
             perPage: 20, 
             filter:"",
-             depForm:{
+            depForm:{
                 refType:"departmentinfo",
                 refId:0,
-               cathedraCount:"",
-               countLowerCathedra:"",
-               levelOfEducation:"",
-               countProfessor:"",
+                cathedraCount:"",
+                countLowerCathedra:"",
+                levelOfEducation:"",
+                countProfessor:"",
                 professorPercent:"",
                 scinsePercent:"", 
-               bachelor:"",
-               magister:"",
-               doctoral:""            
+                bachelor:"",
+                magister:"",
+                doctoral:""            
             },
+            addDocStatus:0,
+            selectedRows:[]
+
             
         }
     },
     methods:{
-         onSelected(items){
+        onSelected(items){
             this.selectedRows=items;
+        },
+        changeConfirm(docStatus){
+           this.addDocStatus=docStatus;         
         },
 
         deleteRecord(){
@@ -240,6 +249,10 @@ export default {
                 }
             }
         
+        },
+        onSelected(items
+        ){
+            this.selectedRows=items;
         },
 
         deleteDocument() {
@@ -276,6 +289,8 @@ export default {
             doctoral:""        
             
             }
+          
+           
         },
         
 
@@ -285,9 +300,8 @@ export default {
         },
 
         submitForm(evt){
-            evt.preventDefault();           
+            evt.preventDefault();  
             
-
             axios.post(apiDomain+'/admin/enu/ref/depinfo/',this.depForm,{headers:getHeader()})
             .then(()=>{
             
@@ -325,8 +339,18 @@ export default {
                 return [];
             });
         },
+
       
+        
+        
+    
+    },
+    created(){
+
+        var vm = this;
+        EventBus.$on("status",(docStatus)=> vm.changeConfirm(docStatus));
     }
+    
 }
 </script>
 <style scoped>

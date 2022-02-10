@@ -19,8 +19,7 @@
                 <b-col> 
                     <h4>  <span class="text-center">{{$t('enu.HeadCathedraForReport.title')}}</span> </h4>
                 </b-col>                    
-            </b-row>
-            
+            </b-row>            
            
             <b-row>                
                 <b-col lg="3" class="form-control-sw w-100 no-print"  >
@@ -489,8 +488,8 @@ export default {
            
             fields: [
                 {
-                    key: 'blockActions',
-                    thClass:'no-print'
+                   key: 'blockActions',
+                   thClass:'no-print'
                     
                 },
                 {
@@ -506,12 +505,12 @@ export default {
                    label: 'userList.thirName',
                 },
                 {
-                 key: 'departmentName',
-                 label: 'userList.departmentName',
+                    key: 'departmentName',
+                    label: 'userList.departmentName',
                 },
                 {
-                 key: 'cathedraName',
-                 label: 'userList.cathedraName',
+                    key: 'cathedraName',
+                    label: 'userList.cathedraName',
                 },
 
                 {
@@ -698,8 +697,9 @@ export default {
         },
         refreshTable(){
         this.$refs.recordTable.refresh();
-         },
-          getRefs(refType){
+        },
+
+        getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             
@@ -722,15 +722,14 @@ export default {
               }                           
                            
           })
-          .catch(() => {
+             .catch(() => {
               //console.log(error.message)
               //alert("server dr aldaa uuslee");
-          }
+            }
         ) 
         },
        
-        recordProvider(ctx){
-            
+        recordProvider(ctx){            
                                    
             this.isBusy = true;
             ctx.roleId=this.roleId;

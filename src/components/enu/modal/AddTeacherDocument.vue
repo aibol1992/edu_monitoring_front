@@ -86,10 +86,11 @@
                                      
                                         <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                          
-                                         <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label>
-                                         <input required  type="number" min="0" class="form-control" v-model=p.value>                                        
+                                            <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label> 
+                                            <input required  type="number" min="0" class="form-control" v-model=p.value>                                        
 
                                         </b-col> 
+
                                         <b-col sm="auto" md="12" >
                                             <label for="docDetail">{{$t('enu.teacherDocForm.shortDescription')}}</label>
                                             <b-form-textarea
@@ -101,7 +102,7 @@
                                         </b-col>
                                         
                                         <b-col lg="6" class="pt-4" >                                                                                   
-                                             <label for="docfile">{{$t('enu.teacherDocForm.warning')}}</label> 
+                                            <label for="docfile">{{$t('enu.teacherDocForm.warning')}}</label> 
                                             <b-form-file 
                                                                                                                                                                       
                                                 class="mt-2" size="sm"                                                 
@@ -147,25 +148,6 @@
                                 </b-row>
                             </b-col>
 
-                                 <!-- <b-col lg="3">                                
-
-                                    <label for="maxBall" >{{$t('enu.docForm.maxball')}}</label>                               
-                                     <input 
-                                     id="maxBall"
-                                     v-model="teacherForm.docDetails.maxBall"
-                                     class="form-control-sw w-100"
-                                     type="number"
-                                     :placeholder="$t('enu.docForm.maxball')" 
-                                   
-                                >
-                                 </b-col> -->
-
-                              
-                               
-                            <!-- <b-col lg="1" class="pt-2">
-                                <b-button variant="danger" @click="removeDetailRow(detailIndex)" class="mt-4" size="sm" v-if="detailIndex>0">- {{$t('system.deleteButton')}}</b-button>
-                            </b-col>     -->
-                            
                         </b-row>
                     </b-col>
                 </b-form-row>
@@ -197,7 +179,8 @@ export default {
                 description :"",
                 descriptionRu :"",
                 
-                docDetails:{                    
+                docDetails:{
+                    blockId:0,                    
                     docCatId:0,
                     docId:0,                    
                     teamCount:1,
@@ -208,7 +191,7 @@ export default {
                     docUrlRu:"",
                     docFiles:"",
                     docFilesRu:"",
-                    docFile:null,
+                    docFile:[],
                     docWarning:"",
                     docWarningRu:""
                 }
@@ -239,6 +222,50 @@ export default {
                 return "nodocs";
             }
         },
+
+        onModalShow(rData){
+           
+            this.getRefs('blockTeacher');
+            // this.getRefs('block');
+            this.getRefs('docCat');
+            this.getRefs('doc');
+            this.teacherForm={
+                relId : 0,
+                description : "",
+                descriptionRu : "",
+                docDetails:{
+                    blockId:0,
+                    docCatId:0,
+                    docId:0,
+                    docFile:[],
+                    teamCount:1,
+                    maxBall:0,
+                    docUrl:"",
+                    docUrlRu:"",
+                    docFiles:"",
+                    docFilesRu:"",
+                    docWarning:"",
+                    docWarningRu:""
+                    
+                }
+            },
+            this.docCountInformation=null;
+            this.selectedDoc={};
+            this.teacherForm.docDetails.blockId=rData.blockId;
+            this.teacherForm.docDetails.docCatId=rData.docCatId;
+            this.teacherForm.docDetails.docId=rData.docCatId;
+            this.teacherForm.docDetails.docFile[0]=rData.docName;            
+            this.teacherForm.description=rData.description;
+            this.$bvModal.show('modal')
+        },
+
+        // updateRecord(rData){
+        //     //alert(JSON.stringify(rData));
+        //     this.teacherForm.docDetails.blockId=rData.blockId;
+        //     this.teacherForm.docDetails.docCatId=rData.docCatId;
+        //     this.teacherForm.docDetails.docId=rData.docCatId;
+        //     this.$bvModal.show('modal')
+        // },
 
         selectDocument(selectedItem){
             // alert("i am called");
@@ -291,9 +318,7 @@ export default {
             }
             
         }, 
-        
-
-                
+         
 
         getParametersOfFormula(formula) {
 
@@ -354,13 +379,7 @@ export default {
             }
         },
         
-        updateRecord(rData){
-            this.departmentForm.refType="department";
-            this.departmentForm.refId=rData.departmentId;
-            this.departmentForm.refName=rData.departmentName;
-            this.departmentForm.refNameRu=rData.departmentNameRu;
-            this.$bvModal.show('modal');
-        },
+       
         submitForm(evt){
             
             evt.preventDefault(); 
@@ -491,37 +510,9 @@ export default {
                     })
                 }
             ) 
-        },
-     
+        },    
         
-        onModalShow(){
-            this.getRefs('blockTeacher');
-            // this.getRefs('block');
-            this.getRefs('docCat');
-            this.getRefs('doc');
-            this.teacherForm={
-                relId : 0,
-                description : "",
-                descriptionRu : "",
-                docDetails:{
-                    blockId:0,
-                    docCatId:0,
-                    docId:0,
-                    docFile:[],
-                    teamCount:1,
-                    maxBall:0,
-                    docUrl:"",
-                    docUrlRu:"",
-                    docFiles:"",
-                    docFilesRu:"",
-                    docWarning:"",
-                    docWarningRu:""
-                    
-                }
-            },
-            this.docCountInformation=null;
-            this.selectedDoc={};
-        },
+       
         getRefs(refType){
            
             axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
@@ -544,12 +535,14 @@ export default {
                     //alert("server dr aldaa uuslee");
                 }
             ) 
-        }
+        },
+      
     },
     created(){
-        var vm = this;
 
-        EventBus.$on("updateDepartment", (rData)=> vm.updateRecord(rData));
+        var vm = this;
+        EventBus.$on("trDocRelUpdate", (rData)=> vm.onModalShow(rData));
+      
     },
     computed:{
         lang:function(){
