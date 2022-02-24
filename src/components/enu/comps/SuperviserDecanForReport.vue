@@ -7,7 +7,10 @@
                     <b-button @click="toRefortForDecan"  variant="outline-info" size="sm" class="mr-2 no-print" block> {{$t('enu.teacherDocList.RefortForDecan')}}</b-button>                    
                 </b-col>
                 <b-col >                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
+                         <b-icon icon="printer" scale="2"></b-icon>
+                        <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                    </b-button>
                 </b-col>                     
             </b-row>
             <hr class="mr-2 no-print">
@@ -20,16 +23,22 @@
             <br> 
             <b-row class="mr-2 mr-2 no-print">                
                 <b-col lg="3" class="form-control-sw w-100"  >
-                    <b-form-input                       
-                        v-model="filter"
-                        type="search"
-                        id="colorInput"
-                        size="sm"
-                        :placeholder="$t('system.searchText')"
-                    ></b-form-input>
+                  
+                    <b-input-group size="sm" class="mb-2">
+                        <b-input-group-prepend is-text>
+                        <b-icon icon="search"></b-icon>
+                        </b-input-group-prepend>
+                        <b-form-input
+                            v-model="filter"
+                            type="search"
+                            id="colorInput"
+                            size="sm"
+                            :placeholder="$t('system.searchText')"
+                        ></b-form-input>
+                    </b-input-group>
                 </b-col> 
                 <b-col lg="3">                    
-                    <select class="form-control-sw w-100"
+                    <select class="form-control w-100"
                         id="departmentId"
                         v-model="departmentId"  
                         @change="refreshTable()"
@@ -43,7 +52,7 @@
                     </select>                
                 </b-col>
                 <b-col lg="3">                    
-                    <select class="form-control-sw w-100"
+                    <select class="form-control w-100"
                         id="cathedraId"
                         v-model="cathedraId"  
                         @change="refreshTable()"
@@ -58,7 +67,7 @@
                     </select>                
                 </b-col>
                 <b-col lg="3">
-                    <select class="form-control-sw w-100"
+                    <select class="form-control w-100"
                         id="roleId"
                         v-model="roleId"  
                         @change="refreshTable()">                  
@@ -187,13 +196,28 @@
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                 {{row.item.techdescription}}
                                                 <br>
-                                                <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                                <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
-                                                       
-                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
+                                                
                                                 </span>
+                                                 <hr v-if="row.item.fileName!='' && row.item.fileName">                                            
+                                                <b-dropdown  id="dropdown-1" variant="warning"  :text="$t('system.download')" class="m-md-2">                                                   
+                                                    <b-dropdown-item 
+                                                       variant="primary"
+                                                       size="sm"                                                                                                       
+                                                       v-if="row.item.fileName!='' && row.item.fileName"
+                                                        @click="downloadDoc(row,row.item.fileName)"
+                                                    >                                                    
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocument')}}</b-dropdown-item> 
+
+                                                    <b-dropdown-item variant="primary"
+                                                        v-if="row.item.fileNameExpert!='' && row.item.fileNameExpert"
+                                                        @click="downloadDocExpert(row,row.item.teacherDocRelId,row.item.fileNameExpert)"
+                                                    >                                                        
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocExpert')}}
+                                                    </b-dropdown-item> 
+                                                </b-dropdown>
+
                                                 <br>
                                             </template>
                                               <template #head(subdivision)="data">
@@ -356,6 +380,7 @@
                     :per-page="perPage"                    
                     align="fill"
                     size="sm"
+                    :limit="20"
                     class="my-0 no-print"
                     
                 ></b-pagination>
@@ -659,6 +684,35 @@ export default {
             }
             
         },
+
+        downloadDocExpert(row,teacherDocRelId,fileNameExpert){
+            
+            let userId = row.item.userId;
+            //  alert(teacherDocRelId + " "+userId+ " "+fileNameExpert);
+            if(Number(teacherDocRelId)>0){
+                
+                axios.post(apiDomain+'/admin/enu/expert/exprtdownload',
+                    {
+                        'teacherDocRelId':teacherDocRelId,
+                        'userId':userId
+                    },
+                    {
+                    responseType: 'blob', // important
+                    headers:getHeader()
+                    }
+                )
+                .then((response) => {
+                    // alert(JSON.stringify(response.data));
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download',fileNameExpert);
+                    document.body.appendChild(link);
+                    link.click();
+                });
+            }
+            
+        },          
        
         hideModal() {
             //alert("hide detected");

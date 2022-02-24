@@ -10,13 +10,14 @@
             <b-row>                           
                 <strong><span> {{$t('enu.blockForm.academicYear')}} </span></strong>
                 
-                    <b-col lg="6" >                               
+                    <b-col lg="6">                                                     
                         <select  class="form-control mr-2" v-model="commentForm.yearId" >                          
                             <option v-for="(y,k) in years" :key="k" :value="y.yearId" variant="success">{{y.yearVal}}</option>  
                         </select>                                 
                     </b-col>
                     <br>
-                    <b-button type="submit" variant="success"  size="sm" class="mr-2">                    
+                    <b-button type="submit" variant="success"  size="sm" class="mr-2">  
+                                          
                         {{$t('system.submitButtonText')}}
                     </b-button>       
                   
@@ -27,7 +28,6 @@
         <b-col lg="8" class="py-3">
             
             <b-row>
-
                 <b-col lg="1" class="mr-4"> 
                     <b-button  size="sm" variant="warning" v-b-modal.textEditerModal >
                         <b-icon icon="chat-square-text" aria-hidden="true"></b-icon>
@@ -86,22 +86,34 @@
             </b-col>
             <b-col lg="12" class="mb-2">
             
-                <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>{{$t('system.newButton')}}</b-button>
+                <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>
+                    <b-icon icon="plus" scale="1.5"></b-icon>
+                    {{$t('system.newButton')}}
+                </b-button>
                 <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
                 <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                <b-button variant="warning" size="sm" class="float-right" v-b-modal.blockModal>{{$t('enu.blockList.title')}}</b-button>
+                <b-button variant="warning" size="sm" class="float-right" v-b-modal.blockModal>
+                    <b-icon icon="plus" scale="1.5"></b-icon>
+                    {{$t('enu.blockList.title')}}
+                </b-button>
 
             </b-col>            
             <b-row>
                 <b-col lg="8" class="mr-3">
-                    <b-form-input
+                                     
+                    <b-input-group size="sm" class="mb-2">
+                        <b-input-group-prepend is-text>
+                        <b-icon icon="search"></b-icon>
+                        </b-input-group-prepend>
+                        <b-form-input
                         v-model="filter"
                         type="search"
                         id="colorInput"
                         size="sm"
                         :placeholder="$t('system.searchText')"
-                    ><span class="input-group-text" id="basic-addon1">@</span></b-form-input>
-                       
+                        ></b-form-input>
+                    </b-input-group>
+                        
                 </b-col>
                 <b-col lg="3" class="text-right">
                     <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  

@@ -81,7 +81,7 @@
                         }
                         if(r.roleName=='ROLE_SUPERVISER'){
                             // alert("recktorga keldi goy");
-                            this.$router.push({name:'AllShowPage'});
+                            this.$router.push({name:'SuperviserTecherForReport'});
                             // window.location.href = "/#/ProRecktorPage";         
                             // return;
                         }

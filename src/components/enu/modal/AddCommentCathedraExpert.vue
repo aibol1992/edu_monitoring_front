@@ -93,6 +93,7 @@ export default {
                 .then(()=>{
                 
                     this.$bvModal.hide('agreeModal')
+                   
                     this.$bvModal.hide('desagreeModal')
                     this.clearForm();
                     this.refreshRecordTable();

@@ -6,7 +6,7 @@
             </b-col> 
             <h5 class="text-center text-info pl-2">{{$t('enu.refUniver.reportDecan')}}</h5><br>
             <b-col lg="3">                    
-                <select class="form-control-sw w-100"
+                <select class="form-control w-100"
                     id="departmentId"
                     v-model="departmentId"  
                     @change="getReportData()"
@@ -127,7 +127,10 @@
                     </tbody>
                 </table>
                 <b-col lg="12">                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
+                         <b-icon icon="printer" scale="2"></b-icon>
+                        <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                    </b-button>
                 </b-col>
             </b-col>          
         </b-col>

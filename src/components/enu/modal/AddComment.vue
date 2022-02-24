@@ -9,13 +9,15 @@
                             class="form-control" 
                             :placeholder="$t('enu.comment.agreetext')"  
                             id="floatingTextarea"
-                            v-model="commentForm.agreeComment"                                                  
+                            v-model="commentForm.agreeComment" 
+                            required
+                                                                        
                         ></textarea>
                                                     
                     </b-col>                
                 </b-form-row>
 
-                <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
+                <b-button  type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
                     
             </b-form>
 
@@ -31,6 +33,8 @@
                             :placeholder="$t('enu.comment.desagreetext')" 
                             id="floatingTextarea"
                             v-model="commentForm.disAgreeComment"
+                            required
+                            trim
                         ></textarea>                    
                     </b-col>                
                 </b-form-row>
@@ -77,7 +81,7 @@ export default {
 
         submitForm(evt){
             evt.preventDefault();
-           
+                      
             if(Number(this.commentForm.teacherDocRelId)>0){ // haiken kunde bir document tandalu kerer
 
                 axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertcomment',this.commentForm,{headers:getHeader()})
@@ -98,8 +102,7 @@ export default {
                     }
                 ) 
             }
-            
-            
+                        
         },
          changeConfirm(teacherDocRelId,isAgree){
         //     let result =  " the teacher doc rel id =  "+teacherDocRelId;

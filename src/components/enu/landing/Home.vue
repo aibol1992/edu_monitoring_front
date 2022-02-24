@@ -22,11 +22,11 @@
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import axios from 'axios';
-import { VueEditor } from "vue2-editor";
+import {VueEditor} from "vue2-editor";
 export default {
     name : "Home",
     components:{
-        VueEditor
+        VueEditor,        
     },
     
     data(){

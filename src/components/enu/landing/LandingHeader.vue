@@ -22,14 +22,21 @@
                         {{$t('system.loginTxt')}}</b-button>
                      <b-nav-item class="ml-auto" href="/#/contactus">
                         <b-icon icon="telephone" aria-hidden="true"></b-icon>
-                        <!-- <span class="text-uppercase text-light h5">{{$t('enu.system.contactUsTxt')}}</span> -->
+                        <span></span>
+                        <span class="text">{{$t('enu.system.contactUsTxt')}}</span>
                     </b-nav-item>                    
                     <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->                    
-                    <b-nav-item-dropdown right  :text="$t('mainMenu.currentLang')">
-                        
-                    <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-'  + locale"
+                    <b-nav-item-dropdown right >
+                        <template #button-content>
+                            <b-icon icon="globe" aria-hidden="true"></b-icon>
+                            {{$t('mainMenu.currentLang')}}           
+                        </template>
+                    <b-dropdown-item href="javascript:void(0)"  
+                        v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
                         @click="$i18n.set(locale)">
-                        <b-icon icon="globe" aria-hidden="true"></b-icon>{{"  "+locale}}</b-dropdown-item>
+                        <b-icon icon="globe" aria-hidden="true"></b-icon>
+                        {{"  "+locale}}
+                        </b-dropdown-item>
                     </b-nav-item-dropdown>
                 </b-navbar-nav>
             </b-collapse>
@@ -40,7 +47,7 @@
             <b-form v-on:submit.prevent="submitUser">
                 
                 <b-form-row class="mb-3">
-                    <b-col sm="auto" md="12">
+                    <!-- <b-col sm="auto" md="12">
                       <label  for="userRoleName">{{$t('userList.role')}}</label>
                       <select 
                       class="form-control"
@@ -54,7 +61,7 @@
                           </option>
                       </select>                            
                         
-                    </b-col>
+                    </b-col> -->
 
                     <b-col sm="auto" md="12">
                         <label for="userType">{{$t('userList.userFormTypeText')}}</label>
@@ -470,7 +477,7 @@
                 if(refName=='workPosition'){
                     this.workPositions=response.data;
                 }
-                    if(refName=='educationDegree'){
+                if(refName=='educationDegree'){
 
                     this.educations=response.data;
                 }

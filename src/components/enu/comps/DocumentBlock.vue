@@ -31,7 +31,15 @@
                                 {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
                                 </option>
                             </select>  
-                        </b-col>        
+                        </b-col>
+                         <b-col lg="12">
+                            <label>{{$t('enu.block.CathedraType')}}</label>
+                            <select class="form-control" id="CathedraType"  v-model="blockForm.cathedraType">                  
+                                <option value=0>{{$t('enu.block.CathedraType')}}</option>
+                                <option value="1">{{$t('enu.block.leaverYes')}}</option>
+                                <option value="2">{{$t('enu.block.leaverNo')}}</option>                                
+                            </select>  
+                        </b-col>               
                         
                         <b-col sm="auto" md="12">
                             <label for="blockName">{{$t('enu.blockForm.blockName')}}</label>
@@ -94,7 +102,8 @@
                     maxValue:0,
                     blockType:0,
                     yearId:0,
-                    roleId:0                
+                    roleId:0,
+                    cathedraType:0               
                     
                 },
                 years:[],
@@ -112,6 +121,7 @@
                 this.blockForm.blockType=rData.blockType;
                 this.blockForm.yearId=rData.yearId;
                 this.blockForm.roleId=rData.roleId;
+                this.blockForm.catheraType=rData.cathedraType;
             },
 
             
@@ -165,7 +175,8 @@
                     blockNameRu:"",
                     maxValue:0,
                     blockType:0,
-                    yearId:0
+                    yearId:0,
+                    cathedraType:0
                 }
             }
             

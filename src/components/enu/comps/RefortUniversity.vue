@@ -6,12 +6,12 @@
         </b-col>
         <b-col lg="12">
             <b-col lg="1">                     
-                <br> <b-button  @click="toAllShowPage" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+                <br> <b-button  @click="toSuperviserTecherForReport" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
             </b-col>
 
             <h5 class="text-center text-info pl-2">{{$t('enu.refUniver.reportUniversity')}}</h5><br>
             <b-col lg="3">                    
-                <select class="form-control-sw w-100"
+                <select class="form-control w-100"
                     id="departmentId"
                     v-model="departmentId"  
                     @change="getReportData()"
@@ -316,7 +316,10 @@
                 </table>                       
 
                 <b-col lg="12">                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
+                        <b-icon icon="printer" scale="2"></b-icon>
+                        <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                    </b-button>
                 </b-col>        
                
             </b-col>          
@@ -422,8 +425,8 @@ export default {
           }) 
         },
        
-        toAllShowPage(){
-            this.$router.push({name:"AllShowPage"});
+        toSuperviserTecherForReport(){
+            this.$router.push({name:"SuperviserTecherForReport"});
         }, 
 
         getReportData(){            

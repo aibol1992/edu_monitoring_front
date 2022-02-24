@@ -1,38 +1,51 @@
-<template>    
+<template>
+    
     <b-col lg="12" >
        <br>
         <b-col lg="12" >
-            <b-row class="mr-2 no-print" >
-                <b-col lg="3">
-                    <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" block>
-                        {{$t('enu.teacherDocList.ReportUniversity')}}  
-                    </b-button>
-                </b-col>
-                <b-col >                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
-                </b-col>     
-            </b-row>
-            <hr class="mr-2 no-print" >
+                <b-row>
+                    <b-col lg="3">
+                        
+                        <b-button @click="toReportForHeadCathedra"  variant="outline-info" size="sm" class="mr-2 no-print" block>
+                            
+                            {{$t('enu.teacherDocList.ReportForHeadCathedra')}}  
+                        </b-button> 
+                    </b-col>
+
+                    <b-col >                   
+                        <b-button class="float-right  mr-2 no-print" @click="tofullPrintPage" variant="outline-success">
+                            <b-icon icon="printer" scale="2"></b-icon>
+                            <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                        </b-button>
+                    </b-col>
+                </b-row>
+            <hr class="no-print">
+
             <b-row>
                 <b-col> 
-                  <h4>  <span class="text-center">{{$t('enu.allShow.title')}}</span> </h4>
-                </b-col>           
-                 
-            </b-row> 
-            <br> 
-            <b-row  >                
-                <b-col lg="3" class="form-control-sw w-100" >
-                    <b-form-input                       
-                        v-model="filter"
-                        type="search"
-                        id="colorInput"
-                        size="sm"
-                        :placeholder="$t('system.searchText')"
-                        class="mr-2 no-print" 
-                    ></b-form-input>
+                    <h4>  <span class="text-center">{{$t('enu.allShow.title')}}</span> </h4>
+                </b-col>                    
+            </b-row>            
+           
+            <b-row>                
+                <b-col lg="3" class="form-control-sw w-100 no-print"  >
+                    <b-input-group size="sm" class="mb-2">
+                        <b-input-group-prepend is-text>
+                        <b-icon icon="search"></b-icon>
+                        </b-input-group-prepend>
+                        <b-form-input
+                            v-model="filter"
+                            type="search"
+                            id="colorInput"
+                            size="sm"
+                            :placeholder="$t('system.searchText')"
+                            class="no-print"
+                        ></b-form-input>
+                    </b-input-group>
+                   
                 </b-col> 
                 <b-col lg="3">                    
-                    <select class="form-control-sw w-100 no-print"
+                    <select class="form-control w-100 no-print"
                         id="departmentId"
                         v-model="departmentId"  
                         @change="refreshTable()"
@@ -47,7 +60,7 @@
                     </select>                
                 </b-col>
                 <b-col lg="3">                    
-                    <select class="form-control-sw w-100 no-print"
+                    <select class="form-control w-100 no-print"
                         id="cathedraId"
                         v-model="cathedraId"  
                         @change="refreshTable()"
@@ -62,7 +75,7 @@
                     </select>                
                 </b-col>
                 <b-col lg="3">
-                    <select class="form-control-sw w-100 no-print"
+                    <select class="form-control w-100 no-print"
                         id="roleId"
                         v-model="roleId"  
                         @change="refreshTable()">                  
@@ -82,29 +95,35 @@
         <b-row>
             <b-col lg="12" class="pt-2">
                 <b-table 
-                    ref="recordTable"                    
+                    ref="recordTable"
+                   
                     striped hover selectable
                     :items="recordProvider" 
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"                   
-                    :per-page="perPage"                 
+                    :per-page="perPage"
+                    :limit="20"
                     :filter="filter"
                     :select-mode="'multi'"            
                     selected-variant="danger"                    
-                   @row-selected="onSelected"                 
+                    @row-selected="onSelected"
+                    id="printPage"  
+                               
                    >
                     <!-- block ashatin icon -->
 
                     <template #head(blockActions)>
                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
-                    </template>
+                    </template>                    
                     <template v-slot:cell(blockActions)="row">
                         <b-button @click="row.toggleDetails" 
-                            variant="outline-info"  size="sm" class="mr-2 no-print"  >
-                           <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
+                            variant="outline-info"  size="sm" 
+                            class="no-print"
+                            >
+                           <b-icon icon="chevron-compact-down" font-scale="1.5" ></b-icon>
                         </b-button>
-                    </template>
+                    </template>                   
                     <!-- blocktin ishindegi document categoyalari  -->
                     <template v-slot:row-details="row">
                         <b-card>
@@ -114,17 +133,16 @@
                                 </b-col>
                             </b-row>
 
-                            <b-table striped 
-                                    :fields="docCatFields" hover
-                                    table-variant="warning" 
-                                    :items="row.item.docCats">
+                            <b-table striped :fields="docCatFields" hover
+                                    table-variant="warning" :items="row.item.docCats">
 
                                     <template #head(docCatActions)>
                                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                                     </template>
 
-                                    <template v-slot:cell(docCatActions)="row">
-                                        <b-button @click="row.toggleDetails" 
+                                    <template v-slot:cell(docCatActions)="row"  >
+                                        <b-button @click="row.toggleDetails"
+                                            
                                             variant="outline-info"  size="sm" >
                                             <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                                         </b-button>    
@@ -188,23 +206,43 @@
                                             </template>
                                             <template v-slot:cell(techdescription)="row">
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
-                                                {{row.item.techdescription}}
-                                                <br>
-                                                <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                                <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
-                                                       
-                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>                                                 
-                                                <br>
+                                                    {{row.item.techdescription}}
+                                                    <br>
+                                                    <hr v-if="row.item.fileName!='' && row.item.fileName">                                            
+                                                <b-dropdown  id="dropdown-1" variant="warning"  :text="$t('system.download')" class="m-md-2">                                                   
+                                                    <b-dropdown-item 
+                                                       variant="primary"
+                                                       size="sm"                                                                                                       
+                                                       v-if="row.item.fileName!='' && row.item.fileName"
+                                                        @click="downloadDoc(row,row.item.fileName)"
+                                                    >                                                    
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocument')}}</b-dropdown-item> 
+
+                                                    <b-dropdown-item variant="primary"
+                                                        v-if="row.item.fileNameExpert!='' && row.item.fileNameExpert"
+                                                        @click="downloadDocExpert(row,row.item.teacherDocRelId,row.item.fileNameExpert)"
+                                                    >                                                        
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocExpert')}}
+                                                    </b-dropdown-item> 
+                                                </b-dropdown>
                                                 </span>
+
+
+
+
+                                                
+                                                <br>
                                             </template>
                                               <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                                            </template>
+                                            </template>  
+
+
                                             
                                             <template #head(agreeComment)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -220,13 +258,17 @@
                                             <template v-slot:cell(plannedPoint)="row">
                                                 {{row.item.docType==1 ? row.item.maxPoint : 
                                                      row.item.plannedPoint }} 
-                                            </template> 
+                                            </template>  
+
+                                                                                        
+                                           
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>                                                
+                                                <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>
+                                                
                                             </template>
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -239,7 +281,12 @@
                                                 </b-button>                                                                                             
                                                 <br>
                                                 <br>
+                                             
+                                                
+                                               
                                             </template>
+                                            
+                                          
                                         </b-table>
                                         <b-row>
                                             <b-col lg="12" class="text-right py-2">
@@ -248,14 +295,14 @@
                                         </b-row>
                                     </b-card>
                                 </template>
-                            </b-table>                          
+                            </b-table>
+                          
                             
                             <b-row>                               
-                                <b-col lg="12" class="text-right py-2  no-print">                                   
+                                <b-col lg="12" class="text-right py-2">                                   
                                     <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
                                 </b-col>
                             </b-row>
-
                         </b-card>
                     </template>
 
@@ -273,7 +320,7 @@
                         {{row.item.lastName}}
                     </template>
                     <!-- Main  -->
-                    <template #head(firstName) ="data">
+                    <template #head(firstName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(fistName)="row">
@@ -305,10 +352,10 @@
                     <!-- {{row.item}} -->
                     <!-- planned point -->
                     <template #head(plannedPoint)="data">
-                        <span class="text-info ">{{$t(data.label)}}</span>
+                        <span class="text-info">{{$t(data.label)}}</span>
                     </template>                    
                       <template v-slot:cell(plannedPoint)="row">
-                        <span class="no-print"> {{ Math.round(row.item.plannedPoint)}}</span>
+                         <span class='no-print'> {{Math.round(row.item.plannedPoint)}}</span>
                     </template>
                     <!-- taken point -->
                     <template #head(takenPoint)="data">
@@ -320,13 +367,11 @@
                      <template #head(extraPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template> 
-                
-                    <template v-slot:cell(extraPoint)="row" >
+                    <template v-slot:cell(extraPoint)="row">
                         <b-button   block  variant="info"  size="sm" class="mr-2 no-print" @click="postConfirm(row,1)">
                             {{$t('allshowPage.addExtraBall')}}
                         </b-button>  
-                    </template>
-                                  
+                    </template>                   
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -359,9 +404,9 @@
                     v-model="currentPage"
                     :total-rows="totalRows"
                     :per-page="perPage"
-                    :limit="20"                    
                     align="fill"
                     size="sm"
+                    :limit="20"
                     class="my-0 no-print"
                     
                 ></b-pagination>
@@ -377,7 +422,7 @@
                 </b-modal>
                 
             </b-col>
-          <AddDocRelComplaint :refreshRecordTable="refreshRecordTable"/>         
+           <AddDocRelComplaint :refreshRecordTable="refreshRecordTable"/>      
 
         </b-row>    
         
@@ -392,12 +437,15 @@ import ComplaintList from "@/components/enu/comps/ComplaintList";
 import RefortUniversity from "@/components/enu/comps/RefortUniversity";
 import ReportForDecan from "@/components/enu/comps/ReportForDecan";
 import ReportForHeadCathedra from "@/components/enu/comps/ReportForHeadCathedra";
+;
 import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
 import axios from 'axios';
+
+
 export default {
-    name : "AllShowPage",
+    name : "SuperviserHeadCathedraForReport",
 
     components:{
           
@@ -405,7 +453,8 @@ export default {
         RefortUniversity,
         ReportForDecan,
         ReportForHeadCathedra,
-        AddDocRelComplaint
+        AddDocRelComplaint,
+     
 
     },
     data(){
@@ -437,7 +486,6 @@ export default {
                 }
             ],
             docFields:[
-                
                 {
                     key: 'docName',
                     label: 'enu.docForm.docName',
@@ -476,79 +524,64 @@ export default {
            
             fields: [
                 {
-                    key: 'blockActions',
-                    thClass:'no-print'
+                   key: 'blockActions',
+                   thClass:'no-print'
                     
                 },
                 {
                    key: 'lastName',
                    label: 'userList.lastName',
-                    
                 },
                 {
                    key: 'firstName',
-                   label: 'userList.firstName',
-                   
-
+                    label: 'userList.firstName',
                 },
                 {
                    key: 'thirName',
                    label: 'userList.thirName',
-                   
                 },
                 {
                     key: 'departmentName',
                     label: 'userList.departmentName',
-                    
                 },
                 {
                     key: 'cathedraName',
                     label: 'userList.cathedraName',
-                    
                 },
 
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
-                    
                 },
              
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',
-                    
-                    
                 },
                 
                 {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
-                    thClass:'no-print',
-                   
+                    thClass:'no-print'
                 },
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
-                   
                 },
                 {
                     key: 'extraPoint',
                     label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print',
-                   
-        
+                    thClass:'no-print'
                 },
                 
                 {
                     key: 'intervalPercent',
                     label: 'enu.teacherDocList.intervalPercent',
-                    
                 },
                 {
                     key: 'sizeRewards',
                     label: 'enu.teacherDocList.sizeRewards',
-                   
                 }
                 
                 
@@ -558,7 +591,7 @@ export default {
             isBusy:false,
             totalRows:0,
             currentPage: 1,
-            perPage: 20, 
+            perPage: 100, 
             filter:"",
             selectedRows:[],
             delTeacherDocRelId :null,
@@ -577,24 +610,22 @@ export default {
     },
 
     methods:{ 
-        
-        printPage(){
-            this.isBusy = true;
-            axios.post(apiDomain+'/admin/enu/report/teacherlistForRep',{},{headers:getHeader()})
-            .then((response) => {
-                this.isBusy=false;
-                // this.$htmlToPaper("printPage");
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-             window.print();
+
+        tofullPrintPage(totalRows){
+            // this.$router.push({name:"PrintTeacher"});
             
+            // this.recordProvider(totalRows);
+            // this.$htmlToPaper("printPage");
+            window.print();
+        },
+
+        printPage(){
+              
+        window.print();  
+        
         },
         
-      deleteDocument() {
+        deleteDocument() {
             // alert("do something "+this.delTeacherDocRelId);  
             this.delOverlay=true;
             axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',
@@ -681,6 +712,35 @@ export default {
             }
             
         },
+
+        downloadDocExpert(row,teacherDocRelId,fileNameExpert){
+            
+            let userId = row.item.userId;
+            //  alert(teacherDocRelId + " "+userId+ " "+fileNameExpert);
+            if(Number(teacherDocRelId)>0){
+                
+                axios.post(apiDomain+'/admin/enu/expert/exprtdownload',
+                    {
+                        'teacherDocRelId':teacherDocRelId,
+                        'userId':userId
+                    },
+                    {
+                    responseType: 'blob', // important
+                    headers:getHeader()
+                    }
+                )
+                .then((response) => {
+                    // alert(JSON.stringify(response.data));
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download',fileNameExpert);
+                    document.body.appendChild(link);
+                    link.click();
+                });
+            }
+            
+        },          
        
         hideModal() {
             //alert("hide detected");
@@ -700,7 +760,8 @@ export default {
         },
         refreshTable(){
         this.$refs.recordTable.refresh();
-         },
+        },
+
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
@@ -724,15 +785,14 @@ export default {
               }                           
                            
           })
-          .catch(() => {
+             .catch(() => {
               //console.log(error.message)
               //alert("server dr aldaa uuslee");
-          }
+            }
         ) 
         },
        
-        recordProvider(ctx){
-            
+        recordProvider(ctx){            
                                    
             this.isBusy = true;
             ctx.roleId=this.roleId;
@@ -779,22 +839,22 @@ export default {
     } 
 }
 </script>
-
 <style scoped>
+  
     
     @media print
     {    
         .no-print, .no-print *
         {
-            display:none !important;
+            display: none !important;
         }
     }
-     @media print
+    @media print
     {    
         .show-print, .show-print *
         {
-            display: block !important;
+            display: show !important;
             width:100% !important;
         }
-    }
+    } 
 </style>

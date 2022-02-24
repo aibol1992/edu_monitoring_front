@@ -12,18 +12,27 @@
             <b-col lg="12" class="mb-3">
                 <b-row>
                     <b-col lg="5">
-                    <b-button variant="success" size="sm" class="mr-2" v-b-modal.documentModal>{{$t('system.newButton')}}</b-button>
+                    <b-button variant="success" size="sm" class="mr-2" v-b-modal.documentModal>
+                        <b-icon icon="plus" scale="1.5"></b-icon>
+                        {{$t('system.newButton')}}
+                    </b-button>
                     <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
                     <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
                     </b-col>
                     <b-col lg="5">
-                        <b-form-input
-                            v-model="filter"
+                       
+                        <b-input-group size="sm" class="mb-2">
+                            <b-input-group-prepend is-text>
+                            <b-icon icon="search"></b-icon>
+                            </b-input-group-prepend>
+                            <b-form-input
+                           v-model="filter"
                             type="search"
                             id="colorInput"
                             size="sm"
                             :placeholder="$t('system.searchText')"
-                        ></b-form-input>
+                            ></b-form-input>
+                        </b-input-group>
                     </b-col>
                     <b-col lg="1.5" >
                         <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  

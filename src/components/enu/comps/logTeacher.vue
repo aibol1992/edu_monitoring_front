@@ -6,16 +6,22 @@
                           
             <b-row>                
                 <b-col lg="4" class="form-control-sw w-100"  >
-                    <b-form-input                       
-                        v-model="filter"
-                        type="search"
-                        id="colorInput"
-                        size="sm"
-                        :placeholder="$t('system.searchText')"
-                    ></b-form-input>
+                    <b-input-group size="sm" class="mb-2">
+                        <b-input-group-prepend is-text>
+                        <b-icon icon="search"></b-icon>
+                        </b-input-group-prepend>
+                        <b-form-input
+                            v-model="filter"
+                            type="search"
+                            id="colorInput"
+                            size="sm"
+                            :placeholder="$t('system.searchText')"
+                        ></b-form-input>
+                    </b-input-group>
+                 
                 </b-col> 
                 <b-col lg="4">                    
-                    <select class="form-control-sw w-100"
+                    <select class="form-control w-100"
                         id="departmentId"
                         v-model="departmentId"  
                         @change="refreshTable()"

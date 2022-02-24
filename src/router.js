@@ -27,7 +27,7 @@ import ProRectorAssessHeadCathedra from '@/components/enu/comps/ProRectorAssessH
 import DecanAssessHeadCathedra from '@/components/enu/comps/DecanAssessHeadCathedra';
 import HeadCathedraRelTeacher from '@/components/enu/comps/HeadCathedraRelTeacher';
 import QualityCheckPage from '@/components/enu/comps/QualityCheckPage';
-import AllShowPage from '@/components/enu/comps/AllShowPage';
+import SuperviserTecherForReport from '@/components/enu/comps/SuperviserTecherForReport';
 import RefortUniversity from '@/components/enu/comps/RefortUniversity';
 import ReportForDecan from '@/components/enu/comps/ReportForDecan';
 import ReportForHeadCathedra from '@/components/enu/comps/ReportForHeadCathedra';
@@ -37,6 +37,7 @@ import CountParticipant from '@/components/enu/comps/CountParticipant';
 import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
 // import TextEditer from '@/components/enu/comps/TextEditer';
+
 
 
 
@@ -190,9 +191,9 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
-                    path: '/AllShowPage',
-                    name: 'AllShowPage',
-                    component: AllShowPage,
+                    path: '/SuperviserTecherForReport',
+                    name: 'SuperviserTecherForReport',
+                    component: SuperviserTecherForReport,
                     meta:{requiresAuth:true}
                 },
                 {
@@ -256,8 +257,7 @@ export default new Router({
                     //     component: TextEditer,
                     //     meta:{requiresAuth:true}
                     // }
-               
-               
+              
             ]
         }
     ]

@@ -10,25 +10,31 @@
         <b-col lg="12" >
                 <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
                           
-            <b-row>
+            <b-row>                
                 
                 <b-col lg="3" class="form-control-sw w-100"  >
-                    <b-form-input                       
-                        v-model="filter"
-                        type="search"
-                        id="colorInput"
-                        size="sm"
-                        :placeholder="$t('system.searchText')"
-                    ></b-form-input>
+                    <b-input-group size="sm" class="mb-2">
+                        <b-input-group-prepend is-text>
+                        <b-icon icon="search"></b-icon>
+                        </b-input-group-prepend>
+                        <b-form-input
+                            v-model="filter"
+                            type="search"
+                            id="colorInput"
+                            size="sm"
+                            :placeholder="$t('system.searchText')"
+                        ></b-form-input>
+                    </b-input-group>
+                    
                 </b-col>
                                   
                 <b-col lg="3">                    
-                    <select class="form-control-sw w-100"
+                    <select class="form-control w-100"
                         id="departmentId"
                         v-model="departmentId"  
                         @change="refreshTable()"
                         :placeholder="$t('system.searchText')"
-                        
+                        size="sm"
                         >
                         <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
 
@@ -38,11 +44,12 @@
                     </select>                
                 </b-col>
                 <b-col lg="3">                    
-                    <select class="form-control-sw w-100"
+                    <select class="form-control w-100"
                         id="cathedraId"
                         v-model="cathedraId"  
                         @change="refreshTable()"
                         :placeholder="$t('system.searchText')"
+                        size="sm"
                         >
                         <option value=0>{{$t('comboChooseText.cathedra')}}</option>
                         <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
@@ -53,9 +60,10 @@
                     </select>                
                 </b-col>
                 <b-col lg="3">
-                    <select class="form-control-sw w-100"
+                    <select class="form-control w-100"
                         id="roleId"
                         v-model="roleId"  
+                        size="sm"
                         @change="refreshTable()">                  
                         <option value=0>{{$t('comboChooseText.roles')}}</option>
                         <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
@@ -199,14 +207,32 @@
                                             <template v-slot:cell(techdescription)="dow">
                                                  <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                 {{dow.item.techdescription}}
-                                                <br>
-                                              
-                                                <hr v-if="dow.item.fileName!='' && dow.item.fileName">
-                                                 <b-button variant="warning" size="sm" class="float-left"
-                                                 
-                                                     v-if="dow.item.fileName!='' && dow.item.fileName" @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)">
-                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
+                                                <br>                                                                                               
+                                                <hr v-if="dow.item.fileName!='' && dow.item.fileName">                                            
+                                                <b-dropdown id="dropdown-1" variant="warning"  :text="$t('system.download')" class="m-md-2">                                                   
+                                                    <b-dropdown-item 
+                                                       variant="primary"
+                                                       size="sm"                                                                                                       
+                                                       v-if="dow.item.fileName!='' && dow.item.fileName"
+                                                       @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)"
+                                                    >                                                    
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocument')}}</b-dropdown-item> 
+
+                                                    <b-dropdown-item variant="primary"
+                                                        v-if="dow.item.fileNameExpert!='' && dow.item.fileNameExpert"
+                                                        @click="downloadDocExpert(row,dow.item.teacherDocRelId,dow.item.fileNameExpert)"
+                                                    >                                                        
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocExpert')}}
+                                                    </b-dropdown-item> 
+                                                </b-dropdown>
+
+                                                <!-- <b-button variant="warning" size="sm" class="float-left"                                                 
+                                                    v-if="dow.item.fileName!='' && dow.item.fileName" @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)">
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocument')}}
+                                                </b-button> -->
                                                 
                                                 <br>
                                                  </span>
@@ -229,6 +255,7 @@
                                             <template #head(agreeComment)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
+                                           
 
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{row.item.agreeComment||row.item.desagreeComment}}
@@ -238,18 +265,20 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                            
-                                            <template v-slot:cell(docActions)="ac">
+                                            <template v-slot:cell(docActions)="ac" >
+                                               
                                                 <!-- ac.item.poinType==1 bul korsetkish bagalaytinba alde rastaytinba  -->
                                                 <b-button v-if="expertStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(ac,1)">
+                                                     <b-icon icon="check-circle"></b-icon>
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>                                                
                                                 <b-button v-if="ac.item.poinType==2 && ac.item.docStatus==0" id=downGrade  variant="btn btn-warning"  size="sm" class="mr-2" @click="addDownConfirm(ac,1)">
                                                     {{$t('commissionList.downGrade')}}
                                                 </b-button>
                                                 
-                                                <br v-if="ac.item.poinType==2 ">
-                                                <br v-if="ac.item.poinType==2 ">
-                                                <br v-if="Number(ac.item.isExpert)==1 " >
+                                                <br v-if="ac.item.poinType==2">
+                                                <br v-if="ac.item.poinType==2">
+                                                <br v-if="Number(ac.item.isExpert)==1" >
                                                 <br v-if="Number(ac.item.isExpert)==1">
                                                 <b-button v-if="Number(ac.item.catDownGrade)==1 || Number(ac.item.isExpert)==1 "
                                                      variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
@@ -257,9 +286,18 @@
                                                 </b-button>                                                                                             
                                                 <br>
                                                 <br>
-                                            
+                                                <!--  -->
                                                 <b-button v-if="ac.item.poinType==1 && expertStatus==1" variant="danger" size="sm" class="mr-2" @click="changeConfirm(ac,0)">
+                                                    <b-icon icon="file-excel"></b-icon>
                                                     {{$t('commissionList.disagree')}}
+                                                </b-button>
+                                                <br>
+                                                <br>
+                                               
+                                                <b-button  v-if="expertStatus==1" variant="primary" size="sm" class="mr-2"  @click="changeTechDoc(ac,1)">
+                                                  
+                                                    <b-icon icon="pencil-square"></b-icon>
+                                                    {{$t('system.updateButton')}}
                                                 </b-button>
                                                 
                                                
@@ -333,9 +371,7 @@
                     </template>
                      <template v-slot:cell(takenPoint)="row">
                          {{Math.round(row.item.takenPoint)}}
-                    </template>
-                   
-
+                    </template>                 
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
                             <span aria-hidden="true">&check;</span>
@@ -380,7 +416,8 @@
          
           <AddComment :refreshRecordTable="refreshRecordTable"/>
           <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
-          <AddDowmGrade :refreshRecordTable="refreshRecordTable"/>`
+          <AddDowmGrade :refreshRecordTable="refreshRecordTable"/>
+          <ChangeTechDocs :refreshRecordTable="refreshRecordTable"/>
 
         </b-row>
        
@@ -403,6 +440,7 @@ import {mapState} from 'vuex';
 import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
 import DecanTemplate from "@/components/enu/comps/DecanTemplate";
 import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
+import ChangeTechDocs from "@/components/enu/modal/ChangeTechDocs";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 //import Vue from 'vue';
@@ -418,7 +456,8 @@ export default {
         DecanTemplate,
         CathedraTemplate,
         AddDowmGrade,
-        ComplaintListForExpert
+        ComplaintListForExpert,
+        ChangeTechDocs
     },
     data(){
         return{
@@ -465,13 +504,7 @@ export default {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPointWr',
                 
-                },
-               
-                // {
-                //     key: 'plannedPoint',
-                //     label: 'enu.teacherDocList.plannedPoint2',
-                // },
-               
+                },                        
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
@@ -482,7 +515,8 @@ export default {
                 },                
                 {
                     key: 'docActions',
-                    label: 'enu.teacherDocList.docActions',
+                    label: 'enu.teacherDocList.docActions',                  
+                    thStyle:{"width":"170px"}                   
                 }
                 
             ],
@@ -551,15 +585,15 @@ export default {
             cathedraId:0,
             docTypeIndex:0,
             downdocs:[],
-            expertStatus:0,
-            
-           expandedUsers:[],// ashilgan adamdar
-           expandedCats:[], // ashilgan doc categorylar
+            expertStatus:0,            
+            expandedUsers:[],// ashilgan adamdar
+            expandedCats:[], // ashilgan doc categorylar
+            teacherDocRelId:0,
+            roles:[]
         }
     },
 
     methods:{
-
 
         showDocCats(row){
             row.toggleDetails();
@@ -581,6 +615,7 @@ export default {
                 })
             }
         },
+
         showCatDocs(catRow){
             // alert(JSON.stringify(catRow));
             catRow.toggleDetails();
@@ -601,6 +636,7 @@ export default {
                 });
             }
         },
+
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
@@ -637,6 +673,7 @@ export default {
           }
         ) 
         },
+
         changeConfirm(docRow,isAgree){
             EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
         },
@@ -644,10 +681,13 @@ export default {
          
             EventBus.$emit('addDowmConfirm',docRow.item.docId,isAgree,docRow.item.formula,docRow.item.userId);
         },
+        changeTechDoc(docRow,isExpert){           
+           
+            EventBus.$emit('docUpdate',docRow.item.userId,docRow.item.blockId,docRow.item.userName,docRow.item.docCatId,docRow.item.docId,docRow.item.teacherDocRelId,isExpert);  
+        },         
         showConfirmModal(teacherDocRelId){
             this.$refs['confirm-modal'].show();
-            this.delTeacherDocRelId=teacherDocRelId;
-            
+            this.delTeacherDocRelId=teacherDocRelId;            
         },
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
@@ -682,7 +722,7 @@ export default {
        
         downloadDoc(row,teacherDocRelId,fileName){
             let userId = row.item.userId;
-            //alert(teacherDocRelId + " "+userId+ " "+fileName );
+            // alert(teacherDocRelId + " "+userId+ " "+fileNameExpert );
             if(Number(teacherDocRelId)>0 && Number(userId)>0){
                 
                 axios.post(apiDomain+'/admin/enu/expert/admindownload',
@@ -708,8 +748,34 @@ export default {
             }
             
         },
-
-     
+        downloadDocExpert(row,teacherDocRelId,fileNameExpert){
+            
+            let userId = row.item.userId;
+            //  alert(teacherDocRelId + " "+userId+ " "+fileNameExpert);
+            if(Number(teacherDocRelId)>0){
+                
+                axios.post(apiDomain+'/admin/enu/expert/exprtdownload',
+                    {
+                        'teacherDocRelId':teacherDocRelId,
+                        'userId':userId
+                    },
+                    {
+                    responseType: 'blob', // important
+                    headers:getHeader()
+                    }
+                )
+                .then((response) => {
+                    // alert(JSON.stringify(response.data));
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download',fileNameExpert);
+                    document.body.appendChild(link);
+                    link.click();
+                });
+            }
+            
+        },          
        
         hideModal() {
             //alert("hide detected");
@@ -794,8 +860,6 @@ export default {
             this.$refs.recordTable.refresh();
         
         },
-
-       
 
     },
 

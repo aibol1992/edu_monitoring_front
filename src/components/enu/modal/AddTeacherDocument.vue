@@ -12,6 +12,7 @@
                                 <label for="blockId">{{$t('enu.docCatList.chooseBlock')}}</label>
                                 <select @change="docChange('block')" class="form-control-sm w-100" id="blockId"
                                     v-model="teacherForm.docDetails.blockId">
+                                    
                                     <option value=0>{{$t('comboChooseText')}}</option>
                                     <option v-for="(b,k) in blocks" :key="k" :value="b.blockId">
                                         {{$i18n.locale()=='kz' ? b.blockName : b.blockNameRu}}
@@ -55,7 +56,7 @@
                                
                             </b-col>
 
-                             <b-col lg="12" class="pt-3">
+                            <b-col lg="12" class="pt-3">
                                 
                                  <b-alert variant="warning" show v-if="selectedDoc.docId>0" >
                                  
@@ -65,18 +66,17 @@
                                                 
                                   </b-alert>           
                                         
-                            </b-col> 
-                        
+                            </b-col>                         
                             
                             <b-col lg="12" class="pt-3">
                                 
-                                 <b-alert variant="success" show v-if="selectedDoc.docId>0" >
+                                <b-alert variant="success" show v-if="selectedDoc.docId>0" >
                                  
                                     <span> {{$t('enu.teacherForm.successDoc')+':' }} 
-                                        <strong>{{  $i18n.locale()=='kz' ? selectedDoc.docUrl : selectedDoc.docUrlRu }} </strong> </span><br>
-                                   
+                                        <strong>{{  $i18n.locale()=='kz' ? selectedDoc.docUrl : selectedDoc.docUrlRu }} </strong> 
+                                    </span><br>                                 
                                                 
-                                  </b-alert>           
+                                </b-alert>           
                                         
                             </b-col> 
                              
@@ -84,67 +84,67 @@
 
                                 <b-row>
                                      
-                                        <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
-                                         
-                                            <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label> 
-                                            <input required  type="number" min="0" class="form-control" v-model=p.value>                                        
-
-                                        </b-col> 
-
-                                        <b-col sm="auto" md="12" >
-                                            <label for="docDetail">{{$t('enu.teacherDocForm.shortDescription')}}</label>
-                                            <b-form-textarea
-
-                                                id="docDetail"
-                                                v-model="teacherForm.description"
-                                                :placeholder="$t('enu.teacherDocForm.shortDescription')"
-                                            ></b-form-textarea>
-                                        </b-col>
+                                    <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                         
-                                        <b-col lg="6" class="pt-4" >                                                                                   
-                                            <label for="docfile">{{$t('enu.teacherDocForm.warning')}}</label> 
-                                            <b-form-file 
-                                                                                                                                                                      
-                                                class="mt-2" size="sm"                                                 
-                                                slot="file-name"                                                 
-                                                v-model="teacherForm.docDetails.docFile"
-                                                :state="Boolean(teacherForm.docDetails.docFile)"
-                                                :placeholder="$t('enu.teacherDocForm.chooseFile')"
-                                                :drop-placeholder="$t('enu.teacherDocForm.dropHere')">                             
+                                        <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label> 
+                                        <input required  type="number" min="0" class="form-control" v-model=p.value>                                        
+
+                                    </b-col> 
+
+                                    <b-col sm="auto" md="12" >
+                                        <label for="docDetail">{{$t('enu.teacherDocForm.shortDescription')}}</label>
+                                        <b-form-textarea
+
+                                            id="docDetail"
+                                            v-model="teacherForm.description"
+                                            :placeholder="$t('enu.teacherDocForm.shortDescription')"
+                                        ></b-form-textarea>
+                                    </b-col>
+                                    
+                                    <b-col lg="6" class="pt-4" >                                                                                   
+                                        <label for="docfile">{{$t('enu.teacherDocForm.warning')}}</label> 
+                                        <b-form-file 
+                                                                                                                                                                    
+                                            class="mt-2" size="sm"                                                 
+                                            slot="file-name"                                                 
+                                            v-model="teacherForm.docDetails.docFile"
+                                            :state="Boolean(teacherForm.docDetails.docFile)"
+                                            :placeholder="$t('enu.teacherDocForm.chooseFile')"
+                                            :drop-placeholder="$t('enu.teacherDocForm.dropHere')">                             
+                                        
+                                            <template slot="file-name" slot-scope="{ names }">
+                                                <b-badge variant="secondary">{{ names[0] }}</b-badge>
+                                                <b-badge v-if="names.length > 1" variant="secondary" class="ml-1">
+                                                + {{ names.length - 1 }} файл
+                                                </b-badge>
+                                            </template>
                                             
-                                                <template slot="file-name" slot-scope="{ names }">
-                                                    <b-badge variant="secondary">{{ names[0] }}</b-badge>
-                                                    <b-badge v-if="names.length > 1" variant="secondary" class="ml-1">
-                                                    + {{ names.length - 1 }} файл
-                                                    </b-badge>
-                                                </template>
-                                                
-                                            </b-form-file>
-                                                                                        
-                                        </b-col>
+                                        </b-form-file>
+                                                                                    
+                                    </b-col>
 
-                                        <b-col lg="" v-if="docs.filter(d=> d.isTeam==1 && parseInt(d.docId)==parseInt(this.selectedDoc.docId)).length>0">
+                                    <b-col lg="" v-if="docs.filter(d=> d.isTeam==1 && parseInt(d.docId)==parseInt(this.selectedDoc.docId)).length>0">
 
-                                            <label for="teamCount">{{$t('enu.teacherForm.teamInputMsg')}}</label>
-                                            <b-form-input
-                                                id="teamCount"
-                                                v-model="teacherForm.docDetails.teamCount"
-                                                type="number"
-                                                class="form-control"
-                                                min=1
-                                                :placeholder="$t('enu.teacherForm.teamInputMsg')"
-                                            ></b-form-input>    
-                                        </b-col>
+                                        <label for="teamCount">{{$t('enu.teacherForm.teamInputMsg')}}</label>
+                                        <b-form-input
+                                            id="teamCount"
+                                            v-model="teacherForm.docDetails.teamCount"
+                                            type="number"
+                                            class="form-control"
+                                            min=1
+                                            :placeholder="$t('enu.teacherForm.teamInputMsg')"
+                                        ></b-form-input>    
+                                    </b-col>
 
-                                        <b-col lg="12" class="pt-3">
-                                            <b-alert variant="info" show v-if="docCountInformation!=null" >
-                                                {{$t('enu.teacherForm.docCountInformationMsg')}}<br>
-                                                <hr>
-                                                <span> {{$t('enu.teacherForm.allowedUploadSizeMsg')+':'}} <strong>{{docCountInformation.permittedCount}}</strong></span><br>
-                                                <span> {{$t('enu.teacherForm.uploadedSizeMsg')+':'}} <strong>{{docCountInformation.dbCount}}</strong></span><br>
-                                                
-                                            </b-alert>                                        
-                                        </b-col> 
+                                    <b-col lg="12" class="pt-3">
+                                        <b-alert variant="info" show v-if="docCountInformation!=null" >
+                                            {{$t('enu.teacherForm.docCountInformationMsg')}}<br>
+                                            <hr>
+                                            <span> {{$t('enu.teacherForm.allowedUploadSizeMsg')+':'}} <strong>{{docCountInformation.permittedCount}}</strong></span><br>
+                                            <span> {{$t('enu.teacherForm.uploadedSizeMsg')+':'}} <strong>{{docCountInformation.dbCount}}</strong></span><br>
+                                            
+                                        </b-alert>                                        
+                                    </b-col> 
                                 </b-row>
                             </b-col>
 

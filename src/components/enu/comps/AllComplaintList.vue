@@ -1,11 +1,24 @@
 <template>    
     <b-col lg="12">
         <b-row>
-            <b-col lg="11">
-                <br>
-                <h3>
-                    <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
-                </h3>
+            <b-col>
+                <b-row>
+                    <b-col>
+                        <br>
+                        <h3>
+                            <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
+                        </h3>
+                        
+                    </b-col>
+
+                    <b-col> 
+                        <br>                  
+                        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
+                            <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                             <b-icon icon="printer" scale="2"></b-icon>
+                        </b-button>
+                    </b-col>
+                </b-row>
             </b-col>
             <b-col lg="1"> 
                 <br>
@@ -27,7 +40,7 @@
             </b-col> -->
                                   
             <b-col lg="3">                    
-                <select class="form-control-sw w-100"
+                <select class="form-control w-100"
                     id="departmentId"
                     v-model="departmentId"  
                     @change="refreshTable()"
@@ -252,7 +265,7 @@ export default {
             isBusy:false,
             totalRows:0,
             currentPage:1,
-            perPage: 20,
+            perPage: 100,
              
             filter:"",
             selectedRows:[],
@@ -261,7 +274,9 @@ export default {
         }
     },
     methods:{
-        
+        printPage(){
+            window.print();
+        },
       
         onSelected(items){
         this.selectedRows=items;

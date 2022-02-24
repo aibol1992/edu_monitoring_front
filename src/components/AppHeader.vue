@@ -1,22 +1,21 @@
 <template>
   <div>
   <b-navbar toggleable="lg" type="dark" variant="info" class="fixed-top">
-    <b-navbar-brand href="#">{{$t('logoName')}}</b-navbar-brand>
-
+    
+    <b-navbar-brand href="#" >{{$t('logoName')}}</b-navbar-brand>
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
-
+    
     <b-collapse id="nav-collapse" is-nav>
       <b-navbar-nav>  
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/AllRealTeachForAdmin">{{$t('mainMenu.AllRealTeachForAdmin')}}</b-nav-item>
-         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>
-        
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>        
         <b-nav-item v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>   
         <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ASRECTOR') " href="/#/ProRecktorPage">{{$t('mainMenu.ProRecktorPage')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/QualityCheckPage">{{$t('mainMenu.QualityCheckPage')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllShowPage">{{$t('mainMenu.AllShowPage')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserTecherForReport">{{$t('mainMenu.SuperviserTecherForReport')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserDecanForReport">{{$t('mainMenu.SuperviserDecanForReport')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserHeadCathedraForReport">{{$t('mainMenu.SuperviserHeadCathedraForReport')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item>
@@ -29,14 +28,32 @@
 
       <!-- Right aligned nav items -->
       <b-navbar-nav class="ml-auto">
-        <b-nav-item-dropdown right :text="$t('mainMenu.currentLang')">
+        <b-nav-item-dropdown right >
+          <template #button-content>
+             <b-icon icon="globe" aria-hidden="true"></b-icon>
+            {{$t('mainMenu.currentLang')}}           
+          </template>
           <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
-			      @click="$i18n.set(locale)" >{{locale}}</b-dropdown-item>
+			      @click="$i18n.set(locale)">
+            <b-icon icon="globe" aria-hidden="true"></b-icon>
+            {{"  "+"  "+locale}}
+          </b-dropdown-item>
         </b-nav-item-dropdown> 
-        <b-nav-item-dropdown right :text="loginedUser.lastName + ' ' + loginedUser.firstName" >
+        
+        <b-nav-item-dropdown right  >
+          
+          <template #button-content>
+            <b-icon icon="person-circle" scale="1.3" aria-hidden="true" ></b-icon> 
+            {{loginedUser.lastName + ' ' + loginedUser.firstName}}
+          </template>
           <!-- <b-dropdown-item href="javascript:void(0)">Құпия сөз</b-dropdown-item> -->
-          <b-dropdown-item href="javascript:void(0)" @click="logOut">{{$t('logOut')}}</b-dropdown-item>
+          <b-dropdown-item href="javascript:void(0)" variant="info" @click="logOut">
+            <b-icon icon="power" aria-hidden="true"></b-icon>
+            {{$t('logOut')}}
+          </b-dropdown-item>
+          
         </b-nav-item-dropdown>
+       
       </b-navbar-nav>
     </b-collapse>
   </b-navbar>

@@ -25,7 +25,7 @@
         <b-row>            
                                   
             <b-col lg="3">                    
-                <select class="form-control-sw w-100"
+                <select class="form-control w-100"
                     id="departmentId"
                     v-model="departmentId"  
                     @change="refreshTable()"
@@ -290,18 +290,19 @@ export default {
     methods:{
       
         onSelected(items){
-        this.selectedRows=items;
+            this.selectedRows=items;
         },
-        postConfirm(docRow,isExpert){ 
-            //alert(JSON.stringify(docRow));   
-        EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
+
+        postConfirm(docRow,isExpert){
+             
+            EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
         },         
           
         changeConfirm(docRow){
             EventBus.$emit('changeTeacherConfirm',docRow.item.complaintId);
         },
         
-         hasRole(roleName){
+        hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
                 //alert(JSON.stringify(roleNames));
@@ -369,12 +370,14 @@ export default {
                 link.click();
             });
         },
+
         refreshTable(){
         this.$refs.recordTable.refresh();
-        },    
-         getRefs(refType){
+        },
+
+        getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-          .then(response=>{
+            .then(response=>{
                 if(refType==3){
                     this.userRoles=this.userRoles.concat(response.data);
                 }
@@ -401,12 +404,12 @@ export default {
                         // alert(JSON.stringify(compExStatus[0].configValue));
                 }                          
                            
-          })
-          .catch(() => {
+            })
+            .catch(() => {
               //console.log(error.message)
               //alert("server dr aldaa uuslee");
-          }
-        ) 
+            })
+          
         },
         
         recordProvider(ctx){

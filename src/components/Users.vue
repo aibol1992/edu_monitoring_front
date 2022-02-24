@@ -18,20 +18,27 @@
           <b-col lg="12">
             <b-row> 
               <b-col lg="6">
-                <b-button variant="success" size="sm" class="mr-2" v-b-modal.userModal>{{$t('system.newButton')}}</b-button>
+                <b-button variant="success" size="sm" class="mr-2" v-b-modal.userModal>
+                  <b-icon icon="plus" scale="1.5"></b-icon>
+                  {{$t('system.newButton')}}</b-button>
                 <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
                 <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button> 
               </b-col>
-              <b-col lg="4">
+              <b-col lg="4">               
+                <b-input-group size="sm" class="mb-2">
+                  <b-input-group-prepend is-text>
+                  <b-icon icon="search"></b-icon>
+                </b-input-group-prepend>
                 <b-form-input
                   v-model="filter"
                   type="search"                  
                   id="filterInput"
                   :placeholder="$t('system.searchText')"
                   class="float-right"
-                >              
-                </b-form-input>
+                ></b-form-input>
+                </b-input-group>
               </b-col>
+              
               <b-col lg="2" class="pt-3 text-right">
                 <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
               </b-col>
@@ -43,10 +50,11 @@
           <b-col lg="12">
             <b-row class="pb-3">
               <b-col lg="6">
-                <select class="form-control-sm w-100"
+                <select class="form-control w-100"
                    id="departmentId"
                    v-model="departmentId"  
                    @change="refreshTable()"
+                   size="sm"
                   >
                   <option value=0>{{$t('comboChooseText')}}</option>
 
@@ -58,7 +66,7 @@
                 
               </b-col>
               <b-col lg="6">
-                <select class="form-control-sm w-100"
+                <select class="form-control w-100"
                       id="roleId"
                       v-model="roleId"  
                       @change="refreshTable()"

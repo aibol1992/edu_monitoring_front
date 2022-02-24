@@ -10,9 +10,8 @@
                     </b-button> 
                 </b-col>                 -->
                  <!-- <b-button @click="toYearPlan"  variant="outline-info" size="sm" class="mr-2" block>
-                            {{$t('enu.teacherDocList.ReportUniversity')}}  
+                            toYearPlan  
                         </b-button> -->
-
                 <b-col  >
                     <b-button @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.Employe')}}  
@@ -29,12 +28,12 @@
                         {{$t('enu.teacherDocList.appeals')}}  
                     </b-button>  
                 </b-col>
-                <b-col  >
+                <b-col>
                     <b-button @click="toComplaintList" variant="outline-info"  size="sm" class="mr-2" block>
                         {{$t('enu.teacherDocList.appeal')}}  
                     </b-button>  
                 </b-col>
-                    <b-col >
+                <b-col>
                     <b-button @click="toHeadCathedraRelTeacher" variant="outline-info" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm" class="mr-2" block>
                     {{$t('enu.teacherDocList.CathedraRelTeacher')}} 
                     </b-button> 
@@ -94,13 +93,13 @@
                 </b-col>
 
                 <b-col >
-                        <b-row>
-                            <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
-                        </b-row>
-                        <b-row>
-                            <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>  
-                        </b-row>                        
-                    </b-col>
+                    <b-row>
+                        <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
+                    </b-row>
+                    <b-row>
+                        <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>  
+                    </b-row>                        
+                </b-col>
                 
                 
             </b-row>
@@ -117,15 +116,16 @@
                         <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>  
                 </b-col> 
-            </b-row>
-            
+            </b-row>            
            
         </b-col>
+
         <!-- <b-col lg="2" class="mb-3">
             <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
                 {{$t('enu.teacherDocList.appeal')}}  
             </b-button>  
         </b-col>     -->
+
         <b-row>
             <b-col lg="12" class="pt-2">
                 <b-table 
@@ -252,15 +252,30 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(techdescription)="row">
+                                               
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                     {{row.item.techdescription}}
                                                     <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                                    <b-button variant="info" v-if="row.item.fileName!='' && row.item.fileName" size="sm" class="float-left" 
-                                                        @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
-                                                        <b-icon icon="download" aria-hidden="true"></b-icon>
-                                                        {{$t('enu.teacherDocList.downloadDocument')}}
-                                                    </b-button>
+                                                     <b-dropdown id="dropdown-1" variant="info"  :text="$t('system.download')" class="m-md-2">                                                   
+                                                    <b-dropdown-item 
+                                                      variant="info" v-if="row.item.fileName!='' && row.item.fileName" size="sm" class="float-left" 
+                                                        @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)"
+                                                    >                                                    
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocument')}}</b-dropdown-item> 
+                                                    
+                                                    <b-dropdown-item variant="primary"
+                                                        v-if="row.item.fileNameExpert!='' && row.item.fileNameExpert"
+                                                        @click="downloadDocExpert(row)"
+                                                    >                                                        
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocExpert')}}
+                                                    </b-dropdown-item> 
+                                                </b-dropdown>                                                
+                                                    
                                                 </span>
+
+                                               
                                             </template>                                              
                                            
                                             <!-- taken point -->
@@ -282,10 +297,10 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <b-button  size="sm" class="mr-2 " variant="info" @click="updateRecord(row.item.teacherDocRelId)">
+                                                <!-- <b-button  size="sm" class="mr-2 " variant="info" @click="updateRecord(row.item.teacherDocRelId)">
                                                     <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
                                                     {{$t('system.updateButton')}}
-                                                </b-button><br><br>        
+                                                </b-button><br><br>         -->
                                                 <b-button variant="danger" size="sm" class="float-left"
                                                     v-if="addDocStatus==1"                                                        
                                                     @click="showConfirmModal(row.item.teacherDocRelId)">
@@ -426,6 +441,7 @@
         <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>
         <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
         <AfterComplainrList :refreshRecordTable="refreshRecordTable"/>
+        
     </b-col>
         
 </template>
@@ -519,6 +535,7 @@ export default {
                 {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
+                    thStyle:{"width":"170px"}  
                 }
                 
             ],
@@ -613,6 +630,7 @@ export default {
             }
         
         },
+
         changeConfirm(docRow,isExpert){ 
             //alert(JSON.stringify(docRow));   
         EventBus.$emit('postChangeConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
@@ -689,7 +707,38 @@ export default {
                 document.body.appendChild(link);
                 link.click();
             });
-        },
+        }, 
+        
+       downloadDocExpert(row){
+            
+            let userId = row.item.userId;
+            let teacherDocRelId=row.item.teacherDocRelId;
+            let fileNameExpert=row.item.fileNameExpert;
+            //   alert(teacherDocRelId + " "+userId+ " "+fileNameExpert);
+            if(Number(teacherDocRelId)>0){
+                
+                axios.post(apiDomain+'/admin/enu/expert/exprtdownload',
+                    {
+                        'teacherDocRelId':teacherDocRelId,
+                        'userId':userId
+                    },
+                    {
+                    responseType: 'blob', // important
+                    headers:getHeader()
+                    }
+                )
+                .then((response) => {
+                    // alert(JSON.stringify(response.data));
+                    const url = window.URL.createObjectURL(new Blob([response.data]));
+                    const link = document.createElement('a');
+                    link.href = url;
+                    link.setAttribute('download',fileNameExpert);
+                    document.body.appendChild(link);
+                    link.click();
+                });
+            }
+            
+        },          
        
         
         hideModal() {
@@ -743,6 +792,7 @@ export default {
             }) 
               
         },
+
         recordProvider(ctx){
            
             this.isBusy = true;
@@ -771,15 +821,17 @@ export default {
         }, 
 
     },
+
     created(){        
-        this.getRefs(26);
-      
-    } ,
+        this.getRefs(26);      
+    },
+
     mounted(){
         var vm = this; 
         EventBus.$on("addDocStatus",()=> vm.getRefs(26));
         
     },
+    
     computed:{
     ...mapState([
             'loginedUser'
