@@ -110,8 +110,7 @@ export default {
             //     alert(error.message);
             //     return [];
             // });
-            window.print();
-            
+            window.print();            
         },
         toTeaherDoc(){
             this.$router.push({name:"TeacherDocList"});

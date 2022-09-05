@@ -1,6 +1,5 @@
 import Vue from 'vue';
 import Router from 'vue-router';
-//components
 import Full from '@/containers/Full';
 import Login from '@/components/Login';
 import Users from '@/components/Users';
@@ -37,8 +36,6 @@ import CountParticipant from '@/components/enu/comps/CountParticipant';
 import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
 // import TextEditer from '@/components/enu/comps/TextEditer';
-
-
 
 
 Vue.use(Router);

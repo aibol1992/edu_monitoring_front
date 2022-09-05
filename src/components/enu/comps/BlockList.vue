@@ -132,7 +132,8 @@ export default {
             perPage: 20, 
             filter:"",
             selectedRows:[],
-            years:[]
+            years:[],
+           
         }
     },
     methods:{
@@ -168,7 +169,10 @@ export default {
         
         },
         onSelected(items){
-            this.selectedRows=items;
+            
+            this.selectedRows=items;            
+            this.updateRecord();
+            
         },
         refreshTable(){
         this.$refs.recordTable.refresh();
@@ -180,9 +184,9 @@ export default {
                 if(id && id>0){
                     axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'block',refId:id},{headers:getHeader()})
                     .then(response=>{
-                        let rData = response.data;
-                       
-                        EventBus.$emit('updateBlock',rData);
+                        let rbData = response.data;
+                        this.updateRecordRoles();
+                        EventBus.$emit('updateBlock',rbData);
                         
                     })
                     .catch(error => {
@@ -192,6 +196,57 @@ export default {
                             autoHideDelay: 5000
                         })
                     }) 
+                }
+            }
+        
+        },       
+
+        updateRecordRoles(){
+            if(this.selectedRows.length==1){
+                let id = this.selectedRows[0].blockId;
+                if(id && id>0){
+                    axios.post(apiDomain+'/admin/enu/ref/getrefblockrole',{refType:'blockRoles',refId:id},{headers:getHeader()})
+                    .then(response=>{
+                        let selected1 = response.data;                  
+                        var selected = this.getFields(selected1, "roleId");
+                        EventBus.$emit('updateBlockRoles',selected);
+                        
+                    })
+                    .catch(error => {
+                        //console.log(error.message)
+                        this.$bvToast.toast(error.message, {
+                            title: 'қате',
+                            autoHideDelay: 5000
+                        })
+                    }) 
+                }
+            }
+        
+        },
+
+        getFields(input, field) {
+            var output = [];
+            for (var i=0; i < input.length ; ++i)
+                output.push(input[i][field]);
+            return output;
+        },
+
+        updateWorkPriceRecord(){
+            if(this.selectedWorkPriceRows.length==1){
+                let id = this.selectedWorkPriceRows[0].id;
+                if(id>0){
+                axios.post(apiDomain+'/admin/delivery/getref',{type:'listWorkPrice',id:id},{headers:getHeader()})
+                .then(response=>{
+                    this.workPriceForm=response.data;
+                    this.$bvModal.show('workListPriceModal');
+                })
+                .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        title: 'қате',
+                        autoHideDelay: 5000
+                    })
+                }) 
                 }
             }
         
@@ -209,7 +264,8 @@ export default {
               //console.log(error.message)
               //alert("kate");
            })
-        },    
+        },  
+          
 
         recordProvider(ctx){           
             this.isBusy = true;

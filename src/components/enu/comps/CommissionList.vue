@@ -37,7 +37,6 @@
                         size="sm"
                         >
                         <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
-
                         <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
                         {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
                         </option>
@@ -205,11 +204,13 @@
                                             </template>
 
                                             <template v-slot:cell(techdescription)="dow">
-                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
-                                                {{dow.item.techdescription}}
-                                                <br>                                                                                               
-                                                <hr v-if="dow.item.fileName!='' && dow.item.fileName">                                            
-                                                <b-dropdown id="dropdown-1" variant="warning"  :text="$t('system.download')" class="m-md-2">                                                   
+                                                <span style="max-width:300px; word-wrap:break-word; display:inline-block;">                                                                                               
+                                                {{dow.item.techdescription}}                                                                                                                                           
+                                                <hr v-if="(dow.item.fileName!='' || dow.item.fileNameExpert!='') || (dow.item.fileName || dow.item.fileNameExpert)">
+                                                <b-dropdown id="dropdown-1" variant="warning" v-b-tooltip :title="$t('system.download')" class="m-md-2"> 
+                                                    <template #button-content>
+                                                        <b-icon icon="download" aria-hidden="true"></b-icon>
+                                                    </template>                                               
                                                     <b-dropdown-item 
                                                        variant="primary"
                                                        size="sm"                                                                                                       
@@ -217,37 +218,36 @@
                                                        @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)"
                                                     >                                                    
                                                     <b-icon icon="download"></b-icon>
-                                                    {{$t('enu.teacherDocList.downloadDocument')}}</b-dropdown-item> 
-
-                                                    <b-dropdown-item variant="primary"
-                                                        v-if="dow.item.fileNameExpert!='' && dow.item.fileNameExpert"
-                                                        @click="downloadDocExpert(row,dow.item.teacherDocRelId,dow.item.fileNameExpert)"
-                                                    >                                                        
+                                                    {{$t('enu.teacherDocList.downloadDocument')}}
+                                                </b-dropdown-item> 
+                                                <b-dropdown-item variant="primary"
+                                                    v-if="dow.item.fileNameExpert!='' && dow.item.fileNameExpert"
+                                                    @click="downloadDocExpert(row,dow.item.teacherDocRelId,dow.item.fileNameExpert)"
+                                                >                                                        
                                                     <b-icon icon="download"></b-icon>
                                                     {{$t('enu.teacherDocList.downloadDocExpert')}}
                                                     </b-dropdown-item> 
                                                 </b-dropdown>
-
                                                 <!-- <b-button variant="warning" size="sm" class="float-left"                                                 
                                                     v-if="dow.item.fileName!='' && dow.item.fileName" @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)">
                                                     <b-icon icon="download"></b-icon>
                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button> -->
-                                                
-                                                <br>
-                                                 </span>
+                                                </b-button> -->                                               
+                                                </span>
                                             </template>
-                                              <template #head(subdivision)="data">
+
+                                            <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
+
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                                            </template>                                                
-                                           
-                                            
+                                            </template>
+
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
+                                            
                                             <template v-slot:cell(takenPoint)="row">
                                                 <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>
                                             </template>
@@ -266,41 +266,41 @@
                                             </template>
                                            
                                             <template v-slot:cell(docActions)="ac" >
-                                               
+                                             
+                                                <!-- <select class="form-control mr-5"
+                                                    id="ball"
+                                                    v-model="ball" 
+                                                    size="sm"
+                                                    style="width: 80px;"
+                                                    @click="maxBallGen(ac.item.maxPoint)">                  
+                                                    <option v-for="(b,k) in maxPoints" :key="k" :value="b.ball">{{b.ball}}</option>
+                                                </select> -->                                               
+
                                                 <!-- ac.item.poinType==1 bul korsetkish bagalaytinba alde rastaytinba  -->
-                                                <b-button v-if="expertStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(ac,1)">
-                                                     <b-icon icon="check-circle"></b-icon>
-                                                    {{$t('commissionList.agree')}}
-                                                </b-button>                                                
-                                                <b-button v-if="ac.item.poinType==2 && ac.item.docStatus==0" id=downGrade  variant="btn btn-warning"  size="sm" class="mr-2" @click="addDownConfirm(ac,1)">
-                                                    {{$t('commissionList.downGrade')}}
-                                                </b-button>
-                                                
-                                                <br v-if="ac.item.poinType==2">
-                                                <br v-if="ac.item.poinType==2">
-                                                <br v-if="Number(ac.item.isExpert)==1" >
-                                                <br v-if="Number(ac.item.isExpert)==1">
-                                                <b-button v-if="Number(ac.item.catDownGrade)==1 || Number(ac.item.isExpert)==1 "
-                                                     variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
-                                                    {{$t('commissionList.delete')}}
-                                                </b-button>                                                                                             
-                                                <br>
-                                                <br>
-                                                <!--  -->
-                                                <b-button v-if="ac.item.poinType==1 && expertStatus==1" variant="danger" size="sm" class="mr-2" @click="changeConfirm(ac,0)">
-                                                    <b-icon icon="file-excel"></b-icon>
-                                                    {{$t('commissionList.disagree')}}
-                                                </b-button>
-                                                <br>
-                                                <br>
                                                
-                                                <b-button  v-if="expertStatus==1" variant="primary" size="sm" class="mr-2"  @click="changeTechDoc(ac,1)">
-                                                  
-                                                    <b-icon icon="pencil-square"></b-icon>
-                                                    {{$t('system.updateButton')}}
-                                                </b-button>
-                                                
-                                               
+
+                                                <b-row>
+                                                    <!-- rastau -->
+                                                    <b-button pill v-if="ac.item.teacherView==0 && expertStatus==1"  v-b-tooltip="{ title: $t('commissionList.agree')}" id=agree variant="info"  size="md" class="mr-2" @click="changeConfirm(ac,1)">
+                                                        <b-icon icon="check-circle"></b-icon>                                                    
+                                                    </b-button>                                                
+                                                    <!-- bagalay -->
+                                                    <b-button pill v-if="ac.item.teacherView==1 && expertStatus==1" id=addSelectBall v-b-tooltip :title="$t('commissionList.downGrade')" variant="btn btn-warning"  size="md" class="mr-2" @click="addSelectBall(ac,1)">
+                                                        <b-icon icon="check2-square"></b-icon> 
+                                                    </b-button>
+                                                     <!-- joyu -->
+                                                    <b-button v-if="Number(ac.item.catDownGrade)==1 || Number(ac.item.isExpert)==1 " variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
+                                                        {{$t('commissionList.delete')}}
+                                                    </b-button>                                                                                             
+                                                    <!-- ozgertu -->                                         
+                                                    <b-button pill  variant="primary" size="md" class="mr-2" v-b-tooltip :title="$t('system.updateButton')" @click="changeTechDoc(ac,1)">
+                                                        <b-icon icon="pencil-square"></b-icon>                            
+                                                    </b-button>
+                                                    <!-- rastamau -->
+                                                    <b-button pill v-if="ac.item.docType==1 && expertStatus==1"  variant="danger" v-b-tooltip :title="$t('commissionList.disagree')" size="md" class="mr-2" @click="changeConfirm(ac,0)">
+                                                        <b-icon icon="bookmark-x-fill"></b-icon>                                                        
+                                                    </b-button>
+                                                </b-row>
                                             </template>
                                         </b-table>
                                         <b-row>
@@ -311,8 +311,7 @@
                                     </b-card>
                                 </template>
                             </b-table>
-                          
-                           
+                                                     
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
                                     <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
@@ -403,10 +402,7 @@
                     
                 ></b-pagination>
                 <b-modal ref="confirm-modal" hide-footer :title="$t('system.confirmMsg')" @hide="hideModal">
-                    <b-overlay :show="delOverlay" rounded="sm">
-                        <!-- <div class="d-block text-center">
-                            <h3>{{$t('system.confirmMsg')}}</h3>
-                        </div> -->
+                    <b-overlay :show="delOverlay" rounded="sm">                       
                         <b-button class="mt-3 " size="sm" variant="outline-danger" block @click="deleteDocument">Ok</b-button>
                         <b-button class="mt-2" size="sm" variant="outline-warning" block @click="hideModal">Cancel</b-button>
                     </b-overlay>
@@ -418,7 +414,7 @@
           <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
           <AddDowmGrade :refreshRecordTable="refreshRecordTable"/>
           <ChangeTechDocs :refreshRecordTable="refreshRecordTable"/>
-
+          <AddSelectBall :refreshRecordTable="refreshRecordTable"/>
         </b-row>
        
         
@@ -433,32 +429,29 @@ import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddComment from "@/components/enu/modal/AddComment";
 import AddDowmGrade from "@/components/enu/modal/AddDowmGrade";
+import AddSelectBall from "@/components/enu/modal/AddSelectBall";
 import ComplaintList from "@/components/enu/comps/ComplaintList";
-import CommissionList from "@/components/enu/comps/CommissionList";
 import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert";
 import {mapState} from 'vuex';
 import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
-import DecanTemplate from "@/components/enu/comps/DecanTemplate";
-import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
 import ChangeTechDocs from "@/components/enu/modal/ChangeTechDocs";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
-//import Vue from 'vue';
+
 export default {
     name : "CommissionList",
 
     components:{
-        AddExpertDocument,
-        AddComment,
-        CommissionList,
-        ComplaintList,
-        TeacherFillDoc,
-        DecanTemplate,
-        CathedraTemplate,
-        AddDowmGrade,
-        ComplaintListForExpert,
-        ChangeTechDocs
-    },
+    AddExpertDocument,
+    AddComment,
+    ComplaintList,
+    TeacherFillDoc,
+    AddDowmGrade,
+    ComplaintListForExpert,
+    ChangeTechDocs,
+    AddSelectBall
+
+},
     data(){
         return{
            
@@ -495,6 +488,7 @@ export default {
                 {
                     key: 'subdivision',
                     label:'enu.teacherDocList.agreesubdivision',
+                    
                 },
                 {
                     key: 'techdescription',
@@ -503,15 +497,18 @@ export default {
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPointWr',
+                    thStyle:{"width":"150px"}    
                 
                 },                        
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                    thStyle:{"width":"150px"}  
                 }, 
                 {
                     key: 'agreeComment',
                     label: 'enu.teacherDocList.agreeComment',
+                    thStyle:{"width":"200px"}  
                 },                
                 {
                     key: 'docActions',
@@ -572,7 +569,6 @@ export default {
             currentPage: 1,
             perPage: 20, 
             filter:"",
-            filter:"",
             selectMode:'multi',      
             selectedRows:[],
             delTeacherDocRelId :null,
@@ -590,10 +586,12 @@ export default {
             expandedCats:[], // ashilgan doc categorylar
             teacherDocRelId:0,
             roles:[]
+           
         }
     },
 
-    methods:{
+       methods:{
+        
 
         showDocCats(row){
             row.toggleDetails();
@@ -677,18 +675,27 @@ export default {
         changeConfirm(docRow,isAgree){
             EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
         },
-        addDownConfirm(docRow,isAgree){
-         
+
+        addDownConfirm(docRow,isAgree){ 
+            // alert(JSON.stringify(docRow.item.maxPoint))                      
             EventBus.$emit('addDowmConfirm',docRow.item.docId,isAgree,docRow.item.formula,docRow.item.userId);
         },
-        changeTechDoc(docRow,isExpert){           
-           
+
+        addSelectBall(docRow,isAgree){
+            // alert(JSON.stringify(docRow.item.maxPoint))
+            this.$bvModal.show("selectBallModal");
+            EventBus.$emit('addBallConfirm',Number(docRow.item.docId),isAgree,docRow.item.maxPoint);
+        },
+
+        changeTechDoc(docRow,isExpert){ 
             EventBus.$emit('docUpdate',docRow.item.userId,docRow.item.blockId,docRow.item.userName,docRow.item.docCatId,docRow.item.docId,docRow.item.teacherDocRelId,isExpert);  
-        },         
+        }, 
+
         showConfirmModal(teacherDocRelId){
             this.$refs['confirm-modal'].show();
             this.delTeacherDocRelId=teacherDocRelId;            
         },
+
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
@@ -748,6 +755,7 @@ export default {
             }
             
         },
+
         downloadDocExpert(row,teacherDocRelId,fileNameExpert){
             
             let userId = row.item.userId;
@@ -804,8 +812,7 @@ export default {
         showConfirmModal(teacherDocRelId){
             this.$refs['confirm-modal'].show();
             this.delTeacherDocRelId=teacherDocRelId;
-            
-       
+                   
         },
         onSelected(items){
             this.selectedRows=items;
@@ -870,10 +877,9 @@ export default {
         this.getRefs(15);
         this.getRefs(18);
         this.getRefs(21);
-        this.getRefs(27);   
+        this.getRefs(27);
 
-         
-       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
+        let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;

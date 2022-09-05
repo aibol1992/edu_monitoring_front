@@ -232,9 +232,9 @@ export default {
             },
             this.docCountInformation=null;
             this.selectedDoc={};
-            let result = "userName"+userName;
-            let def = "blockid "+blockId; 
-            let exf = "Is expert "+isExpert; 
+            // let result = "userName"+userName;
+            // let def = "blockid "+blockId; 
+            // let exf = "Is expert "+isExpert; 
           
             
             this.teacherForm.docDetails.blockId=blockId;
@@ -353,9 +353,6 @@ export default {
             }
         },
         
-       
-        
-     
         
         // onModalShow(){
             
@@ -390,6 +387,7 @@ export default {
         //     this.docCountInformation=null;
         //     this.selectedDoc={};
         // },
+
         getRefs(refType){
            
             axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
@@ -403,7 +401,7 @@ export default {
                         this.docCats=response.data;
                     }
                     if(refType=='docForExpert'){
-                         //alert(JSON.stringify(response.data));
+                        //  alert(JSON.stringify(response.data));
                         this.docs=response.data;
                     }
                     

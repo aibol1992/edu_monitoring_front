@@ -1,6 +1,6 @@
 <template>
 
-    <b-modal id="blockModal" :title="$t('newRecord')" hide-footer size="lg">
+    <b-modal id="blockModal" :title="$t('system.newRecord')" hide-footer size="lg">
         <b-row>
             <b-col lg="12">
                 <b-form v-on:submit.prevent="submitForm">
@@ -23,7 +23,19 @@
                                 <option value="3">ППС</option>
                             </select>
                         </b-col>
-                        <b-col lg="12">
+                        <b-col sm="auto" md="12">
+                        <label>{{$t('enu.block.blockView')}}</label>
+                            <b-form-checkbox-group
+                                v-model="blockForm.selected"
+                                :options="roles"
+                                class="mb-3"
+                                value-field="roleId"
+                                text-field="roleDefination"
+                                disabled-field="notEnabled"
+                            >                        
+                            </b-form-checkbox-group>
+                        </b-col>
+                        <!-- <b-col lg="12">
                             <label>{{$t('enu.block.role')}}</label>
                             <select class="form-control" id="roleId"  v-model="blockForm.roleId">                  
                                 <option value=0>{{$t('enu.block.role')}}</option>
@@ -31,16 +43,15 @@
                                 {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
                                 </option>
                             </select>  
-                        </b-col>
-                         <b-col lg="12">
+                        </b-col> -->
+                        <b-col lg="12">
                             <label>{{$t('enu.block.CathedraType')}}</label>
                             <select class="form-control" id="CathedraType"  v-model="blockForm.cathedraType">                  
                                 <option value=0>{{$t('enu.block.CathedraType')}}</option>
                                 <option value="1">{{$t('enu.block.leaverYes')}}</option>
                                 <option value="2">{{$t('enu.block.leaverNo')}}</option>                                
                             </select>  
-                        </b-col>               
-                        
+                        </b-col>            
                         <b-col sm="auto" md="12">
                             <label for="blockName">{{$t('enu.blockForm.blockName')}}</label>
                             <b-form-input
@@ -103,11 +114,13 @@
                     blockType:0,
                     yearId:0,
                     roleId:0,
-                    cathedraType:0               
+                    cathedraType:0,
+                    selected: [],            
                     
                 },
                 years:[],
-                roles:[]
+                roles:[],
+                
             }
         },
         methods:{
@@ -121,7 +134,11 @@
                 this.blockForm.blockType=rData.blockType;
                 this.blockForm.yearId=rData.yearId;
                 this.blockForm.roleId=rData.roleId;
-                this.blockForm.catheraType=rData.cathedraType;
+                this.blockForm.cathedraType=rData.cathedraType;
+            },
+            updateRecordblock(rbData){
+                 this.blockForm.selected=rbData;
+                // alert(this.blockForm.selected);
             },
 
             
@@ -135,7 +152,8 @@
                     if(refType==18){
                         this.roles=response.data;
                         // alert(JSON.stringify(response.data));
-                    }         
+                    }
+                         
                 })
                 .catch(() => {
                     //console.log(error.message)
@@ -185,8 +203,10 @@
         created(){
             this.getRefs(23);
             this.getRefs(18);
+            this.getRefs(30);
             var vm = this;
             EventBus.$on("updateBlock", (rData)=> vm.updateRecord(rData));
+            EventBus.$on("updateBlockRoles", (rbData)=> vm.updateRecordblock(rbData));
         }
         
        

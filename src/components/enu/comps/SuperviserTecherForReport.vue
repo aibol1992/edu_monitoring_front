@@ -4,16 +4,14 @@
        <br>
         <b-col lg="12" >
                 <b-row>
-                    <b-col lg="3">
-                        
-                        <b-button @click="toReportForHeadCathedra"  variant="outline-info" size="sm" class="mr-2 no-print" block>
-                            
-                            {{$t('enu.teacherDocList.ReportForHeadCathedra')}}  
+                    <b-col lg="3">                        
+                        <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
+                                {{$t('enu.teacherDocList.ReportUniversity')}}  
                         </b-button> 
                     </b-col>
 
                     <b-col >                   
-                        <b-button class="float-right  mr-2 no-print" @click="tofullPrintPage" variant="outline-success">
+                        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
                             <b-icon icon="printer" scale="2"></b-icon>
                             <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
                         </b-button>
@@ -229,10 +227,6 @@
                                                 </b-dropdown>
                                                 </span>
 
-
-
-
-                                                
                                                 <br>
                                             </template>
                                               <template #head(subdivision)="data">
@@ -260,8 +254,6 @@
                                                      row.item.plannedPoint }} 
                                             </template>  
 
-                                                                                        
-                                           
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -282,11 +274,8 @@
                                                 <br>
                                                 <br>
                                              
-                                                
-                                               
                                             </template>
                                             
-                                          
                                         </b-table>
                                         <b-row>
                                             <b-col lg="12" class="text-right py-2">
@@ -296,7 +285,6 @@
                                     </b-card>
                                 </template>
                             </b-table>
-                          
                             
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
@@ -343,8 +331,7 @@
                     </template>           
                     <template v-slot:cell(cathedraName)="row">
                          {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
-                    </template>              
-                    
+                    </template>
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -379,7 +366,7 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
 
-                    <template v-slot:cell(departmentId)="{ rowSelected }">
+                    <template v-slot:cell(departmentId)="{rowSelected}">
                         <template v-if="rowSelected">
                             <span aria-hidden="true">&check;</span>
                             <span class="sr-only">Selected</span>
@@ -433,29 +420,17 @@
 <script>
 
 import {apiDomain,getHeader} from "@/config/config";
-import ComplaintList from "@/components/enu/comps/ComplaintList";
-import RefortUniversity from "@/components/enu/comps/RefortUniversity";
-import ReportForDecan from "@/components/enu/comps/ReportForDecan";
-import ReportForHeadCathedra from "@/components/enu/comps/ReportForHeadCathedra";
-;
 import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
 import axios from 'axios';
 
-
 export default {
+
     name : "SuperviserHeadCathedraForReport",
 
     components:{
-          
-        ComplaintList,
-        RefortUniversity,
-        ReportForDecan,
-        ReportForHeadCathedra,
-        AddDocRelComplaint,
-     
-
+        AddDocRelComplaint     
     },
     data(){
         return{
@@ -488,8 +463,7 @@ export default {
             docFields:[
                 {
                     key: 'docName',
-                    label: 'enu.docForm.docName',
-                    
+                    label: 'enu.docForm.docName',                    
                 },
                 {
                     key: 'subdivision',
@@ -505,16 +479,14 @@ export default {
                 },
                 {
                     key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',
-                
-                },              
-           
+                    label: 'enu.blockForm.maxPointWr',                
+                },
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 }, 
-                 {
+                {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
                 }               
@@ -591,7 +563,7 @@ export default {
             isBusy:false,
             totalRows:0,
             currentPage: 1,
-            perPage: 100, 
+            perPage:100, 
             filter:"",
             selectedRows:[],
             delTeacherDocRelId :null,
@@ -611,13 +583,6 @@ export default {
 
     methods:{ 
 
-        tofullPrintPage(totalRows){
-            // this.$router.push({name:"PrintTeacher"});
-            
-            // this.recordProvider(totalRows);
-            // this.$htmlToPaper("printPage");
-            window.print();
-        },
 
         printPage(){
               
@@ -673,12 +638,8 @@ export default {
         toRefortUniversity(){
             this.$router.push({name:"RefortUniversity"});
         },
-        toReportForHeadCathedra(){
-            this.$router.push({name:"ReportForHeadCathedra"});
-        },
-        toRefortForDecan(){
-            this.$router.push({name:"ReportForDecan"});
-        },    
+       
+       
        
         downloadDoc(row){
             
@@ -766,23 +727,23 @@ export default {
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             
-              if(refType==15){
-                  this.departments=response.data;
+            if(refType==15){
+                this.departments=response.data;
                   // alert(JSON.stringify(response.data));
-              }
-              if(refType==21){
+            }
+            if(refType==21){
                 this.cathedraes=response.data;
             //    alert(JSON.stringify(response.data));
-              }
-              if(refType==18){
-                  this.roles=response.data;
-              }
-              if(refType==17){
-                // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
-              }                           
+            }
+            if(refType==18){
+                this.roles=response.data;
+            }
+            //   if(refType==17){
+            //     // alert(JSON.stringify(response.data));
+            //       this.isBusy = false;
+            //       this.downdoc=response.data;
+            //       return(result.items)
+            //   }                           
                            
           })
              .catch(() => {
@@ -835,7 +796,6 @@ export default {
         'loginedUser'
     ]),
    
-
     } 
 }
 </script>

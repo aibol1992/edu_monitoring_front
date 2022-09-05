@@ -7,7 +7,7 @@
                 <b-form-row class="mb-3" >
                     <b-col class="form-group" lg="4">
                     <label for="decanPoint">{{$t('teacherModule.assessHaedCathedraBall')}}</label>
-                     <input required id="decanPoint" type="number" min="0" max="100" class="form-control" v-model="commentForm.decanPoint" >  
+                     <input  id="decanPoint" type="number" min="0" max="100" class="form-control" v-model="commentForm.decanPoint" required >  
                    
                     </b-col> 
                             
@@ -16,7 +16,8 @@
                             class="form-control" 
                             :placeholder="$t('enu.comment.commentext')"  
                             id="floatingTextarea"
-                            v-model="commentForm.agreeComment"                                                  
+                            v-model="commentForm.agreeComment"
+                            required                                                                                      
                         ></textarea>
                                                     
                     </b-col>                
@@ -127,7 +128,9 @@ export default {
 
         var vm = this;
         EventBus.$on("changeTeacherConfirm", (docId,isAgree,userId)=> vm.changeConfirm(docId,isAgree,userId));
-    }
+    },
+
+   
     
     
 }

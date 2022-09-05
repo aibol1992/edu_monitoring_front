@@ -183,10 +183,7 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
-import AddStatusCommentForComplaint from "@/components/enu/modal/AddStatusCommentForComplaint";
-import CommissionList from "@/components/enu/comps/CommissionList";
-import TeacherDocList from "@/components/enu/comps/TeacherDocList";
+
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import {mapState} from 'vuex';
@@ -195,10 +192,7 @@ import Vue from 'vue';
 export default {
     name : "AllComplaintList",
     components:{
-        AddDocRelComplaint,
-        CommissionList,
-        TeacherDocList,
-        AddStatusCommentForComplaint
+      
         
     },
     
@@ -380,12 +374,12 @@ export default {
                 if(refType==18){
                     this.roles=response.data;
                 }
-                if(refType==17){
-                    // alert(JSON.stringify(response.data));
-                    this.isBusy = false;
-                    this.downdoc=response.data;
-                    return(result.items)
-                }                           
+                // if(refType==17){
+                //     // alert(JSON.stringify(response.data));
+                //     this.isBusy = false;
+                //     this.downdoc=response.data;
+                //     return(result.items)
+                // }                           
                             
             })
             .catch(() => {

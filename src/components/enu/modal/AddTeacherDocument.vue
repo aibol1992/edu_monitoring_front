@@ -30,7 +30,6 @@
                                 </select>
                             </b-col>  
                              
-
                             <b-col lg="12">
                                 <label id="docId">{{$t('enu.docForm.docNamesel')}}</label>
                                  
@@ -87,7 +86,7 @@
                                     <b-col lg="6" v-for="(p,pi) in parameters" :key="pi">
                                         
                                         <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label> 
-                                        <input required  type="number" min="0" class="form-control" v-model=p.value>                                        
+                                        <input required  type="number" step="0.01" min="0.00" class="form-control" v-model=p.value>                                        
 
                                     </b-col> 
 
@@ -228,7 +227,7 @@ export default {
             this.getRefs('blockTeacher');
             // this.getRefs('block');
             this.getRefs('docCat');
-            this.getRefs('doc');
+            this.getRefs('docView');
             this.teacherForm={
                 relId : 0,
                 description : "",
@@ -524,7 +523,7 @@ export default {
                         //alert(JSON.stringify(response.data));
                         this.docCats=response.data;
                     }
-                    if(refType=='doc'){
+                    if(refType=='docView'){
                          //alert(JSON.stringify(response.data));
                         this.docs=response.data;
                     }

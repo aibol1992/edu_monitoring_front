@@ -1,7 +1,7 @@
 <template>
     <b-list-group>
         <b-list-group-item v-for="(d,i) in departments" :key="i">
-            <a href="javascript:void(0)">{{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}</a> ({{d.teacherCount}})
+            <a href="javascript:void(0)" >{{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}</a> ({{d.teacherCount}})
         </b-list-group-item>
         
     </b-list-group>

@@ -1,5 +1,5 @@
 <template>
-    <b-modal id="Commodal" :title="$t('afterComlaint.fullList')"  hide-footer  size="huge"  @show="onModalShow">
+    <b-modal id="Commodal" :title="$t('afterComlaint.fullList')"  hide-footer  size="huge" >
        <b-col lg="12">
         
         <b-row>
@@ -21,7 +21,7 @@
                     :filter="filter"
                     :select-mode="'multi'"
                     selected-variant="danger"
-                    @row-selected="onSelected">
+                    >
 
                     <template #head(docCatName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -161,8 +161,7 @@ export default {
 
         }
     },
-    methods:{
-                
+    methods:{                
         
         downloadDoc(teacherDocRelId,fileName){
             //alert("here ");

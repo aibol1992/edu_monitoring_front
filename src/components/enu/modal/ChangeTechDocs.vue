@@ -101,7 +101,7 @@
                                             :placeholder="$t('enu.comment.agreetext')"  
                                             id="floatingTextarea"
                                             v-model="teacherForm.expertComment" 
-                                            required
+                                            required 
                                                                                         
                                         ></textarea>
                                                                     

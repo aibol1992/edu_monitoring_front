@@ -3,7 +3,7 @@
         <b-navbar toggleable="lg" type="dark" style="background: linear-gradient(90deg,#0388e5 0,#07bdf4)" class="fixed-top">
             <b-navbar-brand href="/#/home">
                 <b-navbar-brand href="/#/home">
-                    <img width="136" src="@/assets/logo_w.png" alt="Kitten">
+                    <img width="110" src="@/assets/logo_w.png" alt="Kitten">
                 </b-navbar-brand>
             </b-navbar-brand>
 
@@ -12,18 +12,18 @@
             <b-collapse id="nav-collapse" is-nav>
                 <b-navbar-nav>  
                     <b-nav-item href="/#/home">
-                        <span class="text-uppercase text-light h5">{{$t('enu.landing.mainMenu.top100')}}</span>
+                        <span class="text-uppercase text-light h6">{{$t('enu.landing.mainMenu.top100')}}</span>
                     </b-nav-item>                   
                 </b-navbar-nav>
                 <!-- Right aligned nav items -->
                 <b-navbar-nav class="ml-auto">
-                    <b-button size="light" class="mr-2" v-b-modal.loginModal>
+                    <b-button size="sm" variant="light" class="mr-2" v-b-modal.loginModal>
                         <b-icon icon="person" aria-hidden="true"></b-icon>
                         {{$t('system.loginTxt')}}</b-button>
                      <b-nav-item class="ml-auto" href="/#/contactus">
                         <b-icon icon="telephone" aria-hidden="true"></b-icon>
                         <span></span>
-                        <span class="text">{{$t('enu.system.contactUsTxt')}}</span>
+                        <!-- <span class="text">{{$t('enu.system.contactUsTxt')}}</span> -->
                     </b-nav-item>                    
                     <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->                    
                     <b-nav-item-dropdown right >

@@ -1,11 +1,9 @@
 <template>
     <b-row>
-
+        
         <b-modal ref="downModal" :title="$t('enu.comment.downgrade')"  hide-footer >                  
             
-                                         
-              
-
+            
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3" >
                     <b-col lg="12" mb-3 v-for="(p,pi) in parameters" :key="pi">
@@ -84,10 +82,6 @@ export default {
             }
         },
        
-     
-    
-        
-
         submitForm(evt){
             evt.preventDefault();
            

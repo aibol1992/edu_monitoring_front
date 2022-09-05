@@ -350,7 +350,6 @@ export default {
     return Math.round(parseFloat(number) * 100) / 100;
     }
 
-
   },
 
   created(){

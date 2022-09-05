@@ -18,6 +18,7 @@
           <b-col lg="12">
             <b-row> 
               <b-col lg="6">
+                <!-- <b-button @click="recordUser()">record Data</b-button> -->
                 <b-button variant="success" size="sm" class="mr-2" v-b-modal.userModal>
                   <b-icon icon="plus" scale="1.5"></b-icon>
                   {{$t('system.newButton')}}</b-button>
@@ -44,8 +45,7 @@
               </b-col>
             </b-row>
 
-          </b-col>
-         
+          </b-col>         
          
           <b-col lg="12">
             <b-row class="pb-3">
@@ -172,19 +172,19 @@
                     
                 <b-form-row class="mb-3">
                         <b-col sm="auto" md="12">
-                              <label  for="userRoleName">{{$t('userList.role')}}</label>
-                              <select 
-                                class="form-control"
-                                id="userRoleName"
-                                v-model="userForm.userRoleId"  
-                                
-                                >
-                                <option value=0>{{$t('comboChooseText')}}</option>
+                          <label  for="userRoleName">{{$t('userList.role')}}</label>
+                          <select 
+                            class="form-control"
+                            id="userRoleName"
+                            v-model="userForm.userRoleId"  
+                            
+                            >
+                            <option value=0>{{$t('comboChooseText')}}</option>
 
-                                <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
-                                {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
-                                  </option>
-                              </select>                            
+                            <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+                            {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+                              </option>
+                          </select>                            
                                 
                         </b-col>
 
@@ -253,13 +253,13 @@
                             ></b-form-input>
                         </b-col>
                         <b-col sm="auto" md="12">
-                            <label  for="userEmail">{{$t('userList.email')}}</label>
+                            <label  >{{$t('enu.landing.teacherForm.regNumber')}}</label>
                             <input
                                 class="form-control"
-                                id="userEmail"
+                               
                                 v-model="userForm.userEmail"
                                 type="email"
-                                required
+                                
                                 :placeholder="$t('userList.email')"
                             />
                         </b-col>
@@ -493,6 +493,20 @@ export default {
       }
       
     },
+    // recordUser(){       
+    //     axios.post(apiDomain+'/login/enu/landing/getupuser',{headers:getHeader()})
+    //     .then(response=>{
+    //         this.departments=response.data;
+    //         // alert (JSON.stringify(response.data));
+    //     })
+    //     .catch(error => {
+    //         //console.log(error.message)
+    //         this.$bvToast.toast(error.message, {
+    //             title: 'қате',
+    //             autoHideDelay: 5000
+    //         })
+    //     }) 
+    // },
 
     updateRecord(){
       if(this.selectedRows.length==1){
@@ -539,42 +553,45 @@ export default {
     },
 
     submitUser(evt){
-          evt.preventDefault();
-          if(!this.userForm.docCats){
-            this.userForm.docCats=[];
-          }
-          
-          axios.post(apiDomain+'/admin/core/postuser/',this.userForm,{headers:getHeader()})
-            .then(response=>{
-              let localVariant = "info";
-              let alertMsg = Vue.i18n.translate('system.successMsg');
-              if(response.data==='dublicated'){
-                alertMsg=Vue.i18n.translate('system.dublicationMsg');
-                localVariant="danger";
-              }
-              else{
-                this.$bvModal.hide('userModal')
-                
-                this.$refs.userTable.refresh()
-              }
-              this.resetUserForm();
-              this.$bvToast.toast(alertMsg, {
-                  variant:localVariant,
-                  title: Vue.i18n.translate('system.successTitle'),
-                  autoHideDelay: 5000
-              })
-
-            })
-            .catch(error => {
-                //console.log(error.message)
-                this.$bvToast.toast(error.message, {
-                    variant:'danger',
-
-                    title: Vue.i18n.translate('system.errorTitle'),
-                    autoHideDelay: 5000
-                })
+      
+        evt.preventDefault();
+        if(!this.userForm.docCats){
+          this.userForm.docCats=[];
+        }
+        
+        axios.post(apiDomain+'/admin/core/postuser/',this.userForm,{headers:getHeader()})
+          .then(response=>{
+            let localVariant = "info";
+            let alertMsg = Vue.i18n.translate('system.successMsg');
+            if(response.data==='dublicated'){
+              alertMsg=Vue.i18n.translate('system.dublicationMsg');
+              localVariant="danger";
             }
-        ) 
+            else{
+              this.$bvModal.hide('userModal')
+              
+              this.$refs.userTable.refresh()
+            }
+            this.resetUserForm();
+            this.$bvToast.toast(alertMsg, {
+                variant:localVariant,
+                title: Vue.i18n.translate('system.successTitle'),
+                autoHideDelay: 5000
+            })
+
+          })
+
+        .catch(error => {
+            //console.log(error.message)
+            this.$bvToast.toast(error.message, {
+                variant:'danger',
+                title: Vue.i18n.translate('system.errorTitle'),
+                autoHideDelay: 5000
+            })
+        }
+        
+      ) 
+             
     },
 
     onUserSelected(items){

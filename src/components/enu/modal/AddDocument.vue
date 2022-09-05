@@ -20,7 +20,7 @@
                         </option>
                     </select>
                  </b-col>
-                 <b-col sm="auto" md="12">
+                 <!-- <b-col sm="auto" md="12">
                     <label for="indexTypeId">{{$t('enu.docList.indexType')}}</label>
                     <select v-model="documentForm.docTypeIndex" class="form-control">
                         <option value=0>{{$t('comboChooseText')}}</option>
@@ -28,11 +28,10 @@
                         <option value=-1>{{$t('enu.addDoc.negative')}}</option>
                         <option value=2>{{$t('enu.docCatForm.isCathedra')}}</option>
                         <option value=3>{{$t('enu.docCatForm.isDecan')}}</option>
-                        <option value=4>{{$t('enu.docCatForm.isRektor')}}</option>
-                        
+                        <option value=4>{{$t('enu.docCatForm.isRektor')}}</option>                        
                     </select>
-                </b-col>
-                 <b-col sm="auto" md="12" >
+                </b-col> -->
+                <b-col sm="auto" md="12" >
                     <label for="docName">{{$t('enu.docForm.docName')}}</label>
                     <b-form-input
                         id="docName"
@@ -195,7 +194,14 @@
                     ></b-form-input>
                     
                     
-                </b-col>                
+                </b-col>  
+                 <b-col sm="auto" md="12">
+                     <label for="teacherView">{{$t('enu.docForm.teacherView')}}</label>
+                    <b-form-checkbox
+                        id="teacherView"
+                        v-model="documentForm.teacherView"
+                    ></b-form-checkbox>    
+                </b-col>                      
                 
                 
                 <b-col sm="auto" lg="12" md="12" v-if="Number(documentForm.docType)==1 
@@ -256,6 +262,7 @@ export default {
                docUrlRu:"",
                docFiles:"",
                docFilesRu:"",
+               teacherView:false
               
             },
             blocks:[],
@@ -277,12 +284,19 @@ export default {
                 this.documentForm.docTypeIndex= 0;
             }
             rData.isTeam==1 ? this.documentForm.isTeamF=true : this.documentForm.isTeamF=false;
+            rData.teacherView==1 ?    this.documentForm.teacherView=true : this.documentForm.teacherView=false;
             this.documentForm.maxValue = rData.maxPoint;
             this.$bvModal.show('documentModal');
         },
 
         submitForm(evt){
             evt.preventDefault();
+            if(this.documentForm.teacherView){
+                this.documentForm.teacherView=1;
+            }
+            else{
+                this.documentForm.teacherView=0;
+            }
             if(this.documentForm.isTeamF){
                 this.documentForm.isTeam=1;
             }
@@ -303,6 +317,7 @@ export default {
                 alert("hate msj");
                 return ;
             } 
+            // alert(this.documentForm.teacherView);
             //console.log(this.documentForm);
             axios.post(apiDomain+'/admin/enu/kpi/postdocument',this.documentForm,{headers:getHeader()})
             .then(()=>{
@@ -370,7 +385,8 @@ export default {
                 docFiles:"",
                 docFilesRu:"",
                 docWarning:"",
-                docWarningRu:""
+                docWarningRu:"",
+                teacherView:false
              
             }
         }

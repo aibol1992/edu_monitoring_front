@@ -7,7 +7,7 @@
                     <b-button @click="toRefortForDecan"  variant="outline-info" size="sm" class="mr-2 no-print" block> {{$t('enu.teacherDocList.RefortForDecan')}}</b-button>                    
                 </b-col>
                 <b-col >                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
                          <b-icon icon="printer" scale="2"></b-icon>
                         <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
                     </b-button>
@@ -407,10 +407,6 @@
 <script>
 
 import {apiDomain,getHeader} from "@/config/config";
-import ComplaintList from "@/components/enu/comps/ComplaintList";
-import RefortUniversity from "@/components/enu/comps/RefortUniversity";
-import ReportForDecan from "@/components/enu/comps/ReportForDecan";
-import ReportForHeadCathedra from "@/components/enu/comps/ReportForHeadCathedra";
 import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
@@ -420,10 +416,7 @@ export default {
 
     components:{
           
-        ComplaintList,
-        RefortUniversity,
-        ReportForDecan,
-        ReportForHeadCathedra,
+        
         AddDocRelComplaint
 
     },
@@ -642,12 +635,7 @@ export default {
         
         }, 
 
-        toRefortUniversity(){
-            this.$router.push({name:"RefortUniversity"});
-        },
-        toReportForHeadCathedra(){
-            this.$router.push({name:"ReportForHeadCathedra"});
-        },
+      
         toRefortForDecan(){
             this.$router.push({name:"ReportForDecan"});
         },    
@@ -748,12 +736,12 @@ export default {
               if(refType==18){
                   this.roles=response.data;
               }
-              if(refType==17){
-                // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
-              }                           
+            //   if(refType==17){
+            //     // alert(JSON.stringify(response.data));
+            //       this.isBusy = false;
+            //       this.downdoc=response.data;
+            //       return(result.items)
+            //   }                           
                            
           })
           .catch(() => {

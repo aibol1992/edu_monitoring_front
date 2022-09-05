@@ -12,23 +12,23 @@
                     </select>
                 </b-col>
                 <b-col sm="auto" md="12">
-                    <label for="docCatName">{{$t('enu.docCatList.docCatName')}}</label>
+                    <label for="docCatName">{{$t('enu.docCatList.catName')}}</label>
                     <b-form-input
                         id="docCatName"
                         v-model="documentCategoryForm.docCatName"
                         type="text"
                         required
-                        :placeholder="$t('enu.docCatList.docCatName')"
+                        :placeholder="$t('enu.docCatList.catName')"
                     ></b-form-input>
                 </b-col>
                 <b-col sm="auto" md="12">
-                    <label for="docCatNameRu">{{$t('enu.docCatList.docCatNameRu')}}</label>
+                    <label for="docCatNameRu">{{$t('enu.docCatList.catNameRu')}}</label>
                     <b-form-input
                         id="docCatNameRu"
                         v-model="documentCategoryForm.docCatNameRu"
                         type="text"
                         required
-                        :placeholder="$t('enu.docCatList.docCatNameRu')"
+                        :placeholder="$t('enu.docCatList.catNameRu')"
                     ></b-form-input>
                 </b-col>
                 <b-col sm="auto" md="12">
@@ -58,7 +58,14 @@
                         id="isRektor"
                         v-model="documentCategoryForm.isRektor1"
                     ></b-form-checkbox>    
-                </b-col>               
+                </b-col> 
+                <b-col sm="auto" md="12">
+                     <label for="isPerсent">{{$t('enu.docCatForm.isPerсent')}}</label>
+                    <b-form-checkbox
+                        id="isPerсent"
+                        v-model="documentCategoryForm.isPercent1"
+                    ></b-form-checkbox>    
+                </b-col>              
                 <b-col sm="auto" md="12">
                     <label for="docCount">{{$t('enu.docCatList.insertableDocCount')}}</label>
                     <b-form-input
@@ -112,7 +119,9 @@ export default {
                isRektor1:false,
                isRektor:false,
                isCathedra1:false,
-               isCathedra:false
+               isCathedra:false,
+               isPercent1:false,
+               isPercent:false
             },
             blocks:[]
         }
@@ -129,7 +138,9 @@ export default {
                 downGrade:false,
                 isDecan:false,
                 isRektor:false,
-                isCathedra:false
+                isCathedra:false,
+                isPercent1:false,
+                isPercent:false
             }
         },
         updateRecord(rData){
@@ -145,6 +156,7 @@ export default {
             rData.isDecan==1 ?    this.documentCategoryForm.isDecan1=true : this.documentCategoryForm.isDecan1=false;
             rData.isRector==1 ?   this.documentCategoryForm.isRektor1=true : this.documentCategoryForm.isRektor1=false;
             rData.isCathedra==1 ? this.documentCategoryForm.isCathedra1=true : this.documentCategoryForm.isCathedra1=false;
+            rData.isPercent==1 ? this.documentCategoryForm.isPercent1=true : this.documentCategoryForm.isPercent1=false;
            
             this.$bvModal.show('modal');
         },
@@ -168,6 +180,12 @@ export default {
             else{
                 this.documentCategoryForm.isRektor=0;
             }
+            if(this.documentCategoryForm.isPercent1){
+            this.documentCategoryForm.isPercent=1;
+            }
+            else{
+                this.documentCategoryForm.isPercent=0;
+            }
             if(this.documentCategoryForm.isCathedra1){
                 this.documentCategoryForm.isCathedra=1;
             }
@@ -182,6 +200,7 @@ export default {
                 })
                 return ;
             }
+            // alert(JSON.stringify(this.documentCategoryForm))
             axios.post(apiDomain+'/admin/enu/kpi/postdocumentcategory',this.documentCategoryForm,{headers:getHeader()})
             .then(()=>{
                 this.clearForm();
@@ -190,7 +209,7 @@ export default {
                
             })
             .catch(error => {
-                    console.log(error.message)
+                    // console.log(error.message)
                     this.$bvToast.toast(error.message, {
                         variant:'danger',
                         title: Vue.i18n.translate('system.errorTitle'),
