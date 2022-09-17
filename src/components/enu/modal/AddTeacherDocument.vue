@@ -213,7 +213,6 @@ export default {
             try{
                 //alert("called");
                 let mainArr=docName;
-
                 return mainArr;
             }
             catch(err){
@@ -339,8 +338,7 @@ export default {
             );
             //alert(matchAll);
         },
-        
-                
+                        
         getDocCountInformation(docCatId){
             if(docCatId>0){
                 axios.post(apiDomain+'/admin/enu/kpibuisness/getdocumentcountformation',{docCatId:docCatId},
@@ -356,6 +354,7 @@ export default {
             }
              
         },
+
         docChange(type){
             //alert("doc has changed");
             if(type=='block'){
@@ -377,8 +376,7 @@ export default {
                 }
             }
         },
-        
-       
+               
         submitForm(evt){
             
             evt.preventDefault(); 
@@ -422,8 +420,7 @@ export default {
                     return ;
                 }
             }
-            
-
+        
             this.teacherForm.docDetails.docType = this.selectedDoc.docType;
             if (this.selectedDoc.docType == 3) {
                 //alert(JSON.stringify(this.selectedDoc));
@@ -537,6 +534,7 @@ export default {
         },
       
     },
+    
     created(){
 
         var vm = this;

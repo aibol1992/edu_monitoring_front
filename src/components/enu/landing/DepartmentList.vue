@@ -18,7 +18,7 @@ export default {
     },
     created(){
        
-        axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:'department'},{headers:getHeader()})
+        axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:'department'},{})
         .then(response=>{
             this.departments=response.data;
             // alert (JSON.stringify(response.data));

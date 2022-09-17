@@ -83,8 +83,7 @@ import axios from 'axios';
 
 import {apiDomain,getHeader} from "../config/config";
 import Datepicker from 'vuejs-datepicker';
-const moment = require('moment')
-require('moment/locale/es')
+import moment from 'moment';
 export default {
   name:"ClientLoanPay",
   components:{

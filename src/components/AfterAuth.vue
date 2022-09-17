@@ -85,6 +85,12 @@
                             // window.location.href = "/#/ProRecktorPage";         
                             // return;
                         }
+                        if(r.roleName=='ROLE_SUPERVISER'){
+                            // alert("recktorga keldi goy");
+                            this.$router.push({name:'SuperviserForStatia'});
+                            // window.location.href = "/#/ProRecktorPage";         
+                            // return;
+                        }
                      
                         
                     });

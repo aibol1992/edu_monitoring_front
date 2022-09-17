@@ -301,12 +301,33 @@
                     </b-col>
                     <b-col sm="auto" md="12">
                         <label for="userPassword">{{$t('system.login.userPassword')}}</label>
-                        <b-form-input
-                            id="userPassword"
-                            v-model="login.password"
-                            type="password"
-                            required
-                        ></b-form-input>
+                        <div v-if="!passwordHidden"> 
+                            <b-input-group> 
+                                <b-form-input
+                                    id="userPassword"
+                                    v-model="login.password"
+                                    type="password"
+                                    required
+                                ></b-form-input>
+                                <b-input-group-prepend is-text>
+                                    <b-icon icon="eye"  @click="hidePassword"></b-icon>
+                                </b-input-group-prepend>
+                           
+                            </b-input-group>
+                        </div>
+                        <div v-if="passwordHidden">  
+                            <b-input-group> 
+                                <b-form-input
+                                    id="userPassword"
+                                    v-model="login.password"
+                                    type="text"
+                                    required
+                                ></b-form-input>
+                                <b-input-group-prepend is-text>
+                                    <b-icon icon="eye-slash"  @click="showPassword"></b-icon>
+                                </b-input-group-prepend>                           
+                            </b-input-group>
+                        </div>
                     </b-col>
                    
                 </b-form-row>
@@ -355,11 +376,19 @@
                 educations : [],
                 isPost:false,
                 cathedraes:[],
-                
-
-            }  
+                passwordHidden:false
+            }
+            
+            
+              
         },
         methods:{
+            hidePassword() {
+                this.passwordHidden = true;
+            },
+            showPassword() {
+                this.passwordHidden = false;
+            },
             submitUser(evt){
             evt.preventDefault();
             if(this.userForm.departmentId==0){

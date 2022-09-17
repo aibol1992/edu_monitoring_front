@@ -29,7 +29,7 @@
                 <b-input-group size="sm" class="mb-2">
                   <b-input-group-prepend is-text>
                   <b-icon icon="search"></b-icon>
-                </b-input-group-prepend>
+                  </b-input-group-prepend>
                 <b-form-input
                   v-model="filter"
                   type="search"                  
@@ -255,12 +255,11 @@
                         <b-col sm="auto" md="12">
                             <label  >{{$t('enu.landing.teacherForm.regNumber')}}</label>
                             <input
-                                class="form-control"
-                               
+                                class="form-control"                               
                                 v-model="userForm.userEmail"
-                                type="email"
-                                
-                                :placeholder="$t('userList.email')"
+                                type="Text"
+                                required
+                                :placeholder="$t('enu.landing.teacherForm.regNumber')"
                             />
                         </b-col>
                         <b-col sm="auto" md="12">

@@ -35,6 +35,7 @@ import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHe
 import CountParticipant from '@/components/enu/comps/CountParticipant';
 import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
+import SuperviserForStatia from '@/components/enu/comps/SuperviserForStatia';
 // import TextEditer from '@/components/enu/comps/TextEditer';
 
 
@@ -248,6 +249,12 @@ export default new Router({
                     component: HeadCathReportTemplate,
                     meta:{requiresAuth:true}
                 },
+                {
+                    path: '/SuperviserForStatia',
+                    name: 'SuperviserForStatia',
+                    component: SuperviserForStatia,
+                    meta:{requiresAuth:true}
+                }
                     // {
                     //     path: '/TextEditer',
                     //     name: 'TextEditer',

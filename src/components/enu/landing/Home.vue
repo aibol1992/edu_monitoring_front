@@ -37,7 +37,7 @@ export default {
     },
     created(){
        
-        axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:'announcement'},{headers:getHeader()})
+        axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:'announcement'},{})
         .then(response=>{
             this.contents=response.data;
             //  alert (JSON.stringify(response.data));

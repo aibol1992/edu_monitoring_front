@@ -22,7 +22,8 @@
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/DecanReportTemplate">{{$t('mainMenu.DecanReportTemplate')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>    
+        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item> 
+        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserForStatia">{{$t('mainMenu.statia')}}</b-nav-item>   
          
       </b-navbar-nav>
 
@@ -33,15 +34,13 @@
              <b-icon icon="globe" aria-hidden="true"></b-icon>
             {{$t('mainMenu.currentLang')}}           
           </template>
-          <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
-			      @click="$i18n.set(locale)">
-            <b-icon icon="globe" aria-hidden="true"></b-icon>
+          <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-' + locale" @click="$i18n.set(locale)">
+			      <b-icon icon="globe" aria-hidden="true"></b-icon>
             {{"  "+"  "+locale}}
           </b-dropdown-item>
         </b-nav-item-dropdown> 
         
-        <b-nav-item-dropdown right  >
-          
+        <b-nav-item-dropdown right>          
           <template #button-content>
             <b-icon icon="person-circle" scale="1.3" aria-hidden="true" ></b-icon> 
             {{loginedUser.lastName + ' ' + loginedUser.firstName}}
@@ -65,7 +64,7 @@
 import {mapActions,mapState} from 'vuex';
 import axios from 'axios';
 import {apiDomain,getHeader} from "../config/config";
-import { mdbContainer, mdbRow, mdbCol } from 'mdbvue';
+//  import { mdbContainer, mdbRow, mdbCol } from 'mdbvue';
 import OrderLoan from "./OrderLoan.vue";
 export default {
   name: 'AppHeader',
@@ -77,9 +76,9 @@ export default {
   },
   components:{
     OrderLoan,
-    mdbContainer,
-    mdbRow,
-    mdbCol
+    // mdbContainer,
+    // mdbRow,
+    // mdbCol
   },
   methods:{
     showLoanModal(){
@@ -101,13 +100,13 @@ export default {
       //alert("Server taliin token arilgahaa martavaa Bek chuhal shvv!!! ");
      
       axios.post(apiDomain+'/logout')
-     .then(function (res) {
+     .then(function () {
         //alert("logout success");
         window.localStorage.removeItem("authUser");
         window.localStorage.clear();
         window.location.href = "/#/home";    
      })
-     .catch(function (err) {
+     .catch(function () {
         //alert(err)
         window.localStorage.removeItem("authUser");
         window.localStorage.clear();
