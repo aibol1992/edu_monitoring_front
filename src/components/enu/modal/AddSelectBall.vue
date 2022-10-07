@@ -1,8 +1,7 @@
 <template>
     <b-row>
         
-        <b-modal ref="selectBallModal" :title="$t('enu.comment.agreetext')"  hide-footer >                  
-                        
+        <b-modal ref="selectBallModal" :title="$t('enu.comment.agreetext')"  hide-footer >               
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3" >                  
                     <b-col lg="12">
@@ -12,7 +11,6 @@
                         required 
                         size="sm"
                         style="width: 100px;"
-
                     >  
                         <option value=0>0</option>                                   
                         <option v-for="(b,k) in maxPoints" :key="k" :value="b.ball">{{b.ball}}</option>
@@ -25,15 +23,13 @@
                             id="floatingTextarea"
                             required
                             v-model="selectDocForm.agreeComment"                                                  
-                        ></textarea>
-                                                    
+                        ></textarea>                                                    
                     </b-col>                
                 </b-form-row>
                 <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button> 
             </b-form>
 
         </b-modal>
-
         
     </b-row>
 </template>
@@ -50,7 +46,7 @@ export default {
         return{
             selectDocForm:{
                agreeComment : "",             
-               docId: 0,
+               teacherDocRelId: 0,
                isAgree:0,
                selectBall:0
             },
@@ -64,15 +60,12 @@ export default {
     
     methods:{
 
-        addBallConfirm(docId,isAgree,maxPoint){
-             //  console.info(this.selectDocForm);
-            this.selectDocForm.docId=docId;
+        addBallConfirm(teacherDocRelId,isAgree,maxPoint){            
+            this.selectDocForm.teacherDocRelId=teacherDocRelId;
             this.selectDocForm.isAgree=isAgree;  
             this.maxPoint=maxPoint;
             this.maxBallGen();
-            this.$refs['selectBallModal'].show();
-          
-            
+            this.$refs['selectBallModal'].show();         
         },
 
         maxBallGen() {          
@@ -99,8 +92,7 @@ export default {
         submitForm(evt){
             evt.preventDefault();
            
-            if(Number(this.selectDocForm.docId)>0){ // haiken kunde bir document tandalu kerer
-              
+            if(Number(this.selectDocForm.teacherDocRelId)>0){ // haiken kunde bir document tandalu kerer
                 // alert(JSON.stringify(this.selectDocForm));
                 axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertselectball',this.selectDocForm,{headers:getHeader()})
                 .then(()=>{
@@ -127,9 +119,8 @@ export default {
     },
 
     created(){
-
         var vm = this;
-        EventBus.$on("addBallConfirm", (docId,isAgree,maxPoint)=>{vm.addBallConfirm(docId,isAgree,maxPoint)} );
+        EventBus.$on("addBallConfirm", (teacherDocRelId,isAgree,maxPoint)=>{vm.addBallConfirm(teacherDocRelId,isAgree,maxPoint)} );
     }
     
     

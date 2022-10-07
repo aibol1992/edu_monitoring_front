@@ -13,7 +13,6 @@
                     <b-col >                   
                         <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
                             <b-icon icon="printer" scale="2"></b-icon>
-                            <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
                         </b-button>
                     </b-col>
                 </b-row>
@@ -93,8 +92,7 @@
         <b-row>
             <b-col lg="12" class="pt-2">
                 <b-table 
-                    ref="recordTable"
-                   
+                    ref="recordTable"                   
                     striped hover selectable
                     :items="recordProvider" 
                     :fields="fields"
@@ -110,7 +108,6 @@
                                
                    >
                     <!-- block ashatin icon -->
-
                     <template #head(blockActions)>
                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>                    
@@ -139,8 +136,7 @@
                                     </template>
 
                                     <template v-slot:cell(docCatActions)="row"  >
-                                        <b-button @click="row.toggleDetails"
-                                            
+                                        <b-button @click="row.toggleDetails"                                            
                                             variant="outline-info"  size="sm" >
                                             <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                                         </b-button>    
@@ -234,17 +230,13 @@
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                                            </template>  
-
-
-                                            
+                                            </template> 
                                             <template #head(agreeComment)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{row.item.agreeComment||row.item.desagreeComment}}
                                             </template>
-
                                             <!-- planned point -->
                                             <template #head(plannedPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -336,7 +328,6 @@
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                    <!-- {{row.item}} -->
                     <!-- planned point -->
                     <template #head(plannedPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -547,14 +538,14 @@ export default {
                     thClass:'no-print'
                 },
                 
-                {
-                    key: 'intervalPercent',
-                    label: 'enu.teacherDocList.intervalPercent',
-                },
-                {
-                    key: 'sizeRewards',
-                    label: 'enu.teacherDocList.sizeRewards',
-                }
+                // {
+                //     key: 'intervalPercent',
+                //     label: 'enu.teacherDocList.intervalPercent',
+                // },
+                // {
+                //     key: 'sizeRewards',
+                //     label: 'enu.teacherDocList.sizeRewards',
+                // }
                 
                 
             ],
@@ -591,7 +582,6 @@ export default {
         },
         
         deleteDocument() {
-            // alert("do something "+this.delTeacherDocRelId);  
             this.delOverlay=true;
             axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',
             {'teacherDocRelId':this.delTeacherDocRelId},
@@ -609,9 +599,8 @@ export default {
         },
       
      
-        postConfirm(docRow,isExpert){ 
-        //    alert(JSON.stringify(docRow));   
-        EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
+        postConfirm(docRow,isExpert){
+            EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
         },  
 
         refreshRecordTable(){
@@ -622,7 +611,6 @@ export default {
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
-                //alert(JSON.stringify(roleNames));
                 for(let r=0;r<roleNames.length;r++){
                     if(roleNames[r].roleName===roleName){
                         return true;
@@ -641,13 +629,10 @@ export default {
        
        
        
-        downloadDoc(row){
-            
+        downloadDoc(row){            
             let teacherDocRelId = row.item.teacherDocRelId;
             let userId = row.item.userId;
             let fileName = row.item.fileName;
-
-            //   alert(teacherDocRelId + " "+userId);
             if(Number(teacherDocRelId)>0 && Number(userId)>0){
                 
                 axios.post(apiDomain+'/admin/enu/expert/admindownload',
@@ -661,7 +646,6 @@ export default {
                     }
                 )
                 .then((response) => {
-                    //alert(JSON.stringify(response.data));
                     const url = window.URL.createObjectURL(new Blob([response.data]));
                     const link = document.createElement('a');
                     link.href = url;
@@ -674,10 +658,8 @@ export default {
             
         },
 
-        downloadDocExpert(row,teacherDocRelId,fileNameExpert){
-            
+        downloadDocExpert(row,teacherDocRelId,fileNameExpert){            
             let userId = row.item.userId;
-            //  alert(teacherDocRelId + " "+userId+ " "+fileNameExpert);
             if(Number(teacherDocRelId)>0){
                 
                 axios.post(apiDomain+'/admin/enu/expert/exprtdownload',
@@ -691,7 +673,6 @@ export default {
                     }
                 )
                 .then((response) => {
-                    // alert(JSON.stringify(response.data));
                     const url = window.URL.createObjectURL(new Blob([response.data]));
                     const link = document.createElement('a');
                     link.href = url;
@@ -704,7 +685,6 @@ export default {
         },          
        
         hideModal() {
-            //alert("hide detected");
             this.delTeacherDocRelId=null;
             this.$refs['confirm-modal'].hide();
         },
@@ -729,26 +709,18 @@ export default {
             
             if(refType==15){
                 this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
             }
             if(refType==21){
                 this.cathedraes=response.data;
-            //    alert(JSON.stringify(response.data));
             }
             if(refType==18){
                 this.roles=response.data;
             }
-            //   if(refType==17){
-            //     // alert(JSON.stringify(response.data));
-            //       this.isBusy = false;
-            //       this.downdoc=response.data;
-            //       return(result.items)
-            //   }                           
+                                 
                            
           })
-             .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
+             .catch(() => {             
+              alert("server error");
             }
         ) 
         },

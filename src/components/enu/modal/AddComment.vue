@@ -2,8 +2,7 @@
     <b-row>
         <b-modal id="agreeModal" :title="$t('system.newComment')"  hide-footer >
             <b-form v-on:submit.prevent="submitForm">
-                <b-form-row class="mb-3" >
-                            
+                <b-form-row class="mb-3" > 
                     <b-col lg="12" class="mb-3">                    
                         <textarea  
                             class="form-control" 
@@ -25,8 +24,7 @@
 
         <b-modal id="desagreeModal" :title="$t('system.newComment')" hide-footer >
             <b-form v-on:submit.prevent="submitForm">
-                <b-form-row class="mb-3">
-                            
+                <b-form-row class="mb-3">   
                     <b-col lg="12" class="mb-4">                    
                         <textarea 
                             class="form-control" 
@@ -108,11 +106,11 @@ export default {
         //     let result =  " the teacher doc rel id =  "+teacherDocRelId;
         //     let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
         //     let final = result + def;
-        //    alert(final);
+            //  alert(teacherDocRelId);
             this.commentForm.teacherDocRelId=teacherDocRelId;
             this.commentForm.isAgree=isAgree;
-            
-             isAgree==1 ? this.$bvModal.show('agreeModal') : this.$bvModal.show('desagreeModal');
+
+            isAgree==1 ? this.$bvModal.show('agreeModal') : this.$bvModal.show('desagreeModal');
         }
         
     

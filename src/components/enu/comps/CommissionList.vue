@@ -8,10 +8,9 @@
         </b-col>
        
         <b-col lg="12" >
-                <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
+            <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
                           
-            <b-row>                
-                
+            <b-row>              
                 <b-col lg="3" class="form-control-sw w-100"  >
                     <b-input-group size="sm" class="mb-2">
                         <b-input-group-prepend is-text>
@@ -100,9 +99,8 @@
                     :select-mode="'multi'"            
                     selected-variant="danger"
                    @row-selected="onSelected">
+                    
                     <!-- block ashatin icon -->
-
-
                     <template #head(blockActions)="row">
                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>
@@ -112,6 +110,7 @@
                            <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                         </b-button>
                     </template>
+
                     <!-- blocktin ishindegi document categoyalari  -->
                     <template v-slot:row-details="row">
                         <b-card>
@@ -120,18 +119,7 @@
                                     
                                     <h6>{{$t('enu.teacherDocListSunDocCatListTitle')}}</h6>
                                 </b-col>
-                            </b-row>
-                            
-                            <!-- <b-col>
-                                <b-col  lg="12" >  
-                                    <hr>                                                
-                                    <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
-                                </b-col>
-                                <b-col  lg="12" >  
-                                    <hr>                                             
-                                    <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
-                                </b-col>  
-                            </b-col> -->
+                            </b-row>                        
 
                             <b-table striped :fields="docCatFields" hover
                                     table-variant="warning" :items="row.item.docCats">
@@ -167,6 +155,7 @@
                                     <template v-slot:cell(plannedPoint)="row">
                                         {{Math.round(row.item.plannedPoint)}}
                                     </template>
+                    
                                     <!-- taken point -->
                                     <template #head(takenPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
@@ -227,12 +216,7 @@
                                                     <b-icon icon="download"></b-icon>
                                                     {{$t('enu.teacherDocList.downloadDocExpert')}}
                                                     </b-dropdown-item> 
-                                                </b-dropdown>
-                                                <!-- <b-button variant="warning" size="sm" class="float-left"                                                 
-                                                    v-if="dow.item.fileName!='' && dow.item.fileName" @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)">
-                                                    <b-icon icon="download"></b-icon>
-                                                    {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button> -->                                               
+                                                </b-dropdown>                                             
                                                 </span>
                                             </template>
 
@@ -266,19 +250,7 @@
                                             </template>
                                            
                                             <template v-slot:cell(docActions)="ac" >
-                                             
-                                                <!-- <select class="form-control mr-5"
-                                                    id="ball"
-                                                    v-model="ball" 
-                                                    size="sm"
-                                                    style="width: 80px;"
-                                                    @click="maxBallGen(ac.item.maxPoint)">                  
-                                                    <option v-for="(b,k) in maxPoints" :key="k" :value="b.ball">{{b.ball}}</option>
-                                                </select> -->                                               
-
                                                 <!-- ac.item.poinType==1 bul korsetkish bagalaytinba alde rastaytinba  -->
-                                               
-
                                                 <b-row>
                                                     <!-- rastau -->
                                                     <b-button pill v-if="ac.item.teacherView==0 && expertStatus==1"  v-b-tooltip="{ title: $t('commissionList.agree')}" id=agree variant="info"  size="md" class="mr-2" @click="changeConfirm(ac,1)">
@@ -293,7 +265,7 @@
                                                         {{$t('commissionList.delete')}}
                                                     </b-button>                                                                                             
                                                     <!-- ozgertu -->                                         
-                                                    <b-button pill  variant="primary" size="md" class="mr-2" v-b-tooltip :title="$t('system.updateButton')" @click="changeTechDoc(ac,1)">
+                                                    <b-button pill v-if="expertStatus==1" variant="primary" size="md" class="mr-2" v-b-tooltip :title="$t('system.updateButton')" @click="changeTechDoc(ac,1)">
                                                         <b-icon icon="pencil-square"></b-icon>                            
                                                     </b-button>
                                                     <!-- rastamau -->
@@ -416,9 +388,6 @@
           <ChangeTechDocs :refreshRecordTable="refreshRecordTable"/>
           <AddSelectBall :refreshRecordTable="refreshRecordTable"/>
         </b-row>
-       
-        
-        
     </b-col>
         
 </template>
@@ -430,10 +399,9 @@ import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddComment from "@/components/enu/modal/AddComment";
 import AddDowmGrade from "@/components/enu/modal/AddDowmGrade";
 import AddSelectBall from "@/components/enu/modal/AddSelectBall";
-import ComplaintList from "@/components/enu/comps/ComplaintList";
-import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert";
+// import ComplaintList from "@/components/enu/comps/ComplaintList";
+// import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert";
 import {mapState} from 'vuex';
-import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
 import ChangeTechDocs from "@/components/enu/modal/ChangeTechDocs";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
@@ -444,10 +412,9 @@ export default {
     components:{
     AddExpertDocument,
     AddComment,
-    ComplaintList,
-    TeacherFillDoc,
+    // ComplaintList,
     AddDowmGrade,
-    ComplaintListForExpert,
+    // ComplaintListForExpert,
     ChangeTechDocs,
     AddSelectBall
 
@@ -592,14 +559,12 @@ export default {
 
        methods:{
         
-
         showDocCats(row){
             row.toggleDetails();
-            //console.log(row);
-            //alert(row.item.userId) // detect by userId who was expanded before refreshing 
+          // detect by userId who was expanded before refreshing 
             if(!row.detailsShowing){// ashih turgan user degen soz 
                 let inserted=false;
-                this.expandedUsers.forEach((u,i)=>{
+                this.expandedUsers.forEach((u)=>{
                     if (Number(u.item.userId)==Number(row.item.userId)){
                         inserted=true;
                     }
@@ -614,13 +579,11 @@ export default {
             }
         },
 
-        showCatDocs(catRow){
-            // alert(JSON.stringify(catRow));
-            catRow.toggleDetails();
-            //alert(catRow.item.docCatId)
+        showCatDocs(catRow){            
+            catRow.toggleDetails();           
             if(!catRow.detailsShowing){ // ashih turgan category degen soz
                 let inserted=false;
-                this.expandedCats.forEach((c,ci)=>{
+                this.expandedCats.forEach((c)=>{
                     if(Number(catRow.item.catId)==Number(c.item.catId)){
                         inserted=true;
                     }
@@ -637,58 +600,47 @@ export default {
 
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-          .then(response=>{
-                if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-                }
+            .then(response=>{
+                // if(refType==3){
+                //   this.userRoles=this.userRoles.concat(response.data);
+                // }
                 if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
+                  this.departments=response.data;                 
                 }
                 if(refType==21){
-                 this.cathedraes=response.data;
-                    //    alert(JSON.stringify(response.data));
+                 this.cathedraes=response.data;                    
                 }
                 if(refType==18){
                   this.roles=response.data;
                 }
-                if(refType==17){
-                    // alert(JSON.stringify(response.data));
+                if(refType==17){                   
                   this.isBusy = false;
                   this.downdoc=response.data;
-                  return(result.items)
                 }  
                 if(refType==27){
                     const exStatus=response.data;
                     this.expertStatus=exStatus[0].configValue;
-                    // alert(JSON.stringify(exStatus[0].configValue));
                 }                         
                            
           })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }
-        ) 
+       
         },
 
         changeConfirm(docRow,isAgree){
             EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
         },
 
-        addDownConfirm(docRow,isAgree){ 
-            // alert(JSON.stringify(docRow.item.maxPoint))                      
+        addDownConfirm(docRow,isAgree){                                
             EventBus.$emit('addDowmConfirm',docRow.item.docId,isAgree,docRow.item.formula,docRow.item.userId);
         },
 
-        addSelectBall(docRow,isAgree){
-            // alert(JSON.stringify(docRow.item.maxPoint))
-            this.$bvModal.show("selectBallModal");
-            EventBus.$emit('addBallConfirm',Number(docRow.item.docId),isAgree,docRow.item.maxPoint);
+        addSelectBall(docRow,isAgree){            
+            // this.$bvModal.show("selectBallModal");
+            EventBus.$emit('addBallConfirm',Number(docRow.item.teacherDocRelId),isAgree,docRow.item.maxPoint);
         },
 
-        changeTechDoc(docRow,isExpert){ 
-            EventBus.$emit('docUpdate',docRow.item.userId,docRow.item.blockId,docRow.item.userName,docRow.item.docCatId,docRow.item.docId,docRow.item.teacherDocRelId,isExpert);  
+        changeTechDoc(rData,isExpert){ 
+            EventBus.$emit('docUpdate',rData,isExpert);  
         }, 
 
         showConfirmModal(teacherDocRelId){
@@ -699,7 +651,6 @@ export default {
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
-                //alert(JSON.stringify(roleNames));
                 for(let r=0;r<roleNames.length;r++){
                     if(roleNames[r].roleName===roleName){
                         return true;
@@ -729,21 +680,18 @@ export default {
        
         downloadDoc(row,teacherDocRelId,fileName){
             let userId = row.item.userId;
-            // alert(teacherDocRelId + " "+userId+ " "+fileNameExpert );
-            if(Number(teacherDocRelId)>0 && Number(userId)>0){
-                
+            if(Number(teacherDocRelId)>0 && Number(userId)>0){                
                 axios.post(apiDomain+'/admin/enu/expert/admindownload',
                     {
                         'teacherDocRelId':teacherDocRelId,
                         'userId':userId
                     },
                     {
-                    responseType: 'blob', // important
+                    responseType: 'blob', 
                     headers:getHeader()
                     }
                 )
                 .then((response) => {
-                    // alert(JSON.stringify(response.data));
                     const url = window.URL.createObjectURL(new Blob([response.data]));
                     const link = document.createElement('a');
                     link.href = url;
@@ -756,12 +704,9 @@ export default {
             
         },
 
-        downloadDocExpert(row,teacherDocRelId,fileNameExpert){
-            
+        downloadDocExpert(row,teacherDocRelId,fileNameExpert){            
             let userId = row.item.userId;
-            //  alert(teacherDocRelId + " "+userId+ " "+fileNameExpert);
-            if(Number(teacherDocRelId)>0){
-                
+            if(Number(teacherDocRelId)>0){                
                 axios.post(apiDomain+'/admin/enu/expert/exprtdownload',
                     {
                         'teacherDocRelId':teacherDocRelId,
@@ -773,7 +718,6 @@ export default {
                     }
                 )
                 .then((response) => {
-                    // alert(JSON.stringify(response.data));
                     const url = window.URL.createObjectURL(new Blob([response.data]));
                     const link = document.createElement('a');
                     link.href = url;
@@ -788,8 +732,7 @@ export default {
         hideModal() {
             //alert("hide detected");
             this.delTeacherDocRelId=null;
-            this.$refs['confirm-modal'].hide();
-     
+            this.$refs['confirm-modal'].hide();     
         },
       
         deleteDocument() {
@@ -809,11 +752,7 @@ export default {
             });
             
         },
-        showConfirmModal(teacherDocRelId){
-            this.$refs['confirm-modal'].show();
-            this.delTeacherDocRelId=teacherDocRelId;
-                   
-        },
+        
         onSelected(items){
             this.selectedRows=items;
           
@@ -824,29 +763,22 @@ export default {
         },
         
 
-        recordProvider(ctx){
-                                               
+        recordProvider(ctx){                                               
             this.isBusy = false;
             ctx.departmentId=this.departmentId;
             ctx.cathedraId=this.cathedraId;
             ctx.roleId=this.roleId;
-            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});        
-
+            let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});   
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
-                this.totalRows=result.recordCount;
-                  
-                //alert(JSON.stringify(result));
-                //console.log("this is the provider result  ",result.items)
+                this.totalRows=result.recordCount;                  
                 result.items.forEach(su => {
                     this.expandedUsers.forEach(cu=>{
                         if(Number(su.userId)==cu.item.userId) su._showDetails=true;      
                     });
-                    //console.log("userCats ",su.docCats);
                     su.docCats.forEach(sc=>{
                         this.expandedCats.forEach(cc=>{
-                            //alert(cc.item.docCatId);
                             if(Number(sc.docCatId)==Number(cc.item.docCatId)
                              && cc.item.userId==Number(su.userId)){sc._showDetails=true;} 
                         })
@@ -871,28 +803,13 @@ export default {
     },
 
     created(){
-        // this.downGradeCat(ctx);
         this.getRefs(17);        
         this.getRefs(3);
         this.getRefs(15);
         this.getRefs(18);
         this.getRefs(21);
         this.getRefs(27);
-
-        let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-
+        
     },
 
     computed:{

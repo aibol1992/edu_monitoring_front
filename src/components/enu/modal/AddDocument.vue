@@ -194,17 +194,8 @@
                     ></b-form-input>
                     
                     
-                </b-col>  
-                 <b-col sm="auto" md="12">
-                     <label for="teacherView">{{$t('enu.docForm.teacherView')}}</label>
-                    <b-form-checkbox
-                        id="teacherView"
-                        v-model="documentForm.teacherView"
-                    ></b-form-checkbox>    
-                </b-col>                      
-                
-                
-                <b-col sm="auto" lg="12" md="12" v-if="Number(documentForm.docType)==1 
+                </b-col>
+                 <b-col sm="auto" lg="12" md="12" v-if="Number(documentForm.docType)==1 
                     || Number(documentForm.docType)==2">
                     <label for="maxValue">{{$t('enu.docCatList.maxPoint')}}</label>
                     <b-form-input
@@ -222,6 +213,29 @@
                         v-model="documentForm.isTeamF"
                     ></b-form-checkbox>     -->
                 </b-col>
+                <b-col sm="auto" lg="12" md="12" >
+                    
+                    <label for="canAddDocCount">{{$t('enu.docForm.canAddDocCount')}}</label>
+                     <b-form-input
+                        id="canAddDocCount"
+                        v-model="documentForm.canAddDocCount"
+                        type="text"
+                        required
+                        :placeholder="$t('enu.docForm.canAddDocCount')"
+                    ></b-form-input>
+                  
+                </b-col>    
+                 
+                <b-col sm="auto" md="12">
+                     <label for="teacherView">{{$t('enu.docForm.teacherView')}}</label>
+                    <b-form-checkbox
+                        id="teacherView"
+                        v-model="documentForm.teacherView"
+                    ></b-form-checkbox>    
+                </b-col>                      
+                
+                
+               
                                               
                 
             </b-form-row>
@@ -262,6 +276,7 @@ export default {
                docUrlRu:"",
                docFiles:"",
                docFilesRu:"",
+               canAddDocCount:0,
                teacherView:false
               
             },
@@ -286,6 +301,7 @@ export default {
             rData.isTeam==1 ? this.documentForm.isTeamF=true : this.documentForm.isTeamF=false;
             rData.teacherView==1 ?    this.documentForm.teacherView=true : this.documentForm.teacherView=false;
             this.documentForm.maxValue = rData.maxPoint;
+            this.documentForm.canAddDocCount = rData.canAddDocCount;
             this.$bvModal.show('documentModal');
         },
 
@@ -386,6 +402,7 @@ export default {
                 docFilesRu:"",
                 docWarning:"",
                 docWarningRu:"",
+                canAddDocCount:0,
                 teacherView:false
              
             }

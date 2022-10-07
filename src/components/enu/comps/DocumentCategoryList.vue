@@ -16,7 +16,7 @@
                         </select>                                 
                     </b-col>
                     <br>
-                    <b-button type="submit" variant="success"  size="sm" class="mr-2">  
+                    <b-button type="submit" variant="success"  size="sm" class="mr-2 my-2">  
                                           
                         {{$t('system.submitButtonText')}}
                     </b-button>       
@@ -34,40 +34,49 @@
                         {{$t("system.announcement")}}
                     </b-button></b-col> 
                 <br><br>
-                <b-col lg="6"> 
+                <b-col lg="8"> 
                     <b-row>
                         
-                        <b-button class="mr-2" size="sm"  @click="addDocLock" v-if="addDocStatus==true" variant="outline-info">
+                        <b-button class="mr-2 my-2" size="sm"  @click="addDocLock" v-if="addDocStatus==true" variant="outline-info">
                         <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{$t("system.addDocStatus")}} </span>                         
                         </b-button>
-                        <b-button class="mr-2" size="sm"  @click="addDocLock" v-if="addDocStatus==false" variant="outline-danger">
+                        <b-button class="mr-2 my-2" size="sm"  @click="addDocLock" v-if="addDocStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon> 
                            <span>{{$t("system.addDocStatus")}} </span>                                                 
                         </b-button>
 
-                        <b-button class="mr-2" size="sm"  @click="expertLock" v-if="expertStatus==true" variant="outline-info">
+                        <b-button class="mr-2 my-2" size="sm"  @click="expertLock" v-if="expertStatus==true" variant="outline-info">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             Сараптау                        
                         </b-button> 
-                        <b-button class="mr-2" size="sm"  @click="expertLock" v-if="expertStatus==false" variant="outline-danger">
+                        <b-button class="mr-2 my-2" size="sm"  @click="expertLock" v-if="expertStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             Сараптау                        
                         </b-button>
 
-                        <b-button class="mr-2" size="sm"  @click="complaintLock" v-if="complaintStatus==true" variant="outline-info">
+                        <b-button class="mr-2 my-2" size="sm"  @click="expertDecanHeadLock" v-if="expertDecanHeadStatus==true" variant="outline-info">
+                            <b-icon icon="unlock" aria-hidden="true"></b-icon>
+                            Декан завкафедра сараптау                    
+                        </b-button> 
+                        <b-button class="mr-2 my-2" size="sm"  @click="expertDecanHeadLock" v-if="expertDecanHeadStatus==false" variant="outline-danger">
+                            <b-icon icon="lock" aria-hidden="true"></b-icon>
+                            Декан завкафедра сараптау                     
+                        </b-button>
+
+                        <b-button class="mr-2 my-2" size="sm"  @click="complaintLock" v-if="complaintStatus==true" variant="outline-info">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>Аппеляция
                         </b-button>
-                        <b-button class="mr-2" size="sm"  @click="complaintLock" v-if="complaintStatus==false" variant="outline-danger">
+                        <b-button class="mr-2 my-2" size="sm"  @click="complaintLock" v-if="complaintStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             Аппеляция
                         </b-button>
 
-                        <b-button class="mr-2" size="sm"  @click="complaintExpertLock"  v-if="compExpertStatus==true" variant="outline-info">
+                        <b-button class="mr-2 my-2" size="sm"  @click="complaintExpertLock"  v-if="compExpertStatus==true" variant="outline-info">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             Аппеляция қарау
                         </b-button>
-                        <b-button class="mr-2" size="sm"  @click="complaintExpertLock" v-if="compExpertStatus==false" variant="outline-danger">
+                        <b-button class="mr-2 my-2" size="sm"  @click="complaintExpertLock" v-if="compExpertStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             Аппеляция қарау
                         </b-button>
@@ -207,7 +216,7 @@ import DocumentBlock from "@/components/enu/comps/DocumentBlock";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import Vue from 'vue';
-import { BootstrapVue, BootstrapVueIcons } from 'bootstrap-vue'
+// import { BootstrapVue, BootstrapVueIcons } from 'bootstrap-vue'
 export default {
     name : "DocumentCategoryList",
     
@@ -262,7 +271,8 @@ export default {
             addDocStatus:false,
             expertStatus:false,
             complaintStatus:false,
-            compExpertStatus:false
+            compExpertStatus:false,
+            expertDecanHeadStatus:false
            
         }
     },
@@ -327,6 +337,11 @@ export default {
                     this.compExpertStatus=compExStatus[0].configValue;
                         // alert(JSON.stringify(compExStatus[0].configValue));
                 }
+                if(refType==30){
+                    const decanHeadExStatus=response.data;
+                    this.expertDecanHeadStatus=decanHeadExStatus[0].configValue;
+                        //  alert(JSON.stringify(compExStatus[0].configValue));
+                }
                 
             })
             .catch(() => {
@@ -359,6 +374,25 @@ export default {
             .then(()=>{
                 this.getRefs(27);
                 EventBus.$emit('addDocStatus');
+                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )  
+            
+        },
+        expertDecanHeadLock(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postexperDecanHeadtlock',{},{headers:getHeader()})
+            .then(()=>{
+                this.getRefs(30);
+                EventBus.$emit('expertDecanHeadStatus');
                     
             })
             .catch(error => {
@@ -483,6 +517,7 @@ export default {
         this.getRefs(27);
         this.getRefs(28);
         this.getRefs(29);
+        this.getRefs(30);
        
     }
 }

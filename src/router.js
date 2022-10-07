@@ -24,6 +24,7 @@ import ProRecktorPage from '@/components/enu/comps/ProRecktorPage';
 import ProRectorAssessDecan from '@/components/enu/comps/ProRectorAssessDecan';
 import ProRectorAssessHeadCathedra from '@/components/enu/comps/ProRectorAssessHeadCathedra';
 import DecanAssessHeadCathedra from '@/components/enu/comps/DecanAssessHeadCathedra';
+import DecanAssessAssistant from '@/components/enu/comps/DecanAssessAssistant';
 import HeadCathedraRelTeacher from '@/components/enu/comps/HeadCathedraRelTeacher';
 import QualityCheckPage from '@/components/enu/comps/QualityCheckPage';
 import SuperviserTecherForReport from '@/components/enu/comps/SuperviserTecherForReport';
@@ -35,7 +36,7 @@ import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHe
 import CountParticipant from '@/components/enu/comps/CountParticipant';
 import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
-import SuperviserForStatia from '@/components/enu/comps/SuperviserForStatia';
+// import SuperviserForStatia from '@/components/enu/comps/SuperviserForStatia';
 // import TextEditer from '@/components/enu/comps/TextEditer';
 
 
@@ -90,6 +91,12 @@ export default new Router({
                     path: '/teacherdoclist',
                     name: 'TeacherDocList',
                     component: TeacherDocList,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/qualityCheckPage',
+                    name: 'QualityCheckPage',
+                    component: QualityCheckPage,
                     meta:{requiresAuth:true}
                 },
                 {
@@ -158,12 +165,7 @@ export default new Router({
                     component: ProRecktorPage,
                     meta:{requiresAuth:true}
                 },
-                {
-                    path: '/QualityCheckPage',
-                    name: 'QualityCheckPage',
-                    component: QualityCheckPage,
-                    meta:{requiresAuth:true}
-                },
+             
                 {
                     path: '/ProRectorAssessDecan',
                     name: 'ProRectorAssessDecan',
@@ -180,6 +182,12 @@ export default new Router({
                     path: '/DecanAssessHeadCathedra',
                     name: 'DecanAssessHeadCathedra',
                     component: DecanAssessHeadCathedra,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/DecanAssessAssistant',
+                    name: 'DecanAssessAssistant',
+                    component: DecanAssessAssistant,
                     meta:{requiresAuth:true}
                 },
                 {
@@ -249,12 +257,12 @@ export default new Router({
                     component: HeadCathReportTemplate,
                     meta:{requiresAuth:true}
                 },
-                {
-                    path: '/SuperviserForStatia',
-                    name: 'SuperviserForStatia',
-                    component: SuperviserForStatia,
-                    meta:{requiresAuth:true}
-                }
+                // {
+                //     path: '/SuperviserForStatia',
+                //     name: 'SuperviserForStatia',
+                //     component: SuperviserForStatia,
+                //     meta:{requiresAuth:true}
+                // }
                     // {
                     //     path: '/TextEditer',
                     //     name: 'TextEditer',

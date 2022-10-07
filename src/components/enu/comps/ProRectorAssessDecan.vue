@@ -8,7 +8,7 @@
             </h4>
             <b-row>
                 <b-col>
-                    <b-button  @click="toProRectorPage" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>                     
+                    <b-button  @click="toProRectorPage" size="sm" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>                     
                 </b-col> 
                 <b-col>                
                     <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
@@ -38,7 +38,7 @@
                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>
                     <template v-slot:cell(blockActions)="row">
-                        <b-button @click="row.toggleDetails" 
+                        <b-button @click="showDocCats(row)" 
                             variant="outline-info"  size="sm" >
                            <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                         </b-button>
@@ -60,7 +60,7 @@
                                     </template>
 
                                     <template v-slot:cell(docCatActions)="row">
-                                        <b-button @click="row.toggleDetails" 
+                                        <b-button @click="showCatDocs(row)" 
                                             variant="outline-info"  size="sm" >
                                             <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                                         </b-button>    
@@ -289,12 +289,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddBalltoHeadCath from "@/components/enu/modal/AddBalltoHeadCath";
-
-import ComplaintList from "@/components/enu/comps/ComplaintList";
-import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
-import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
-
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 //import Vue from 'vue';
@@ -304,9 +299,7 @@ export default {
     components:{
         AddExpertDocument,
         AddBalltoHeadCath,
-        CommissionList,
-        ComplaintList,
-        TeacherFillDoc
+        
     },
     data(){
         return{
@@ -418,12 +411,52 @@ export default {
             roleId:0,
             blockId:0,
             docTypeIndex:0,
-            downdocs:[]
+            downdocs:[],
+            expandedUsers:[],// ashilgan adamdar
+            expandedCats:[] // ashilgan doc categorylar
             
         }
     },
 
     methods:{
+        showDocCats(row){
+            row.toggleDetails();
+          // detect by userId who was expanded before refreshing 
+            if(!row.detailsShowing){// ashih turgan user degen soz 
+                let inserted=false;
+                this.expandedUsers.forEach((u)=>{
+                    if (Number(u.item.userId)==Number(row.item.userId)){
+                        inserted=true;
+                    }
+                })
+                if(!inserted) this.expandedUsers.push(row);
+            }else{
+                this.expandedUsers.forEach((u,i)=>{
+                    if (Number(u.item.userId)==Number(row.item.userId)){
+                        this.expandedUsers.splice(i,1)
+                    }
+                })
+            }
+        },
+
+        showCatDocs(catRow){            
+            catRow.toggleDetails();           
+            if(!catRow.detailsShowing){ // ashih turgan category degen soz
+                let inserted=false;
+                this.expandedCats.forEach((c)=>{
+                    if(Number(catRow.item.catId)==Number(c.item.catId)){
+                        inserted=true;
+                    }
+                });
+                if (!inserted) this.expandedCats.push(catRow);
+            }else{
+                this.expandedCats.forEach((c,ci)=>{
+                    if(Number(catRow.item.catId)==Number(c.item.catId)){
+                        this.expandedCats.splice(ci,1);
+                    }
+                });
+            }
+        },
        changeConfirm(docRow,isAgree){
             EventBus.$emit('changeTeacherConfirm',docRow.item.docId,isAgree,docRow.item.userId);
         },
@@ -523,9 +556,8 @@ export default {
               }
               if(refType==17){
                 // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
+                this.isBusy = false;
+                this.downdoc=response.data;
               }                           
                            
           })
@@ -546,7 +578,18 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                  
+                result.items.forEach(su => {
+                    this.expandedUsers.forEach(cu=>{
+                        if(Number(su.userId)==cu.item.userId) su._showDetails=true;      
+                    });
+                    su.docCats.forEach(sc=>{
+                        this.expandedCats.forEach(cc=>{
+                            if(Number(sc.docCatId)==Number(cc.item.docCatId)
+                             && cc.item.userId==Number(su.userId)){sc._showDetails=true;} 
+                        })
+                        
+                    })
+                });
                 //  alert(JSON.stringify(result));
                 return(result.items)
                 
@@ -573,21 +616,6 @@ export default {
     this.getRefs(3);
     this.getRefs(15);
     this.getRefs(18);      
-         
-       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-
     },
 
     computed:{

@@ -391,7 +391,7 @@ export default {
           },
           {
             key: 'userEmail',
-            label: 'userList.email',
+            label: 'enu.landing.teacherForm.regNumber',
           },
           {
             key: 'phoneNumber',

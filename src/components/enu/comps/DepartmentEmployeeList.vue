@@ -331,12 +331,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddComment from "@/components/enu/modal/AddComment";
-
-import ComplaintList from "@/components/enu/comps/ComplaintList";
-import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
-import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
-
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 //import Vue from 'vue';
@@ -346,9 +341,7 @@ export default {
     components:{
         AddExpertDocument,
         AddComment,
-        CommissionList,
-        ComplaintList,
-        TeacherFillDoc
+        
     },
     data(){
         return{
@@ -604,9 +597,8 @@ export default {
               }
               if(refType==17){
                 // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
+                this.isBusy = false;
+                this.downdoc=response.data;
               }                           
                            
           })
@@ -649,26 +641,10 @@ export default {
     },
 
     created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);      
-         
-       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-
+        this.getRefs(17);        
+        this.getRefs(3);
+        this.getRefs(15);
+        this.getRefs(18);      
     },
 
     computed:{

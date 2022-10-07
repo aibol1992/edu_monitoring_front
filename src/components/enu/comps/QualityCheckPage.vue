@@ -4,8 +4,7 @@
         <b-col lg="12" >
           
             <b-col lg="12" >
-                <br>                
-         
+                <br>              
                 <b-row>
                     <b-col  >
                          <h4>
@@ -165,19 +164,7 @@
                                             <template v-slot:cell(maxPoint)="row">
                                                {{row.item.docType==1 ? row.item.maxPoint : 
                                                      row.item.plannedPoint }} 
-                                            </template>
-
-
-                                            
-
-                                            <!-- planned point -->
-                                            <template #head(plannedPoint)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
-                                            <template v-slot:cell(plannedPoint)="row">
-                                                {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
-                                            </template>  
+                                            </template> 
 
                                             <!-- URL and doc-->
                                             <template #head(techdescription)="data">
@@ -191,16 +178,25 @@
                                                      v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
-                                                 
+                                                </b-button>                                                 
                                                 <br>
                                             </template>
-                                              <template #head(subdivision)="data">
+                                            <!-- subdivision Department name -->
+                                            <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                                            </template>                                                
+                                            </template>
+
+                                             <!-- planned point -->
+                                             <template #head(plannedPoint)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            <template v-slot:cell(plannedPoint)="row">
+                                                {{row.item.docType==1 ? row.item.maxPoint : 
+                                                     row.item.plannedPoint }} 
+                                            </template>                                                 
                                            
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
@@ -217,8 +213,7 @@
                                                  <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,3)">
                                                     {{$t('teacherModule.assessHaedCathedraBall')}}
                                                 </b-button> 
-                                            </template>
-                                            
+                                            </template>                                           
                                           
                                         </b-table>
                                         <b-row>
@@ -228,8 +223,7 @@
                                         </b-row>
                                     </b-card>
                                 </template>
-                            </b-table>
-                          
+                            </b-table>                          
                            
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
@@ -351,7 +345,6 @@
 
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
-import ComplaintList from "@/components/enu/comps/ComplaintList";
 import AddBalltoHeadCath from "@/components/enu/modal/AddBalltoHeadCath";
 import {mapState} from 'vuex';
 import axios from 'axios';
@@ -360,8 +353,7 @@ export default {
     name : "QualityCheckPage",
 
     components:{
-        AddExpertDocument,      
-        ComplaintList,
+        AddExpertDocument,
         AddBalltoHeadCath,      
     },
     data(){
@@ -372,17 +364,10 @@ export default {
                     key: 'docCatActions',
                     label: 'enu.teacherDocList.categoryName',
                 },
-
                 {
                     key: 'docCatName',
                     label: 'enu.teacherDocList.categoryName',
-                },
-                // {
-                //     key: 'maxPoint',
-                //     label: 'enu.blockForm.maxPoint',
-                // },
-                
-               
+                },                                          
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
@@ -391,28 +376,21 @@ export default {
             docFields:[
                 {
                     key: 'docName',
-                    label: 'enu.docForm.docName',
-                    
+                    label: 'enu.docForm.docName',  
                 },
                 {
                     key: 'subdivision',
                     label:'enu.teacherDocList.agreesubdivision',
-                },
-                // {
-                //     key: 'techdescription',
-                //     label:'enu.teacherDocList.Techdescription',
-                // },
+                },                
                 {
                     key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',
-                
-                },          
-                        
+                    label: 'enu.blockForm.maxPointWr',                
+                },                  
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 },  
-                 {
+                {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
                 }              
@@ -438,32 +416,24 @@ export default {
                    label: 'userList.thirName',
                 },
                 {
-                 key: 'departmentName',
-                 label: 'userList.departmentName',
+                   key: 'departmentName',
+                   label: 'userList.departmentName',
                 },
                 {
-                 key: 'cathedraName',
-                 label: 'userList.cathedraName',
+                   key: 'cathedraName',
+                   label: 'userList.cathedraName',
                 },
-
                 {
-                    key: 'blockName',
-                    label: 'enu.documentCategory.blockListName',
-                },
-             
+                   key: 'blockName',
+                   label: 'enu.documentCategory.blockListName',
+                },             
                 {
-                    key: 'maxPoint',
-                    label: 'enu.blockForm.maxPoint',
-                },
-                
-                // {
-                //     key: 'plannedPoint',
-                //     label: 'enu.teacherDocList.plannedPoint',
-                // },
-               
+                   key: 'maxPoint',
+                   label: 'enu.blockForm.maxPoint',
+                },               
                 {
-                    key: 'takenPoint',
-                    label: 'enu.teacherDocList.takenPoint',
+                   key: 'takenPoint',
+                   label: 'enu.teacherDocList.takenPoint',
                 },
                 
                 // {
@@ -474,11 +444,9 @@ export default {
                 //     key: 'sizeRewards',
                 //     label: 'enu.teacherDocList.sizeRewards',
                 // }
-                
-                
+                                
             ],          
-            
-           
+                       
             isSmall:false,
             isBusy:false,
             totalRows:0,
@@ -494,8 +462,7 @@ export default {
             roleId:0,
             blockId:0,
             docTypeIndex:0,
-            downdocs:[]
-            
+            downdocs:[]           
            
         }
     },
@@ -503,15 +470,12 @@ export default {
     methods:{ 
 
         changeConfirm(docRow,isAgree){
-            //  alert("DOCiD "+docRow.item.docId+" "+isAgree+" "+"UserId "+userId);
-            EventBus.$emit('changeTeacherConfirm',docRow.item.docId,isAgree,docRow.item.userId);
-           
+            EventBus.$emit('changeTeacherConfirm',docRow.item.docId,isAgree,docRow.item.userId);           
         },     
         
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
-                //alert(JSON.stringify(roleNames));
                 for(let r=0;r<roleNames.length;r++){
                     if(roleNames[r].roleName===roleName){
                         return true;
@@ -524,13 +488,10 @@ export default {
         
         },      
        
-        downloadDoc(row){
-            
+        downloadDoc(row){            
             let teacherDocRelId = row.item.teacherDocRelId;
             let userId = row.item.userId;
             let fileName = row.item.fileName;
-
-            //  alert(teacherDocRelId + " "+userId);
             if(Number(teacherDocRelId)>0 && Number(userId)>0){
                 
                 axios.post(apiDomain+'/admin/enu/expert/admindownload',
@@ -544,12 +505,10 @@ export default {
                     }
                 )
                 .then((response) => {
-                    //alert(JSON.stringify(response.data));
                     const url = window.URL.createObjectURL(new Blob([response.data]));
                     const link = document.createElement('a');
                     link.href = url;
                     link.setAttribute('download', fileName);
-
                     document.body.appendChild(link);
                     link.click();
                 });
@@ -558,49 +517,42 @@ export default {
         },
        
         hideModal() {
-            //alert("hide detected");
             this.delTeacherDocRelId=null;
             this.$refs['confirm-modal'].hide();
         },
        
         showConfirmModal(teacherDocRelId){
             this.$refs['confirm-modal'].show();
-            this.delTeacherDocRelId=teacherDocRelId;
-            
-       
+            this.delTeacherDocRelId=teacherDocRelId;           
         },
         onSelected(items){
             this.selectedRows=items;                      
         },
         refreshTable(){
-        this.$refs.recordTable.refresh();
-         },
-          getRefs(refType){
+            this.$refs.recordTable.refresh();
+        },
+      
+        getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-          .then(response=>{
+            .then(response=>{
             
               if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
+                this.departments=response.data;
               }
               if(refType==21){
-                this.cathedraes=response.data;
-            //    alert(JSON.stringify(response.data));
+                this.cathedraes=response.data;            
               }
               if(refType==18){
-                  this.roles=response.data;
+                this.roles=response.data;
               }
               if(refType==17){
-                // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
-              }                           
+                this.isBusy = false;
+                this.downdoc=response.data;                
+            }                           
                            
           })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
+          .catch(() => {            
+            alert("server error");
           }
         ) 
         },
@@ -611,21 +563,18 @@ export default {
             this.$router.push({name:"ProRectorAssessHeadCathedra"});
         },
        
-        recordProvider(ctx){
-            
-                                   
+        recordProvider(ctx){       
             this.isBusy = true;
+            ctx.roleId=this.roleId;
             ctx.departmentId=this.departmentId;
             ctx.cathedraId=this.cathedraId;
-            ctx.roleId=this.roleId;
-            let promise = axios.post(apiDomain+'/admin/enu/quality/qualtitychecklist',ctx,{headers:getHeader()});        
+           
+            let promise = axios.post(apiDomain+'/admin/enu/quality/qualtitychecklist',ctx,{headers:getHeader()});   
 
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                  
-                //  alert(JSON.stringify(result));
                 return(result.items)
                 
             })
@@ -636,25 +585,19 @@ export default {
                 return [];
             });
         },
-        refreshRecordTable(){
-            this.$refs.recordTable.refresh();
         
-        },
        
     },
-     created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);
-    this.getRefs(21);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);      
-         
-       
+    created(){
+        this.getRefs(17);
+        this.getRefs(21);        
+        this.getRefs(3);
+        this.getRefs(15);
+        this.getRefs(18);              
     },
    
     computed:{
-    ...mapState([
+        ...mapState([
             'loginedUser'
         ])
     } 

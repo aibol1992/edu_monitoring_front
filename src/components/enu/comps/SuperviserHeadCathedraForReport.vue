@@ -194,8 +194,8 @@
                                             </template>
 
                                             <template v-slot:cell(maxPoint)="row">
-                                               {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
+                                               {{row.item.docType==1 ? Math.round(row.item.maxPoint) : 
+                                                     Math.round(row.item.plannedPoint) }} 
                                             </template>
                                               <!-- URL and doc-->
                                             <template #head(techdescription)="data">
@@ -226,10 +226,6 @@
                                                 </b-dropdown>
                                                 </span>
 
-
-
-
-                                                
                                                 <br>
                                             </template>
                                               <template #head(subdivision)="data">
@@ -239,8 +235,6 @@
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
                                             </template>  
 
-
-                                            
                                             <template #head(agreeComment)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -253,11 +247,9 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(plannedPoint)="row">
-                                                {{row.item.docType==1 ? row.item.maxPoint : 
-                                                     row.item.plannedPoint }} 
-                                            </template>  
-
-                                                                                        
+                                                {{row.item.docType==1 ? Math.round(row.item.maxPoint) : 
+                                                     Math.round(row.item.plannedPoint) }} 
+                                            </template>                                                                                         
                                            
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
@@ -561,14 +553,14 @@ export default {
                     thClass:'no-print'
                 },
                 
-                {
-                    key: 'intervalPercent',
-                    label: 'enu.teacherDocList.intervalPercent',
-                },
-                {
-                    key: 'sizeRewards',
-                    label: 'enu.teacherDocList.sizeRewards',
-                }
+                // {
+                //     key: 'intervalPercent',
+                //     label: 'enu.teacherDocList.intervalPercent',
+                // },
+                // {
+                //     key: 'sizeRewards',
+                //     label: 'enu.teacherDocList.sizeRewards',
+                // }
                 
                 
             ],

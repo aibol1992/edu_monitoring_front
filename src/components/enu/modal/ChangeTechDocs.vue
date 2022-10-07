@@ -180,10 +180,10 @@ export default {
                 expertComment:"" ,               
                 docDetails:{
                     userId :0,
-                    isExpert:0,
-                    userName:"",                    
+                    isExpert:1,                    
                     docCatId:0,
-                    docId:0,                    
+                    docId:0, 
+                    blockId:0,                   
                     teamCount:1,
                     maxBall:0,
                     formula:"",
@@ -195,7 +195,9 @@ export default {
                     docFile:null,
                     docWarning:"",
                     docWarningRu:"",
-                   
+                    userName:"",
+                    teacherDocRelId:0,
+                 
                     
                 }
 
@@ -207,6 +209,8 @@ export default {
             overlayShow:false,
             selectedDoc:{},
             parameters: [],
+            update:1,
+            formulaValue:"",
 
         }
         
@@ -214,111 +218,94 @@ export default {
 
     methods:{
 
-        selectDocument(selectedItem){
-          
-            let selectDocs = selectedItem.docName;
-           
-            axios.post(apiDomain+'/admin/enu/kpibuisness/checkdocument',{"selectDocs":selectDocs},{headers:getHeader()})
-            .then(res=>{
-                //   alert(JSON.stringify(res));
-                if(res.data=="no"){
-                    // alert(JSON.stringify(selectedItem))
-                    this.selectedDoc=selectedItem;
-                    if (selectedItem.docType == 3){
-                    
-                        if (Vue.i18n.locale()=='kz'){
-                            this.getParametersOfFormula(selectedItem.formula);
-                        }
-                        else{
-                            this.getParametersOfFormula(selectedItem.formulaRu);
-                        }
-                                        
-                    }
-                    
-                    else{   
-                        this.parameters = [];
-                    }
-                    this.selectedDoc.formula=selectedItem.formula;
-                    this.selectedDoc.formulaRu=selectedItem.formulaRu; 
-                    this.selectedDoc.docType=selectedItem.docType;    
-                }
-                if(res.data=="yes"){
-                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fileRepeatError'),
-                    
-                    {
-                    variant:'danger',
-                    position:'center',
-                    title: Vue.i18n.translate('system.errorTitle'),
-                    autoHideDelay: 2000
-                    })    
-                        return ;    
-                }
-                
-            })
-            .catch(err=>{
-                    alert("server error "+JSON.stringify(err));
-            })  
-                     
-            
+        getTwoOfDoc(docName){
+            try{                
+                let mainArr=docName;
+                return mainArr;
+            }
+            catch(err){
+                alert(err.Message)
+                return "nodocs";
+            }
         },
-       
-        docForm(userId,blockId,userName,docCatId,docId,teacherDocRelId,isExpert){
-            
-            this.getRefs('block');           
-            this.getRefs('docCat');
-            this.getRefs('docForExpert');
-            this.teacherForm={
-               
-                relId : 0,
-                description : "",
-                descriptionRu : "",
-                expertComment:"",
-                docDetails:{
-                    userId :0,
-                    isExpert:0,
-                    userName:"",
-                    blockId:0,
-                    docCatId:0,
-                    docId:0,
-                    docFile:[],
-                    teamCount:1,
-                    maxBall:0,
-                    docUrl:"",
-                    docUrlRu:"",
-                    docFiles:"",
-                    docFilesRu:"",
-                    docWarning:"",
-                    docWarningRu:"",
-                    isConfirmed:"",
-                    teacherDocRelId:0,
-                   
-                },
+        selectDocument(selectedItem){
+             
+             let selectDocs = this.getTwoOfDoc(selectedItem.docId);                      
+             if (selectDocs!="nodocs"){
+             axios.post(apiDomain+'/admin/enu/kpibuisness/checkdocument',{"selectDocs":selectDocs,"eventType":this.update},{headers:getHeader()})
+             .then(res=>{
+                 if(res.data=="no"){
+                     // alert(JSON.stringify(selectedItem))
+                     this.selectedDoc=selectedItem;
+                     if (selectedItem.docType == 3){                        
+                         if (Vue.i18n.locale()=='kz'){
+                             this.getParametersOfFormula(selectedItem.formula);
+                         }
+                         else{
+                             this.getParametersOfFormula(selectedItem.formulaRu);
+                         }                                            
+                     }                        
+                     else{   
+                         this.parameters = [];
+                     }
+                     this.selectedDoc.formula=selectedItem.formula;
+                     this.selectedDoc.formulaRu=selectedItem.formulaRu; 
+                     this.selectedDoc.docType=selectedItem.docType;    
+                 }
+                 if(res.data=="yes"){                        
+                     this.$bvToast.toast( Vue.i18n.translate('enu.teacherDocForm.fileRepeatError'),                        
+                     {
+                         variant:'danger',
+                         position:'center',
+                         title: Vue.i18n.translate('system.errorTitle'),
+                         autoHideDelay: 4000
+                     })    
+                      return ;    
+                 }
                  
-            },
+             })
+             .catch(err=>{
+                  alert("server error "+JSON.stringify(err));
+             })  
+         }
+         else{
+             alert("something went wrong");
+         }
+         
+     },          
+       
+        docForm(rData){
+            //  alert(JSON.stringify(rData));                       
             this.docCountInformation=null;
             this.selectedDoc={};        
-            this.teacherForm.docDetails.blockId=blockId;
-            this.teacherForm.docDetails.userId=userId;                       
-            this.teacherForm.docDetails.userName=userName;
-            this.teacherForm.docDetails.docCatId=docCatId;
-            this.teacherForm.docDetails.docId=docId;
-            this.teacherForm.docDetails.isExpert=isExpert; 
-            this.teacherForm.docDetails.teacherDocRelId=teacherDocRelId; 
+            this.teacherForm.docDetails.blockId=rData.item.blockId;
+            this.teacherForm.docDetails.teacherDocRelId=rData.item.teacherDocRelId;   
+            this.teacherForm.docDetails.userName=rData.item.userName;                         
+            this.teacherForm.docDetails.docCatId=rData.item.docCatId;            
+            // this.teacherForm.docDetails.isExpert=rData.isExpert;          
+            this.formulaValue=rData.item.formulaValue;                  
+            this.teacherForm.description=rData.item.techdescription;                                     
+            this.selectedDoc=this.docs.filter(d=>d.docId==rData.item.docId)[0];
+            this.teacherForm.docDetails.docFile=[];
+            if(rData.docType==3)
+            if (Vue.i18n.locale()=='kz'){
+                this.getParametersOfFormula(rData.item.formula);
+            }
+            else{
+                this.getParametersOfFormula(rData.item.formulaRu);
+            } 
            
             this.$bvModal.show('modalCh');
         },
 
 
         getParametersOfFormula(formula) {
-
-            // alert(formula);
             this.parameters = [];
             let pattern = /\{(.*?)\}/g
             let matches  = formula.matchAll(pattern);
             let arr = Array.from(matches, m => m[0]);
             arr.forEach(element => 
-                this.parameters.push({ name : element, value : 0})
-  
+                this.parameters.push({ name : element, value : 0})  
                 
             );
             
@@ -327,24 +314,8 @@ export default {
                 
                 
             );
-            //alert(matchAll);
-        },        
-                
-        // getDocCountInformation(docCatId){
-        //     if(docCatId>0){
-        //         axios.post(apiDomain+'/admin/enu/kpibuisness/getdocumentcountformation',{docCatId:docCatId},
-        //         {headers:getHeader()})
-        //             .then(response=>{
-        //                 // alert(JSON.stringify(response.data));
-        //                 this.docCountInformation=response.data;
-        //             })
-        //             .catch(() => {
-        //                 // alert("System error");
-        //             }
-        //         )
-        //     }
             
-        // },
+        },        
     
         docChange(type){
             //alert("doc has changed");
@@ -479,7 +450,7 @@ export default {
                         expertComment:"",
                         docDetails:{
                             userId :0,
-                            isExpert:0,
+                            isExpert:1,
                             userName:"",
                             blockId:0,
                             docCatId:0,
@@ -536,9 +507,12 @@ export default {
     },
   
     created(){
+        this.getRefs('block');           
+        this.getRefs('docCat');
+        this.getRefs('docForExpert');
 
         var vm = this;
-        EventBus.$on("docUpdate", (userId,blockId,userName,docCatId,docId,teacherDocRelId,isExpert)=> vm.docForm(userId,blockId,userName,docCatId,docId,teacherDocRelId,isExpert));
+        EventBus.$on("docUpdate", (rData)=> vm.docForm(rData));
       
     },
     computed:{

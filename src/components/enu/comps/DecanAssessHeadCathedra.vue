@@ -105,9 +105,6 @@
                                                 {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
                                             </template>                                          
                                         
-                                          
-
-                                          
                                             <!-- URL and doc-->
                                             <template #head(techdescription)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -143,9 +140,9 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <!-- <b-button id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                                <b-button v-if="expertDecanHeadStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('teacherModule.assessHaedCathedraBall')}}
-                                                </b-button>  -->
+                                                </b-button>
                                             </template>
                                                
                                            
@@ -278,10 +275,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddBalltoHeadCath from "@/components/enu/modal/AddBalltoHeadCath";
-import ComplaintList from "@/components/enu/comps/ComplaintList";
-import CommissionList from "@/components/enu/comps/CommissionList";
 import {mapState} from 'vuex';
-import TeacherFillDoc from "@/components/enu/comps/TeacherFillDoc";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 //import Vue from 'vue';
@@ -289,11 +283,7 @@ export default {
     name : "DecanAssessHeadCathedra",
 
     components:{
-        AddExpertDocument,
-         
-        CommissionList,
-        ComplaintList,
-        TeacherFillDoc,
+        AddExpertDocument,       
         AddBalltoHeadCath
     },
     data(){
@@ -429,7 +419,8 @@ export default {
             roleId:0,
             blockId:0,
             docTypeIndex:0,
-            downdocs:[]
+            downdocs:[],
+            expertDecanHeadStatus:0
             
         }
     },
@@ -519,22 +510,25 @@ export default {
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
-              if(refType==3){
-                  this.userRoles=this.userRoles.concat(response.data);
-              }
-              if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
-              }
-              if(refType==18){
-                  this.roles=response.data;
-              }
-              if(refType==17){
+            if(refType==3){
+                this.userRoles=this.userRoles.concat(response.data);
+            }
+            if(refType==15){
+                this.departments=response.data;
                 // alert(JSON.stringify(response.data));
-                  this.isBusy = false;
-                  this.downdoc=response.data;
-                  return(result.items)
-              }                           
+            }
+            if(refType==18){
+                this.roles=response.data;
+            }
+            if(refType==17){
+                // alert(JSON.stringify(response.data));
+                this.isBusy = false;
+                this.downdoc=response.data;
+            } 
+            if(refType==30){                
+                const decanHeadExStatus=response.data;
+                this.expertDecanHeadStatus=decanHeadExStatus[0].configValue;
+            }                          
                            
           })
           .catch(() => {
@@ -585,26 +579,16 @@ export default {
     },
 
     created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);      
-         
-       let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
-            return promise.then((response) => {
-                const result = response.data;
-                this.isBusy = false;
-                this.totalRows=result.recordCount;
-                //alert(JSON.stringify(result.items));
-                return(result.items)
-            })
-            .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                return [];
-            });
-
+        this.getRefs(17);        
+        this.getRefs(3);
+        this.getRefs(15);
+        this.getRefs(18);
+        this.getRefs(30);   
+    },
+    mounted(){
+        var vm = this; 
+        EventBus.$on("expertDecanHeadStatus",()=> vm.getRefs(30));
+        
     },
 
     computed:{

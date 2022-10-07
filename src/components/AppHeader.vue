@@ -23,7 +23,7 @@
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item> 
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserForStatia">{{$t('mainMenu.statia')}}</b-nav-item>   
+        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserForStatia">{{$t('mainMenu.statia')}}</b-nav-item>    -->
          
       </b-navbar-nav>
 
