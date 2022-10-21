@@ -73,11 +73,11 @@
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
             </b-row>                   
-             <b-row>                   
+             <b-row>  
                 <b-col >
                     <b-row>                          
-                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/5qIxr52KmIw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
-                            <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/3VNUEdODI4w" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/v46W9QG-mck" title="каз эксперт 2022"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
+                            <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/sSv-uIs2LU8" title="рус эксперт 2022" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </b-row>
                 </b-col>
              </b-row>        
@@ -228,6 +228,22 @@
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
                                             </template>
 
+                                            <template #head(formula)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            
+                                            <template v-slot:cell(formula)="row">
+                                                {{ row.item.formulaDoc ? ( ($i18n.locale()=='kz' ? row.item.formulaDoc:row.item.formulaDocRu)+" ==>  "+row.item.formula) : "--" }}
+                                            </template>
+
+                                            <template #head(plannedPoint)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            
+                                            <template v-slot:cell(plannedPoint)="row">
+                                                <strong class="text-info">{{Math.round(row.item.plannedPoint)}}</strong>
+                                            </template>
+
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -238,8 +254,7 @@
                                             
                                             <template #head(agreeComment)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
-                                            </template>
-                                           
+                                            </template>                                           
 
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{row.item.agreeComment||row.item.desagreeComment}}
@@ -250,28 +265,42 @@
                                             </template>
                                            
                                             <template v-slot:cell(docActions)="ac" >
-                                                <!-- ac.item.poinType==1 bul korsetkish bagalaytinba alde rastaytinba  -->
-                                                <b-row>
-                                                    <!-- rastau -->
-                                                    <b-button pill v-if="ac.item.teacherView==0 && expertStatus==1"  v-b-tooltip="{ title: $t('commissionList.agree')}" id=agree variant="info"  size="md" class="mr-2" @click="changeConfirm(ac,1)">
+                                              
+                                                <b-row> 
+                                                    <!-- {{ac.item}} -->
+                                                    <!-- expertStatus bul toltiruga dostup, poinType 2 bolsa ozibagalaidi doc 0 bolsa rastaitin doc, teacherView bagalaytin doc -->
+                                                    <!-- rastau-->
+                                                    <b-button pill v-if="ac.item.teacherView==0 && expertStatus==1 && ac.item.poinType!=2"   size="sm" v-b-tooltip="{ title: $t('commissionList.agree')}" id=agree variant="info"  class="mr-2" @click="changeConfirm(ac,1)">
                                                         <b-icon icon="check-circle"></b-icon>                                                    
                                                     </b-button>                                                
-                                                    <!-- bagalay -->
-                                                    <b-button pill v-if="ac.item.teacherView==1 && expertStatus==1" id=addSelectBall v-b-tooltip :title="$t('commissionList.downGrade')" variant="btn btn-warning"  size="md" class="mr-2" @click="addSelectBall(ac,1)">
+                                                    <!-- bagalay -->                                                 
+                                                    <b-button pill v-if="ac.item.teacherView==1 && expertStatus==1 && ac.item.poinType!=2" size="sm" id=addSelectBall v-b-tooltip :title="$t('commissionList.downGrade')" variant="btn btn-warning"   class="mr-2" @click="addSelectBall(ac,1)">
                                                         <b-icon icon="check2-square"></b-icon> 
                                                     </b-button>
-                                                     <!-- joyu -->
-                                                    <b-button v-if="Number(ac.item.catDownGrade)==1 || Number(ac.item.isExpert)==1 " variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
-                                                        {{$t('commissionList.delete')}}
-                                                    </b-button>                                                                                             
-                                                    <!-- ozgertu -->                                         
-                                                    <b-button pill v-if="expertStatus==1" variant="primary" size="md" class="mr-2" v-b-tooltip :title="$t('system.updateButton')" @click="changeTechDoc(ac,1)">
+                                                    <!-- ozgerty bagalaydin -->                                                 
+                                                    <b-button pill v-if="ac.item.teacherView==1 && expertStatus==1 && ac.item.poinType!=2" size="sm" id=addSelectBall v-b-tooltip :title="$t('system.updateButton')" variant="btn btn-warning"   class="mr-2" @click="addSelectBall(ac,1)">
+                                                        <b-icon icon="pencil-square"></b-icon> 
+                                                    </b-button>
+                                                    <!-- ozi baga koyadi -->
+                                                    <b-button v-if="ac.item.poinType==2 && ac.item.docStatus==0 && expertStatus==1" size="sm" v-b-tooltip="{ title: $t('commissionList.downGrade')}" id=downGrade  variant="btn btn-success"   class="mr-2" @click="addDownConfirm(ac,1)">
+                                                        <b-icon icon="check2-square"></b-icon> 
+                                                    </b-button>
+                                                    <!-- ozgerty ozi baga koyadi-->
+                                                    <b-button pill v-if="expertStatus==1 && ac.item.poinType==2 && ac.item.docStatus==1" size="sm" v-b-tooltip="{ title: $t('system.updateButton')}" id=downGrade  variant="btn btn-success"  class="mr-2" @click="addSelectBall(ac,1)">
+                                                        <b-icon icon="pencil-square"></b-icon>  
+                                                    </b-button>                                                                                                                                              
+                                                    <!-- ozgertu -->                                        
+                                                    <b-button pill v-if="ac.item.teacherView==0 && expertStatus==1 && ac.item.poinType!=2"  size="sm" variant="primary"  class="mr-2" v-b-tooltip :title="$t('system.updateButton')" @click="changeTechDoc(ac,1)">
                                                         <b-icon icon="pencil-square"></b-icon>                            
                                                     </b-button>
                                                     <!-- rastamau -->
-                                                    <b-button pill v-if="ac.item.docType==1 && expertStatus==1"  variant="danger" v-b-tooltip :title="$t('commissionList.disagree')" size="md" class="mr-2" @click="changeConfirm(ac,0)">
+                                                    <b-button pill v-if="ac.item.teacherView==0 && expertStatus==1 && ac.item.poinType!=2"  size="sm" variant="danger" v-b-tooltip :title="$t('commissionList.disagree')"  class="mr-2" @click="changeConfirm(ac,0)">
                                                         <b-icon icon="bookmark-x-fill"></b-icon>                                                        
                                                     </b-button>
+                                                    <!-- joyu -->
+                                                    <b-button  pill v-if="expertStatus==1 && ac.item.poinType==2 && ac.item.docStatus==1" size="sm" v-b-tooltip :title="$t('commissionList.delete')" variant="danger" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
+                                                        <b-icon icon="x"></b-icon>  
+                                                    </b-button>    
                                                 </b-row>
                                             </template>
                                         </b-table>
@@ -323,8 +352,7 @@
                     </template>           
                     <template v-slot:cell(cathedraName)="row">
                          {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
-                    </template>              
-                    
+                    </template>            
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -394,13 +422,11 @@
 
 <script>
 
-import {apiDomain,getHeader} from "@/config/config";
+import {apiDomain,getHeader,logoutMain} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddComment from "@/components/enu/modal/AddComment";
 import AddDowmGrade from "@/components/enu/modal/AddDowmGrade";
 import AddSelectBall from "@/components/enu/modal/AddSelectBall";
-// import ComplaintList from "@/components/enu/comps/ComplaintList";
-// import ComplaintListForExpert from "@/components/enu/comps/ComplaintListForExpert";
 import {mapState} from 'vuex';
 import ChangeTechDocs from "@/components/enu/modal/ChangeTechDocs";
 import {EventBus} from '@/EventBus.js';
@@ -412,9 +438,7 @@ export default {
     components:{
     AddExpertDocument,
     AddComment,
-    // ComplaintList,
     AddDowmGrade,
-    // ComplaintListForExpert,
     ChangeTechDocs,
     AddSelectBall
 
@@ -462,8 +486,12 @@ export default {
                     label:'enu.teacherDocList.Techdescription',
                 },
                 {
-                    key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',
+                    key: 'formula',
+                    label:'commisionList.techerRelFormula',
+                },
+                {
+                    key: 'plannedPoint',
+                    label: 'enu.teacherDocList.plannedPoint',
                     thStyle:{"width":"150px"}    
                 
                 },                        
@@ -601,9 +629,6 @@ export default {
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
             .then(response=>{
-                // if(refType==3){
-                //   this.userRoles=this.userRoles.concat(response.data);
-                // }
                 if(refType==15){
                   this.departments=response.data;                 
                 }
@@ -627,16 +652,16 @@ export default {
         },
 
         changeConfirm(docRow,isAgree){
-            EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree);
+            EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree,docRow.item.docId,docRow.item.userId);
         },
 
-        addDownConfirm(docRow,isAgree){                                
-            EventBus.$emit('addDowmConfirm',docRow.item.docId,isAgree,docRow.item.formula,docRow.item.userId);
+        addDownConfirm(docRow,isAgree){
+            EventBus.$emit('addDowmConfirm',docRow.item.docId,isAgree,docRow.item.userId,docRow.item.maxPoint,Number(docRow.item.teacherDocRelId),docRow.item.downBall);
         },
 
-        addSelectBall(docRow,isAgree){            
-            // this.$bvModal.show("selectBallModal");
-            EventBus.$emit('addBallConfirm',Number(docRow.item.teacherDocRelId),isAgree,docRow.item.maxPoint);
+        addSelectBall(docRow,isAgree){ 
+
+            EventBus.$emit('addBallConfirm',Number(docRow.item.teacherDocRelId),isAgree,docRow.item.maxPoint,docRow.item.downBall,docRow.item.userId,docRow.item.docId);
         },
 
         changeTechDoc(rData,isExpert){ 
@@ -730,13 +755,11 @@ export default {
         },          
        
         hideModal() {
-            //alert("hide detected");
             this.delTeacherDocRelId=null;
             this.$refs['confirm-modal'].hide();     
         },
       
         deleteDocument() {
-            //alert("do something "+this.delTeacherDocRelId);  
             this.delOverlay=true;
             axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',
             {'teacherDocRelId':this.delTeacherDocRelId},
@@ -755,14 +778,11 @@ export default {
         
         onSelected(items){
             this.selectedRows=items;
-          
-            
         },
         refreshTable(){
             this.$refs.recordTable.refresh();
         },
         
-
         recordProvider(ctx){                                               
             this.isBusy = false;
             ctx.departmentId=this.departmentId;
@@ -790,8 +810,12 @@ export default {
             })
             .catch(error => {
                 this.isBusy = false
-                alert(error.message);
-                
+                if(error.message=="Request failed with status code 401"){                    
+                   alert('Жүйедегі уақыт аяақталды');                  
+                    logoutMain();
+                }else{
+                    alert(error.message);
+                }
                 return [];
             });
         },
@@ -810,13 +834,17 @@ export default {
         this.getRefs(21);
         this.getRefs(27);
         
+        
     },
 
     computed:{
-    ...mapState([
+        ...mapState([
             'loginedUser'
-        ])
+        ]),
+       
     },
+    
+    
    
 }
 </script>

@@ -151,23 +151,26 @@ export default {
       }
     },
     hasRole(roleName){
-      let roleNames = this.loginedUser.roles;
-     
-      if(roleNames.length>0){
-        // alert(JSON.stringify(roleNames));
-        for(let r=0;r<roleNames.length;r++){
-          
-          if(roleNames[r].roleName===roleName){
-            
-            return true;
-            
+      if(this.loginedUser){
+        if(this.loginedUser.roles){
+          let roleNames = this.loginedUser.roles;
+          if(roleNames.length>0){
+            // alert(JSON.stringify(roleNames));
+            for(let r=0;r<roleNames.length;r++){
+              
+              if(roleNames[r].roleName===roleName){
+                
+                return true;              
+              }
+            }
+          }
+          else{
+            return false;
           }
         }
       }
-      else{
-        return false;
-      }
       
+      return false;
     }
     
   },

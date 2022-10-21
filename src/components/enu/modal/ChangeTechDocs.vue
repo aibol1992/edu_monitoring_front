@@ -74,6 +74,17 @@
                                 </b-alert>           
                                         
                             </b-col> 
+
+                            <b-col lg="12" class="pt-3">
+                                
+                                <b-alert variant="success" show v-if="formulaValue" >
+                                 
+                                    <span> {{$t('enu.teacherForm.yourAddedValue')+':' }} 
+                                    <strong>{{formulaValue}} </strong> </span><br>
+                                         
+                                </b-alert>           
+                                        
+                            </b-col> 
                              
                             <b-col lg="12">
 
@@ -283,18 +294,18 @@ export default {
             this.teacherForm.docDetails.userName=rData.item.userName;                         
             this.teacherForm.docDetails.docCatId=rData.item.docCatId;            
             // this.teacherForm.docDetails.isExpert=rData.isExpert;          
-            this.formulaValue=rData.item.formulaValue;                  
+            this.formulaValue=rData.item.formula;                  
             this.teacherForm.description=rData.item.techdescription;                                     
             this.selectedDoc=this.docs.filter(d=>d.docId==rData.item.docId)[0];
             this.teacherForm.docDetails.docFile=[];
-            if(rData.docType==3)
-            if (Vue.i18n.locale()=='kz'){
-                this.getParametersOfFormula(rData.item.formula);
+            if(rData.item.docType==3){
+                if (Vue.i18n.locale()=='kz'){
+                    this.getParametersOfFormula(rData.item.formulaDoc);
+                }
+                else{
+                    this.getParametersOfFormula(rData.item.formulaDocRu);
+                } 
             }
-            else{
-                this.getParametersOfFormula(rData.item.formulaRu);
-            } 
-           
             this.$bvModal.show('modalCh');
         },
 

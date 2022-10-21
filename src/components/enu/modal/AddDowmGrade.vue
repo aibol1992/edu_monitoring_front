@@ -1,36 +1,36 @@
 <template>
     <b-row>
         
-        <b-modal ref="downModal" :title="$t('enu.comment.downgrade')"  hide-footer >                  
-            
-            
-            <b-form v-on:submit.prevent="submitForm">
-                <b-form-row class="mb-3" >
-                    <b-col lg="12" mb-3 v-for="(p,pi) in parameters" :key="pi">
-                                         
-                        <label class="w-100">{{p.name.replace("{","").replace("}","")}}</label>
-                        <input required  type="number" min="0" class="form-control" v-model=p.value>                                        
-
-                    </b-col>  
-                    <br>   
-                    <br> 
-                    <br>   
-                    <br>   
+        <b-modal ref="downModal" :title=" addDownDocForm.downBall==1 ? $t('enu.comment.downgrade'):$t('enu.comment.agreetext')"  hide-footer >                  
+                        
+            <b-form v-on:submit.prevent="submitForm">           
+                <b-form-row class="mb-3" >                  
+                    <b-col lg="12">
+                        <select class="form-control center mb-3"
+                            id="ball"
+                            v-model="addDownDocForm.selectBall"
+                            required 
+                            size="sm"
+                            style="width: 100px;"
+                            >  
+                            <option value=0>0</option>                                   
+                            <option v-for="(b,k) in maxPoints" :key="k" :value="b.ball">{{addDownDocForm.downBall==1 ? -b.ball:b.ball}}</option>
+                        </select>
+                    </b-col>
                     <b-col lg="12" class="mb-3">                    
                         <textarea  
                             class="form-control" 
-                            :placeholder="$t('enu.comment.downgrade')"  
+                            :placeholder="$t('enu.comment.agreetext')"  
                             id="floatingTextarea"
+                            required
                             v-model="addDownDocForm.agreeComment"                                                  
-                        ></textarea>
-                                                    
+                        ></textarea>                                                    
                     </b-col>                
                 </b-form-row>
                 <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button> 
             </b-form>
 
         </b-modal>
-
         
     </b-row>
 </template>
@@ -49,26 +49,42 @@ export default {
                agreeComment : "",             
                docId: 0,
                isAgree:0,
-               formula:"",
-               userId:""
+               userId:"",
+               selectBall:0,
+               teacherDocRelId:0,
+               downBall:0
             },
             docs:[],
-            parameters: []
+            parameters: [],
+            maxPoints:[],
+            maxPoint:0
         }
 
     },
     
     methods:{
-        addDowmConfirm(docId,isAgree,formula,userId){
-            // alert(docId)
-            // console.info(this.addDownDocForm);
+        addDowmConfirm(docId,isAgree,userId,maxPoint,teacherDocRelId,downBall){
+            //   alert(maxPoint);
+            // console.info(this.addDownDocForm);          
             this.addDownDocForm.docId=docId;
-            this.addDownDocForm.isAgree=isAgree;
-            this.addDownDocForm.formula=formula;
+            this.addDownDocForm.isAgree=isAgree;          
             this.addDownDocForm.userId=userId;
-            this.getParametersOfFormula(formula);
+            this.addDownDocForm.teacherDocRelId=teacherDocRelId;
+            this.addDownDocForm.downBall=downBall;   
+            this.maxPoint=maxPoint;
+            this.maxBallGen();
             this.$refs['downModal'].show();
-            
+        },
+
+        maxBallGen() {          
+          if(this.maxPoints.length<this.maxPoint){
+            var b=0;
+            for (var i = 0; i < this.maxPoint; i++){                
+                b++;
+               this.maxPoints.push({ball:b})
+            }
+            //  alert(JSON.stringify(this.maxPoints));            
+          }
         },
         
         clearForm(){
@@ -76,20 +92,21 @@ export default {
                agreeComment : "",            
                docId: 0,
                isAgree:0,
-               formula:"",
-               userId:""
-              
+               selectBall:0,
+               userId:"",
+               teacherDocRelId:0              
             }
+            this.docs=[],
+            this.parameters=[],
+            this.maxPoints=[],
+            this.maxPoint=0
         },
        
         submitForm(evt){
             evt.preventDefault();
            
             if(Number(this.addDownDocForm.docId)>0){ // haiken kunde bir document tandalu kerer
-                this.parameters.forEach(parameter => {
-                    this.addDownDocForm.formula = this.addDownDocForm.formula.replace(parameter.name, parameter.value);
-                });
-                // alert(JSON.stringify(this.addDownDocForm));
+                
                 axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertdowngrade',this.addDownDocForm,{headers:getHeader()})
                 .then(()=>{
                 
@@ -98,14 +115,14 @@ export default {
                     this.refreshRecordTable();
                 })
                 .catch(error => {
-                        
-                        this.$bvToast.toast(error.message, {
-                            variant:'danger',
-                            title: Vue.i18n.translate('system.errorTitle'),
-                            autoHideDelay: 5000
-                        })
-                    }
-                ) 
+                                                           
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                    
+                }) 
             }
             
             
@@ -129,7 +146,7 @@ export default {
     created(){
 
         var vm = this;
-        EventBus.$on("addDowmConfirm", (docId,isAgree,formula,userId)=>{vm.addDowmConfirm(docId,isAgree,formula,userId)} );
+        EventBus.$on("addDowmConfirm", (docId,isAgree,formula,userId,maxPoint,teacherDocRelId,downBall)=>{vm.addDowmConfirm(docId,isAgree,formula,userId,maxPoint,teacherDocRelId,downBall)} );
     }
     
     

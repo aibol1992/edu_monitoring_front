@@ -237,6 +237,13 @@
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{row.item.agreeComment||row.item.desagreeComment}}
                                             </template>
+                                            <template #head(formula)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            
+                                            <template v-slot:cell(formula)="row">
+                                                {{ row.item.formulaDoc ? ( ($i18n.locale()=='kz' ? row.item.formulaDoc:row.item.formulaDocRu)+" ==>  "+row.item.formula) : "--" }}
+                                            </template>     
                                             <!-- planned point -->
                                             <template #head(plannedPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
@@ -467,6 +474,10 @@ export default {
                 {
                     key: 'agreeComment',
                     label: 'enu.teacherDocList.agreeComment',
+                },
+                {
+                    key: 'formula',
+                    label:'commisionList.techerRelFormula',
                 },
                 {
                     key: 'maxPoint',

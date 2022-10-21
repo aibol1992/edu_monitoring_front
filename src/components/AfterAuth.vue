@@ -5,6 +5,7 @@
     import axios from 'axios';
     import {mapActions} from 'vuex';
     import {apiDomain,getHeader} from "../config/config";
+    import Vue from 'vue';
     export default {
         name:"Auth",
         methods:{
@@ -20,70 +21,39 @@
                      //alert("mina hota "+ window.localStorage.getItem("loginedUser"));
                      this.setLoginedUser();
                      result.roles.forEach(r => {
-                        if(r.roleName=='ROLE_ADMIN'){
-                            //this.$router.push({name:'Deliveries'});
+                        if(r.roleName=='ROLE_ADMIN'){                            
                             window.location.href = "/#/users";         
                             return;
                         }
-                        if(r.roleName=='ROLE_TEACHER'){
-                            // alert("ROLE");
-                            this.$router.push({name:'TeacherDocList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
+                        if(r.roleName=='ROLE_TEACHER'){ 
+                            this.$router.push({name:'TeacherDocList'});                            
                         }
-                           if(r.roleName=='ROLE_SENIORTEACHER'){
-                            //alert("keldi goy");
-                            this.$router.push({name:'TeacherDocList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
+                        if(r.roleName=='ROLE_SENIORTEACHER'){
+                            this.$router.push({name:'TeacherDocList'});                            
                         }
-                           if(r.roleName=='ROLE_ASPROFESSOR'){
-                            //alert("keldi goy");
+                        if(r.roleName=='ROLE_ASPROFESSOR'){
                             this.$router.push({name:'TeacherDocList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
                         }
-                           if(r.roleName=='ROLE_PROFESSOR'){
-                            //alert("keldi goy");
-                            this.$router.push({name:'TeacherDocList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
+                        if(r.roleName=='ROLE_PROFESSOR'){
+                            this.$router.push({name:'TeacherDocList'});                            
                         }
-                           if(r.roleName=='ROLE_DECAN'){
-                            //alert("keldi goy");
-                            this.$router.push({name:'TeacherDocList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
+                        if(r.roleName=='ROLE_DECAN'){                            
+                            this.$router.push({name:'TeacherDocList'});                            
                         }
-                           if(r.roleName=='ROLE_HEADCATHEDRA'){
-                            //alert("keldi goy");
+                        if(r.roleName=='ROLE_HEADCATHEDRA'){                           
                             this.$router.push({name:'TeacherDocList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
                         }
                         if(r.roleName=='ROLE_CHECKER'){
-                            //alert("keldi goy");
                             this.$router.push({name:'CommissionList'});
-                            //window.location.href = "/#/teacherdoclist";         
-                            //return;
                         }
-                        if(r.roleName=='ROLE_ASRECTOR'){
-                            // alert("recktorga keldi goy");
-                            this.$router.push({name:'ProRecktorPage'});
-                            // window.location.href = "/#/ProRecktorPage";         
-                            // return;
+                        if(r.roleName=='ROLE_ASRECTOR'){                            
+                            this.$router.push({name:'ProRecktorPage'});                            
                         }
-                        if(r.roleName=='ROLE_QUALITYCHECK'){
-                            // alert("recktorga keldi goy");
-                            this.$router.push({name:'QualityCheckPage'});
-                            // window.location.href = "/#/ProRecktorPage";         
-                            // return;
+                        if(r.roleName=='ROLE_QUALITYCHECK'){                            
+                            this.$router.push({name:'QualityCheckPage'});                            
                         }
                         if(r.roleName=='ROLE_SUPERVISER'){
-                            // alert("recktorga keldi goy");
                             this.$router.push({name:'SuperviserTecherForReport'});
-                            // window.location.href = "/#/ProRecktorPage";         
-                            // return;
                         }
                         // if(r.roleName=='ROLE_SUPERVISER'){
                         //     // alert("recktorga keldi goy");
@@ -96,11 +66,11 @@
                     });
                 })
                 .catch(error => {
-                    //console.log(error.message)
-                    // this.$bvToast.toast(error.message, {
-                    //     title: 'алдаа',
-                    //     autoHideDelay: 5000
-                    // })
+                    // console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        title: 'Қате',
+                        autoHideDelay: 5000
+                    })
                 })   
             }
         },
@@ -110,11 +80,14 @@
                 const result = response.data;
                 this.getLoginedUser(result);
                 //alert(JSON.stringify(result));
-               
-            }).catch(error => {
-                alert(error.message);
+                
+            }).catch(()=> {   
+                alert("ИИН или пароль не неправильный");                     
                 this.$router.push({name:'Home'});
+                window.localStorage.clear();
             });
+
+            
         }
     }
 </script>

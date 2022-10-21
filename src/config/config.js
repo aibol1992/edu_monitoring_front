@@ -1,5 +1,5 @@
 export const  apiDomain = "http://localhost:80";
-// export const  apiDomain = ""
+//export const  apiDomain = ""
 export const loginUrl = apiDomain+"/login";
 export const getHeader = function(){
   const tokenData = JSON.parse(window.localStorage.getItem("authUser"));
@@ -14,6 +14,10 @@ export const getHeader = function(){
   else {
       return null;
   }
+}
+export const logoutMain=function(){
+  window.location.href="/#/home";
+  window.localStorage.clear();  
 }
 export const getXlsHeader = function(){
   const tokenData = JSON.parse(window.localStorage.getItem("authUser"));

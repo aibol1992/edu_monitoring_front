@@ -339,7 +339,7 @@
 </template>
 <script>
   import axios from 'axios';
-  import {apiDomain,loginUrl,getHeader} from "@/config/config";
+  import {apiDomain,getHeader} from "@/config/config";
   import Vue from 'vue'
   const cl = btoa("mysecretistoosecuresonoecanguessit");
   import Datepicker from 'vuejs-datepicker';
@@ -493,9 +493,9 @@
         getRefData(refName){
                 axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:refName},{headers:getHeader()})
             .then(response=>{
-                if(refType==3){
-                this.userRoles=this.userRoles.concat(response.data);
-                }
+                // if(refType==3){
+                // this.userRoles=this.userRoles.concat(response.data);
+                // }
                 if(refName=='department'){
                     this.departments=response.data;
                 }
@@ -542,6 +542,7 @@
                     title: Vue.i18n.translate('system.errorTitle'),
                     autoHideDelay: 2000
                 })
+                // window.localStorage.clear();
             }) 
                 
             

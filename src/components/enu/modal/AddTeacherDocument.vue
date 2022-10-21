@@ -313,12 +313,10 @@ export default {
             let arr = Array.from(matches, m => m[0]);
             arr.forEach(element => 
                 this.parameters.push({ name : element, value : 0}) 
-                
             );
             
             this.parameters.forEach(param => 
-                formula = formula.replace(param.name,param.value)                
-                
+                formula = formula.replace(param.name,param.value)              
             ); 
 
         },
@@ -331,7 +329,7 @@ export default {
                         this.docCountInformation=response.data;
                     })
                     .catch(() => {
-                         console.log("System error");
+                        alert("System error");
                     }
                 )
             }
@@ -530,7 +528,7 @@ export default {
 }
 </script>
 <style>
-    @media (min-width: 992px) { .modal .modal-huge { max-width: 90% !important; width: 95% !important;; } } 
+    @media (min-width: 992px) { .modal .modal-huge { max-width: 90% !important; width: 95% !important; } } 
     .custom-file-input:lang(en) ~ .custom-file-label::after {
         content: 'Файл';
     }

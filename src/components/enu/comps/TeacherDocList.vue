@@ -81,12 +81,18 @@
                     <b-row>
                             <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/W3B2kNwS72I" title="ППС КАЗ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                             <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/_-kC_yLfauI" title="ППС РУС" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
+                                           
+                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
                     </b-row>
                 </b-col>
-                 <b-col  v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')">
+
+                <b-col  v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')">
                     <b-row>
                             <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120"  src="https://www.youtube.com/embed/0KTUECXUNCw" title="Декан,Зав.Каф,Әскери" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/7W0dK9HZ5bI" title="Зав Декан Военная" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                                                     
+                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/7W0dK9HZ5bI" title="Зав Декан Военная" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
+                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                                                     
                     </b-row>
                 </b-col>
                 <!-- <b-col  v-if="hasRole('ROLE_HEADCATHEDRA')">
@@ -149,7 +155,7 @@
                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>
                     <template v-slot:cell(blockActions)="row">
-                        <b-button @click="row.toggleDetails" 
+                        <b-button @click="showDocCats(row)" 
                             variant="outline-info"  size="sm" >
                            <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                         </b-button>
@@ -170,7 +176,7 @@
                                     <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                                  </template>
                                  <template v-slot:cell(docCatActions)="row">
-                                    <b-button @click="row.toggleDetails" 
+                                    <b-button @click="showCatDocs(row)" 
                                         variant="outline-info"  size="sm" >
                                         <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                                     </b-button>    
@@ -231,15 +237,6 @@
                                                 {{row.item.docType==1 ? Math.round(row.item.maxPoint) : Math.round(row.item.plannedPoint) }}
                                             </template>                                         
 
-                                            <!-- planned point -->
-                                            <template #head(appeal3)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
-                                            </template> 
-                                            
-                                            <template v-slot:cell(plannedPoint)="row">
-                                                {{Math.round(row.item.docType==1 ? row.item.maxPoint : row.item.plannedPoint)}}                                              
-                                            </template>  
-
                                             <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -273,7 +270,23 @@
                                                 </b-dropdown>                                                
                                                     
                                                 </span>                                               
-                                            </template>                                              
+                                            </template>
+                                            <template #head(formula)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            
+                                            <template v-slot:cell(formula)="row">
+                                                {{ row.item.formulaDoc ? ( ($i18n.locale()=='kz' ? row.item.formulaDoc:row.item.formulaDocRu)+" ==>  "+row.item.formula) : "--" }}
+                                            </template> 
+                                            
+                                                <!-- planned point -->
+                                            <template #head(appeal3)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template> 
+                                            
+                                            <template v-slot:cell(plannedPoint)="row">
+                                                {{Math.round(row.item.docType==1 ? row.item.maxPoint : row.item.plannedPoint)}}                                              
+                                            </template>
                                            
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
@@ -506,6 +519,10 @@ export default {
                     label:'enu.teacherDocList.Techdescription',
                 },
                 {
+                    key: 'formula',
+                    label:'commisionList.techerRelFormula',
+                },
+                {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPointWr',
                 
@@ -594,13 +611,53 @@ export default {
             selectedRows:[],
             delTeacherDocRelId :null,
             delOverlay:false,
-            addDocStatus:0                   
+            addDocStatus:0,
+            expandedUsers:[],// ashilgan adamdar
+            expandedCats:[], // ashilgan doc categorylar                  
            
         }
     },
 
 
     methods:{
+        showDocCats(row){
+            row.toggleDetails();
+          // detect by userId who was expanded before refreshing 
+            if(!row.detailsShowing){// ashih turgan user degen soz 
+                let inserted=false;
+                this.expandedUsers.forEach((u)=>{
+                    if (Number(u.item.userId)==Number(row.item.userId)){
+                        inserted=true;
+                    }
+                })
+                if(!inserted) this.expandedUsers.push(row);
+            }else{
+                this.expandedUsers.forEach((u,i)=>{
+                    if (Number(u.item.userId)==Number(row.item.userId)){
+                        this.expandedUsers.splice(i,1)
+                    }
+                })
+            }
+        },
+
+        showCatDocs(catRow){            
+            catRow.toggleDetails();           
+            if(!catRow.detailsShowing){ // ashih turgan category degen soz
+                let inserted=false;
+                this.expandedCats.forEach((c)=>{
+                    if(Number(catRow.item.catId)==Number(c.item.catId)){
+                        inserted=true;
+                    }
+                });
+                if (!inserted) this.expandedCats.push(catRow);
+            }else{
+                this.expandedCats.forEach((c,ci)=>{
+                    if(Number(catRow.item.catId)==Number(c.item.catId)){
+                        this.expandedCats.splice(ci,1);
+                    }
+                });
+            }
+        },
         
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;

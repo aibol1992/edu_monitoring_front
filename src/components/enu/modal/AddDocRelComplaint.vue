@@ -6,8 +6,7 @@
                 <b-form-row class="mb-3">                  
                    
                     <b-col sm="auto" md="12"> 
-                        <b-row>              
-                     
+                        <b-row>            
                             <!-- <b-col lg="6">
                                 <label for="blockId">{{$t('enu.docCatList.chooseBlock')}}</label>
                                 <select @change="docChange('block')" class="form-control-sm w-100" id="blockId"
@@ -154,7 +153,6 @@ import {EventBus} from '@/EventBus.js';
 import { ListSelect } from 'vue-search-select';
 export default {
     name : "AddDocRelComplaint",
-
     props:['refreshRecordTable'],
     components:{
         ListSelect
@@ -187,6 +185,7 @@ export default {
                 }
 
             },
+            update:1,
             blocks:[],
             docCats:[],
             docs:[],
@@ -200,6 +199,16 @@ export default {
     },    
 
     methods:{
+        getTwoOfDoc(docName){
+            try{                
+                let mainArr=docName;
+                return mainArr;
+            }
+            catch(err){
+                alert(err.Message)
+                return "nodocs";
+            }
+        },
        
         techConfirm(userId,blockId,userName,isExpert){
             
@@ -226,7 +235,8 @@ export default {
                     docFiles:"",
                     docFilesRu:"",
                     docWarning:"",
-                    docWarningRu:""
+                    docWarningRu:"",
+                    update:1
                     
                 }
             },
@@ -234,9 +244,8 @@ export default {
             this.selectedDoc={};
             // let result = "userName"+userName;
             // let def = "blockid "+blockId; 
-            // let exf = "Is expert "+isExpert; 
-          
-            
+            // let exf = "Is expert "+isExpert;           
+            // alert("osi modalma?");
             this.teacherForm.docDetails.blockId=blockId;
             this.teacherForm.docDetails.userId=userId;                       
             this.teacherForm.docDetails.userName=userName;
@@ -246,10 +255,10 @@ export default {
 
       
         selectDocument(selectedItem){
-            // alert("i am called");
-            let selectDocs = selectedItem.docName;
+            
+            let selectDocs = this.getTwoOfDoc(selectedItem.docId);
            
-                axios.post(apiDomain+'/admin/enu/kpibuisness/checkdocument',{"selectDocs":selectDocs},{headers:getHeader()})
+                axios.post(apiDomain+'/admin/enu/kpibuisness/checkdocument',{"selectDocs":selectDocs,"eventType":this.update},{headers:getHeader()})
                 .then(res=>{
                     //   alert(JSON.stringify(res));
                     if(res.data=="no"){
@@ -290,46 +299,38 @@ export default {
                      alert("server error "+JSON.stringify(err));
                 })  
             
-           
-            
         }, 
 
         getParametersOfFormula(formula) {
-
             // alert(formula);
             this.parameters = [];
             let pattern = /\{(.*?)\}/g
             let matches  = formula.matchAll(pattern);
             let arr = Array.from(matches, m => m[0]);
             arr.forEach(element => 
-                this.parameters.push({ name : element, value : 0})
-  
-                
-            );
-            
+                this.parameters.push({ name : element, value : 0}) 
+            );            
             this.parameters.forEach(param => 
                 formula = formula.replace(param.name,param.value)
-                
-                
             );
             //alert(matchAll);
         },        
                 
-            getDocCountInformation(docCatId){
-                if(docCatId>0){
-                    axios.post(apiDomain+'/admin/enu/kpibuisness/getdocumentcountformation',{docCatId:docCatId},
-                    {headers:getHeader()})
-                        .then(response=>{
-                            // alert(JSON.stringify(response.data));
-                            this.docCountInformation=response.data;
-                        })
-                        .catch(() => {
-                            // alert("System error");
-                        }
-                    )
-                }
-                
-            },
+        getDocCountInformation(docCatId){
+            if(docCatId>0){
+                axios.post(apiDomain+'/admin/enu/kpibuisness/getdocumentcountformation',{docCatId:docCatId},
+                {headers:getHeader()})
+                    .then(response=>{
+                        // alert(JSON.stringify(response.data));
+                        this.docCountInformation=response.data;
+                    })
+                    .catch(() => {
+                        // alert("System error");
+                    }
+                )
+            }
+            
+        },
     
         docChange(type){
             //alert("doc has changed");
@@ -352,42 +353,7 @@ export default {
                 }
             }
         },
-        
-        
-        // onModalShow(){
-            
-        //     this.getRefs('block');
-           
-        //     this.getRefs('docCat');
-        //     this.getRefs('docForExpert');
-        //     this.teacherForm={
-               
-        //         relId : 0,
-        //         description : "",
-        //         descriptionRu : "",
-        //         docDetails:{
-        //             userId :0,
-        //             isExpert:0,
-        //             userName:"",
-        //             blockId:0,
-        //             docCatId:0,
-        //             docId:1,
-        //             docFile:[],
-        //             teamCount:1,
-        //             maxBall:0,
-        //             docUrl:"",
-        //             docUrlRu:"",
-        //             docFiles:"",
-        //             docFilesRu:"",
-        //             docWarning:"",
-        //             docWarningRu:""
-                    
-        //         }
-        //     },
-        //     this.docCountInformation=null;
-        //     this.selectedDoc={};
-        // },
-
+                
         getRefs(refType){
            
             axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
@@ -412,6 +378,7 @@ export default {
                 }
             ) 
         },
+
         submitForm(evt){
             
             evt.preventDefault(); 
@@ -503,7 +470,9 @@ export default {
                             docFile:[],
                             teamCount:1,
                             maxBall:0,
-                            teacherForm:"",                       
+                            teacherForm:"", 
+                            update:1
+
                             
                         }
                     },
@@ -561,8 +530,6 @@ export default {
       
     }
      
-    
-    
 }
 </script>
 <style>

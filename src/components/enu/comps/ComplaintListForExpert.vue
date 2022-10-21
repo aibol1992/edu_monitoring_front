@@ -13,14 +13,14 @@
                 <b-button   @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>  
         </b-col> 
         </b-row>
-         <b-row>                   
+         <!-- <b-row>                   
             <b-col >
                 <b-row>   
                     <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/i8H2D1xm7i0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/8g1XpbVpj6M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </b-row>
             </b-col>
-        </b-row> 
+        </b-row>  -->
         <br>
         <b-row>            
                                   
@@ -156,16 +156,17 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docActions)="row">
-                       
-                        <b-button  v-if="compExpertStatus==true" block  variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
-                            {{$t('commissionList.agree')}}
-                        </b-button>                          
-                        <br>
-                        <br>
-                        <b-button v-if="compExpertStatus==true" variant="primary" size="sm" class="mr-2" @click="changeConfirm(row)">
-                            {{$t('commissionList.agreeOrdisagree')}}
-                        </b-button>                        
+                        <b-row>
+                            <b-button v-if="compExpertStatus==true" variant="primary"  v-b-tooltip :title="$t('commissionList.agreeOrdisagree')"  size="sm" class="mr-2" @click="changeConfirm(row)">
+                                <!-- {{$t('commissionList.agreeOrdisagree')}} -->
+                                <b-icon icon="chat-text"></b-icon> 
+                            </b-button>   
                         
+                            <b-button  v-if="compExpertStatus==true"  v-b-tooltip :title="$t('commissionList.addDocument')" variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
+                                <!-- {{$t('commissionList.addDocument')}} -->
+                                <b-icon icon="plus"></b-icon> 
+                            </b-button>         
+                        </b-row>
                     </template>  
                                   
                    
@@ -192,8 +193,8 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
 import AddStatusCommentForComplaint from "@/components/enu/modal/AddStatusCommentForComplaint";
-import CommissionList from "@/components/enu/comps/CommissionList";
-import TeacherDocList from "@/components/enu/comps/TeacherDocList";
+// import CommissionList from "@/components/enu/comps/CommissionList";
+// import TeacherDocList from "@/components/enu/comps/TeacherDocList";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import {mapState} from 'vuex';
@@ -202,8 +203,8 @@ export default {
     name : "ComplaintList",
     components:{
         AddDocRelComplaint,
-        CommissionList,
-        TeacherDocList,
+        // CommissionList,
+        // TeacherDocList,
         AddStatusCommentForComplaint
         
     },
@@ -396,7 +397,7 @@ export default {
                     // alert(JSON.stringify(response.data));
                     this.isBusy = false;
                     this.downdoc=response.data;
-                    return(result.items)
+                    // return(result.items)
                 } 
                 if(refType==29){
                     const compExStatus=response.data;

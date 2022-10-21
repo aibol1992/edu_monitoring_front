@@ -177,6 +177,13 @@
                                             </template>
                                             <template v-slot:cell(docName)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
+                                            </template> 
+                                            <template #head(formula)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            
+                                            <template v-slot:cell(formula)="row">
+                                                {{ row.item.formulaDoc ? ( ($i18n.locale()=='kz' ? row.item.formulaDoc:row.item.formulaDocRu)+" ==>  "+row.item.formula) : "--" }}
                                             </template>                                          
                                         
                                             <!-- maximum point ball -->
@@ -467,11 +474,13 @@ export default {
                     label: 'enu.teacherDocList.agreeComment',
                 },
                 {
+                    key: 'formula',
+                    label:'commisionList.techerRelFormula',
+                },
+                {
                     key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',
-                
-                },              
-           
+                    label: 'enu.blockForm.maxPointWr',                
+                },           
                
                 {
                     key: 'takenPoint',

@@ -9,8 +9,7 @@
                             :placeholder="$t('enu.comment.agreetext')"  
                             id="floatingTextarea"
                             v-model="commentForm.agreeComment" 
-                            required
-                                                                        
+                            required                                                                        
                         ></textarea>
                                                     
                     </b-col>                
@@ -59,7 +58,9 @@ export default {
                agreeComment : "",
                disAgreeComment:"",
                teacherDocRelId: 0,
-               isAgree:0
+               isAgree:0,
+               docId:0,
+               userId:0
             }
         }
 
@@ -72,43 +73,46 @@ export default {
                agreeComment : "",
                disAgreeComment:"",
                teacherDocRelId: 0,
-               isAgree:0
+               isAgree:0,
+               docId:0,
+               userId:0
               
             }
         },
 
         submitForm(evt){
             evt.preventDefault();
-                      
-            if(Number(this.commentForm.teacherDocRelId)>0){ // haiken kunde bir document tandalu kerer
 
-                axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertcomment',this.commentForm,{headers:getHeader()})
-                .then(()=>{
-                
-                    this.$bvModal.hide('agreeModal')
-                    this.$bvModal.hide('desagreeModal')
-                    this.clearForm();
-                    this.refreshRecordTable();
-                })
-                .catch(error => {
-                        //console.log(error.message)
-                        this.$bvToast.toast(error.message, {
-                            variant:'danger',
-                            title: Vue.i18n.translate('system.errorTitle'),
-                            autoHideDelay: 5000
-                        })
-                    }
-                ) 
-            }
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertcomment',this.commentForm,{headers:getHeader()})
+            .then(()=>{
+            
+                this.$bvModal.hide('agreeModal')
+                this.$bvModal.hide('desagreeModal')
+                this.clearForm();
+                this.refreshRecordTable();
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )          
+            
+        
                         
         },
-         changeConfirm(teacherDocRelId,isAgree){
+         changeConfirm(teacherDocRelId,isAgree,docId,userId){
         //     let result =  " the teacher doc rel id =  "+teacherDocRelId;
         //     let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
         //     let final = result + def;
-            //  alert(teacherDocRelId);
+            //   alert("osy Jerme? "+userId);
             this.commentForm.teacherDocRelId=teacherDocRelId;
+            this.commentForm.userId=userId;
             this.commentForm.isAgree=isAgree;
+            this.commentForm.docId=docId;
 
             isAgree==1 ? this.$bvModal.show('agreeModal') : this.$bvModal.show('desagreeModal');
         }
@@ -118,7 +122,7 @@ export default {
     created(){
 
         var vm = this;
-        EventBus.$on("changeTeacherConfirm", (teacherDocRelId,isAgree)=> vm.changeConfirm(teacherDocRelId,isAgree));
+        EventBus.$on("changeTeacherConfirm", (teacherDocRelId,isAgree,docId,userId)=> vm.changeConfirm(teacherDocRelId,isAgree,docId,userId));
     }
     
     

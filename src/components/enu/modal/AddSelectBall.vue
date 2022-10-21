@@ -13,7 +13,7 @@
                         style="width: 100px;"
                     >  
                         <option value=0>0</option>                                   
-                        <option v-for="(b,k) in maxPoints" :key="k" :value="b.ball">{{b.ball}}</option>
+                        <option v-for="(b,k) in maxPoints" :key="k" :value="b.ball">{{selectDocForm.downBall==1 ? -b.ball:b.ball}}</option>
                     </select>
                     </b-col>
                     <b-col lg="12" class="mb-3">                    
@@ -46,12 +46,14 @@ export default {
         return{
             selectDocForm:{
                agreeComment : "",             
-               teacherDocRelId: 0,
+               teacherDocRelId:0,
                isAgree:0,
-               selectBall:0
+               selectBall:0,
+               downBall:0,
+               userId:0,
+               docId:0
             },
-            docs:[],
-         
+            docs:[],         
             maxPoints:[],
             maxPoint:0
         }
@@ -60,9 +62,13 @@ export default {
     
     methods:{
 
-        addBallConfirm(teacherDocRelId,isAgree,maxPoint){            
+        addBallConfirm(teacherDocRelId,isAgree,maxPoint,downBall,userId,docId){ 
+            // alert(userId);           
             this.selectDocForm.teacherDocRelId=teacherDocRelId;
-            this.selectDocForm.isAgree=isAgree;  
+            this.selectDocForm.isAgree=isAgree; 
+            this.selectDocForm.userId=userId;   
+            this.selectDocForm.downBall=downBall;
+            this.selectDocForm.docId=docId;  
             this.maxPoint=maxPoint;
             this.maxBallGen();
             this.$refs['selectBallModal'].show();         
@@ -78,41 +84,41 @@ export default {
             //  alert(JSON.stringify(this.maxPoints));            
           }
         },
-        
+              
+        submitForm(evt){
+            evt.preventDefault();
+           
+            // alert(JSON.stringify(this.selectDocForm));
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertselectball',this.selectDocForm,{headers:getHeader()})
+            .then(()=>{
+            
+                this.$refs['selectBallModal'].hide()
+                this.clearForm();
+                this.refreshRecordTable();
+            })
+            .catch(error => {
+                    
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            ) 
+            
+            
+            
+        },
         clearForm(){
             this.selectDocForm={
                agreeComment : "",            
                docId: 0,
                isAgree:0,               
-               userId:""              
+               userId:0,
+               downBall:0            
             },
-            this.maxPoint=0
-        },
-
-        submitForm(evt){
-            evt.preventDefault();
-           
-            if(Number(this.selectDocForm.teacherDocRelId)>0){ // haiken kunde bir document tandalu kerer
-                // alert(JSON.stringify(this.selectDocForm));
-                axios.post(apiDomain+'/admin/enu/kpibuisness/postexpertselectball',this.selectDocForm,{headers:getHeader()})
-                .then(()=>{
-                
-                    this.$refs['selectBallModal'].hide()
-                    this.clearForm();
-                    this.refreshRecordTable();
-                })
-                .catch(error => {
-                        
-                        this.$bvToast.toast(error.message, {
-                            variant:'danger',
-                            title: Vue.i18n.translate('system.errorTitle'),
-                            autoHideDelay: 5000
-                        })
-                    }
-                ) 
-            }
-            
-            
+            this.maxPoint=0,
+            this.maxPoints=[]
         },
     
     
@@ -120,7 +126,7 @@ export default {
 
     created(){
         var vm = this;
-        EventBus.$on("addBallConfirm", (teacherDocRelId,isAgree,maxPoint)=>{vm.addBallConfirm(teacherDocRelId,isAgree,maxPoint)} );
+        EventBus.$on("addBallConfirm", (teacherDocRelId,isAgree,maxPoint,downBall,userId,docId)=>{vm.addBallConfirm(teacherDocRelId,isAgree,maxPoint,downBall,userId,docId)} );
     }
     
     
