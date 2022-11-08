@@ -13,14 +13,15 @@
                 <b-button   @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>  
         </b-col> 
         </b-row>
-         <!-- <b-row>                   
+         <b-row>                   
             <b-col >
-                <b-row>   
-                    <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/i8H2D1xm7i0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/8g1XpbVpj6M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <b-row>
+                   
+                    <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/Kf1IavIqIso" title="каз апелляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120"  src="https://www.youtube.com/embed/zl5yLBB_7Os" title="рус апелляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </b-row>
             </b-col>
-        </b-row>  -->
+        </b-row> 
         <br>
         <b-row>            
                                   

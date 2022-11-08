@@ -1,5 +1,6 @@
 <template>    
     <b-col lg="12">
+    
         <b-col lg="12">
             <h5>
                 <br>
@@ -9,7 +10,8 @@
         <b-row>
             <b-col  class="mb-3">                             
                 <b-button  variant="info" v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
-                <b-button  variant="danger"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>            
+                <b-button  variant="danger"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button> 
+                <b-button  variant="success"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="addGiftToBlock">{{$t('blockList.addGift')}}</b-button>            
             </b-col>
             <b-col  class="text-right">
                 <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
@@ -92,6 +94,7 @@
                     
                 ></b-pagination>
             </b-col>
+            <AddGift ref="blockList" :clearForm="clearForm"/>
         </b-row>
     </b-col>    
 </template>
@@ -99,11 +102,15 @@
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import {EventBus} from '@/EventBus.js';
+import AddGift from "@/components/enu/modal/AddGift";
 import axios from 'axios';
 import Vue from 'vue';
 export default {
     props:['clearForm'],
     name : "BlockList",
+    components:{
+        AddGift
+    },
     data(){
         return{
             fields: [
@@ -177,6 +184,11 @@ export default {
         refreshTable(){
         this.$refs.recordTable.refresh();
         },
+        addGiftToBlock(){            
+            let selectedBlockId = this.selectedRows[0].blockId; 
+            EventBus.$emit('addGiftMoney',selectedBlockId);            
+                 
+        }, 
 
         updateRecord(){
             if(this.selectedRows.length==1){

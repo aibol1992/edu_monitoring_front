@@ -1,14 +1,12 @@
 <template>
    
-    <b-row> 
-        
+    <b-row>         
         <b-col lg="12"> 
             <b-col lg="12">
                 <h5>
                     <span class="bd-content-title">{{$t('enu.document.documents')}}</span>
                 </h5>
             </b-col>
-
             <b-col lg="12" class="mb-3">
                 <b-row>
                     <b-col lg="5">
@@ -19,8 +17,7 @@
                     <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
                     <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
                     </b-col>
-                    <b-col lg="5">
-                       
+                    <b-col lg="5">                       
                         <b-input-group size="sm" class="mb-2">
                             <b-input-group-prepend is-text>
                             <b-icon icon="search"></b-icon>
@@ -49,15 +46,11 @@
                         :fields="fields"
                         :busy.sync="isBusy"
                         :current-page="currentPage"
-
                         :per-page="perPage"
                         :filter="filter"
                         :select-mode="'multi'"
-                        
-                        
                         selected-variant="danger"
                         @row-selected="onSelected">
-                        
 
                         <template #head(blockName)="data">
                             <span class="text-info">{{$t(data.label)}}</span>
@@ -216,8 +209,6 @@ export default {
             filter:"",
             selectedRows:[],
             formula:[]
-
-
         }
     },
     methods:{

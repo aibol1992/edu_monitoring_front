@@ -37,56 +37,41 @@
                     <tbody>
                         <tr>
                             <td>{{reportData.HEADCATHEDRA.zerotoninetynine}}</td>                            
-                            <td> Менее 10%  </td><td> 105 балл</td><td>Сыйақы берілмейді/нет вознаграждения</td>                                                 
+                            <td> Менее 65%  </td><td> 0-974 балл</td><td>Сыйақы берілмейді/нет вознаграждения</td>                                                 
                         </tr>
                          <tr>
-                            <td>{{reportData.HEADCATHEDRA.twohundred}}</td>                            
-                             <td>10,0-19,9%</td><td>106-211 балл</td><td>200 000 теңге</td>                            
-                        </tr>
-                        <tr>
-                            <td>{{reportData.HEADCATHEDRA.threehundred}}</td>                                                 
-                            <td>20,0-29,9%</td><td>212-317 балл</td><td>300 000 теңге</td>                            
-                        </tr>
+                            <td>{{reportData.HEADCATHEDRA.twohundredfifty}}</td>                            
+                             <td>65,0-85,0%</td><td>975-1275 балл</td><td>250 000 теңге</td>                            
+                        </tr>                       
                         <tr>
                             <td>{{reportData.HEADCATHEDRA.fourhundred}}</td>                            
-                            <td>30,0-39,9%</td><td>318-423 балл</td><td>400 000 теңге</td>                            
+                            <td>85,1-95,0%</td><td>1276-1425 балл</td><td>400 000 теңге</td>                            
                         </tr>
                         <tr>
                             <td>{{reportData.HEADCATHEDRA.fivehundred}}</td>                            
-                            <td>40,0-49,9%</td><td>424-529 балл</td><td>500 000 теңге</td>                            
+                            <td>95,1-97,0%</td><td>1425-1455 балл</td><td>500 000 теңге</td>                            
                         </tr>
                         <tr>
                            <td>{{reportData.HEADCATHEDRA.sixhundred}}</td>                            
-                             <td>50,0-59,9%</td><td>530-535 балл</td><td>600 000 теңге</td>                            
-                        </tr>
-                        <tr>
-                            <td>{{reportData.HEADCATHEDRA.sevenhundred}}</td>                            
-                            <td>60,0-69,9%</td><td>636-741 балл</td><td>700 000 теңге</td>                            
-                        </tr>
-                        <tr>
-                            <td>{{reportData.HEADCATHEDRA.eighthundred}}</td>                            
-                            <td>70,0-79,9%</td><td>742-847 балл</td><td>800 000 теңге</td>                            
-                        </tr>
+                             <td>97,1-98,0%</td><td>1456-1470 балл</td><td>600 000 теңге</td>                            
+                        </tr>                       
                          <tr>
                             <td>{{reportData.HEADCATHEDRA.ninehundred}}</td>                            
-                            <td>80,0-89,9%</td><td>848-953 балл</td><td>900 000 теңге</td>                            
+                            <td>98,1-99,0%</td><td>1471-1485 балл</td><td>900 000 теңге</td>                            
                         </tr>
                          <tr>
                             <td>{{reportData.HEADCATHEDRA.million}}</td>                           
-                            <td>90,0-100%</td><td>954-1060 балл</td><td>1000 000 теңге</td>                            
+                            <td>90,1-100%</td><td>1486-1500 балл</td><td>1000 000 теңге</td>                            
                         </tr>
                         <tr>
                             <td>
                                 Итого: 
                                 {{
                                     Number(reportData.HEADCATHEDRA.zerotoninetynine ? reportData.HEADCATHEDRA.zerotoninetynine : 0)  +                                   
-                                    Number(reportData.HEADCATHEDRA.twohundred ? reportData.HEADCATHEDRA.twohundred : 0) +                                    
-                                    Number(reportData.HEADCATHEDRA.threehundred ? reportData.HEADCATHEDRA.threehundred : 0) + 
+                                    Number(reportData.HEADCATHEDRA.twohundredfifty ? reportData.HEADCATHEDRA.twohundredfifty : 0) +                                  
                                     Number(reportData.HEADCATHEDRA.fourhundred ? reportData.HEADCATHEDRA.fourhundred: 0) + 
                                     Number(reportData.HEADCATHEDRA.fivehundred ? reportData.HEADCATHEDRA.fivehundred :0) + 
                                     Number(reportData.HEADCATHEDRA.sixhundred ? reportData.HEADCATHEDRA.sixhundred : 0) + 
-                                    Number(reportData.HEADCATHEDRA.sevenhundred ? reportData.HEADCATHEDRA.sevenhundred : 0) + 
-                                    Number(reportData.HEADCATHEDRA.eighthundred ? reportData.HEADCATHEDRA.eighthundred : 0) + 
                                     Number(reportData.HEADCATHEDRA.ninehundred ? reportData.HEADCATHEDRA.ninehundred : 0 )+ 
                                     Number(reportData.HEADCATHEDRA.million ? reportData.HEADCATHEDRA.million : 0)
                                 }}
@@ -187,15 +172,10 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import AddDepartment from "@/components/enu/modal/AddDepartment";
-import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
-import Vue from 'vue';
 export default {
     name : "RefortUniversity",
-    components:{
-        AddDepartment
-    },
+    
     data(){
         return{
             
@@ -282,17 +262,17 @@ export default {
             this.$refs.recordTable.refresh();
         },
 
-        recordProvider(ctx){
+        // recordProvider(ctx){
             
-            return [];
-        },
+        //     return [];
+        // },
 
         getReportData(){
             
             axios.post(apiDomain+'/admin/enu/expert/headrepcalc',{depId:this.departmentId},{headers:getHeader()})
             .then(response=>{
               this.reportData=response.data;  
-              console.log("reportData",this.reportData)             
+            //   console.log("reportData",this.reportData)             
             })
           .catch(() => {
               //console.log(error.message)

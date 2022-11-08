@@ -352,13 +352,19 @@
                         <b-button   block  variant="info"  class="mr-2 mr-2 no-print" size="sm" @click="postConfirm(row,1)">
                             {{$t('allshowPage.addExtraBall')}}
                         </b-button>  
+                    </template>
+                    <template #head(percent)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
                     </template>                   
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
+                    <template v-slot:cell(intervalPercent)="row">
+                         {{row.item.intervalPercent}}
+                    </template>
                     <template #head(sizeRewards)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
+                    </template>                   
 
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
@@ -546,15 +552,19 @@ export default {
                     label: 'enu.teacherDocList.extraPoint',
                     thClass:'no-print'
                 },
+                {
+                    key: 'percent',
+                    label: 'enu.teacherDocList.Percent',
+                },
                 
-                // {
-                //     key: 'intervalPercent',
-                //     label: 'enu.teacherDocList.intervalPercent',
-                // },
-                // {
-                //     key: 'sizeRewards',
-                //     label: 'enu.teacherDocList.sizeRewards',
-                // }
+                {
+                    key: 'intervalPercent',
+                    label: 'enu.teacherDocList.intervalPercent',
+                },
+                {
+                    key: 'sizeRewards',
+                    label: 'enu.teacherDocList.sizeRewards',
+                }
                 
                 
             ],

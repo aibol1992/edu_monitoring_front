@@ -35,31 +35,31 @@
                     <tbody>
                         <tr>
                             <td>{{reportData.DECAN.zerotoninetynine}}</td>                            
-                            <td> Менее 40%  </td><td> 423 балл</td><td>Сыйақы берілмейді/нет вознаграждения</td>                                                 
+                            <td> Менее 65%  </td><td> 975 балл</td><td>Сыйақы берілмейді/нет вознаграждения</td>                                                 
                         </tr>                      
                         <tr>
                             <td>{{reportData.DECAN.fourhundred}}</td>                            
-                            <td>40,0-49,9%</td><td>424-529 балл</td><td>400 000 теңге</td>                            
+                            <td>65-85,0%</td><td>975-1275 балл</td><td>300 000 теңге</td>                            
                         </tr>                        
                         <tr>
                            <td>{{reportData.DECAN.sixhundred}}</td>                            
-                             <td>50,0-59,0%</td><td>530-635 балл</td><td>600 000 теңге</td>                            
+                             <td>85,1-95,0%</td><td>1276-1425 балл</td><td>500 000 теңге</td>                            
                         </tr>
                         <tr>
                             <td>{{reportData.DECAN.sevenhundred}}</td>                            
-                            <td>60,0-69,0%</td><td>636-741 балл</td><td>700 000 теңге</td>                            
+                            <td>95,1-97,0%</td><td>1426-1455 балл</td><td>700 000 теңге</td>                            
                         </tr>
                         <tr>
                             <td>{{reportData.DECAN.eighthundred}}</td>                            
-                            <td>70,0-79,0%</td><td>742-847 балл</td><td>800 000 теңге</td>                            
+                            <td>97,1-98,0%</td><td>1456-1470 балл</td><td>900 000 теңге</td>                            
                         </tr>
                          <tr>
                             <td>{{reportData.DECAN.ninehundred}}</td>                            
-                            <td>80,0-89,0%</td><td>848-953 балл</td><td>900 000 теңге</td>                            
+                            <td>98,1-99,0%</td><td>1471-1485 балл</td><td>1100 000 теңге</td>                            
                         </tr>
                          <tr>
                             <td>{{reportData.DECAN.million}}</td>                           
-                            <td>90,0-100%</td><td>954-1060 балл</td><td>1000 000 теңге</td>                            
+                            <td>90,1-100%</td><td>1486-11500 балл</td><td>1500 000 теңге</td>                            
                         </tr>
                         <tr>
                             <td>
@@ -89,13 +89,13 @@
 
                                     (
                                     Number(reportData.DECAN.fourhundred ? reportData.DECAN.fourhundred: 0) 
-                                    ) * 400000 
+                                    ) * 300000 
                                    
                                     +
 
                                     (
                                     Number(reportData.DECAN.sixhundred ? reportData.DECAN.sixhundred:0)  
-                                    ) *600000
+                                    ) *500000
                                 
                                     +
                                     
@@ -107,19 +107,19 @@
                                 
                                     (
                                     Number(reportData.DECAN.eighthundred ? reportData.DECAN.eighthundred : 0)
-                                    ) * 800000
+                                    ) * 900000
                                
                                     +
                                 
                                     (
                                     Number(reportData.DECAN.ninehundred ? reportData.DECAN.ninehundred : 0 )
-                                    ) * 900000 
+                                    ) * 1100000 
                                                                 
                                     +
                             
                                     (
                                     Number(reportData.DECAN.million ? reportData.DECAN.million : 0)
-                                    ) * 1000000
+                                    ) * 1500000
                                 }}
 
                             </td>                            
@@ -142,15 +142,10 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import AddDepartment from "@/components/enu/modal/AddDepartment";
-import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
-import Vue from 'vue';
 export default {
     name : "RefortUniversity",
-    components:{
-        AddDepartment
-    },
+    
     data(){
         return{
             
@@ -236,17 +231,17 @@ export default {
             this.$refs.recordTable.refresh();
         },
 
-        recordProvider(ctx){
+        // recordProvider(ctx){
             
-            return [];
-        },
+        //     return [];
+        // },
 
         getReportData(){
             
             axios.post(apiDomain+'/admin/enu/expert/decrepcalc',{depId:this.departmentId},{headers:getHeader()})
             .then(response=>{
               this.reportData=response.data;  
-              console.log("reportData",this.reportData)             
+                //console.log("reportData",this.reportData)             
             })
           .catch(() => {
               //console.log(error.message)

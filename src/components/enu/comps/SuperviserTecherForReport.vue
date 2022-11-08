@@ -356,7 +356,10 @@
                         <b-button   block  variant="info"  size="sm" class="mr-2 no-print" @click="postConfirm(row,1)">
                             {{$t('allshowPage.addExtraBall')}}
                         </b-button>  
-                    </template>                   
+                    </template>  
+                    <template #head(percent)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>                  
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -548,15 +551,19 @@ export default {
                     label: 'enu.teacherDocList.extraPoint',
                     thClass:'no-print'
                 },
+                {
+                    key: 'percent',
+                    label: 'enu.teacherDocList.Percent',
+                },   
                 
-                // {
-                //     key: 'intervalPercent',
-                //     label: 'enu.teacherDocList.intervalPercent',
-                // },
-                // {
-                //     key: 'sizeRewards',
-                //     label: 'enu.teacherDocList.sizeRewards',
-                // }
+                {
+                    key: 'intervalPercent',
+                    label: 'enu.teacherDocList.intervalPercent',
+                },
+                {
+                    key: 'sizeRewards',
+                    label: 'enu.teacherDocList.sizeRewards',
+                }
                 
                 
             ],

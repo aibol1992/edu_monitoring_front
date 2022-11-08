@@ -542,7 +542,7 @@
                     title: Vue.i18n.translate('system.errorTitle'),
                     autoHideDelay: 2000
                 })
-                // window.localStorage.clear();
+                 window.localStorage.clear();
             }) 
                 
             

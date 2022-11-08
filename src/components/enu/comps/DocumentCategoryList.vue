@@ -34,11 +34,19 @@
                         {{$t("system.announcement")}}
                     </b-button></b-col> 
                 <br><br>
-                <b-col lg="8"> 
+                <b-col lg="10"> 
                     <b-row>
+                        <b-button class="mr-2 my-2" size="sm"  @click="showGift" v-if="giftStatusShow==true" variant="outline-info">
+                            <b-icon icon="cash-stack"  class="mr-2" aria-hidden="true"></b-icon>
+                            <span>{{$t("blockList.addGift")}} </span>                         
+                        </b-button>
+                        <b-button class="mr-2 my-2" size="sm"  @click="showGift" v-if="giftStatusShow==false" variant="outline-danger">
+                            <b-icon icon="cash-stack" aria-hidden="true" class="mr-2"></b-icon> 
+                           <span>{{$t("blockList.addGift")}} </span>                                                 
+                        </b-button>
                         
                         <b-button class="mr-2 my-2" size="sm"  @click="addDocLock" v-if="addDocStatus==true" variant="outline-info">
-                        <b-icon icon="unlock" aria-hidden="true"></b-icon>
+                            <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{$t("system.addDocStatus")}} </span>                         
                         </b-button>
                         <b-button class="mr-2 my-2" size="sm"  @click="addDocLock" v-if="addDocStatus==false" variant="outline-danger">
@@ -272,7 +280,8 @@ export default {
             expertStatus:false,
             complaintStatus:false,
             compExpertStatus:false,
-            expertDecanHeadStatus:false
+            expertDecanHeadStatus:false,
+            giftStatusShow:false
            
         }
     },
@@ -340,6 +349,11 @@ export default {
                 if(refType==30){
                     const decanHeadExStatus=response.data;
                     this.expertDecanHeadStatus=decanHeadExStatus[0].configValue;
+                        //  alert(JSON.stringify(compExStatus[0].configValue));
+                }
+                if(refType==31){
+                    const giftStatus=response.data;
+                    this.giftStatusShow=giftStatus[0].configValue;
                         //  alert(JSON.stringify(compExStatus[0].configValue));
                 }
                 
@@ -445,6 +459,26 @@ export default {
             
         },
 
+        showGift(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postGiftLock',{},{headers:getHeader()})
+            .then(()=>{
+                this.getRefs(31);
+                // EventBus.$emit('addDocStatus');
+                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )  
+            
+        },
+
         updateRecord(){
 
             if(this.selectedRows.length==1){
@@ -518,6 +552,7 @@ export default {
         this.getRefs(28);
         this.getRefs(29);
         this.getRefs(30);
+        this.getRefs(31);
        
     }
 }

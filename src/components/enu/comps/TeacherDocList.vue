@@ -397,9 +397,12 @@
                           {{$t("enu.teacherDocList.showComplaintList")}}
                       </b-button>
                     </template> 
+                    <template #head(percent)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>  
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
+                    </template>                    
                     <template #head(sizeRewards)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -590,16 +593,20 @@ export default {
                 {
                     key: 'complaintList',
                     label: 'enu.teacherDocList.complaintList',
+                },
+                 {
+                    key: 'percent',
+                    label: 'enu.teacherDocList.Percent',
                 },              
                
-                // {
-                //     key: 'intervalPercent',
-                //     label: 'enu.teacherDocList.intervalPercent',
-                // },
-                // {
-                //     key: 'sizeRewards',
-                //     label: 'enu.teacherDocList.sizeRewards',
-                // }                
+                {
+                    key: 'intervalPercent',
+                    label: 'enu.teacherDocList.intervalPercent',
+                },
+                {
+                    key: 'sizeRewards',
+                    label: 'enu.teacherDocList.sizeRewards',
+                }                
                 
             ],
             isSmall:false,
