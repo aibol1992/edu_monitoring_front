@@ -9,7 +9,7 @@
                 <br> <b-button  @click="toSuperviserTecherForReport" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
             </b-col>
 
-            <h5 class="text-center text-info pl-2">{{$t('enu.refUniver.reportUniversity')}}</h5><br>
+            <h5 class="text-center text pl-2">{{$t('enu.refUniver.reportUniversity')}}</h5><br>
             <b-col lg="3">                    
                 <select class="form-control w-100"
                     id="departmentId"
@@ -47,7 +47,7 @@
                             <td>{{reportData.ASPROFESSOR.zerotoninetynine}}</td>
                             <td>{{reportData.SENIORTEACHER.zerotoninetynine}}</td> 
                             <td>{{reportData.TEACHER.zerotoninetynine}}</td> 
-                            <td> Менее 65%  </td><td> 844 балл</td><td>Сыйақы берілмейді/нет вознаграждения</td>                                                 
+                            <td> {{sum[0].persent}} %</td><td>{{sum[0].ball}} балл</td><td>{{sum[0].money}} тенге</td>                                                 
                         </tr>
                                            
                         <tr>
@@ -55,35 +55,35 @@
                             <td>{{reportData.ASPROFESSOR.twohundred}}</td>
                             <td>{{reportData.SENIORTEACHER.twohundred}}</td> 
                             <td>{{reportData.TEACHER.twohundred}}</td>
-                            <td>65,1-85,0%</td><td>845-1105 балл</td><td>200 000 теңге</td>                            
+                            <td> {{sum[1].persent}} %</td><td>{{sum[1].ball}} балл</td><td>{{sum[1].money}} тенге</td>                             
                         </tr>
                         <tr>
                             <td>{{reportData.PROFESSOR.threhundred}}</td>
                             <td>{{reportData.ASPROFESSOR.threhundred}}</td>
                             <td>{{reportData.SENIORTEACHER.threhundred}}</td> 
                             <td>{{reportData.TEACHER.threhundred}}</td>                            
-                            <td>85,1-95,0%</td><td>1106-1235 балл</td><td>300 000 теңге</td>                            
+                            <td> {{sum[2].persent}} %</td><td>{{sum[2].ball}} балл</td><td>{{sum[2].money}} тенге</td>                              
                         </tr>
                         <tr>
                             <td>{{reportData.PROFESSOR.fourhundred}}</td>
                             <td>{{reportData.ASPROFESSOR.fourhundred}}</td>
                             <td>{{reportData.SENIORTEACHER.fourhundred}}</td> 
                             <td>{{reportData.TEACHER.fourhundred}}</td> 
-                            <td>95,1-97,0%</td><td>1236-1261 балл</td><td>400 000 теңге</td>                            
+                            <td> {{sum[3].persent}} %</td><td>{{sum[3].ball}} балл</td><td>{{sum[3].money}} тенге</td>                             
                         </tr>
                         <tr>
                             <td>{{reportData.PROFESSOR.fivehundred}}</td>
                             <td>{{reportData.ASPROFESSOR.fivehundred}}</td>
                             <td>{{reportData.SENIORTEACHER.fivehundred}}</td> 
                             <td>{{reportData.TEACHER.fivehundred}}</td> 
-                            <td>97,1-98,0%</td><td>1262-1274 балл</td><td>500 000 теңге</td>                            
+                            <td> {{sum[4].persent}} %</td><td>{{sum[4].ball}} балл</td><td>{{sum[4].money}} тенге</td>                             
                         </tr>                       
                         <tr>
                             <td>{{reportData.PROFESSOR.sevenhundred}}</td>
                             <td>{{reportData.ASPROFESSOR.sevenhundred}}</td>
                             <td>{{reportData.SENIORTEACHER.sevenhundred}}</td> 
                             <td>{{reportData.TEACHER.sevenhundred}}</td> 
-                            <td>98,1-99,0%</td><td>1275-1287 балл</td><td>700 000 теңге</td>                            
+                            <td> {{sum[5].persent}} %</td><td>{{sum[5].ball}} балл</td><td>{{sum[5].money}} тенге</td>                            
                         </tr>
                        
                         <tr>
@@ -91,7 +91,7 @@
                             <td>{{reportData.ASPROFESSOR.million}}</td>
                             <td>{{reportData.SENIORTEACHER.million}}</td> 
                             <td>{{reportData.TEACHER.million}}</td>  
-                            <td>90,0-100%</td><td>1288-1300 балл</td><td>1000 000 теңге</td>                            
+                            <td> {{sum[6].persent}} %</td><td>{{sum[6].ball}} балл</td><td>{{sum[6].money}} тенге</td>                              
                         </tr>
                         <tr>
                             <td>
@@ -152,7 +152,7 @@
                                     Number(reportData.ASPROFESSOR.zerotoninetynine ? reportData.ASPROFESSOR.zerotoninetynine:0) +
                                     Number(reportData.SENIORTEACHER.zerotoninetynine ? reportData.SENIORTEACHER.zerotoninetynine:0) +  
                                     Number(reportData.TEACHER.zerotoninetynine ? reportData.TEACHER.zerotoninetynine:0)
-                                    ) * 0
+                                    ) * Number(sum[0].money)
 
                                      +                                   
 
@@ -161,7 +161,7 @@
                                     Number(reportData.ASPROFESSOR.twohundred ? reportData.ASPROFESSOR.twohundred:0) + 
                                     Number(reportData.SENIORTEACHER.twohundred ? reportData.SENIORTEACHER.twohundred:0) +
                                     Number(reportData.TEACHER.twohundred ? reportData.TEACHER.twohundred:0) 
-                                    ) * 200000                                   
+                                    ) * Number(sum[1].money)                           
                                 
                                     +
 
@@ -170,7 +170,7 @@
                                     Number(reportData.ASPROFESSOR.threhundred ? reportData.ASPROFESSOR.threhundred:0)  +
                                     Number(reportData.SENIORTEACHER.threhundred ? reportData.SENIORTEACHER.threhundred:0)  +
                                     Number(reportData.TEACHER.threhundred ? reportData.TEACHER.threhundred:0)
-                                    ) * 300000
+                                    ) * Number(sum[2].money)
 
                                     +   
                                  
@@ -179,7 +179,7 @@
                                     Number(reportData.ASPROFESSOR.fourhundred ? reportData.ASPROFESSOR.fourhundred:0) + 
                                     Number(reportData.SENIORTEACHER.fourhundred ? reportData.SENIORTEACHER.fourhundred:0) + 
                                     Number(reportData.TEACHER.fourhundred ? reportData.TEACHER.fourhundred:0)
-                                    ) * 400000 
+                                    ) * Number(sum[3].money)
 
                                     +
 
@@ -188,7 +188,7 @@
                                     Number(reportData.ASPROFESSOR.fivehundred ? reportData.ASPROFESSOR.fivehundred:0) +
                                     Number(reportData.SENIORTEACHER.fivehundred ? reportData.SENIORTEACHER.fivehundred:0) + 
                                     Number(reportData.TEACHER.fivehundred ? reportData.TEACHER.fivehundred:0)
-                                    ) * 500000
+                                    ) * Number(sum[4].money)
 
                                     +
                                                                       
@@ -197,7 +197,7 @@
                                     Number(reportData.ASPROFESSOR.sevenhundred ? reportData.ASPROFESSOR.sevenhundred:0) + 
                                     Number(reportData.SENIORTEACHER.sevenhundred ? reportData.SENIORTEACHER.sevenhundred:0) + 
                                     Number(reportData.TEACHER.sevenhundred ? reportData.TEACHER.sevenhundred:0)
-                                    ) * 700000
+                                    ) * Number(sum[5].money)
                                                                    
                                     +
                                                                
@@ -206,31 +206,46 @@
                                     Number(reportData.ASPROFESSOR.million ? reportData.ASPROFESSOR.million:0)+
                                     Number(reportData.SENIORTEACHER.million ? reportData.SENIORTEACHER.million:0)+
                                     Number(reportData.TEACHER.million ? reportData.TEACHER.million:0)
-                                    ) * 1000000
+                                    ) * Number(sum[6].money)
                                 }}                            
                                 
                             </td>                            
                         </tr>                        
                     </tbody>                                                           
-                </table>                       
-
-                <b-col lg="12">                   
+                </table> 
+                
+                <!-- <b-col lg="12">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
                         <b-icon icon="printer" scale="2"></b-icon>
-                        <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                       
                     </b-button>
-                </b-col>        
+                </b-col>  -->
+                <br>
+                <RefortUniversityTeacherNotDegree/>
+                <br>
+                <RefortUniversityMilitoryHaveDegree/>
+                <br>                     
+                <RefortUniversityMilitoryNotDegree/>
                
-            </b-col>          
+            </b-col>  
+            
         </b-col>  
     </b-row>
 </template>
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
+import RefortUniversityTeacherNotDegree from "@/components/enu/comps/RefortUniversityTeacherNotDegree";
+import RefortUniversityMilitoryHaveDegree from "@/components/enu/comps/RefortUniversityMilitoryHaveDegree";
+import RefortUniversityMilitoryNotDegree from "@/components/enu/comps/RefortUniversityMilitoryNotDegree";
 import axios from 'axios';
 export default {
     name : "RefortUniversity",
+    components:{
+        RefortUniversityTeacherNotDegree,
+        RefortUniversityMilitoryHaveDegree,
+        RefortUniversityMilitoryNotDegree
+    },
     
     data(){
         return{
@@ -279,7 +294,8 @@ export default {
             cathedraId:0,
             roleId:0,
             blockId:0,
-            reportData:{}
+            reportData:{},
+            sum:[]
             
         }
     },
@@ -305,6 +321,10 @@ export default {
             .then(response=>{            
               if(refType==15){
                   this.departments=response.data;
+                //    alert(JSON.stringify(response.data));
+              }
+              if(refType==4){
+                  this.sum=response.data;
                 //    alert(JSON.stringify(response.data));
               }
                        
@@ -334,6 +354,7 @@ export default {
 
     created(){          
         this.getRefs(15);
+        this.getRefs(4);
         this.getReportData();
          
     }

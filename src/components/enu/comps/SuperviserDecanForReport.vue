@@ -89,7 +89,7 @@
                 <b-table 
                     ref="recordTable"
                    
-                    striped hover selectable
+                    hover selectable
                     :items="recordProvider" 
                     :fields="fields"
                     :busy.sync="isBusy"
@@ -99,7 +99,8 @@
                     :filter="filter"
                     :select-mode="'multi'"            
                     selected-variant="danger"                    
-                   @row-selected="onSelected"                 
+                   @row-selected="onSelected"    
+                            
                    >
                     <!-- block ashatin icon -->
 
@@ -359,9 +360,7 @@
                     <template #head(intervalPercent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                    <template v-slot:cell(intervalPercent)="row">
-                         {{row.item.intervalPercent}}
-                    </template>
+                    
                     <template #head(sizeRewards)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>                   
@@ -441,60 +440,72 @@ export default {
                 {
                     key: 'docCatActions',
                     label: 'enu.teacherDocList.categoryName',
+                  
                 },
 
                 {
                     key: 'docCatName',
                     label: 'enu.teacherDocList.categoryName',
+                  
                 },
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',
+                 
                 },
                 {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
+                  
                 },
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                   
                 }
             ],
             docFields:[
                 {
                     key: 'docName',
                     label: 'enu.docForm.docName',
-                    
+                   
                 },
                 {
                     key: 'subdivision',
                     label:'enu.teacherDocList.agreesubdivision',
+                   
                 },
                 {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
+                    
                 },
                 {
                     key: 'agreeComment',
                     label: 'enu.teacherDocList.agreeComment',
+                   
                 },
                 {
                     key: 'formula',
                     label:'commisionList.techerRelFormula',
+                   
                 },
                 {
                     key: 'maxPoint',
-                    label: 'enu.blockForm.maxPointWr',                
+                    label: 'enu.blockForm.maxPointWr',  
+                              
                 },           
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                   
                 }, 
                  {
                     key: 'docActions',
                     label: 'enu.teacherDocList.docActions',
+                  
                 }               
                
                 
@@ -503,24 +514,29 @@ export default {
             fields: [
                 {
                     key: 'blockActions',
-                    thClass:'no-print'
+                    thClass:'no-print',
+                    sortable: false
                     
                 },
                 {
                    key: 'lastName',
                    label: 'userList.lastName',
+                   sortable: false
                 },
                 {
                    key: 'firstName',
                     label: 'userList.firstName',
+                    sortable: false
                 },
                 {
                    key: 'thirName',
                    label: 'userList.thirName',
+                   sortable: false
                 },
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
+                 sortable: false
                 },
                 // {
                 //  key: 'cathedraName',
@@ -530,17 +546,20 @@ export default {
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
+                    sortable: false
                 },
              
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',
+                    sortable: false
                 },
                 
                 {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
-                    thClass:'no-print'
+                    thClass:'no-print',
+                    sortable: false
                 },
                
                 {
@@ -550,27 +569,31 @@ export default {
                 {
                     key: 'extraPoint',
                     label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print'
+                    thClass:'no-print',
+                    sortable: false
                 },
                 {
                     key: 'percent',
                     label: 'enu.teacherDocList.Percent',
+                    sortable: true
                 },
                 
                 {
                     key: 'intervalPercent',
                     label: 'enu.teacherDocList.intervalPercent',
+                    sortable: false
                 },
                 {
                     key: 'sizeRewards',
                     label: 'enu.teacherDocList.sizeRewards',
+                    sortable: false
                 }
                 
                 
             ],
            
             isSmall:false,
-            isBusy:false,
+            isBusy:false,           
             totalRows:0,
             currentPage: 1,
             perPage: 20, 
@@ -771,20 +794,17 @@ export default {
         },
        
         recordProvider(ctx){
-            
-                                   
+                                              
             this.isBusy = true;
             ctx.roleId=this.roleId;
             ctx.departmentId=this.departmentId;
-            ctx.cathedraId=this.cathedraId;
-            
+            ctx.cathedraId=this.cathedraId;            
             let promise = axios.post(apiDomain+'/admin/enu/report/decanlistforrep',ctx,{headers:getHeader()});        
-
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-              
+                
                 //   alert(JSON.stringify(result));
                 return(result.items)
                 

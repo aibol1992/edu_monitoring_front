@@ -1,7 +1,7 @@
 <template>
     <div>     
 
-        <b-modal id="blockGift" :title="$t('system.newRecord')" hide-footer size="md">           
+        <b-modal id="blockGift" :title="$t('system.newRecord')" hide-footer size="lg">           
             <b-col lg="12">
                 <b-button variant="success" size="sm" class="mr-2" v-if="formShow==0" @click="formShowFunc(1)" >
                     <b-icon icon="plus" scale="1.5"></b-icon>
@@ -19,19 +19,23 @@
                 <b-form v-on:submit.prevent="submitForm">            
                     <b-form-row class="mb-1" >
                         <b-col lg="11">
-                            <label for="formula">{{$t('enu.giftList.downValue')}}</label>
-                            <input  id="downValue" type="number" min="0" v-model="giftForm.downValue" class="form-control"  required  :placeholder="$t('enu.giftList.downValue')">                 
+                            <label for="downValue">{{$t('enu.giftList.downValue')}}</label>
+                            <input  id="downValue" type="number" step="0.01" min="0" v-model="giftForm.downValue" class="form-control"  required  :placeholder="$t('enu.giftList.downValue')">                 
                         </b-col>
                         <b-col  lg="11"> 
-                            <label for="formula">{{$t('enu.giftList.highValue')}}</label>                      
-                            <input  id="highValue" type="number" min="0" v-model="giftForm.highValue" class="form-control"  required  :placeholder="$t('enu.giftList.highValue')">                 
+                            <label for="highValue">{{$t('enu.giftList.highValue')}}</label>                      
+                            <input  id="highValue" type="number" step="0.01" min="0" v-model="giftForm.highValue" class="form-control"  required  :placeholder="$t('enu.giftList.highValue')">                 
                         </b-col>  
                         <b-col lg="11"> 
-                            <label for="formula">{{$t('enu.giftList.intervalPercent')}}</label>                       
+                            <label for="intervalPercent">{{$t('enu.giftList.intervalPercent')}}</label>                       
                             <input  id="intervalPercent" type="text" v-model="giftForm.intervalPercent" class="form-control"  required :placeholder="$t('enu.giftList.intervalPercent')" >                 
-                        </b-col>  
+                        </b-col>
+                        <b-col lg="11"> 
+                            <label for="intervalBall">{{$t('enu.giftList.intervalBall')}}</label>                       
+                            <input  id="intervalBall" type="text" v-model="giftForm.intervalBall" class="form-control"  required :placeholder="$t('enu.giftList.intervalBall')" >                 
+                        </b-col>
                         <b-col lg="11">
-                            <label for="formula">{{$t('enu.giftList.moneyValue')}}</label>
+                            <label for="moneyValue">{{$t('enu.giftList.moneyValue')}}</label>
                             <input  id="moneyValue" type="text" v-model="giftForm.moneyValue" class="form-control"  required  :placeholder="$t('enu.giftList.moneyValue')">                 
                         </b-col>          
                     </b-form-row>
@@ -69,6 +73,10 @@
                     </template>
                     
                     <template #head(intervalPercent)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+
+                    <template #head(intervalBall)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     
@@ -111,6 +119,10 @@ export default {
                     label:'enu.giftList.intervalPercent',
                 },
                 {
+                    key: 'intervalBall',
+                    label:'enu.giftList.intervalBall',
+                },
+                {
                     key: 'moneyValue',
                     label: 'enu.giftList.moneyValue',
                 
@@ -123,6 +135,7 @@ export default {
                 downValue:0,
                 highValue:0,
                 intervalPercent:"",
+                intervalBall:"",
                 moneyValue:""
             },
             isSmall:false,
@@ -153,6 +166,7 @@ export default {
                 downValue:0,
                 highValue:0,
                 intervalPercent:"",
+                intervalBall:"",
                 moneyValue:""
             }
 
@@ -198,6 +212,7 @@ export default {
                 this.giftForm.downValue=rData.downValue;
                 this.giftForm.highValue=rData.highValue;
                 this.giftForm.intervalPercent=rData.intervalPercent;
+                this.giftForm.intervalBall=rData.intervalBall;
                 this.giftForm.moneyValue=rData.moneyValue;
                  
                                

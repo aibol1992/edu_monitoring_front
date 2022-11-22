@@ -502,20 +502,24 @@ export default {
             fields: [
                 {
                    key: 'blockActions',
-                   thClass:'no-print'
+                   thClass:'no-print',
+                   sortable: false
                     
                 },
                 {
                    key: 'lastName',
                    label: 'userList.lastName',
+                   sortable: false
                 },
                 {
                    key: 'firstName',
                     label: 'userList.firstName',
+                    sortable: false
                 },
                 {
                    key: 'thirName',
                    label: 'userList.thirName',
+                   sortable: false
                 },
                 {
                     key: 'departmentName',
@@ -524,45 +528,54 @@ export default {
                 {
                     key: 'cathedraName',
                     label: 'userList.cathedraName',
+                    sortable: false
                 },
 
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
+                    sortable: false
                 },
              
                 {
                     key: 'maxPoint',
                     label: 'enu.blockForm.maxPoint',
+                    sortable: false
                 },
                 
                 {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
-                    thClass:'no-print'
+                    thClass:'no-print',
+                    sortable: false
                 },
                
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                    sortable: false
                 },
                 {
                     key: 'extraPoint',
                     label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print'
+                    thClass:'no-print',
+                    sortable: false
                 },
                 {
                     key: 'percent',
                     label: 'enu.teacherDocList.Percent',
+                    sortable: true
                 },   
                 
                 {
                     key: 'intervalPercent',
                     label: 'enu.teacherDocList.intervalPercent',
+                    sortable: false
                 },
                 {
                     key: 'sizeRewards',
                     label: 'enu.teacherDocList.sizeRewards',
+                    sortable: false
                 }
                 
                 

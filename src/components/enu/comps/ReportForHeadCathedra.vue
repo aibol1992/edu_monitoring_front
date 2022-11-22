@@ -37,31 +37,31 @@
                     <tbody>
                         <tr>
                             <td>{{reportData.HEADCATHEDRA.zerotoninetynine}}</td>                            
-                            <td> Менее 65%  </td><td> 0-974 балл</td><td>Сыйақы берілмейді/нет вознаграждения</td>                                                 
+                            <td> {{sum[0].persent}} %</td><td>{{sum[0].ball}} балл</td><td>{{sum[0].money}} тенге</td>                                                 
                         </tr>
                          <tr>
                             <td>{{reportData.HEADCATHEDRA.twohundredfifty}}</td>                            
-                             <td>65,0-85,0%</td><td>975-1275 балл</td><td>250 000 теңге</td>                            
+                            <td> {{sum[1].persent}} %</td><td>{{sum[1].ball}} балл</td><td>{{sum[1].money}} тенге</td>                             
                         </tr>                       
                         <tr>
                             <td>{{reportData.HEADCATHEDRA.fourhundred}}</td>                            
-                            <td>85,1-95,0%</td><td>1276-1425 балл</td><td>400 000 теңге</td>                            
+                            <td> {{sum[2].persent}} %</td><td>{{sum[2].ball}} балл</td><td>{{sum[2].money}} тенге</td>                             
                         </tr>
                         <tr>
                             <td>{{reportData.HEADCATHEDRA.fivehundred}}</td>                            
-                            <td>95,1-97,0%</td><td>1425-1455 балл</td><td>500 000 теңге</td>                            
+                            <td> {{sum[3].persent}} %</td><td>{{sum[3].ball}} балл</td><td>{{sum[3].money}} тенге</td>                            
                         </tr>
                         <tr>
                            <td>{{reportData.HEADCATHEDRA.sixhundred}}</td>                            
-                             <td>97,1-98,0%</td><td>1456-1470 балл</td><td>600 000 теңге</td>                            
+                           <td> {{sum[4].persent}} %</td><td>{{sum[4].ball}} балл</td><td>{{sum[4].money}} тенге</td>                            
                         </tr>                       
                          <tr>
                             <td>{{reportData.HEADCATHEDRA.ninehundred}}</td>                            
-                            <td>98,1-99,0%</td><td>1471-1485 балл</td><td>900 000 теңге</td>                            
+                            <td> {{sum[5].persent}} %</td><td>{{sum[5].ball}} балл</td><td>{{sum[5].money}} тенге</td>                             
                         </tr>
                          <tr>
                             <td>{{reportData.HEADCATHEDRA.million}}</td>                           
-                            <td>90,1-100%</td><td>1486-1500 балл</td><td>1000 000 теңге</td>                            
+                            <td> {{sum[6].persent}} %</td><td>{{sum[6].ball}} балл</td><td>{{sum[6].money}} тенге</td>                           
                         </tr>
                         <tr>
                             <td>
@@ -85,64 +85,46 @@
                                     (
                                     Number(reportData.HEADCATHEDRA.zerotoninetynine ? reportData.HEADCATHEDRA.zerotoninetynine : 0) 
                                    
-                                    ) * 0
+                                    ) * Number(sum[0].money)
 
                                      +
 
                                   
                                     (
-                                    Number(reportData.HEADCATHEDRA.twohundred ? reportData.HEADCATHEDRA.twohundred : 0) 
-                                    ) * 200000
+                                    Number(reportData.HEADCATHEDRA.twohundredfifty ? reportData.HEADCATHEDRA.twohundredfifty : 0) 
+                                    ) * Number(sum[1].money)
 
                                     +
 
                                     (
-                                    Number(reportData.HEADCATHEDRA.threehundred ? reportData.HEADCATHEDRA.threehundred : 0 ) 
-                                    ) * 300000                                   
+                                    Number(reportData.HEADCATHEDRA.fourhundred ? reportData.HEADCATHEDRA.fourhundred : 0 ) 
+                                    ) * Number(sum[2].money)                                  
                                 
                                     +
 
                                                                     
                                     (
-                                    Number(reportData.HEADCATHEDRA.fourhundred ? reportData.HEADCATHEDRA.fourhundred: 0) 
-                                    ) * 400000 
+                                    Number(reportData.HEADCATHEDRA.fivehundred ? reportData.HEADCATHEDRA.fivehundred: 0) 
+                                    ) * Number(sum[3].money)
 
                                     +
 
                                     (
-                                    Number(reportData.HEADCATHEDRA.fivehundred ? reportData.HEADCATHEDRA.fivehundred :0) 
-                                    ) * 500000
+                                    Number(reportData.HEADCATHEDRA.sixhundred ? reportData.HEADCATHEDRA.sixhundred :0) 
+                                    ) * Number(sum[4].money)
 
                                     +
 
                                     (
-                                    Number(reportData.HEADCATHEDRA.sixhundred ? reportData.HEADCATHEDRA.sixhundred:0)  
-                                    ) *600000
+                                    Number(reportData.HEADCATHEDRA.ninehundred ? reportData.HEADCATHEDRA.ninehundred:0)  
+                                    ) *Number(sum[5].money)
                                 
                                     +
                                     
                                     (
-                                    Number(reportData.HEADCATHEDRA.sevenhundred ? reportData.HEADCATHEDRA.sevenhundred : 0) 
-                                    ) * 700000
-                                                                   
-                                    +
-                                
-                                    (
-                                    Number(reportData.HEADCATHEDRA.eighthundred ? reportData.HEADCATHEDRA.eighthundred : 0)
-                                    ) * 800000
-                               
-                                    +
-                                
-                                    (
-                                    Number(reportData.HEADCATHEDRA.ninehundred ? reportData.HEADCATHEDRA.ninehundred : 0 )
-                                    ) * 900000 
-                                
-                                
-                                    +
-                            
-                                    (
-                                    Number(reportData.HEADCATHEDRA.million ? reportData.HEADCATHEDRA.million : 0)
-                                    ) * 1000000
+                                    Number(reportData.HEADCATHEDRA.million ? reportData.HEADCATHEDRA.million : 0) 
+                                    ) * Number(sum[6].money)                                                                   
+                                    
                                 }}
 
 
@@ -225,7 +207,8 @@ export default {
             blockId:0,
 
 
-            reportData:{}
+            reportData:{},
+            sum:[]
             
         }
     },
@@ -288,7 +271,10 @@ export default {
                   this.departments=response.data;
                 //    alert(JSON.stringify(response.data));
               }
-             
+              if(refType==9){
+                  this.sum=response.data;
+                //    alert(JSON.stringify(response.data));
+              }
                            
           })
           .catch(() => {
@@ -300,6 +286,7 @@ export default {
     },
     created(){    
         this.getRefs(15);
+        this.getRefs(9);
         this.getReportData();
     },
     

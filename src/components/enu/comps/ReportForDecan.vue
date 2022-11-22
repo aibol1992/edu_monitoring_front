@@ -35,31 +35,31 @@
                     <tbody>
                         <tr>
                             <td>{{reportData.DECAN.zerotoninetynine}}</td>                            
-                            <td> Менее 65%  </td><td> 975 балл</td><td>Сыйақы берілмейді/нет вознаграждения</td>                                                 
+                            <td> {{sum[0].persent}} %</td><td>{{sum[0].ball}} балл</td><td>{{sum[0].money}} тенге</td>                                                
                         </tr>                      
                         <tr>
                             <td>{{reportData.DECAN.fourhundred}}</td>                            
-                            <td>65-85,0%</td><td>975-1275 балл</td><td>300 000 теңге</td>                            
+                            <td> {{sum[1].persent}} %</td><td>{{sum[1].ball}} балл</td><td>{{sum[1].money}} тенге</td>                           
                         </tr>                        
                         <tr>
                            <td>{{reportData.DECAN.sixhundred}}</td>                            
-                             <td>85,1-95,0%</td><td>1276-1425 балл</td><td>500 000 теңге</td>                            
+                           <td> {{sum[2].persent}} %</td><td>{{sum[2].ball}} балл</td><td>{{sum[2].money}} тенге</td>                         
                         </tr>
                         <tr>
                             <td>{{reportData.DECAN.sevenhundred}}</td>                            
-                            <td>95,1-97,0%</td><td>1426-1455 балл</td><td>700 000 теңге</td>                            
+                            <td> {{sum[3].persent}} %</td><td>{{sum[3].ball}} балл</td><td>{{sum[3].money}} тенге</td>                            
                         </tr>
                         <tr>
                             <td>{{reportData.DECAN.eighthundred}}</td>                            
-                            <td>97,1-98,0%</td><td>1456-1470 балл</td><td>900 000 теңге</td>                            
+                            <td> {{sum[4].persent}} %</td><td>{{sum[4].ball}} балл</td><td>{{sum[4].money}} тенге</td>                            
                         </tr>
                          <tr>
                             <td>{{reportData.DECAN.ninehundred}}</td>                            
-                            <td>98,1-99,0%</td><td>1471-1485 балл</td><td>1100 000 теңге</td>                            
+                            <td> {{sum[5].persent}} %</td><td>{{sum[5].ball}} балл</td><td>{{sum[5].money}} тенге</td>                           
                         </tr>
                          <tr>
                             <td>{{reportData.DECAN.million}}</td>                           
-                            <td>90,1-100%</td><td>1486-11500 балл</td><td>1500 000 теңге</td>                            
+                            <td> {{sum[6].persent}} %</td><td>{{sum[6].ball}} балл</td><td>{{sum[6].money}} тенге</td>                         
                         </tr>
                         <tr>
                             <td>
@@ -83,43 +83,43 @@
                                     (
                                     Number(reportData.DECAN.zerotoninetynine ? reportData.DECAN.zerotoninetynine : 0) 
                                    
-                                    ) * 0
+                                    ) * Number(sum[0].money)
 
                                     +
 
                                     (
                                     Number(reportData.DECAN.fourhundred ? reportData.DECAN.fourhundred: 0) 
-                                    ) * 300000 
+                                    ) * Number(sum[1].money)
                                    
                                     +
 
                                     (
                                     Number(reportData.DECAN.sixhundred ? reportData.DECAN.sixhundred:0)  
-                                    ) *500000
+                                    ) *Number(sum[2].money)
                                 
                                     +
                                     
                                     (
                                     Number(reportData.DECAN.sevenhundred ? reportData.DECAN.sevenhundred : 0) 
-                                    ) * 700000
+                                    ) * Number(sum[3].money)
                                                                    
                                     +
                                 
                                     (
                                     Number(reportData.DECAN.eighthundred ? reportData.DECAN.eighthundred : 0)
-                                    ) * 900000
+                                    ) * Number(sum[4].money)
                                
                                     +
                                 
                                     (
                                     Number(reportData.DECAN.ninehundred ? reportData.DECAN.ninehundred : 0 )
-                                    ) * 1100000 
+                                    ) * Number(sum[5].money)
                                                                 
                                     +
                             
                                     (
                                     Number(reportData.DECAN.million ? reportData.DECAN.million : 0)
-                                    ) * 1500000
+                                    ) * Number(sum[6].money)
                                 }}
 
                             </td>                            
@@ -193,48 +193,28 @@ export default {
             cathedraId:0,
             roleId:0,
             blockId:0,
-
-
-            reportData:{}
+            reportData:{},
+            sum:[]
             
         }
     },
     methods:{
-        printPage(){
-            // this.isBusy = true;
-            // axios.post(apiDomain+'/admin/enu/expert/decrepcalc',{},{headers:getHeader()})
-            // .then((response) => {
-            //     this.isBusy=false;
-            //     // this.$htmlToPaper("printPage");
-            // })
-            // .catch(error => {
-            //     this.isBusy = false
-            //     alert(error.message);
-            //     return [];
-            // });
-             window.print();
-            
+        printPage(){           
+            window.print();            
         },
        
-
         toSuperviserDecanForReport(){
             this.$router.push({name:"SuperviserDecanForReport"});
         },
 
         refreshRecordTable(){
-            this.$refs.deparmentTable.refresh();
-            
-        },
-       
+            this.$refs.deparmentTable.refresh();            
+        },       
 
         refreshTable(){
             this.$refs.recordTable.refresh();
         },
 
-        // recordProvider(ctx){
-            
-        //     return [];
-        // },
 
         getReportData(){
             
@@ -244,8 +224,7 @@ export default {
                 //console.log("reportData",this.reportData)             
             })
           .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
+              //console.log(error.message)             
           })
         },
          
@@ -255,6 +234,10 @@ export default {
             
               if(refType==15){
                   this.departments=response.data;
+                //    alert(JSON.stringify(response.data));
+              }
+              if(refType==8){
+                  this.sum=response.data;
                 //    alert(JSON.stringify(response.data));
               }
              
@@ -269,6 +252,7 @@ export default {
     },
     created(){    
         this.getRefs(15);
+        this.getRefs(8);
         this.getReportData();
     },
     
