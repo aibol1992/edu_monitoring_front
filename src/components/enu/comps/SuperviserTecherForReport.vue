@@ -93,7 +93,7 @@
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"                   
-                    striped hover selectable
+                    selectable
                     :items="recordProvider" 
                     :fields="fields"
                     :busy.sync="isBusy"
@@ -265,8 +265,8 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                              <template v-slot:cell(docActions)="row">
-                                              
-                                                <b-button v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 "
+                                                <!-- v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 " -->
+                                                <b-button 
                                                      variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
                                                 </b-button>                                                                                             
@@ -555,12 +555,12 @@ export default {
                     label: 'enu.teacherDocList.takenPoint',
                     sortable: false
                 },
-                {
-                    key: 'extraPoint',
-                    label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print',
-                    sortable: false
-                },
+                // {
+                //     key: 'extraPoint',
+                //     label: 'enu.teacherDocList.extraPoint',
+                //     thClass:'no-print',
+                //     sortable: false
+                // },
                 {
                     key: 'percent',
                     label: 'enu.teacherDocList.Percent',
@@ -585,7 +585,7 @@ export default {
             isBusy:false,
             totalRows:0,
             currentPage: 1,
-            perPage:100, 
+            perPage:1000, 
             filter:"",
             selectedRows:[],
             delTeacherDocRelId :null,

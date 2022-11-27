@@ -260,7 +260,8 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                              <template v-slot:cell(docActions)="row">
-                                                <b-button v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 "
+                                                <!-- v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 " -->
+                                                <b-button 
                                                      variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
                                                 </b-button>                                                                                             
@@ -566,12 +567,12 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 },
-                {
-                    key: 'extraPoint',
-                    label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print',
-                    sortable: false
-                },
+                // {
+                //     key: 'extraPoint',
+                //     label: 'enu.teacherDocList.extraPoint',
+                //     thClass:'no-print',
+                //     sortable: false
+                // },
                 {
                     key: 'percent',
                     label: 'enu.teacherDocList.Percent',

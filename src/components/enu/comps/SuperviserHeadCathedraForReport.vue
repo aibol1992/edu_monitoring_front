@@ -94,7 +94,7 @@
                 <b-table 
                     ref="recordTable"
                    
-                    striped hover selectable
+                    selectable
                     :items="recordProvider" 
                     :fields="fields"
                     :busy.sync="isBusy"
@@ -269,8 +269,8 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                              <template v-slot:cell(docActions)="row">
-                                              
-                                                <b-button v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 "
+                                                <!-- v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 " -->
+                                                <b-button 
                                                      variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
                                                 </b-button>                                                                                             
@@ -568,12 +568,12 @@ export default {
                     label: 'enu.teacherDocList.takenPoint',
                     sortable: false
                 },
-                {
-                    key: 'extraPoint',
-                    label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print',
-                    sortable: false
-                },
+                // {
+                //     key: 'extraPoint',
+                //     label: 'enu.teacherDocList.extraPoint',
+                //     thClass:'no-print',
+                //     sortable: false
+                // },
                 {
                     key: 'percent',
                     label: 'enu.teacherDocList.Percent',
@@ -618,22 +618,9 @@ export default {
 
     methods:{ 
 
-        printPage(){
-            // this.isBusy = true;
-            // axios.post(apiDomain+'/admin/enu/expert/decrepcalc',{},{headers:getHeader()})
-            // .then((response) => {
-            //     this.isBusy=false;
-            //      this.$htmlToPaper("printPage");
-            // })
-            // .catch(error => {
-            //     this.isBusy = false
-            //     alert(error.message);
-            //     return [];
-            // });
-              window.print();
+        printPage(){            
+            window.print();
            
-           
-            
         },
         
         deleteDocument() {
@@ -777,23 +764,18 @@ export default {
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             
-              if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
-              }
-              if(refType==21){
-                this.cathedraes=response.data;
-            //    alert(JSON.stringify(response.data));
-              }
-              if(refType==18){
-                  this.roles=response.data;
-              }
-            //   if(refType==17){
-            //     // alert(JSON.stringify(response.data));
-            //       this.isBusy = false;
-            //       this.downdoc=response.data;
-            //       return(result.items)
-            //   }                           
+            if(refType==15){
+                this.departments=response.data;
+                // alert(JSON.stringify(response.data));
+            }
+            if(refType==21){
+            this.cathedraes=response.data;
+                //alert(JSON.stringify(response.data));
+            }
+            if(refType==18){
+                this.roles=response.data;
+            }
+                           
                            
           })
              .catch(() => {
@@ -803,14 +785,14 @@ export default {
         ) 
         },
        
-        recordProvider(ctx){            
+        recordProvider(ctx){           
                                    
             this.isBusy = true;
             ctx.roleId=this.roleId;
             ctx.departmentId=this.departmentId;
             ctx.cathedraId=this.cathedraId;
             
-            let promise = axios.post(apiDomain+'/admin/enu/report/headcathforrep',ctx,{headers:getHeader()});        
+            let promise = axios.post(apiDomain+'/admin/enu/report/headcathforrep',ctx,{headers:getHeader()});       
 
             return promise.then((response) => {
                 const result = response.data;

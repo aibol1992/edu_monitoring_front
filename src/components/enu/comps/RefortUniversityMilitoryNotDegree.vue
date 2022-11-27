@@ -4,10 +4,13 @@
             <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;" ></b-spinner>              
             <strong variant="info">Жүктелуде...</strong>              
         </b-col> -->
-        <b-col lg="12">            
+        <b-col lg="12"> 
+            <b-col lg="1">                     
+                <br> <b-button  @click="toSuperviserTecherForReport" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+            </b-col>            
 
             <h5 class="text-center text pl-2">{{$t('enu.refUniver.reportUniversity3')}}</h5><br>
-            <!-- <b-col lg="3">                    
+            <b-col lg="3">                    
                 <select class="form-control w-100"
                     id="departmentId"
                     v-model="departmentId"  
@@ -19,7 +22,7 @@
                     {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
                     </option>
                 </select>                
-            </b-col> -->
+            </b-col>
         </b-col>
 
         <b-col lg="12"> 
@@ -44,99 +47,117 @@
                             <td>{{reportData.ASPROFESSOR.zerotoninetynine}}</td>
                             <td>{{reportData.SENIORTEACHER.zerotoninetynine}}</td> 
                             <td>{{reportData.TEACHER.zerotoninetynine}}</td> 
-                            <td> {{sum[0].persent}} %</td><td>{{sum[0].ball}} балл</td><td>{{sum[0].money}} тенге</td>                                                 
-                        </tr>
-                                           
+                            <td> 9 %</td><td>0 балл</td><td>0 тенге</td>                                                 
+                        </tr> 
+                        
+                        <tr>
+                            <td>{{reportData.PROFESSOR.onehundred}}</td>
+                            <td>{{reportData.ASPROFESSOR.onehundred}}</td>
+                            <td>{{reportData.SENIORTEACHER.onehundred}}</td> 
+                            <td>{{reportData.TEACHER.onehundred}}</td>
+                            <td> 10-15 %</td><td>75-119 балл</td><td> 100 000 тенге</td>                             
+                        </tr>         
+
+                        <tr>
+                            <td>{{reportData.PROFESSOR.onehundredfifty}}</td>
+                            <td>{{reportData.ASPROFESSOR.onehundredfifty}}</td>
+                            <td>{{reportData.SENIORTEACHER.onehundredfifty}}</td> 
+                            <td>{{reportData.TEACHER.onehundredfifty}}</td>
+                            <td> 16-20 %</td><td>120-157 балл</td><td>150 000 тенге</td>                            
+                        </tr>                                           
                         <tr>
                             <td>{{reportData.PROFESSOR.twohundred}}</td>
                             <td>{{reportData.ASPROFESSOR.twohundred}}</td>
                             <td>{{reportData.SENIORTEACHER.twohundred}}</td> 
                             <td>{{reportData.TEACHER.twohundred}}</td>
-                            <td> {{sum[1].persent}} %</td><td>{{sum[1].ball}} балл</td><td>{{sum[1].money}} тенге</td>                             
+                            <td> 21-30 %</td><td>158-232 балл</td><td>200 000 тенге</td>                           
                         </tr>
                         <tr>
-                            <td>{{reportData.PROFESSOR.threhundred}}</td>
-                            <td>{{reportData.ASPROFESSOR.threhundred}}</td>
-                            <td>{{reportData.SENIORTEACHER.threhundred}}</td> 
-                            <td>{{reportData.TEACHER.threhundred}}</td>                            
-                            <td> {{sum[2].persent}} %</td><td>{{sum[2].ball}} балл</td><td>{{sum[2].money}} тенге</td>                              
+                            <td>{{reportData.PROFESSOR.threehundred}}</td>
+                            <td>{{reportData.ASPROFESSOR.threehundred}}</td>
+                            <td>{{reportData.SENIORTEACHER.threehundred}}</td> 
+                            <td>{{reportData.TEACHER.threehundred}}</td>                            
+                            <td> 31-50%</td><td>233-382 балл</td><td>300 000 тенге</td>                              
                         </tr>
                         <tr>
                             <td>{{reportData.PROFESSOR.fourhundred}}</td>
                             <td>{{reportData.ASPROFESSOR.fourhundred}}</td>
                             <td>{{reportData.SENIORTEACHER.fourhundred}}</td> 
                             <td>{{reportData.TEACHER.fourhundred}}</td> 
-                            <td> {{sum[3].persent}} %</td><td>{{sum[3].ball}} балл</td><td>{{sum[3].money}} тенге</td>                             
+                            <td> 51-70 %</td><td>383-532 балл</td><td>400 000 тенге</td>                             
                         </tr>
                         <tr>
                             <td>{{reportData.PROFESSOR.fivehundred}}</td>
                             <td>{{reportData.ASPROFESSOR.fivehundred}}</td>
                             <td>{{reportData.SENIORTEACHER.fivehundred}}</td> 
                             <td>{{reportData.TEACHER.fivehundred}}</td> 
-                            <td> {{sum[4].persent}} %</td><td>{{sum[4].ball}} балл</td><td>{{sum[4].money}} тенге</td>                             
-                        </tr>                       
-                        <tr>
-                            <td>{{reportData.PROFESSOR.sevenhundred}}</td>
-                            <td>{{reportData.ASPROFESSOR.sevenhundred}}</td>
-                            <td>{{reportData.SENIORTEACHER.sevenhundred}}</td> 
-                            <td>{{reportData.TEACHER.sevenhundred}}</td> 
-                            <td> {{sum[5].persent}} %</td><td>{{sum[5].ball}} балл</td><td>{{sum[5].money}} тенге</td>                            
-                        </tr>
+                            <td> 71-90 %</td><td>533-682 балл</td><td>500 000 тенге</td>                            
+                        </tr> 
                        
                         <tr>
-                            <td>{{reportData.PROFESSOR.million}}</td>
-                            <td>{{reportData.ASPROFESSOR.million}}</td>
-                            <td>{{reportData.SENIORTEACHER.million}}</td> 
-                            <td>{{reportData.TEACHER.million}}</td>  
-                            <td> {{sum[6].persent}} %</td><td>{{sum[6].ball}} балл</td><td>{{sum[6].money}} тенге</td>                              
-                        </tr>
+                            <td>{{reportData.PROFESSOR.sixhundred}}</td>
+                            <td>{{reportData.ASPROFESSOR.sixhundred}}</td>
+                            <td>{{reportData.SENIORTEACHER.sixhundred}}</td> 
+                            <td>{{reportData.TEACHER.sixhundred}}</td> 
+                            <td> 91-100 %</td><td>683-750 балл</td><td>600 000 тенге</td>                            
+                        </tr> 
+
+                      
                         <tr>
                             <td>
                                    Итого: 
                                 {{
-                                    Number(reportData.PROFESSOR.zerotoninetynine ? reportData.PROFESSOR.zerotoninetynine : 0)  +                                   
+                                    Number(reportData.PROFESSOR.zerotoninetynine ? reportData.PROFESSOR.zerotoninetynine : 0)  + 
+                                    Number(reportData.PROFESSOR.onehundred ? reportData.PROFESSOR.onehundred : 0 )+                                       
+                                    Number(reportData.PROFESSOR.onehundredfifty ? reportData.PROFESSOR.onehundredfifty : 0 )+                                   
                                     Number(reportData.PROFESSOR.twohundred ? reportData.PROFESSOR.twohundred : 0 )+ 
-                                    Number(reportData.PROFESSOR.threhundred ? reportData.PROFESSOR.threhundred : 0) + 
-                                    Number(reportData.PROFESSOR.fourhundred ? reportData.PROFESSOR.fourhundred: 0) + 
-                                    Number(reportData.PROFESSOR.fivehundred ? reportData.PROFESSOR.fivehundred :0) +                                   
-                                    Number(reportData.PROFESSOR.sevenhundred ? reportData.PROFESSOR.sevenhundred : 0) +                                     
-                                    Number(reportData.PROFESSOR.million ? reportData.PROFESSOR.million : 0)
+                                    Number(reportData.PROFESSOR.threehundred ? reportData.PROFESSOR.threehundred : 0) + 
+                                    Number(reportData.PROFESSOR.fourhundred ? reportData.PROFESSOR.fourhundred: 0) +
+                                    Number(reportData.PROFESSOR.fivehundred ? reportData.PROFESSOR.fivehundred: 0) +
+                                    Number(reportData.PROFESSOR.sixhundred ? reportData.PROFESSOR.sixhundred : 0)                                   
+                                    
                                 }}
                             </td>
                             <td>
                                 Итого: 
                                 {{
-                                    Number(reportData.ASPROFESSOR.zerotoninetynine ? reportData.ASPROFESSOR.zerotoninetynine:0) +                                    
+                                    Number(reportData.ASPROFESSOR.zerotoninetynine ? reportData.ASPROFESSOR.zerotoninetynine:0) +
+                                    Number(reportData.ASPROFESSOR.onehundred? reportData.ASPROFESSOR.onehundred : 0 )+  
+                                    Number(reportData.ASPROFESSOR.onehundredfifty ? reportData.ASPROFESSOR.onehundredfifty : 0 )+                                     
                                     Number(reportData.ASPROFESSOR.twohundred ? reportData.ASPROFESSOR.twohundred:0) +
-                                    Number(reportData.ASPROFESSOR.threhundred ? reportData.ASPROFESSOR.threhundred:0)  + 
-                                    Number(reportData.ASPROFESSOR.fourhundred ? reportData.ASPROFESSOR.fourhundred:0) + 
-                                    Number(reportData.ASPROFESSOR.fivehundred ? reportData.ASPROFESSOR.fivehundred:0) + 
-                                    Number(reportData.ASPROFESSOR.sevenhundred ? reportData.ASPROFESSOR.sevenhundred:0) +                                     
-                                    Number(reportData.ASPROFESSOR.million ? reportData.ASPROFESSOR.million:0)
+                                    Number(reportData.ASPROFESSOR.threehundred ? reportData.ASPROFESSOR.threehundred:0)  + 
+                                    Number(reportData.ASPROFESSOR.fourhundred ? reportData.ASPROFESSOR.fourhundred:0) +
+                                    Number(reportData.ASPROFESSOR.fivehundred ? reportData.ASPROFESSOR.fivehundred: 0) +
+                                    Number(reportData.ASPROFESSOR.sixhundred ? reportData.ASPROFESSOR.sixhundred : 0)                                           
+                                   
                                  }} 
                             </td>
                             <td>
                                 Итого: 
                                 {{
-                                    Number(reportData.SENIORTEACHER.zerotoninetynine ? reportData.SENIORTEACHER.zerotoninetynine:0) +                                    
+                                    Number(reportData.SENIORTEACHER.zerotoninetynine ? reportData.SENIORTEACHER.zerotoninetynine:0) +
+                                    Number(reportData.SENIORTEACHER.onehundred ? reportData.SENIORTEACHER.onehundred : 0 )+  
+                                    Number(reportData.SENIORTEACHER.onehundredfifty ? reportData.SENIORTEACHER.onehundredfifty : 0 )+                                   
                                     Number(reportData.SENIORTEACHER.twohundred ? reportData.SENIORTEACHER.twohundred:0) +
-                                    Number(reportData.SENIORTEACHER.threhundred ? reportData.SENIORTEACHER.threhundred:0)  + 
+                                    Number(reportData.SENIORTEACHER.threehundred ? reportData.SENIORTEACHER.threehundred:0)  + 
                                     Number(reportData.SENIORTEACHER.fourhundred ? reportData.SENIORTEACHER.fourhundred:0) + 
-                                    Number(reportData.SENIORTEACHER.fivehundred ? reportData.SENIORTEACHER.fivehundred:0) +                                   
-                                    Number(reportData.SENIORTEACHER.sevenhundred ? reportData.SENIORTEACHER.sevenhundred:0) +                                  
-                                    Number(reportData.SENIORTEACHER.million ? reportData.SENIORTEACHER.million:0)
-                                 }} 
+                                    Number(reportData.SENIORTEACHER.fivehundred ? reportData.SENIORTEACHER.fivehundred: 0) +                                   
+                                    Number(reportData.SENIORTEACHER.sixhundred ? reportData.SENIORTEACHER.sixhundred : 0)  
+                                   
+                                }} 
                             </td> 
                             <td>
                                 Итого: 
                                 {{
-                                    Number(reportData.TEACHER.zerotoninetynine ? reportData.TEACHER.zerotoninetynine:0) +                                   
+                                    Number(reportData.TEACHER.zerotoninetynine ? reportData.TEACHER.zerotoninetynine:0) +
+                                    Number(reportData.TEACHER.onehundred ? reportData.TEACHER.onehundred : 0 )+  
+                                    Number(reportData.TEACHER.onehundredfifty ? reportData.TEACHER.onehundredfifty : 0 )+                                     
                                     Number(reportData.TEACHER.twohundred ? reportData.TEACHER.twohundred:0) +
-                                    Number(reportData.TEACHER.threhundred ? reportData.TEACHER.threhundred:0)  + 
+                                    Number(reportData.TEACHER.threehundred ? reportData.TEACHER.threehundred:0)  + 
                                     Number(reportData.TEACHER.fourhundred ? reportData.TEACHER.fourhundred:0) + 
-                                    Number(reportData.TEACHER.fivehundred ? reportData.TEACHER.fivehundred:0) + 
-                                    Number(reportData.TEACHER.sevenhundred ? reportData.TEACHER.sevenhundred:0) +                                     
-                                    Number(reportData.TEACHER.million ? reportData.TEACHER.million:0)
+                                    Number(reportData.TEACHER.sixhundred ? reportData.TEACHER.sixhundred : 0) +  
+                                    Number(reportData.TEACHER.fivehundred ? reportData.TEACHER.fivehundred: 0) +                                                                              
+                                    Number(reportData.TEACHER.sevenhundred ? reportData.TEACHER.sevenhundred:0)
                                  }} 
                             </td> 
                             <td></td>
@@ -149,7 +170,25 @@
                                     Number(reportData.ASPROFESSOR.zerotoninetynine ? reportData.ASPROFESSOR.zerotoninetynine:0) +
                                     Number(reportData.SENIORTEACHER.zerotoninetynine ? reportData.SENIORTEACHER.zerotoninetynine:0) +  
                                     Number(reportData.TEACHER.zerotoninetynine ? reportData.TEACHER.zerotoninetynine:0)
-                                    ) * Number(sum[0].money)
+                                    ) * 0
+
+                                    +                                  
+
+                                    (
+                                    Number(reportData.PROFESSOR.onehundred ? reportData.PROFESSOR.onehundred : 0 ) +
+                                    Number(reportData.ASPROFESSOR.onehundred ? reportData.ASPROFESSOR.onehundred:0) + 
+                                    Number(reportData.SENIORTEACHER.onehundred ? reportData.SENIORTEACHER.onehundred:0) +
+                                    Number(reportData.TEACHER.onehundred ? reportData.TEACHER.onehundred:0) 
+                                    ) * 100000  
+
+                                    +                                  
+
+                                    (
+                                    Number(reportData.PROFESSOR.onehundredfifty ? reportData.PROFESSOR.onehundredfifty : 0 ) +
+                                    Number(reportData.ASPROFESSOR.onehundredfifty ? reportData.ASPROFESSOR.onehundredfifty:0) + 
+                                    Number(reportData.SENIORTEACHER.onehundredfifty ? reportData.SENIORTEACHER.onehundredfifty:0) +
+                                    Number(reportData.TEACHER.onehundredfifty ? reportData.TEACHER.onehundredfifty:0) 
+                                    ) * 150000  
 
                                      +                                   
 
@@ -158,16 +197,16 @@
                                     Number(reportData.ASPROFESSOR.twohundred ? reportData.ASPROFESSOR.twohundred:0) + 
                                     Number(reportData.SENIORTEACHER.twohundred ? reportData.SENIORTEACHER.twohundred:0) +
                                     Number(reportData.TEACHER.twohundred ? reportData.TEACHER.twohundred:0) 
-                                    ) * Number(sum[1].money)                           
+                                    ) * 200000                        
                                 
                                     +
 
                                     (
-                                    Number(reportData.PROFESSOR.threhundred ? reportData.PROFESSOR.threhundred : 0) + 
-                                    Number(reportData.ASPROFESSOR.threhundred ? reportData.ASPROFESSOR.threhundred:0)  +
-                                    Number(reportData.SENIORTEACHER.threhundred ? reportData.SENIORTEACHER.threhundred:0)  +
-                                    Number(reportData.TEACHER.threhundred ? reportData.TEACHER.threhundred:0)
-                                    ) * Number(sum[2].money)
+                                    Number(reportData.PROFESSOR.threehundred ? reportData.PROFESSOR.threehundred : 0) + 
+                                    Number(reportData.ASPROFESSOR.threehundred ? reportData.ASPROFESSOR.threehundred:0)  +
+                                    Number(reportData.SENIORTEACHER.threehundred ? reportData.SENIORTEACHER.threehundred:0)  +
+                                    Number(reportData.TEACHER.threehundred ? reportData.TEACHER.threehundred:0)
+                                    ) * 300000
 
                                     +   
                                  
@@ -176,41 +215,33 @@
                                     Number(reportData.ASPROFESSOR.fourhundred ? reportData.ASPROFESSOR.fourhundred:0) + 
                                     Number(reportData.SENIORTEACHER.fourhundred ? reportData.SENIORTEACHER.fourhundred:0) + 
                                     Number(reportData.TEACHER.fourhundred ? reportData.TEACHER.fourhundred:0)
-                                    ) * Number(sum[3].money)
+                                    ) * 400000
 
-                                    +
-
+                                     +   
+                                 
                                     (
-                                    Number(reportData.PROFESSOR.fivehundred ? reportData.PROFESSOR.fivehundred :0) + 
-                                    Number(reportData.ASPROFESSOR.fivehundred ? reportData.ASPROFESSOR.fivehundred:0) +
+                                    Number(reportData.PROFESSOR.fivehundred ? reportData.PROFESSOR.fivehundred: 0) + 
+                                    Number(reportData.ASPROFESSOR.fivehundred ? reportData.ASPROFESSOR.fivehundred:0) + 
                                     Number(reportData.SENIORTEACHER.fivehundred ? reportData.SENIORTEACHER.fivehundred:0) + 
                                     Number(reportData.TEACHER.fivehundred ? reportData.TEACHER.fivehundred:0)
-                                    ) * Number(sum[4].money)
+                                    ) * 500000
+
 
                                     +
-                                                                      
+                                                                                   
                                     (
-                                    Number(reportData.PROFESSOR.sevenhundred ? reportData.PROFESSOR.sevenhundred : 0) + 
-                                    Number(reportData.ASPROFESSOR.sevenhundred ? reportData.ASPROFESSOR.sevenhundred:0) + 
-                                    Number(reportData.SENIORTEACHER.sevenhundred ? reportData.SENIORTEACHER.sevenhundred:0) + 
-                                    Number(reportData.TEACHER.sevenhundred ? reportData.TEACHER.sevenhundred:0)
-                                    ) * Number(sum[5].money)
-                                                                   
-                                    +
-                                                               
-                                    (
-                                    Number(reportData.PROFESSOR.million ? reportData.PROFESSOR.million : 0)+
-                                    Number(reportData.ASPROFESSOR.million ? reportData.ASPROFESSOR.million:0)+
-                                    Number(reportData.SENIORTEACHER.million ? reportData.SENIORTEACHER.million:0)+
-                                    Number(reportData.TEACHER.million ? reportData.TEACHER.million:0)
-                                    ) * Number(sum[6].money)
+                                    Number(reportData.PROFESSOR.sixhundred ? reportData.PROFESSOR.sixhundred : 0) + 
+                                    Number(reportData.ASPROFESSOR.sixhundred ? reportData.ASPROFESSOR.sixhundred:0) + 
+                                    Number(reportData.SENIORTEACHER.sixhundred ? reportData.SENIORTEACHER.sixhundred:0) + 
+                                    Number(reportData.TEACHER.sixhundred ? reportData.TEACHER.sixhundred:0)
+                                    ) * 600000
+
                                 }}                            
                                 
                             </td>                            
                         </tr>                        
                     </tbody>                                                           
-                </table>                       
-
+                </table> 
                 <b-col lg="12">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
                         <b-icon icon="printer" scale="2"></b-icon>
@@ -318,7 +349,7 @@ export default {
         },
        
         toSuperviserTecherForReport(){
-            this.$router.push({name:"SuperviserTecherForReport"});
+            this.$router.push({name:"SuperviserMilitoryForNotHaveDegre"});
         }, 
 
         getReportData(){            

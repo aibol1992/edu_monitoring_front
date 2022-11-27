@@ -38,6 +38,13 @@ import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
 // import SuperviserForStatia from '@/components/enu/comps/SuperviserForStatia';
 // import TextEditer from '@/components/enu/comps/TextEditer';
+import SuperviserNotHaveDegreTecher from '@/components/enu/comps/SuperviserNotHaveDegreTecher';
+import SuperviserMilitoryForNotHaveDegre from '@/components/enu/comps/SuperviserMilitoryForNotHaveDegre';
+import SuperviserMilitoryForHaveDegre from '@/components/enu/comps/SuperviserMilitoryForHaveDegre';
+import SuperviserMilitoryForHead from '@/components/enu/comps/SuperviserMilitoryForHead';
+import RefortUniversityTeacherNotDegree from '@/components/enu/comps/RefortUniversityTeacherNotDegree';
+import RefortUniversityMilitoryHaveDegree from '@/components/enu/comps/RefortUniversityMilitoryHaveDegree';
+import RefortUniversityMilitoryNotDegree from '@/components/enu/comps/RefortUniversityMilitoryNotDegree';
 
 
 Vue.use(Router);
@@ -257,18 +264,51 @@ export default new Router({
                     component: HeadCathReportTemplate,
                     meta:{requiresAuth:true}
                 },
-                // {
-                //     path: '/SuperviserForStatia',
-                //     name: 'SuperviserForStatia',
-                //     component: SuperviserForStatia,
-                //     meta:{requiresAuth:true}
-                // }
-                    // {
-                    //     path: '/TextEditer',
-                    //     name: 'TextEditer',
-                    //     component: TextEditer,
-                    //     meta:{requiresAuth:true}
-                    // }
+                {
+                    path: '/SuperviserNotHaveDegreTecher',
+                    name: 'SuperviserNotHaveDegreTecher',
+                    component: SuperviserNotHaveDegreTecher,
+                    meta:{requiresAuth:true}
+                },
+               
+                {
+                    path: '/SuperviserMilitoryForHaveDegre',
+                    name: 'SuperviserMilitoryForHaveDegre',
+                    component: SuperviserMilitoryForHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/SuperviserMilitoryForNotHaveDegre',
+                    name: 'SuperviserMilitoryForNotHaveDegre',
+                    component: SuperviserMilitoryForNotHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/SuperviserMilitoryForHead',
+                    name: 'SuperviserMilitoryForHead',
+                    component: SuperviserMilitoryForHead,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/RefortUniversityTeacherNotDegree',
+                    name: 'RefortUniversityTeacherNotDegree',
+                    component: RefortUniversityTeacherNotDegree,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/RefortUniversityMilitoryHaveDegree',
+                    name: 'RefortUniversityMilitoryHaveDegree',
+                    component: RefortUniversityMilitoryHaveDegree,
+                    meta:{requiresAuth:true}
+                },
+
+                {
+                    path: '/RefortUniversityMilitoryNotDegree',
+                    name: 'RefortUniversityMilitoryNotDegree',
+                    component: RefortUniversityMilitoryNotDegree,
+                    meta:{requiresAuth:true}
+                },
+              
               
             ]
         }

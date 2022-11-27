@@ -35,43 +35,74 @@
                     <tbody>
                         <tr>
                             <td>{{reportData.DECAN.zerotoninetynine}}</td>                            
-                            <td> {{sum[0].persent}} %</td><td>{{sum[0].ball}} балл</td><td>{{sum[0].money}} тенге</td>                                                
-                        </tr>                      
+                            <td> 0-9 %</td><td> 0 балл</td><td> 0 тенге</td>                                                
+                        </tr> 
+                        <tr>
+                            <td>{{reportData.DECAN.threehundred}}</td>                            
+                            <td> 10-19 %</td><td>150-299 балл</td><td>300 000 тенге</td>                           
+                        </tr>                         
                         <tr>
                             <td>{{reportData.DECAN.fourhundred}}</td>                            
-                            <td> {{sum[1].persent}} %</td><td>{{sum[1].ball}} балл</td><td>{{sum[1].money}} тенге</td>                           
-                        </tr>                        
+                            <td> 20-24 %</td><td>300-374 балл</td><td>400 000 тенге</td>                           
+                        </tr> 
+                        <tr>
+                            <td>{{reportData.DECAN.fivehundred}}</td>                            
+                            <td> 25-29 %</td><td>375-449 балл</td><td>500 000 тенге</td>                           
+                        </tr> 
+                        <tr>
+                            <td>{{reportData.DECAN.fivehundredfifty}}</td>                            
+                            <td> 30-35 %</td><td>450-539 балл</td><td>550 000 тенге</td>                           
+                        </tr>                         
                         <tr>
                            <td>{{reportData.DECAN.sixhundred}}</td>                            
-                           <td> {{sum[2].persent}} %</td><td>{{sum[2].ball}} балл</td><td>{{sum[2].money}} тенге</td>                         
+                           <td> 36-39 %</td><td>540-599 балл</td><td>600 000 тенге</td>                         
                         </tr>
                         <tr>
                             <td>{{reportData.DECAN.sevenhundred}}</td>                            
-                            <td> {{sum[3].persent}} %</td><td>{{sum[3].ball}} балл</td><td>{{sum[3].money}} тенге</td>                            
+                            <td> 40-45 %</td><td>600-689 балл</td><td>700 000 тенге</td>                            
                         </tr>
                         <tr>
                             <td>{{reportData.DECAN.eighthundred}}</td>                            
-                            <td> {{sum[4].persent}} %</td><td>{{sum[4].ball}} балл</td><td>{{sum[4].money}} тенге</td>                            
+                            <td> 46-55 %</td><td>690-839 балл</td><td>800 000 тенге</td>                            
                         </tr>
                          <tr>
                             <td>{{reportData.DECAN.ninehundred}}</td>                            
-                            <td> {{sum[5].persent}} %</td><td>{{sum[5].ball}} балл</td><td>{{sum[5].money}} тенге</td>                           
+                            <td> 56-60 %</td><td>840-914 балл</td><td>900 000 тенге</td>                           
                         </tr>
-                         <tr>
-                            <td>{{reportData.DECAN.million}}</td>                           
-                            <td> {{sum[6].persent}} %</td><td>{{sum[6].ball}} балл</td><td>{{sum[6].money}} тенге</td>                         
+                        <tr>
+                            <td>{{reportData.DECAN.millionOnehundred}}</td>                           
+                            <td> 61-72 %</td><td>915-1094 балл</td><td>1 100 000 тенге</td>                         
+                        </tr>
+                        <tr>
+                            <td>{{reportData.DECAN.millionTwohundred}}</td>                           
+                            <td> 73-83 %</td><td>1095-1259 балл</td><td>1 200 000 тенге</td>                         
+                        </tr>
+                        <tr>
+                            <td>{{reportData.DECAN.millionThreehundred}}</td>                           
+                            <td> 84-94 %</td><td>1260-1424 балл</td><td>1 300 000 тенге</td>                         
+                        </tr>
+                        <tr>
+                            <td>{{reportData.DECAN.millionFivehundred}}</td>                           
+                            <td> 95-100 %</td><td>1425-1500 балл</td><td>1 500 000 тенге</td>                         
                         </tr>
                         <tr>
                             <td>
                                 Итого: 
                                 {{
-                                    Number(reportData.DECAN.zerotoninetynine ? reportData.DECAN.zerotoninetynine : 0)  +                                  
-                                    Number(reportData.DECAN.fourhundred ? reportData.DECAN.fourhundred: 0) +                                
+                                    Number(reportData.DECAN.zerotoninetynine ? reportData.DECAN.zerotoninetynine : 0)  +   
+                                    Number(reportData.DECAN.threehundred ? reportData.DECAN.threehundred : 0)  +                                 
+                                    Number(reportData.DECAN.fourhundred ? reportData.DECAN.fourhundred: 0) + 
+                                    Number(reportData.DECAN.fivehundred ? reportData.DECAN.fivehundred: 0) + 
+                                    Number(reportData.DECAN.fivehundredfifty ? reportData.DECAN.fivehundredfifty: 0) +                                        
                                     Number(reportData.DECAN.sixhundred ? reportData.DECAN.sixhundred : 0) + 
                                     Number(reportData.DECAN.sevenhundred ? reportData.DECAN.sevenhundred : 0) + 
                                     Number(reportData.DECAN.eighthundred ? reportData.DECAN.eighthundred : 0) + 
                                     Number(reportData.DECAN.ninehundred ? reportData.DECAN.ninehundred : 0 )+ 
-                                    Number(reportData.DECAN.million ? reportData.DECAN.million : 0)
+                                    Number(reportData.DECAN.millionOnehundred ? reportData.DECAN.millionOnehundred : 0)+
+                                    Number(reportData.DECAN.millionTwohundred ? reportData.DECAN.millionTwohundred : 0)+
+                                    Number(reportData.DECAN.millionThreehundred ? reportData.DECAN.millionThreehundred : 0)+
+                                    Number(reportData.DECAN.millionFivehundred ? reportData.DECAN.millionFivehundred : 0)
+                            
                                 }}
                             </td>
                             
@@ -83,43 +114,74 @@
                                     (
                                     Number(reportData.DECAN.zerotoninetynine ? reportData.DECAN.zerotoninetynine : 0) 
                                    
-                                    ) * Number(sum[0].money)
+                                    ) 
+
+                                    +
+                                    (
+                                    Number(reportData.DECAN.threehundred ? reportData.DECAN.threehundred : 0) 
+                                   
+                                    ) * 300000
 
                                     +
 
                                     (
                                     Number(reportData.DECAN.fourhundred ? reportData.DECAN.fourhundred: 0) 
-                                    ) * Number(sum[1].money)
+                                    ) * 400000
                                    
                                     +
+                                    (
+                                    Number(reportData.DECAN.fivehundred ? reportData.DECAN.fivehundred: 0) 
+                                    ) * 500000
+                                   
+                                    +
+                                    (
+                                    Number(reportData.DECAN.fivehundredfifty ? reportData.DECAN.fivehundredfifty: 0) 
+                                    ) * 550000
+                                   
+                                    +                                    
 
                                     (
                                     Number(reportData.DECAN.sixhundred ? reportData.DECAN.sixhundred:0)  
-                                    ) *Number(sum[2].money)
+                                    ) * 600000
                                 
                                     +
                                     
                                     (
                                     Number(reportData.DECAN.sevenhundred ? reportData.DECAN.sevenhundred : 0) 
-                                    ) * Number(sum[3].money)
+                                    ) * 700000
                                                                    
                                     +
                                 
                                     (
                                     Number(reportData.DECAN.eighthundred ? reportData.DECAN.eighthundred : 0)
-                                    ) * Number(sum[4].money)
+                                    ) * 800000
                                
                                     +
                                 
                                     (
                                     Number(reportData.DECAN.ninehundred ? reportData.DECAN.ninehundred : 0 )
-                                    ) * Number(sum[5].money)
+                                    ) * 900000
                                                                 
                                     +
                             
                                     (
-                                    Number(reportData.DECAN.million ? reportData.DECAN.million : 0)
-                                    ) * Number(sum[6].money)
+                                    Number(reportData.DECAN.millionOnehundred ? reportData.DECAN.millionOnehundred : 0)
+                                    ) * 1100000
+                                    +
+                            
+                                    (
+                                    Number(reportData.DECAN.millionTwohundred ? reportData.DECAN.millionTwohundred : 0)
+                                    ) * 1200000
+                                    +
+                            
+                                    (
+                                    Number(reportData.DECAN.millionThreehundred ? reportData.DECAN.millionThreehundred : 0)
+                                    ) * 1300000
+                                    +
+                            
+                                    (
+                                    Number(reportData.DECAN.millionFivehundred ? reportData.DECAN.millionFivehundred : 0)
+                                    ) * 1100000
                                 }}
 
                             </td>                            

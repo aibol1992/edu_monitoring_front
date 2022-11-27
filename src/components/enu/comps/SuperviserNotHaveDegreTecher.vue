@@ -5,7 +5,7 @@
         <b-col lg="12" >
                 <b-row>
                     <b-col lg="3">                        
-                        <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
+                        <b-button @click="toRefortNotHaveDegre"  variant="outline-info" size="sm" class="mr-2 no-print" block>
                                 {{$t('enu.teacherDocList.ReportUniversity')}}  
                         </b-button> 
                     </b-col>
@@ -20,7 +20,7 @@
 
             <b-row>
                 <b-col> 
-                    <h4>  <span class="text-center">{{$t('enu.allShow.title')}}</span> </h4>
+                    <h4>  <span class="text-center">{{$t('enu.allShow.titleNotDegretecher')}}</span> </h4>
                 </b-col>                    
             </b-row>            
            
@@ -93,7 +93,7 @@
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"                   
-                    striped hover selectable
+                    selectable
                     :items="recordProvider" 
                     :fields="fields"
                     :busy.sync="isBusy"
@@ -265,8 +265,8 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                              <template v-slot:cell(docActions)="row">
-                                              
-                                                <b-button v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 "
+                                                <!-- v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 " -->
+                                                <b-button 
                                                      variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
                                                 </b-button>                                                                                             
@@ -428,7 +428,7 @@ import axios from 'axios';
 
 export default {
 
-    name : "SuperviserHeadCathedraForReport",
+    name : "SuperviserNotHaveDegreTecher",
 
     components:{
         AddDocRelComplaint     
@@ -555,12 +555,12 @@ export default {
                     label: 'enu.teacherDocList.takenPoint',
                     sortable: false
                 },
-                {
-                    key: 'extraPoint',
-                    label: 'enu.teacherDocList.extraPoint',
-                    thClass:'no-print',
-                    sortable: false
-                },
+                // {
+                //     key: 'extraPoint',
+                //     label: 'enu.teacherDocList.extraPoint',
+                //     thClass:'no-print',
+                //     sortable: false
+                // },
                 {
                     key: 'percent',
                     label: 'enu.teacherDocList.Percent',
@@ -585,7 +585,7 @@ export default {
             isBusy:false,
             totalRows:0,
             currentPage: 1,
-            perPage:100, 
+            perPage:1000, 
             filter:"",
             selectedRows:[],
             delTeacherDocRelId :null,
@@ -605,11 +605,8 @@ export default {
 
     methods:{ 
 
-
-        printPage(){
-              
-        window.print();  
-        
+        printPage(){     
+            window.print();         
         },
         
         deleteDocument() {
@@ -654,8 +651,8 @@ export default {
         
         }, 
 
-        toRefortUniversity(){
-            this.$router.push({name:"RefortUniversity"});
+        toRefortNotHaveDegre(){
+            this.$router.push({name:"RefortUniversityTeacherNotDegree"});
         },
        
        
@@ -763,7 +760,7 @@ export default {
             ctx.departmentId=this.departmentId;
             ctx.cathedraId=this.cathedraId;
             
-            let promise = axios.post(apiDomain+'/admin/enu/report/teacherlistForRep',ctx,{headers:getHeader()});        
+            let promise = axios.post(apiDomain+'/admin/enu/report/teacherNotDegrelistForRep',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;
