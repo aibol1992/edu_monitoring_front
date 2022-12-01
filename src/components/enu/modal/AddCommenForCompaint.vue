@@ -3,7 +3,7 @@
         <b-modal id="agreeModal" :title="$t('апелляция')"  hide-footer >
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3" >
-                            
+                       5555     
                     <b-col lg="12" class="mb-3">                    
                         <textarea  
                             class="form-control" 
@@ -15,6 +15,7 @@
                                                     
                     </b-col>                
                 </b-form-row>
+                
 
                 <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
                     

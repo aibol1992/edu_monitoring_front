@@ -4,7 +4,7 @@
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3">
                             
-                    <b-col lg="12" class="mb-4">                    
+                    <b-col lg="12" class="mb-4">               
                         <textarea 
                             class="form-control" 
                             :placeholder="$t('enu.comment.agreeAnddesagreetext')" 
@@ -20,6 +20,16 @@
                         
             </b-form>    
         </b-modal>
+        <div> 
+        <!-- The modal -->
+        <b-modal size="lg" id="my-modal" :title="$t('system.wanring')" hide-footer>
+            <b-form v-html="$t('complaintList.Warning')">
+            </b-form>
+            <hr>
+            <b-button variant="primary" class="mr-2" @click="closeWar()">Ok</b-button>
+            <b-button variant="danger" class="mr-2" @click="closeWar()">{{$t('system.close')}}</b-button>
+        </b-modal>
+</div>
     </b-row>
 </template>
 
@@ -43,14 +53,14 @@ export default {
 
     },
     methods:{
-       
-        
+              
+        closeWar(){
+            this.$bvModal.hide('my-modal')
+        },
         clearForm(){
             this.commentForm={            
                disAgreeComment:"",
                complaintId: 0,
-               
-              
             }
         },
 
@@ -61,11 +71,10 @@ export default {
 
                 axios.post(apiDomain+'/admin/enu/expert/expertcommentforcomplaint',this.commentForm,{headers:getHeader()})
                 .then(()=>{
-                
-                   
                     this.$bvModal.hide('desagreeModal')
                     this.clearForm();
                     this.refreshRecordTable();
+                    this.$bvModal.show('my-modal')
                 })
                 .catch(error => {
                         //console.log(error.message)
@@ -80,18 +89,19 @@ export default {
             
             
         },
-         changeConfirm(complaintId){
+
+        changeConfirm(complaintId){
             // let result =  " complaintId =  "+complaintId;
-        //     let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
-        //     let final = result + def;
+            //     let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
+            //     let final = result + def;
             // alert(result);
-            this.commentForm.complaintId=complaintId;
-                       
+            this.commentForm.complaintId=complaintId;                       
             this.$bvModal.show('desagreeModal');
         }
         
     
     },
+   
     created(){
 
         var vm = this;
