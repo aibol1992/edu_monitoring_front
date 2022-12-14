@@ -50,18 +50,12 @@
                             this.$router.push({name:'ProRecktorPage'});                            
                         }
                         if(r.roleName=='ROLE_QUALITYCHECK'){                            
-                            this.$router.push({name:'SuperviserForStatia'});                            
+                            this.$router.push({name:'ForStatia'});                            
                         }
                         if(r.roleName=='ROLE_SUPERVISER'){
                             this.$router.push({name:'SuperviserTecherForReport'});
                         }
-                        // if(r.roleName=='ROLE_SUPERVISER'){
-                        //     // alert("recktorga keldi goy");
-                        //     this.$router.push({name:'SuperviserForStatia'});
-                        //     // window.location.href = "/#/ProRecktorPage";         
-                        //     // return;
-                        // }
-                     
+                                            
                         
                     });
                 })

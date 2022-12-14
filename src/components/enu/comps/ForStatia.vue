@@ -4,18 +4,20 @@
         <b-col lg="12" >
             <table class="table-bordered">
                 <thead>
-                    <td></td>                
+                    <td>Көрсеткіштер</td>                
                     <td v-for="(da,d) in documents" :key="d">                                           
                         <tr>{{ docNameSplit(da.docName)}}</tr>                                   
                     </td>
                 </thead>
-                <tr v-for="(pa,p) in participants" :key="p">                    
-                    <td>{{pa.lastName+" "+pa.firstName+" "+(pa.thirName ? pa.thirName:"")}}</td> 
-                    <td>{{pa.takenPoint}}</td> 
-                </tr>                  
+                <tbody>
+                    <tr v-for="(pa,p) in participants" :key="p">                    
+                        <td>{{pa.lastName+" "+pa.firstName+" "+(pa.thirName ? pa.thirName:"")}}</td> 
+                        <td>{{pa.takenPoint}}</td> 
+                    </tr> 
+                </tbody>                 
             </table>
             <div class="text-center text-info my-2" v-if="documents==0 || participants==0">           
-              <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;" ></b-spinner>              
+              <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;"></b-spinner>              
               <strong variant="info">Жүктелуде...</strong>              
             </div>
         </b-col>
@@ -29,7 +31,7 @@ import {apiDomain,getHeader} from "@/config/config";
 import {mapState} from 'vuex';
 import axios from 'axios';
 export default {
-    name : "statia",
+    name : "ForStatia",
 
     data(){
         return{         

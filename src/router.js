@@ -36,7 +36,7 @@ import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHe
 import CountParticipant from '@/components/enu/comps/CountParticipant';
 import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
-import SuperviserForStatia from '@/components/enu/comps/SuperviserForStatia';
+import ForStatia from '@/components/enu/comps/ForStatia';
 // import TextEditer from '@/components/enu/comps/TextEditer';
 import SuperviserNotHaveDegreTecher from '@/components/enu/comps/SuperviserNotHaveDegreTecher';
 import SuperviserMilitoryForNotHaveDegre from '@/components/enu/comps/SuperviserMilitoryForNotHaveDegre';
@@ -309,9 +309,9 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
-                    path: '/SuperviserForStatia',
-                    name: 'SuperviserForStatia',
-                    component: SuperviserForStatia,
+                    path: '/ForStatia',
+                    name: 'ForStatia',
+                    component: ForStatia,
                     meta:{requiresAuth:true}
                 },
               
