@@ -347,7 +347,7 @@ export default {
     },     
 
     rounded(number){
-    return Math.round(parseFloat(number) * 100) / 100;
+      return Math.round(parseFloat(number) * 100) / 100;
     }
 
   },

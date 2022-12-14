@@ -50,7 +50,7 @@
                             this.$router.push({name:'ProRecktorPage'});                            
                         }
                         if(r.roleName=='ROLE_QUALITYCHECK'){                            
-                            this.$router.push({name:'QualityCheckPage'});                            
+                            this.$router.push({name:'SuperviserForStatia'});                            
                         }
                         if(r.roleName=='ROLE_SUPERVISER'){
                             this.$router.push({name:'SuperviserTecherForReport'});
