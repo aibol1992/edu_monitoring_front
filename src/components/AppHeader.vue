@@ -14,7 +14,7 @@
         <b-nav-item v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>   
         <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ASRECTOR') " href="/#/ProRecktorPage">{{$t('mainMenu.ProRecktorPage')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/QualityCheckPage">{{$t('mainMenu.QualityCheckPage')}}</b-nav-item>
+        <!-- <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/QualityCheckPage">{{$t('mainMenu.QualityCheckPage')}}</b-nav-item> -->
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserDecanForReport">{{$t('mainMenu.SuperviserDecanForReport')}}</b-nav-item>       
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserHeadCathedraForReport">{{$t('mainMenu.SuperviserHeadCathedraForReport')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserMilitoryForHead">{{$t('mainMenu.SuperviserMilitoryForHead')}}</b-nav-item>
@@ -25,12 +25,12 @@
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
        
        
-        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item> -->
+        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item>
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/DecanReportTemplate">{{$t('mainMenu.DecanReportTemplate')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>  -->
-        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserForStatia">{{$t('mainMenu.statia')}}</b-nav-item>    -->
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/SuperviserForStatia">{{$t('mainMenu.statia')}}</b-nav-item>
          
       </b-navbar-nav>
 
