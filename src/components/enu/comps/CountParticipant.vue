@@ -329,7 +329,7 @@ export default {
         }             
       })
       .catch(() => {
-        console.log(error.message)
+        // console.log(error.message)
         alert("kate");
       })
     },
@@ -341,7 +341,7 @@ export default {
         EventBus.$emit('changeYear',this.yearId);                
       })
       .catch(() => {
-          console.log(error.message)
+          // console.log(error.message)
           alert("server kate");
       })
     },     
