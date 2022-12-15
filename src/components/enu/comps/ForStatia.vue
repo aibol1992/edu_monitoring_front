@@ -1,28 +1,38 @@
-<template>    
-    <b-col lg="12">
-        <br>
-        <b-col lg="12" >
-            <table class="table-bordered">
-                <thead>
-                    <td>Көрсеткіштер</td>                
-                    <td v-for="(da,d) in documents" :key="d">                                           
-                        <tr>{{ docNameSplit(da.docName)}}</tr>                                   
-                    </td>
-                </thead>
-                <tbody>
-                    <tr v-for="(pa,p) in participants" :key="p">                    
-                        <td>{{pa.lastName+" "+pa.firstName+" "+(pa.thirName ? pa.thirName:"")}}</td> 
-                        <td>{{pa.takenPoint}}</td> 
-                    </tr> 
-                </tbody>                 
-            </table>
-            <div class="text-center text-info my-2" v-if="documents==0 || participants==0">           
-              <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;"></b-spinner>              
-              <strong variant="info">Жүктелуде...</strong>              
-            </div>
+<template> 
+    <b-row>
+        <b-col lg="12">
+            <br>            
+            <b-row>
+                <b-col lg="12"> 
+                    <h5 class="text-center text pl-2">ППС с ученой степени</h5><br>                    
+                </b-col>                    
+            </b-row>
+            
+            <b-row>   
+                <b-col>
+                    <table class="table-bordered">
+                        <thead>
+                            <th>Аты-жөні</th>                
+                            <th v-for="(da,d) in documents" :key="d">                                           
+                                <tr>{{ docNameSplit(da.docName )}} {{(da.docId)}}</tr>                                   
+                            </th>
+                        </thead>
+                        <tbody>
+                            <tr v-for="(pa,p) in participants" :key="p">                    
+                                <td><div >{{pa.lastName+" "+pa.firstName+" "+(pa.thirName ? pa.thirName:"")}}</div></td> 
+                                <td v-for="(da,d) in documents" :key="d"><div v-if="pa.tDocId===da.docId">{{pa.takenPoint}}({{pa.tDocId}})</div></td> 
+                            </tr> 
+                        </tbody>                 
+                    </table>
+                    <div class="text-center text-info my-2" v-if="documents==0 || participants==0">           
+                    <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;"></b-spinner>              
+                    <strong variant="info">Жүктелуде...</strong>              
+                    </div>
+                </b-col>
+            </b-row>
+            
         </b-col>
-    </b-col>
-        
+    </b-row>    
 </template>
 
 <script>
@@ -40,10 +50,12 @@ export default {
         }
     },
 
-    methods:{   
+    methods:{
+        sortByName(){
+            
+        },  
         docNameSplit(x){
-            var number =x.split(" ")[0];
-           
+            var number =x.split(" ")[0];          
             
             return number;
         },
@@ -87,16 +99,14 @@ export default {
         getReportData(){                 
             axios.post(apiDomain+'/admin/enu/teachlogs/statiareport',{},{headers:getHeader()})
             .then(response=>{       
-                this.participants=response.data;         
-                             
+                this.participants=response.data;                
             })
             .catch(() => {
                 // console.log(error.message)
                 alert("server kate");
             })
-        },     
-
-       
+        },
+               
     },
     created(){
         this.getRefs(32);
