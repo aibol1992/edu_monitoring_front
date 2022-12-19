@@ -45,6 +45,12 @@ import SuperviserMilitoryForHead from '@/components/enu/comps/SuperviserMilitory
 import RefortUniversityTeacherNotDegree from '@/components/enu/comps/RefortUniversityTeacherNotDegree';
 import RefortUniversityMilitoryHaveDegree from '@/components/enu/comps/RefortUniversityMilitoryHaveDegree';
 import RefortUniversityMilitoryNotDegree from '@/components/enu/comps/RefortUniversityMilitoryNotDegree';
+import ForStatiaNotHaveDegre from '@/components/enu/comps/ForStatiaNotHaveDegre';
+import ForStatiaDecan from '@/components/enu/comps/ForStatiaDecan';
+import ForStatiaHeadCathedra from '@/components/enu/comps/ForStatiaHeadCathedra';
+import ForStatiaMilitoryHead from '@/components/enu/comps/ForStatiaMilitoryHead';
+import ForStatiaMilitoryHaveDegre from '@/components/enu/comps/ForStatiaMilitoryHaveDegre';
+import ForStatiaMilitoryNotHaveDegre from '@/components/enu/comps/ForStatiaMilitoryNotHaveDegre';
 
 
 Vue.use(Router);
@@ -309,11 +315,48 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
+                    path: '/ForStatiaNotHaveDegre',
+                    name: 'ForStatiaNotHaveDegre',
+                    component: ForStatiaNotHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
                     path: '/ForStatia',
                     name: 'ForStatia',
                     component: ForStatia,
                     meta:{requiresAuth:true}
                 },
+                {
+                    path: '/ForStatiaDecan',
+                    name: 'ForStatiaDecan',
+                    component: ForStatiaDecan,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ForStatiaHeadCathedra',
+                    name: 'ForStatiaHeadCathedra',
+                    component: ForStatiaHeadCathedra,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ForStatiaMilitoryHead',
+                    name: 'ForStatiaMilitoryHead',
+                    component: ForStatiaMilitoryHead,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ForStatiaMilitoryHaveDegre',
+                    name: 'ForStatiaMilitoryHaveDegre',
+                    component: ForStatiaMilitoryHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ForStatiaMilitoryNotHaveDegre',
+                    name: 'ForStatiaMilitoryNotHaveDegre',
+                    component: ForStatiaMilitoryNotHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+              
               
               
             ]

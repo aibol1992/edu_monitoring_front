@@ -26,11 +26,18 @@
        
        
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item>
+       
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/DecanReportTemplate">{{$t('mainMenu.DecanReportTemplate')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>  -->
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatia">{{$t('mainMenu.statia')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaDecan">{{$t('report.Decan')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaHeadCathedra">{{$t('report.HeadCathedra')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatia">{{$t('report.ForStatiaHaveDegre')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaNotHaveDegre">{{$t('report.ForStatiaNotHaveDegre')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHead">{{$t('report.ForStatiaMilitoryHead')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHaveDegre">{{$t('report.ForStatiaMilitoryHaveDegre')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryNotHaveDegre">{{$t('report.ForStatiaMilitoryNotHaveDegre')}}</b-nav-item>
          
       </b-navbar-nav>
 

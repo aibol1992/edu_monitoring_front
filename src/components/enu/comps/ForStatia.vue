@@ -14,13 +14,19 @@
                         <thead>
                             <th>Аты-жөні</th>                
                             <th v-for="(da,d) in documents" :key="d">                                           
-                                <tr>{{ docNameSplit(da.docName )}} {{(da.docId)}}</tr>                                   
+                                <tr>{{docNameSplit(da.docName )}} </tr>                                   
                             </th>
                         </thead>
                         <tbody>
                             <tr v-for="(pa,p) in participants" :key="p">                    
-                                <td><div >{{pa.lastName+" "+pa.firstName+" "+(pa.thirName ? pa.thirName:"")}}</div></td> 
-                                <td v-for="(da,d) in documents" :key="d"><div v-if="pa.tDocId===da.docId">{{pa.takenPoint}}({{pa.tDocId}})</div></td> 
+                                <td><div class="p-2">{{pa.lastName+" "+pa.firstName+" "+(pa.thirName ? pa.thirName:"")}}</div></td>                                     
+                                <td v-for="(da,d) in documents" :key="d">                                       
+                                    <div v-for="(pd,pdi) in pa.docs" :key="pdi">
+                                        <div v-if="pd.tDocId===da.docId">
+                                            {{pd.takenPoint}}
+                                        </div>                                       
+                                    </div>
+                                </td>
                             </tr> 
                         </tbody>                 
                     </table>
@@ -51,9 +57,7 @@ export default {
     },
 
     methods:{
-        sortByName(){
-            
-        },  
+           
         docNameSplit(x){
             var number =x.split(" ")[0];          
             
@@ -100,6 +104,7 @@ export default {
             axios.post(apiDomain+'/admin/enu/teachlogs/statiareport',{},{headers:getHeader()})
             .then(response=>{       
                 this.participants=response.data;                
+                console.log(this.participants);
             })
             .catch(() => {
                 // console.log(error.message)
