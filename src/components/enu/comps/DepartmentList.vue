@@ -12,7 +12,7 @@
                 {{$t('system.newButton')}}
             </b-button>
             <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
-            <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord(row.item.teacherDocRelId)">{{$t('system.deleteButton')}}</b-button>
+            <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
         </b-col>
         <b-row>
             <b-col lg="8">
@@ -131,7 +131,6 @@ export default {
             if(warn){
                 if(this.selectedRows.length>0){
                     let o = new Object();
-
                     o.selectedRows=this.selectedRows;
                     o.type='enu_department';
                     axios.post(apiDomain+'/admin/delivery/deleteref',o,{headers:getHeader()})
@@ -175,7 +174,7 @@ export default {
             }
         
         },
-         deleteDocument() {
+        deleteDocument() {
             //alert("do something "+this.delTeacherDocRelId);  
             this.delOverlay=true;
             axios.post(apiDomain+'/admin/enu/kpibuisness/deltedoc',

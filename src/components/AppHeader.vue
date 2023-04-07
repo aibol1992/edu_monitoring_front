@@ -25,7 +25,7 @@
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
        
        
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item>
+        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item> -->
        
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/DecanReportTemplate">{{$t('mainMenu.DecanReportTemplate')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->

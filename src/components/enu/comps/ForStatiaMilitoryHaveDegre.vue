@@ -36,7 +36,6 @@
                     </div>
                 </b-col>
             </b-row>
-            
         </b-col>
     </b-row>    
 </template>
@@ -59,8 +58,7 @@ export default {
     methods:{
            
         docNameSplit(x){
-            var number =x.split(" ")[0];          
-            
+            var number =x.split(" ")[0];        
             return number;
         },
        
@@ -84,12 +82,10 @@ export default {
 
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
-            .then(response=>{
-                       
+            .then(response=>{                       
                 if(refType==37){
                     this.documents=response.data;
-                }         
-                           
+                }                                    
             })
             .catch(() => {
               //console.log(error.message)
@@ -101,7 +97,7 @@ export default {
             axios.post(apiDomain+'/admin/enu/teachlogs/statiareportMilitoryHaveDeg',{},{headers:getHeader()})
             .then(response=>{       
                 this.participants=response.data;                
-                console.log(this.participants);
+                // console.log(this.participants);
             })
             .catch(() => {
                 // console.log(error.message)
