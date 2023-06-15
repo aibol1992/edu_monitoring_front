@@ -3,27 +3,22 @@
     <b-col lg="12" >
        <br>
         <b-col lg="12" >
-                <b-row>
-                    <!-- <b-col lg="3">                        
-                        <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
-                                {{$t('enu.teacherDocList.ReportUniversity')}}  
-                        </b-button> 
-                    </b-col> -->
-
-                    <b-col >                   
-                        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
-                            <b-icon icon="printer" scale="2"></b-icon>
-                        </b-button>
-                    </b-col>
-                </b-row>
-            <hr class="no-print">
-
             <b-row>
-                <b-col> 
+                <!-- <b-col lg="3">                        
+                    <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
+                            {{$t('enu.teacherDocList.ReportUniversity')}}  
+                    </b-button> 
+                </b-col> -->
+                <b-col class="pt-2"> 
                     <h4>  <span class="text-center">{{$t('enu.teacherDocList.ReportMilitory')}}</span> </h4>
-                </b-col>                    
-            </b-row>            
-           
+                </b-col>      
+                <b-col class="pt-2">                   
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
+                        <b-icon icon="printer" scale="2"></b-icon>
+                    </b-button>
+                </b-col>
+            </b-row>
+                   
             <b-row>                
                 <b-col lg="3" class="form-control-sw w-100 no-print"  >
                     <b-input-group size="sm" class="mb-2">
@@ -41,7 +36,7 @@
                     </b-input-group>
                    
                 </b-col> 
-                <b-col lg="3">                    
+                <!--<b-col lg="3">                    
                     <select class="form-control w-100 no-print"
                         id="departmentId"
                         v-model="departmentId"  
@@ -82,11 +77,12 @@
                         </option>
                     </select>  
                 </b-col>                                 
-         
+                -->
                 <b-col>
                 <h6 class="text-right no-print"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
             </b-row> 
+        
         </b-col>
         
         <b-row>

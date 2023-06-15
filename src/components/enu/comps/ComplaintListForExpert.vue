@@ -1,31 +1,12 @@
 <template>    
     <b-col lg="12">
         <b-row>
-        <b-col lg="11">
-            <br>
-            <h3>
-                <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
-            </h3>
-        </b-col>
-        <b-col lg="1"> 
-            <br>
-                <b-button   @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>
-                <b-button   @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>  
-        </b-col> 
-        </b-row>
-         <b-row>                   
-            <b-col >
-                <b-row>
-                   
-                    <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/Kf1IavIqIso" title="каз апелляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120"  src="https://www.youtube.com/embed/zl5yLBB_7Os" title="рус апелляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                </b-row>
-            </b-col>
-        </b-row> 
-        <br>
-        <b-row>            
-                                  
-            <b-col lg="3">                    
+            <b-col lg="3">
+                
+                <h3 class="pt-2">
+                    <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
+                </h3>
+                <b-col class="pt-2" >                    
                 <select class="form-control w-100"
                     id="departmentId"
                     v-model="departmentId"  
@@ -39,7 +20,26 @@
                     {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
                     </option>
                 </select>                
+                </b-col>
             </b-col>
+            
+            <b-col lg="7" >
+                <b-row>                   
+                    <iframe v-if="$i18n.locale()=='kz'" class="mr-1 pt-1"  width="300" height="120" src="https://www.youtube.com/embed/Kf1IavIqIso" title="каз апелляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe v-if="$i18n.locale()=='ru'" class="mr-1 pt-1"  width="300" height="120"  src="https://www.youtube.com/embed/zl5yLBB_7Os" title="рус апелляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </b-row>
+            </b-col>
+            <b-col lg="2" class="pt-3 text-right">               
+                    <b-button   @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>
+                    <b-button   @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>  
+                    <b-col class="pt-3">
+                        <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
+                    </b-col>
+            </b-col> 
+        </b-row>
+        
+        <br>
+        <b-row> 
             <!-- <b-col lg="3">                    
                 <select class="form-control-sw w-100"
                     id="cathedraId"
@@ -54,11 +54,8 @@
                     </option> 
                         
                 </select>                
-            </b-col> -->
-        
-            <b-col class="text-right">
-                <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
-            </b-col>
+            </b-col> -->        
+            
         </b-row>
         <b-row>
             <b-col lg="12" class="pt-2">
@@ -72,35 +69,23 @@
                     @change="refreshTable()"
                     :per-page="perPage"
                     :filter="filter"
-                    :select-mode="'multi'"
-                    
-                    
+                    :select-mode="'multi'"                    
                     selected-variant="danger"
                     @row-selected="onSelected">
-                    <template #head(lastName)="data">
+                    
+                    <template #head(fullName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                     <template v-slot:cell(lastName)="row">
-                        {{row.item.lastName}}
+                     <template v-slot:cell(fullName)="row">
+                        {{row.item.lastName+" "}}{{row.item.firstName+" "}}{{row.item.thirName}}
                     </template>
                     <!--  -->
-                    <template #head(firstName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
-                    <template v-slot:cell(fistName)="row">
-                        {{row.item.firstName}}
-                    </template> 
-                    <template #head(thirName)="data">
-                         <span class="text-info">{{$t(data.label)}}</span>
-                     </template>
-                     <template v-slot:cell(thirName)="row">
-                        {{row.item.thirName}}
-                    </template> 
+                  
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
                     <template v-slot:cell(departmentName)="row">
-                         {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                         {{$i18n.locale()=='kz' ? row.item.departmentName+" --> " : row.item.departmentNameRu +" --> " }}{{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
                     </template>
                     <template #head(cathedraName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -151,7 +136,7 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(agreeComment)="row">
-                        {{row.item.desagreeComment}}
+                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{row.item.desagreeComment}}</span>
                     </template>
                     <template #head(docActions)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -214,25 +199,18 @@ export default {
         
             fields: [
                 {
-                   key: 'lastName',
-                   label: 'userList.lastName',
+                   key: 'fullName',
+                   label: 'userPage.fullName',
                 },
-                {
-                   key: 'firstName',
-                   label: 'userList.firstName',
-                },
-                {
-                   key: 'thirName',
-                   label: 'userList.thirName',
-                },
+               
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
                 },
-                {
-                    key: 'cathedraName',
-                    label: 'userList.cathedraName',
-                },
+                // {
+                //     key: 'cathedraName',
+                //     label: 'userList.cathedraName',
+                // },
                
                 {
                     key: 'blockName',

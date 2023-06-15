@@ -3,23 +3,22 @@
     <b-col lg="12" >
        <br>
         <b-col lg="12" >
-                <b-row>
-                    <b-col lg="3">                        
-                        <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
-                                {{$t('enu.teacherDocList.ReportUniversity')}}  
-                        </b-button> 
-                    </b-col>
-
-                    <b-col >                   
-                        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
-                            <b-icon icon="printer" scale="2"></b-icon>
-                        </b-button>
-                    </b-col>
-                </b-row>
-            <hr class="no-print">
-
             <b-row>
-                <b-col> 
+                <b-col lg="3" class="pt-2">                        
+                    <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
+                            {{$t('enu.teacherDocList.ReportUniversity')}}  
+                    </b-button> 
+                </b-col>
+
+                <b-col class="pt-2" >                   
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
+                        <b-icon icon="printer" scale="2"></b-icon>
+                    </b-button>
+                </b-col>
+            </b-row>
+           
+            <b-row>
+                <b-col class="pt-2"> 
                     <h4>  <span class="text-center">{{$t('enu.allShow.titleHaveDegreMilitory')}}</span> </h4>
                 </b-col>                    
             </b-row>            
@@ -41,48 +40,7 @@
                     </b-input-group>
                    
                 </b-col> 
-                <b-col lg="3">                    
-                    <select class="form-control w-100 no-print"
-                        id="departmentId"
-                        v-model="departmentId"  
-                        @change="refreshTable()"
-                        :placeholder="$t('system.searchText')"
-                        
-                        >
-                        <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
-
-                        <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
-                        {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
-                        </option>
-                    </select>                
-                </b-col>
-                <b-col lg="3">                    
-                    <select class="form-control w-100 no-print"
-                        id="cathedraId"
-                        v-model="cathedraId"  
-                        @change="refreshTable()"
-                        :placeholder="$t('system.searchText')"
-                        >
-                        <option value=0>{{$t('comboChooseText.cathedra')}}</option>
-                        <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
-                            :key="k" :value=c.cathedraId>
-                            {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}
-                        </option> 
-                           
-                    </select>                
-                </b-col>
-                <b-col lg="3">
-                    <select class="form-control w-100 no-print"
-                        id="roleId"
-                        v-model="roleId"  
-                        @change="refreshTable()">                  
-                        <option value=0>{{$t('comboChooseText.roles')}}</option>
-                        <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
-                        {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
-                        </option>
-                    </select>  
-                </b-col>                                 
-         
+                                         
                 <b-col>
                 <h6 class="text-right no-print"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            

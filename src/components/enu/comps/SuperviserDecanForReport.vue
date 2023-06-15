@@ -3,19 +3,19 @@
        <br>
         <b-col lg="12" >
             <b-row>
-                <b-col lg="3">
+                <b-col lg="3" class="pt-2">
                     <b-button @click="toRefortForDecan"  variant="outline-info" size="sm" class="mr-2 no-print" block> {{$t('enu.teacherDocList.RefortForDecan')}}</b-button>                    
                 </b-col>
-                <b-col >                   
+                <b-col class="pt-2">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
                          <b-icon icon="printer" scale="2"></b-icon>
                         <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
                     </b-button>
                 </b-col>                     
             </b-row>
-            <hr class="mr-2 no-print">
+            
             <b-row>
-                <b-col> 
+                <b-col class="pt-2"> 
                   <h4>  <span class="text-center">{{$t('enu.SuperviserDecanForReport.title')}}</span> </h4>
                 </b-col>           
                  

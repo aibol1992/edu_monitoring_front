@@ -4,22 +4,22 @@
        <br>
         <b-col lg="12" >
                 <b-row>
-                    <b-col lg="3">                        
+                    <b-col lg="3" class="pt-2">                        
                         <b-button @click="toRefortNotHaveDegre"  variant="outline-info" size="sm" class="mr-2 no-print" block>
                                 {{$t('enu.teacherDocList.ReportUniversity')}}  
                         </b-button> 
                     </b-col>
 
-                    <b-col >                   
+                    <b-col class="pt-2">                   
                         <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
                             <b-icon icon="printer" scale="2"></b-icon>
                         </b-button>
                     </b-col>
                 </b-row>
-            <hr class="no-print">
+          
 
             <b-row>
-                <b-col> 
+                <b-col class="pt-2"> 
                     <h4>  <span class="text-center">{{$t('enu.allShow.titleNotDegretecher')}}</span> </h4>
                 </b-col>                    
             </b-row>            
@@ -41,7 +41,7 @@
                     </b-input-group>
                    
                 </b-col> 
-                <b-col lg="3">                    
+                <!--<b-col lg="3">                    
                     <select class="form-control w-100 no-print"
                         id="departmentId"
                         v-model="departmentId"  
@@ -81,7 +81,7 @@
                         {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
                         </option>
                     </select>  
-                </b-col>                                 
+                </b-col>-->                                 
          
                 <b-col>
                 <h6 class="text-right no-print"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 

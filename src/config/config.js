@@ -1,4 +1,4 @@
-export const  apiDomain = "http://localhost:80";
+export const  apiDomain = "http://localhost:8080";
 //export const  apiDomain = ""
 export const loginUrl = apiDomain+"/login";
 export const getHeader = function(){

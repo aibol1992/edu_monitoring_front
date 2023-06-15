@@ -3,28 +3,24 @@
         <b-row>
             <b-col>
                 <b-row>
-                    <b-col>
-                        <br>
+                    <b-col class="pt-5">                        
                         <h3>
                             <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
-                        </h3>
-                        
+                        </h3>                        
                     </b-col>
 
-                    <b-col> 
-                        <br>                  
-                        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
+                    <b-col class="pt-5 text-right">
+                        <div class="no-print">
+                            <b-button class="text-right no-print" @click="printPage" variant="outline-success">
                             <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
-                             <b-icon icon="printer" scale="2"></b-icon>
-                        </b-button>
+                             <b-icon class="no-print" icon="printer" scale="1.5"></b-icon>
+                            </b-button>
+                        </div>                                         
+                        
                     </b-col>
                 </b-row>
             </b-col>
-            <b-col lg="1"> 
-                <br>
-                    <b-button   @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>
-                    <b-button   @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button>  
-            </b-col> 
+            
         </b-row>
      
         <br>
@@ -92,26 +88,22 @@
                     
                     selected-variant="danger"
                     @row-selected="onSelected">
-                    <template #head(lastName)="data">
+                    <template #head(fullName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                     <template v-slot:cell(lastName)="row">
+                     <template v-slot:cell(fullName)="row">
                         {{row.item.lastName+" "+row.item.firstName+" "+row.item.thirName}}
                     </template>
-                    <!--  -->
+                 
                     
-                     <template v-slot:cell(thirName)="row">
-                        {{row.item.thirName}}
-                    </template> 
+                   
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
                     <template v-slot:cell(departmentName)="row">
-                         {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
+                         {{$i18n.locale()=='kz' ? row.item.departmentName+' --> ' : row.item.departmentNameRu+' --> '}}{{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
                     </template>
-                    <template #head(cathedraName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
-                    </template>                  
+                                  
 
                     <template #head(blockName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -123,13 +115,13 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docCatName)="row">
-                        {{ row.item.docCatName }}
+                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{ row.item.docCatName }}</span>
                     </template>
                     <template #head(docName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docName)="row">
-                        {{row.item.docName}}
+                        <span style="max-width:200px; word-wrap:break-word; display:inline-block;">{{row.item.docName}}</span>
                     </template>                    
                   
                     <template #head(subdivision)="data">
@@ -156,10 +148,10 @@
                        
                     </template>
                      <template #head(agreeComment)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-info" >{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(agreeComment)="row">
-                        {{row.item.desagreeComment}}
+                        <span style="max-width:200px; word-wrap:break-word; display:inline-block;">{{row.item.desagreeComment}}</span>
                     </template>                                                  
                    
                 </b-table>
@@ -201,26 +193,15 @@ export default {
         
             fields: [
                 {
-                   key: 'lastName',
-                   label: 'userList.lastName',
+                   key: 'fullName',
+                   label: 'userPage.fullName',
                 },
-                // {
-                //    key: 'firstName',
-                //    label: 'userList.firstName',
-                // },
-                // {
-                //    key: 'thirName',
-                //    label: 'userList.thirName',
-                // },
+                
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
                 },
-                {
-                    key: 'cathedraName',
-                    label: 'userList.cathedraName',
-                },
-               
+                               
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
@@ -444,10 +425,25 @@ export default {
     }
 
     .truncate {
-    width: 250px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+        width: 250px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
+    @media print
+    {    
+        .no-print, .no-print *
+        {
+            display: none !important;
+        }
+    }
+    @media print
+    {    
+        .show-print, .show-print *
+        {
+            display: show !important;
+            width:100% !important;
+        }
+    } 
 </style>
 

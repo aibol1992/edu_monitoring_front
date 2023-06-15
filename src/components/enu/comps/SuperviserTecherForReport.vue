@@ -3,23 +3,22 @@
     <b-col lg="12" >
        <br>
         <b-col lg="12" >
-                <b-row>
-                    <b-col lg="3">                        
-                        <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
-                                {{$t('enu.teacherDocList.ReportUniversity')}}  
-                        </b-button> 
-                    </b-col>
-
-                    <b-col >                   
-                        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
-                            <b-icon icon="printer" scale="2"></b-icon>
-                        </b-button>
-                    </b-col>
-                </b-row>
-            <hr class="no-print">
-
             <b-row>
-                <b-col> 
+                <b-col lg="3" class="pt-2">                        
+                    <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
+                            {{$t('enu.teacherDocList.ReportUniversity')}}  
+                    </b-button> 
+                </b-col>
+
+                <b-col class="pt-2">                   
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
+                        <b-icon icon="printer" scale="2"></b-icon>
+                    </b-button>
+                </b-col>
+            </b-row>
+           
+            <b-row>
+                <b-col class="pt-2"> 
                     <h4>  <span class="text-center">{{$t('enu.allShow.title')}}</span> </h4>
                 </b-col>                    
             </b-row>            

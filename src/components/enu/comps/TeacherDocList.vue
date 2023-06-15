@@ -53,20 +53,17 @@
                 </b-col>     
             </b-row>
         </b-col>
-        <b-col lg="12 my-1" >
-            <h3>
-                <span class="bd-content-title" v-if="hasRole('ROLE_DECAN')">{{$t('teacherModule.decanPage')}}</span>
-                <span class="bd-content-title" v-if="hasRole('ROLE_HEADCATHEDRA')">{{$t('teacherModule.headcathedra')}}</span>
-                <span class="bd-content-title" v-if="hasRole('ROLE_TEACHER')">{{$t('teacherModule.teacherPage')}}</span>
-                <span class="bd-content-title" v-if="hasRole('ROLE_PROFESSOR')">{{$t('teacherModule.professorPage')}}</span>
-                <span class="bd-content-title" v-if="hasRole('ROLE_ASPROFESSOR')">{{$t('teacherModule.asprofessorPage')}}</span>
-                <span class="bd-content-title" v-if="hasRole('ROLE_SENIORTEACHER')">{{$t('teacherModule.seniorTeacherPage')}}</span>
-            </h3>
-        </b-col>
-        <br>
-        <b-col lg="12">
-            <b-row>
-                <b-col lg="3" >
+        <b-row>
+            <b-col lg="3 my-1" >
+                <h2 class="pt-2">
+                    <span class="bd-content-title" v-if="hasRole('ROLE_DECAN')">{{$t('teacherModule.decanPage')}}</span>
+                    <span class="bd-content-title" v-if="hasRole('ROLE_HEADCATHEDRA')">{{$t('teacherModule.headcathedra')}}</span>
+                    <span class="bd-content-title" v-if="hasRole('ROLE_TEACHER')">{{$t('teacherModule.teacherPage')}}</span>
+                    <span class="bd-content-title" v-if="hasRole('ROLE_PROFESSOR')">{{$t('teacherModule.professorPage')}}</span>
+                    <span class="bd-content-title" v-if="hasRole('ROLE_ASPROFESSOR')">{{$t('teacherModule.asprofessorPage')}}</span>
+                    <span class="bd-content-title" v-if="hasRole('ROLE_SENIORTEACHER')">{{$t('teacherModule.seniorTeacherPage')}}</span>
+                </h2>
+                <b-col class="pt-3">
                     <b-button  size="sm" class="mr-2" variant="outline-info"  v-if="addDocStatus==1"  @click="addDocument">
                         <b-icon icon="plus-square" aria-hidden="true" class="mr-3"></b-icon>
                         {{$t('teacherModule.newDocument')}}
@@ -76,43 +73,40 @@
                             <p  v-if="$i18n.locale()=='ru'" class="mr-2 text-danger">{{$t('teacherModule.noAccessAddDoc')}}</p>                         
                     </b-row>
 
-                </b-col>                  
-                <b-col v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_PROFESSOR') || hasRole('ROLE_ASPROFESSOR') || hasRole('ROLE_SENIORTEACHER')">
-                    <b-row>
-                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/W3B2kNwS72I" title="ППС КАЗ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/_-kC_yLfauI" title="ППС РУС" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
-                                           
-                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
-                    </b-row>
-                </b-col>
+                </b-col>    
+            </b-col>
+            <b-col v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_PROFESSOR') || hasRole('ROLE_ASPROFESSOR') || hasRole('ROLE_SENIORTEACHER')">
+                <b-row>
+                    <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/W3B2kNwS72I" title="ППС КАЗ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/_-kC_yLfauI" title="ППС РУС" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
+                                
+                    <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
+                </b-row>
+            </b-col>
 
-                <b-col  v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')">
-                    <b-row>
-                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120"  src="https://www.youtube.com/embed/0KTUECXUNCw" title="Декан,Зав.Каф,Әскери" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/7W0dK9HZ5bI" title="Зав Декан Военная" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
-                            <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                                                     
-                    </b-row>
-                </b-col>
-                <!-- <b-col  v-if="hasRole('ROLE_HEADCATHEDRA')">
-                    <b-row>
-                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/ZSNvO1_ZC8c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                            <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/bhDMvguMCLs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                                                                                
-                    </b-row>
-                </b-col> -->
+            <b-col  v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')">
+                <b-row>
+                    <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120"  src="https://www.youtube.com/embed/0KTUECXUNCw" title="Декан,Зав.Каф,Әскери" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/7W0dK9HZ5bI" title="Зав Декан Военная" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
+                    <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                                                     
+                </b-row>
+            </b-col>                 
 
-                <b-col >
-                    <b-row>
-                        <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
-                    </b-row>
-                    <b-row>
-                        <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>  
-                    </b-row>                        
-                </b-col>                
-                
-            </b-row>
-           
+            <b-col >
+                <b-row>
+                    <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
+                </b-row>
+                <b-row>
+                    <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>  
+                </b-row>                        
+            </b-col>
+        </b-row>                
+      
+        
+        <!-- <b-col lg="12">
+                       
             <b-row>
                 <b-col>
                     <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">  
@@ -127,15 +121,9 @@
                 </b-col> 
             </b-row>            
            
-        </b-col>
+        </b-col> -->
 
-        <!-- <b-col lg="2" class="mb-3">
-            <b-button @click="toYearPlan" variant="outline-secondary"  size="sm" class="mr-2" block>
-                {{$t('enu.teacherDocList.appeal')}}  
-            </b-button>  
-        </b-col>     -->
-
-        <b-row>
+        <b-row class="pt-3">
             <b-col lg="12" class="pt-2">
                 <b-table 
                     ref="recordTable"
@@ -458,8 +446,8 @@ import {apiDomain,getHeader} from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 import AfterComplainrList from "@/components/enu/modal/AfterComplainrList";
 import {mapState} from 'vuex';
-import DecanTemplate from "@/components/enu/comps/DecanTemplate";
-import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
+//import DecanTemplate from "@/components/enu/comps/DecanTemplate";
+//import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 
@@ -467,11 +455,9 @@ export default {
     name : "TeacherDocList",
    
     components:{
-        AddTeacherDocument,
-     
-      
-        DecanTemplate,
-        CathedraTemplate,
+        AddTeacherDocument,  
+        //DecanTemplate,
+        //CathedraTemplate,
         AfterComplainrList
     },
     data(){

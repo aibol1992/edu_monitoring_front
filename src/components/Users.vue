@@ -97,15 +97,18 @@
           
             @row-selected="onUserSelected"
             >
-            <template #head(lastName)="data">
+            <template #head(fullName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
-            <template #head(firstName)="data">
+            <template v-slot:cell(fullName)="row">
+              <span style="max-width:600px; word-wrap:break-word; display:inline-block;">{{row.item.lastName+" "}}{{ row.item.firstName+" "}}{{ row.item.thirName}}</span>
+            </template> 
+            <!-- <template #head(firstName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
             <template #head(thirName)="data">
               <span class="text-info">{{$t(data.label)}}</span>
-            </template>
+            </template> -->
             <template #head(userEmail)="data">
               <span class="text-info">{{$t(data.label)}}</span>
             </template>
@@ -378,17 +381,17 @@ export default {
             label: 'ID'
           },
           {
-            key: 'lastName',
-            label: 'userList.lastName',
+            key: 'fullName',
+            label: 'userPage.fullName',
           },
-          {
-            key: 'firstName',
-            label: 'userList.firstName',
-          },
-          {
-            key: 'thirName',
-            label: 'userList.thirName',
-          },
+          // {
+          //   key: 'firstName',
+          //   label: 'userList.firstName',
+          // },
+          // {
+          //   key: 'thirName',
+          //   label: 'userList.thirName',
+          // },
           {
             key: 'userEmail',
             label: 'enu.landing.teacherForm.regNumber',

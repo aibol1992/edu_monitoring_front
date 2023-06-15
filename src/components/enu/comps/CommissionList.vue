@@ -1,16 +1,24 @@
 <template>    
     <b-col lg="12">
-        <br>
-        <b-col lg="5"  >
-            <b-button @click="toComplaintListForExpert" variant="outline-info"  size="sm" class="mr-2" block>
-                {{$t('enu.teacherDocList.appeals')}}  
-            </b-button>  
-        </b-col>
-       
-        <b-col lg="12" >
-            <h4> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>          
+        <b-row>
+            <b-col lg="5" class="pt-2" >
+                <b-button @click="toComplaintListForExpert" variant="outline-info"  size="sm" class="mr-2" block>
+                    {{$t('enu.teacherDocList.appeals')}}  
+                </b-button>  
+
+                <h4 class="pt-3"> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>  
+            </b-col>
+          
+            <b-col lg="7" class="pt-2" >
+                <b-row>                          
+                        <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/v46W9QG-mck" title="каз эксперт 2022"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
+                        <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/sSv-uIs2LU8" title="рус эксперт 2022" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </b-row>
+            </b-col>
+        </b-row>      
+        <b-col lg="12" >                 
                           
-            <b-row>              
+            <b-row class="pt-2">              
                 <b-col lg="3" class="form-control-sw w-100"  >
                     <b-input-group size="sm" class="mb-2">
                         <b-input-group-prepend is-text>
@@ -73,14 +81,7 @@
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
             </b-row>                   
-             <b-row>  
-                <b-col >
-                    <b-row>                          
-                            <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/v46W9QG-mck" title="каз эксперт 2022"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
-                            <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/sSv-uIs2LU8" title="рус эксперт 2022" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    </b-row>
-                </b-col>
-             </b-row>        
+              
            
         </b-col>
         
@@ -257,7 +258,9 @@
                                             </template>                                           
 
                                             <template v-slot:cell(agreeComment)="row">
-                                                {{row.item.agreeComment||row.item.desagreeComment}}
+                                                <span style="max-width:300px; word-wrap:break-word; display:inline-block;"> 
+                                                    {{row.item.agreeComment||row.item.desagreeComment}}
+                                                </span>
                                             </template>                                           
                                             
                                             <template #head(docActions)="data">
