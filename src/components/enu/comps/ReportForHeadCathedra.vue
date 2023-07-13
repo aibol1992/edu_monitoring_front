@@ -1,6 +1,6 @@
 <template>    
     <b-row>
-        <b-col lg="12">
+        <b-col lg="12" class="pt-2">
             <b-col lg="1">                     
                     <br> <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
             </b-col> 

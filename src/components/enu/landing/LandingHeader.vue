@@ -17,11 +17,11 @@
                 </b-navbar-nav>
                 <!-- Right aligned nav items -->
                 <b-navbar-nav class="ml-auto">
-                    <b-button size="sm" variant="light" class="mr-2" v-b-modal.loginModal>
+                    <b-button size="sm" variant="light" class="mr-3 " v-b-modal.loginModal>
                         <b-icon icon="person" aria-hidden="true"></b-icon>
                         {{$t('system.loginTxt')}}</b-button>
-                     <b-nav-item class="ml-auto" href="/#/contactus">
-                        <b-icon icon="telephone" aria-hidden="true"></b-icon>
+                     <b-nav-item class="ml-auto mr-3" href="/#/contactus">
+                        <b-icon icon="telephone" font-scale="1.7" aria-hidden="true"></b-icon>
                         <span></span>
                         <!-- <span class="text">{{$t('enu.system.contactUsTxt')}}</span> -->
                     </b-nav-item>                    
@@ -341,12 +341,14 @@
   import axios from 'axios';
   import {apiDomain,getHeader} from "@/config/config";
   import Vue from 'vue'
-  const cl = btoa("mysecretistoosecuresonoecanguessit");
-  import Datepicker from 'vuejs-datepicker';
+  //const cl = btoa("mysecretistoosecuresonoecanguessit");
+  //import Datepicker from 'vuejs-datepicker';
   const moment = require('moment')
   const authUser = {};
     export default {
-        components:{Datepicker},
+        components:{
+           // Datepicker
+        },
         name:"LandingHeader" ,
         data(){
             return {
@@ -475,7 +477,6 @@
                 userRoleId:7,
                 userType:0,
                 loanLimit:0,
-
                 cathedraId:0,
                 departmentId : 0,
                 docCats:[],
@@ -525,15 +526,12 @@
 
             axios.post(apiDomain+'/login',{"username":this.login.username,"password":this.login.password},{headers:getHeader()})   
             .then(response=> {
-            
                 //alert(response.data.token);
                 authUser.access_token=response.data.token;
                 //authUser.refresh_token = response.data.refresh_token;
                 window.localStorage.setItem('authUser',JSON.stringify(authUser));
                 this.$router.push({name:'AfterAuth'});
             
-
-        
             })
             .catch(() => {
                    

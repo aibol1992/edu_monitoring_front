@@ -245,7 +245,7 @@ export default {
             // let result = "userName"+userName;
             // let def = "blockid "+blockId; 
             // let exf = "Is expert "+isExpert;           
-            // alert("osi modalma?");
+            //alert("osi modalma? :"+blockId);
             this.teacherForm.docDetails.blockId=blockId;
             this.teacherForm.docDetails.userId=userId;                       
             this.teacherForm.docDetails.userName=userName;

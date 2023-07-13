@@ -59,7 +59,7 @@
                                 </b-button>                             
                                 <b-button pill size="sm" @click="updateRecord(row.item.contentId)" class="mr-2 "  variant="primary" v-b-tooltip :title="$t('system.updateButton')">
                                     <b-icon icon="pencil-square" aria-hidden="true"></b-icon>                                
-                                </b-button><br><br>   
+                                </b-button>   
                                 <b-button pill variant="danger" size="sm" @click="showConfirmModal(row.item.contentId)" class="float-left" v-b-tooltip :title="$t('system.deleteButton')">
                                     <b-icon icon="x-circle" aria-hidden="true"></b-icon>
                                 </b-button>        

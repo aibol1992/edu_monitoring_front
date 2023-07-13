@@ -31,8 +31,7 @@
         >
         </vue-editor>     
       </div>
-      <br >
-      
+      <br >      
       <b-button @click="submitForm" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
       <b-button @click="hideModal" variant="danger">{{$t('system.close')}}</b-button>
       <ContentHistory :refreshRecordTable="refreshRecordTable"/> 

@@ -85,8 +85,9 @@
                     <template v-slot:cell(docActions)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                             <b-button variant="info" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
-                                @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">
-                                {{$t('enu.teacherDocList.downloadDocument')}}                                
+                                @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)" 
+                                v-b-tooltip="{ title: $t('enu.teacherDocList.downloadDocument')}">
+                                 <b-icon icon="download"></b-icon>                              
                             </b-button>
                         </span>
                     </template> 
@@ -114,7 +115,7 @@
 <script>
 import {apiDomain,getHeader} from "@/config/config";
 import AddDocToComplaint from "@/components/enu/modal/AddDocToComplaint";
-import {EventBus} from '@/EventBus.js';
+//import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import Vue from 'vue';
 export default {
@@ -265,7 +266,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                //    alert(JSON.stringify(result));
+                //alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {

@@ -9,12 +9,16 @@
                 <h4 class="pt-3"> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>  
             </b-col>
           
-            <b-col lg="7" class="pt-2" >
+            <b-col lg="6" class="pt-2" >
                 <b-row>                          
-                        <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/v46W9QG-mck" title="каз эксперт 2022"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
-                        <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/sSv-uIs2LU8" title="рус эксперт 2022" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/v46W9QG-mck" title="каз эксперт 2022"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
+                    <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/sSv-uIs2LU8" title="рус эксперт 2022" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </b-row>
             </b-col>
+            <b-col lg="1" class="pt-3" >               
+                <b-avatar class="float-right" v-b-modal.FeedbackListForEx size="lg"  icon="envelope" :badge="countNewMsg" badge-top badge-offset="-0.5em"  v-b-tooltip="{ title: $t('enu.teacherDocList.feedBackHis')}" variant="warning"></b-avatar>
+            </b-col>
+                  
         </b-row>      
         <b-col lg="12" >                 
                           
@@ -418,6 +422,7 @@
           <AddDowmGrade :refreshRecordTable="refreshRecordTable"/>
           <ChangeTechDocs :refreshRecordTable="refreshRecordTable"/>
           <AddSelectBall :refreshRecordTable="refreshRecordTable"/>
+          <FeedbackList :refreshRecordTable="refreshRecordTable"/>
         </b-row>
     </b-col>
         
@@ -434,6 +439,7 @@ import {mapState} from 'vuex';
 import ChangeTechDocs from "@/components/enu/modal/ChangeTechDocs";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
+import FeedbackList from "@/components/enu/modal/FeedbackList";
 
 export default {
     name : "CommissionList",
@@ -443,7 +449,8 @@ export default {
     AddComment,
     AddDowmGrade,
     ChangeTechDocs,
-    AddSelectBall
+    AddSelectBall,
+    FeedbackList
 
 },
     data(){
@@ -583,7 +590,8 @@ export default {
             expandedUsers:[],// ashilgan adamdar
             expandedCats:[], // ashilgan doc categorylar
             teacherDocRelId:0,
-            roles:[]
+            roles:[],
+            countNewMsg:0
            
         }
     },
@@ -608,6 +616,9 @@ export default {
                     }
                 })
             }
+        },
+        nowff(){
+            alert("fdsjhfi");
         },
 
         showCatDocs(catRow){            
@@ -640,7 +651,7 @@ export default {
                 }
                 if(refType==18){
                   this.roles=response.data;
-                }
+                }                
                 if(refType==17){                   
                   this.isBusy = false;
                   this.downdoc=response.data;
@@ -648,12 +659,16 @@ export default {
                 if(refType==27){
                     const exStatus=response.data;
                     this.expertStatus=exStatus[0].configValue;
+                }
+                if(refType==39){
+                  const res=response.data;
+                  this.countNewMsg=res[0].coutMsg                  
                 }                         
                            
           })
        
         },
-
+       
         changeConfirm(docRow,isAgree){
             EventBus.$emit('changeTeacherConfirm',docRow.item.teacherDocRelId,isAgree,docRow.item.docId,docRow.item.userId);
         },
@@ -824,8 +839,10 @@ export default {
         },
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
-        
         },
+        reloadPage() {
+            window.location.reload();
+        }
 
     },
 
@@ -836,8 +853,9 @@ export default {
         this.getRefs(18);
         this.getRefs(21);
         this.getRefs(27);
-        
-        
+        this.getRefs(39); 
+        var vm = this;      
+        EventBus.$on("backrefresh", ()=> vm.reloadPage());
     },
 
     computed:{

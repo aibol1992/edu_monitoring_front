@@ -12,9 +12,9 @@
 
 <script>
 
-import axios from 'axios';
+
 //const menujsonurl = "/admin/user/menu";
-import {apiDomain,getHeader} from "../config/config";
+
 import AppHeader from '../components/AppHeader';
 
 export default {

@@ -7,18 +7,19 @@
                     <b-button @click="toRefortForDecan"  variant="outline-info" size="sm" class="mr-2 no-print" block> {{$t('enu.teacherDocList.RefortForDecan')}}</b-button>                    
                 </b-col>
                 <b-col class="pt-2">                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
-                         <b-icon icon="printer" scale="2"></b-icon>
-                        <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                    <b-button class="float-right  mr-1 no-print" @click="printPage" variant="outline-info">
+                         <b-icon icon="printer" scale="1.5"></b-icon>
                     </b-button>
-                </b-col>                     
+                </b-col> 
+                <b-col lg="1" class="pt-2" >               
+                     <b-avatar  v-b-modal.FeedbackListForEx size="sm-xl" icon="envelope" :badge="countNewMsg" badge-top badge-offset="-0.4em"  v-b-tooltip="{ title: $t('system.message')}" variant="warning"></b-avatar>
+                </b-col>                    
             </b-row>
             
             <b-row>
                 <b-col class="pt-2"> 
                   <h4>  <span class="text-center">{{$t('enu.SuperviserDecanForReport.title')}}</span> </h4>
-                </b-col>           
-                 
+                </b-col>          
             </b-row> 
             <br> 
             <b-row class="mr-2 mr-2 no-print">                
@@ -87,8 +88,7 @@
         <b-row>
             <b-col lg="12" class="pt-2">
                 <b-table 
-                    ref="recordTable"
-                   
+                    ref="recordTable"                   
                     hover selectable
                     :items="recordProvider" 
                     :fields="fields"
@@ -166,7 +166,7 @@
                                         {{Math.round(row.item.takenPoint)}}
                                     </template> 
                                                              
-                                <!-- categordin bashanda shigatin docummentter -->
+                                    <!-- categordin bashanda shigatin docummentter -->
                                     <template v-slot:row-details="row">
                                     <b-card>
                                         <h6>{{$t('enu.documentList.title')}}</h6>
@@ -410,7 +410,7 @@
                 
             </b-col>
           <AddDocRelComplaint :refreshRecordTable="refreshRecordTable"/>         
-
+          <FeedbackList :refreshRecordTable="refreshRecordTable"/>
         </b-row>    
         
     </b-col>
@@ -424,14 +424,13 @@ import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
 import axios from 'axios';
+import FeedbackList from "@/components/enu/modal/FeedbackList";
 export default {
     name : "SuperviserDecanForReport",
 
-    components:{
-          
-        
-        AddDocRelComplaint
-
+    components:{          
+        AddDocRelComplaint,        
+        FeedbackList       
     },
     data(){
         return{
@@ -611,6 +610,7 @@ export default {
             blockId:0,
             docTypeIndex:0,
             downdocs:[],
+            countNewMsg:0
            
         }
     },
@@ -768,23 +768,23 @@ export default {
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             
-              if(refType==15){
-                  this.departments=response.data;
-                  // alert(JSON.stringify(response.data));
-              }
-              if(refType==21){
-                this.cathedraes=response.data;
-            //    alert(JSON.stringify(response.data));
-              }
-              if(refType==18){
-                  this.roles=response.data;
-              }
-            //   if(refType==17){
-            //     // alert(JSON.stringify(response.data));
-            //       this.isBusy = false;
-            //       this.downdoc=response.data;
-            //       return(result.items)
-            //   }                           
+            if(refType==15){
+                this.departments=response.data;
+                
+            }
+            if(refType==21){
+            this.cathedraes=response.data;
+        
+            }
+            if(refType==18){
+                this.roles=response.data;
+            }
+        
+            if(refType==39){
+            const res=response.data;
+            this.countNewMsg=res[0].coutMsg                  
+            }
+                                             
                            
           })
           .catch(() => {
@@ -818,7 +818,9 @@ export default {
             });
         },
        
-       
+        reloadPage() {
+            window.location.reload();
+        }
     },
     created(){
     // this.downGradeCat(ctx);
@@ -826,7 +828,10 @@ export default {
     this.getRefs(21);        
     this.getRefs(3);
     this.getRefs(15);
-    this.getRefs(18);  
+    this.getRefs(18);
+    this.getRefs(39); 
+    var vm = this;      
+    EventBus.$on("backrefresh", ()=> vm.reloadPage());  
        
     },
    

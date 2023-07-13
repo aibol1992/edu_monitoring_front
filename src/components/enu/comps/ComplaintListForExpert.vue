@@ -11,8 +11,7 @@
                     id="departmentId"
                     v-model="departmentId"  
                     @change="refreshTable()"
-                    :placeholder="$t('system.searchText')"
-                    
+                    :placeholder="$t('system.searchText')"                    
                     >
                     <option value=0>{{$t('enu.docDepartmentList.chooseBlock')}}</option>
 
@@ -76,8 +75,8 @@
                     <template #head(fullName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
-                     <template v-slot:cell(fullName)="row">
-                        {{row.item.lastName+" "}}{{row.item.firstName+" "}}{{row.item.thirName}}
+                     <template v-slot:cell(fullName)="row">                        
+                        {{row.item.lastName+" "}}{{row.item.firstName+" "}}{{row.item.thirName}}                      
                     </template>
                     <!--  -->
                   
@@ -121,14 +120,16 @@
                     </template>
                     <template  v-slot:cell(docwarning)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
-                        {{row.item.docWarning }}
-                        <!-- {{row.item}} -->
-                        <br>
-                        <hr v-if="row.item.fileName!='' && row.item.fileName">
-                        <b-button variant="warning" size="sm" class="float-left" 
-                                v-if="row.item.fileName!='' && row.item.fileName" @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">                                
-                                {{$t('enu.teacherDocList.downloadDocument')}}
-                        </b-button>
+                            {{row.item.docWarning }}
+                            <!-- {{row.item}} -->
+                            <br>
+                            <hr v-if="row.item.fileName!='' && row.item.fileName">
+                            <b-button variant="warning" size="sm" class="float-left" 
+                                    v-if="row.item.fileName!='' && row.item.fileName" @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)"
+                                    v-b-tooltip="{ title: $t('enu.teacherDocList.downloadDocument')}"
+                                    >                                
+                                    <b-icon icon="download"></b-icon>                                 
+                            </b-button>
                         </span>   
                         <br>
                     </template>
@@ -138,6 +139,13 @@
                     <template v-slot:cell(agreeComment)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{row.item.desagreeComment}}</span>
                     </template>
+                    <template #head(status)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(status)="row" >
+                        <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
+                        <b-alert variant="danger" class="status"  show v-if="row.item.checkedUserId==null" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
+                    </template>
                     <template #head(docActions)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -146,12 +154,10 @@
                             <b-button v-if="compExpertStatus==true" variant="primary"  v-b-tooltip :title="$t('commissionList.agreeOrdisagree')"  size="sm" class="mr-2" @click="changeConfirm(row)">
                                 <!-- {{$t('commissionList.agreeOrdisagree')}} -->
                                 <b-icon icon="chat-text"></b-icon> 
-                            </b-button>   
-                        
-                            <b-button  v-if="compExpertStatus==true"  v-b-tooltip :title="$t('commissionList.addDocument')" variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
-                                <!-- {{$t('commissionList.addDocument')}} -->
+                            </b-button> 
+                           <!-- <b-button  v-if="compExpertStatus==true"  v-b-tooltip :title="$t('commissionList.addDocument')" variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
                                 <b-icon icon="plus"></b-icon> 
-                            </b-button>         
+                            </b-button> -->
                         </b-row>
                     </template>  
                                   
@@ -244,6 +250,10 @@ export default {
                     key: 'agreeComment',
                     label: 'enu.teacherDocList.agreeComment',
                 }, 
+                {
+                    key: 'status',
+                    label: 'enu.teacherDocList.status',
+                }, 
               
                 {
                     key: 'docActions',
@@ -273,8 +283,7 @@ export default {
             this.selectedRows=items;
         },
 
-        postConfirm(docRow,isExpert){
-             
+        postConfirm(docRow,isExpert){             
             EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
         },         
           
@@ -401,7 +410,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                //   alert(JSON.stringify(result));
+                //alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {
@@ -439,5 +448,13 @@ export default {
 }
 </script>
 <style scoped>
+    .status{
+        border-radius: 10px;
+        padding: 0.25em 0.5rem;
+        text-transform: uppercase;
+        font-weight: 900;
+        font-size: 11px;
+        letter-spacing: .2px;
+    }
 
 </style>

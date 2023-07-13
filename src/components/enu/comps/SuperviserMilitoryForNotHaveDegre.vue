@@ -15,6 +15,10 @@
                         <b-icon icon="printer" scale="2"></b-icon>
                     </b-button>
                 </b-col>
+                <b-col lg="1" class="pt-2" >               
+                     <b-avatar  v-b-modal.FeedbackListForEx size="sm-xl" icon="envelope" :badge="countNewMsg" badge-top badge-offset="-0.4em"  v-b-tooltip="{ title: $t('system.message')}" variant="warning"></b-avatar>
+                </b-col> 
+           
             </b-row>
             
             <b-row>
@@ -369,7 +373,7 @@
                 
             </b-col>
            <AddDocRelComplaint :refreshRecordTable="refreshRecordTable"/>      
-
+           <FeedbackList :refreshRecordTable="refreshRecordTable"/>        
         </b-row>    
         
     </b-col>
@@ -383,13 +387,16 @@ import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
 import axios from 'axios';
-
+import FeedbackList from "@/components/enu/modal/FeedbackList";
+      
 export default {
 
     name : "SuperviserMilitoryForNotHaveDegre",
 
     components:{
-        AddDocRelComplaint     
+        AddDocRelComplaint,
+        FeedbackList      
+       
     },
     data(){
         return{
@@ -557,7 +564,8 @@ export default {
             blockId:0,
             docTypeIndex:0,
             downdocs:[],
-           
+            countNewMsg:0
+        
         }
     },
 
@@ -705,7 +713,10 @@ export default {
             if(refType==18){
                 this.roles=response.data;
             }
-                                 
+            if(refType==39){
+                const res=response.data;
+                this.countNewMsg=res[0].coutMsg                  
+            }             
                            
           })
              .catch(() => {             
@@ -739,8 +750,11 @@ export default {
                 return [];
             });
         },
-       
-       
+
+        reloadPage() {
+            window.location.reload();
+        }       
+     
     },
     created(){
     // this.downGradeCat(ctx);
@@ -748,7 +762,10 @@ export default {
     this.getRefs(21);        
     this.getRefs(3);
     this.getRefs(15);
-    this.getRefs(18);  
+    this.getRefs(18);
+    this.getRefs(39);      
+        var vm = this;      
+        EventBus.$on("backrefresh", ()=> vm.reloadPage());      
        
     },
    

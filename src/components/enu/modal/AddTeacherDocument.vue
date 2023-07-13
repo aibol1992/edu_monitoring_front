@@ -4,10 +4,19 @@
         <b-overlay :show="overlayShow" rounded="sm">
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3">                  
-                   
-                    <b-col sm="auto" md="12"> 
+                        
+                        <b-col sm="auto" md="12"> 
                         <b-row>
-                            
+                            <b-col lg="12">
+                                <b-alert variant="primary" show v-if="$i18n.locale()=='kz'" >
+                                    <span style="color: rgb(0, 102, 204);"><strong>Құрметті қолданушылар!</strong> </span><br>
+                                    <span style="color: rgb(0, 102, 204);">KPI карта автоматты түрде анықталатындықтан, өзіңіздің қызметіңізге немеме ғылыми дәржеңізге карта сай келмесе техникалық қолдауға жүгініңіз!</span>
+                                </b-alert>
+                                <b-alert variant="primary" show v-if="$i18n.locale()=='ru'" >
+                                    <span style="color: rgb(0, 102, 204);"><strong>Уважаемые пользователи!</strong> </span><br>
+                                    <span style="color: rgb(0, 102, 204);">Так как карта KPI определяется автоматически, если карта не подходит под вашу деятельность или ученую степень, обратитесь в техподдержку!</span>
+                                </b-alert>    
+                            </b-col>      
                             <b-col lg="6">
                                 <label for="blockId">{{$t('enu.docCatList.chooseBlock')}}</label>
                                 <select @change="docChange('block')" class="form-control-sm w-100" id="blockId"

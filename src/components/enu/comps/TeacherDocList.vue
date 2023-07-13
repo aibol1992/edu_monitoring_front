@@ -97,16 +97,22 @@
             <b-col >
                 <b-row>
                     <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
+                    <b-col class="text-right">
+                    <b-button variant="warning" v-b-tooltip="{ title: $t('enu.users.feedback')}" @click="$bvModal.show('feedbackModal')">
+                        <b-icon icon="chat-dots"  font-scale="2"></b-icon>            
+                    </b-button>     
+                </b-col>  
                 </b-row>
                 <b-row>
                     <a href="/doc/instruction.rar" target="_blank" >{{$t('kpi.instruction')}}</a>  
-                </b-row>                        
+                </b-row>
+                                     
             </b-col>
+           
         </b-row>                
-      
+       
         
-        <!-- <b-col lg="12">
-                       
+        <!-- <b-col lg="12">                       
             <b-row>
                 <b-col>
                     <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">  
@@ -119,8 +125,7 @@
                         <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
                     </b-col>  
                 </b-col> 
-            </b-row>            
-           
+            </b-row>  
         </b-col> -->
 
         <b-row class="pt-3">
@@ -369,7 +374,7 @@
                     <template v-slot:cell(plannedPoint)="row" >
                          {{Math.round(row.item.plannedPoint)}}  
                     </template>                   
-                    <!-- taken point -->
+                    <!-- tak<b-button id="show-btn" @click="$bvModal.show('bv-modal-example')">Open Modal</b-button>     en point -->
                     <template #head(takenPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -380,7 +385,7 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(complaintList)="row">
-                      <b-button class="mt-2" size="sm" variant="warning" v-b-modal.Commodal >
+                      <b-button v-b-tooltip="{ title: $t('enu.teacherDocList.showComplaintList')}" class="mt-2" size="sm" variant="warning"  v-b-modal.Commodal >
                           <b-icon icon="list-task" aria-hidden="true" class="mt-2" ></b-icon>
                           {{$t("enu.teacherDocList.showComplaintList")}}
                       </b-button>
@@ -413,7 +418,6 @@
                     </template>
                 </b-table>
             </b-col>
-          
             <b-col lg="12">
                 <b-pagination
                     v-model="currentPage"
@@ -434,9 +438,10 @@
                     </b-overlay>
                 </b-modal>                
             </b-col>         
-        </b-row>        
+        </b-row>  
         <AddTeacherDocument :refreshRecordTable="refreshRecordTable"/>        
-        <AfterComplainrList :refreshRecordTable="refreshRecordTable"/>        
+        <AfterComplainrList :refreshRecordTable="refreshRecordTable"/> 
+        <Feedback :refreshRecordTable="refreshRecordTable"/>        
     </b-col>
         
 </template>
@@ -448,6 +453,7 @@ import AfterComplainrList from "@/components/enu/modal/AfterComplainrList";
 import {mapState} from 'vuex';
 //import DecanTemplate from "@/components/enu/comps/DecanTemplate";
 //import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
+import Feedback from "@/components/enu/modal/Feedback";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 
@@ -458,7 +464,8 @@ export default {
         AddTeacherDocument,  
         //DecanTemplate,
         //CathedraTemplate,
-        AfterComplainrList
+        AfterComplainrList,
+        Feedback
     },
     data(){
   

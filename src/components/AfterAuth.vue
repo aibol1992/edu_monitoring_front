@@ -5,7 +5,7 @@
     import axios from 'axios';
     import {mapActions} from 'vuex';
     import {apiDomain,getHeader} from "../config/config";
-    import Vue from 'vue';
+    //import Vue from 'vue';
     export default {
         name:"Auth",
         methods:{

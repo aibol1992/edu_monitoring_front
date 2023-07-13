@@ -9,21 +9,22 @@
             </b-col>
             <b-col lg="12" class="mb-3">
                 <b-row>
-                    <b-col lg="5">
-                    <b-button variant="success" size="sm" class="mr-2" v-b-modal.documentModal>
-                        <b-icon icon="plus" scale="1.5"></b-icon>
-                        {{$t('system.newButton')}}
-                    </b-button>
-                    <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
-                    <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                    </b-col>
-                    <b-col lg="5">                       
+                    <b-col lg="6">
+                        <b-button variant="success" size="sm" class="mr-2" v-b-modal.documentModal>
+                            <b-icon icon="plus" scale="1.5"></b-icon>
+                            {{$t('system.newButton')}}
+                        </b-button>
+                        <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
+                        <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+                    </b-col>                              
+                    
+                    <b-col lg-3 >                       
                         <b-input-group size="sm" class="mb-2">
                             <b-input-group-prepend is-text>
                             <b-icon icon="search"></b-icon>
                             </b-input-group-prepend>
                             <b-form-input
-                           v-model="filter"
+                            v-model="filter"
                             type="search"
                             id="colorInput"
                             size="sm"
@@ -35,10 +36,29 @@
                         <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
                     </b-col>
             </b-row>
-            </b-col>
-            
             <b-row>
-                <b-col lg="12" class="pt-2">
+                <b-col lg-1>                        
+                    <select v-model="documentForm.blockId" id="blockId" class="form-control" size="sm" @change="refreshRecordTable()">
+                        <option value="0">{{$t('enu.docCatList.chooseBlock')}}</option>
+                        <option v-for="(b,k) in blocks" :key="k" :value="b.blockId">
+                            {{$i18n.locale()=='kz' ? b.blockName : b.blockNameRu}}
+                        </option>
+                    </select>
+                </b-col>
+                <b-col  lg-1>
+                    
+                    <select v-model="documentForm.docCatId" id="docCatId" class="form-control" size="sm" @change="refreshRecordTable()">
+                        <option value="0">{{$t('enu.docList.chooseDocCat')}}</option>
+                        <option v-for="(dc,k) in docCats.filter(d=>d.blockId==documentForm.blockId)" :key="k" :value="dc.docCatId">
+                            {{$i18n.locale()=='kz' ? dc.docCatName : dc.docCatNameRu}}
+                        </option>
+                    </select>
+                </b-col>         
+            </b-row>
+            </b-col>
+
+            <b-row>
+                <b-col lg="12" >
                     <b-table 
                         ref="recordTable"
                         striped hover selectable
@@ -117,6 +137,13 @@
                         </template>
                     </b-table>
                 </b-col>
+                <transition name="fade">
+                    <div id="pagetop" class="fixed right-0 bottom-0" v-show="scY > 200" @click="toTop" style="position: fixed; bottom: 20px; right: 20px;">
+                     <b-button pill variant="warning" >
+                        <b-icon icon="arrow-up-square" font-scale="2" ></b-icon>
+                     </b-button>
+                    </div>
+                </transition>
                 <b-col lg="12">
                     <b-pagination
                         v-model="currentPage"
@@ -124,8 +151,7 @@
                         :per-page="perPage"
                         align="fill"
                         size="sm"
-                        class="my-0"
-                        
+                        class="my-0"                        
                     ></b-pagination>
                 </b-col>
             </b-row>
@@ -208,10 +234,37 @@ export default {
             perPage: 20, 
             filter:"",
             selectedRows:[],
-            formula:[]
+            formula:[],
+            blocks:[],
+            docCats:[],
+            documentForm:{
+                blockId:0,
+                docCatId:0
+            },
+            scTimer: 0,
+            scY: 0,
         }
     },
     methods:{
+        handleScroll: function () {
+            if (this.scTimer) return;
+            this.scTimer = setTimeout(() => {
+            this.scY = window.scrollY;
+            clearTimeout(this.scTimer);
+            this.scTimer = 0;
+            }, 100);
+        },
+        toTop: function () {
+            window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+            });
+        },
+       
+        topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        },
         deleteRecord(){
             let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
             if(warn){
@@ -271,6 +324,9 @@ export default {
         recordProvider(ctx){
             //alert("yes");
             this.isBusy = true;
+            ctx.blockId=this.documentForm.blockId;
+            ctx.docCatId=this.documentForm.docCatId;
+            
             let promise = axios.post(apiDomain+'/admin/enu/kpi/doclist',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
@@ -287,16 +343,43 @@ export default {
         },
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
-        }
+        },
+        getRefs(refType){
+            axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
+                .then(response=>{
+                    if(refType=='block'){
+                        this.blocks=response.data;
+                    }
+                    if(refType=='docCatForAdmin'){
+                       // alert(JSON.stringify(response.data));
+                        this.docCats=response.data;
+                    }
+                    
+                })
+                .catch(() => {
+                    //console.log(error.message)
+                    //alert("server dr aldaa uuslee");
+                }
+            ) 
+        },
         
     },
     mounted(){
         var vm = this; 
         EventBus.$on("refreshDocList",()=> vm.refreshRecordTable());
+        this.getRefs('block');
+        this.getRefs('docCatForAdmin');
+        window.addEventListener('scroll', this.handleScroll);
+            
     }
    
 }
 </script>
 <style scoped>
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+}
+
 
 </style>

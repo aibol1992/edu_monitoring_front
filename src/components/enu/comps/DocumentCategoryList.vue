@@ -1,26 +1,22 @@
 <template> 
-    <b-row>
-     
+    <b-row>     
         <b-col lg="2" class="py-3">            
             <h4><span class="bd-content-title">{{$t('enu.documentModule.title')}}</span></h4>    
         </b-col>
         
         <b-col lg="2" class="py-3"> 
-             <b-form  v-on:submit.prevent="submitForm">           
-            <b-row>                           
-                <strong><span> {{$t('enu.blockForm.academicYear')}} </span></strong>
-                
-                    <b-col lg="6">                                                     
-                        <select  class="form-control mr-2" v-model="commentForm.yearId" >                          
-                            <option v-for="(y,k) in years" :key="k" :value="y.yearId" variant="success">{{y.yearVal}}</option>  
-                        </select>                                 
-                    </b-col>
-                    <br>
-                    <b-button type="submit" variant="success"  size="sm" class="mr-2 my-2">  
-                                          
-                        {{$t('system.submitButtonText')}}
-                    </b-button>       
-                  
+            <b-form  v-on:submit.prevent="submitForm">           
+            <b-row>                          
+                <strong><span> {{$t('enu.blockForm.academicYear')}} </span></strong>                
+                <b-col lg="6">                                                     
+                    <select  class="form-control mr-2" v-model="commentForm.yearId" >                          
+                        <option v-for="(y,k) in years" :key="k" :value="y.yearId" variant="success">{{y.yearVal}}</option>  
+                    </select>                                 
+                </b-col>
+                <br>
+                <b-button type="submit" variant="success"  size="sm" class="mr-2 my-2"> 
+                    {{$t('system.submitButtonText')}}
+                </b-button>      
             </b-row> 
             </b-form>  
         </b-col> 
@@ -56,37 +52,38 @@
 
                         <b-button class="mr-2 my-2" size="sm"  @click="expertLock" v-if="expertStatus==true" variant="outline-info">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
-                            Сараптау                        
+                            <span>{{$t("blockList.expert")}} </span>                       
                         </b-button> 
                         <b-button class="mr-2 my-2" size="sm"  @click="expertLock" v-if="expertStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
-                            Сараптау                        
+                            <span>{{$t("blockList.expert")}} </span>                    
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm"  @click="expertDecanHeadLock" v-if="expertDecanHeadStatus==true" variant="outline-info">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
-                            Декан завкафедра сараптау                    
+                            <span>{{$t("blockList.addDecanExpertHead")}} </span>                  
                         </b-button> 
                         <b-button class="mr-2 my-2" size="sm"  @click="expertDecanHeadLock" v-if="expertDecanHeadStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
-                            Декан завкафедра сараптау                     
+                            <span>{{$t("blockList.addDecanExpertHead")}} </span>                  
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm"  @click="complaintLock" v-if="complaintStatus==true" variant="outline-info">
-                            <b-icon icon="unlock" aria-hidden="true"></b-icon>Аппеляция
+                            <b-icon icon="unlock" aria-hidden="true"></b-icon>
+                            <span>{{$t("blockList.addAppel")}} </span>
                         </b-button>
                         <b-button class="mr-2 my-2" size="sm"  @click="complaintLock" v-if="complaintStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
-                            Аппеляция
+                            <span>{{$t("blockList.addAppel")}} </span>
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm"  @click="complaintExpertLock"  v-if="compExpertStatus==true" variant="outline-info">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
-                            Аппеляция қарау
+                            <span>{{$t("blockList.addAppelExpert")}} </span>
                         </b-button>
                         <b-button class="mr-2 my-2" size="sm"  @click="complaintExpertLock" v-if="compExpertStatus==false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
-                            Аппеляция қарау
+                            <span>{{$t("blockList.addAppelExpert")}} </span>
                         </b-button>
                     
                     </b-row>
@@ -101,23 +98,44 @@
                     <span class="bd-content-title">{{$t('enu.documentCategory.title')}}</span>
                 </h5>
             </b-col>
-            <b-col lg="12" class="mb-2">
-            
-                <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>
-                    <b-icon icon="plus" scale="1.5"></b-icon>
-                    {{$t('system.newButton')}}
-                </b-button>
-                <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
-                <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                <b-button variant="warning" size="sm" class="float-right" v-b-modal.blockModal>
-                    <b-icon icon="plus" scale="1.5"></b-icon>
-                    {{$t('enu.blockList.title')}}
-                </b-button>
-
-            </b-col>            
+            <b-row class="mb-2">
+                <b-col lg="3" v-if="selectedRows.length==0">  
+                    <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>
+                        <b-icon icon="plus" scale="1.5"></b-icon>
+                        {{$t('system.newButton')}}
+                    </b-button>                    
+                </b-col>
+                <b-col lg="5" v-if="selectedRows.length==1" >  
+                    <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>
+                        <b-icon icon="plus" scale="1.5"></b-icon>
+                        {{$t('system.newButton')}}
+                    </b-button>
+                    <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
+                    <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
+                </b-col>
+                <b-col lg="5">                        
+                    <select v-model="documentForm.blockId" id="blockId" class="form-control" size="sm" @change="refreshRecordTable()">
+                        <option value="0">{{$t('enu.docCatList.chooseBlock')}}</option>
+                        <option v-for="(b,k) in blocks" :key="k" :value="b.blockId">
+                            {{$i18n.locale()=='kz' ? b.blockName : b.blockNameRu}}
+                        </option>
+                    </select>
+                </b-col>
+                <b-col lg="3" v-if="selectedRows.length==0">
+                    <b-button variant="warning" size="sm" class="float-right" v-b-modal.blockModal>
+                        <b-icon icon="plus" scale="1.5"></b-icon>
+                        {{$t('enu.blockList.title')}}
+                    </b-button>
+                </b-col>
+                <b-col lg="2" v-if="selectedRows.length==1">
+                    <b-button variant="warning" size="sm" class="float-right" v-b-modal.blockModal>
+                       
+                        {{$t('enu.blockList.title')}}
+                    </b-button>
+                </b-col>
+            </b-row>            
             <b-row>
-                <b-col lg="8" class="mr-3">
-                                     
+                <b-col lg="8" class="mr-3">                                     
                     <b-input-group size="sm" class="mb-2">
                         <b-input-group-prepend is-text>
                         <b-icon icon="search"></b-icon>
@@ -129,8 +147,7 @@
                         size="sm"
                         :placeholder="$t('system.searchText')"
                         ></b-form-input>
-                    </b-input-group>
-                        
+                    </b-input-group>                        
                 </b-col>
                 <b-col lg="3" class="text-right">
                     <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
@@ -171,15 +188,18 @@
                         <template v-slot:cell(docCatName)="row">
                             {{$i18n.locale()=='kz' ? row.item.docCatName : row.item.docCatNameRu}}
                         </template>
-                        <template v-slot:cell(docCatId)="{ rowSelected }">
+                        
+                        <template v-if="selectedRows.length>0" v-slot:cell(docCatId)="{ rowSelected }">
                             <template v-if="rowSelected">
                                 <span aria-hidden="true">&check;</span>
                                 <span class="sr-only">Selected</span>
+
                             </template>
                             <template v-else>
                                 <span aria-hidden="true">&nbsp;</span>
-                                <span class="sr-only">Not selected</span>
-                            </template>
+                                <span class="sr-only">Not selected</span> 
+                                                           
+                            </template>                        
                         </template>
                         <template v-slot:table-busy>
                             <div class="text-center text-info my-2">
@@ -239,9 +259,16 @@ export default {
     data(){
         return{
             fields: [
+                
                 {
                     key: 'docCatId',
                     label: 'ID'
+                },
+                {
+                    key: 'blockName',
+
+                    label: 'enu.documentCategory.blockListName',
+                    
                 },
                 {
                     key: 'docCatName',
@@ -257,12 +284,7 @@ export default {
                     label: 'enu.docCatList.maxPoint',
                     variant:'danger'
                 },
-                {
-                    key: 'blockName',
-
-                    label: 'enu.documentCategory.blockListName',
-                    variant:'info'
-                }
+                
             ],
             isSmall:false,
             isBusy:false,
@@ -281,7 +303,10 @@ export default {
             complaintStatus:false,
             compExpertStatus:false,
             expertDecanHeadStatus:false,
-            giftStatusShow:false
+            giftStatusShow:false,
+            documentForm:{
+                blockId:0
+            }
            
         }
     },
@@ -356,9 +381,6 @@ export default {
                     this.giftStatusShow=giftStatus[0].configValue;
                         //  alert(JSON.stringify(compExStatus[0].configValue));
                 }
-                
-            })
-            .catch(() => {
                 //console.log(error.message)
                 //alert("kate");
             })
@@ -420,6 +442,25 @@ export default {
             )  
             
         },
+        showGift(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postGiftLock',{},{headers:getHeader()})
+            .then(()=>{
+                this.getRefs(31);
+                // EventBus.$emit('addDocStatus');
+                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )  
+            
+        },
         complaintLock(evt){
             evt.preventDefault();
             axios.post(apiDomain+'/admin/enu/kpibuisness/complaintLock',{},{headers:getHeader()})
@@ -459,25 +500,7 @@ export default {
             
         },
 
-        showGift(evt){
-            evt.preventDefault();
-            axios.post(apiDomain+'/admin/enu/kpibuisness/postGiftLock',{},{headers:getHeader()})
-            .then(()=>{
-                this.getRefs(31);
-                // EventBus.$emit('addDocStatus');
-                    
-            })
-            .catch(error => {
-                    //console.log(error.message)
-                    this.$bvToast.toast(error.message, {
-                        variant:'danger',
-                        title: Vue.i18n.translate('system.errorTitle'),
-                        autoHideDelay: 5000
-                    })
-                }
-            )  
-            
-        },
+      
 
         updateRecord(){
 
@@ -524,25 +547,55 @@ export default {
 
         recordProvider(ctx){            
             this.isBusy = true;
+            ctx.blockId=this.documentForm.blockId;
             let promise = axios.post(apiDomain+'/admin/enu/kpi/documentcatlist',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                // alert(result.items);
+                //alert(JSON.stringify(result.items));
                 this.commentForm.yearId=result.items[0].activYearId;
             
                 return(result.items)
             })
             .catch(error => {
                 this.isBusy = false
-                alert(error.message +"\r\n\r\n"+" Құжат жоқ");
-                return [];
+               
+                if(error.message=="Cannot read properties of undefined (reading 'activYearId')"){
+                    this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.noDocs'), {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000,
+                        solid: true, 
+                        appendToast: true, 
+                        toaster: 'b-toaster-top-center'
+                        
+                    })
+                }else{
+                    alert(error.message);
+                }
+
+                return;
             });
         },
         refreshRecordTable(){
             this.$refs.recordTable.refresh();
-        }
+        },
+        getRefsName(refType){
+            axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
+                .then(response=>{
+                    if(refType=='block'){
+                        this.blocks=response.data;
+                    }
+                   
+                    
+                })
+                .catch(() => {
+                    //console.log(error.message)
+                    //alert("server dr aldaa uuslee");
+                }
+            ) 
+        },
     },
     created(){
         this.getRefs(23);
@@ -553,10 +606,14 @@ export default {
         this.getRefs(29);
         this.getRefs(30);
         this.getRefs(31);
-       
+        this.getRefsName('block');
     }
 }
 </script>
 <style scoped>
-
+    .b-toaster-top-center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    }
 </style>

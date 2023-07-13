@@ -1,17 +1,13 @@
 <template>    
     <div>       
-        <h4 class="mb-2 mt-3 text-center" v-if="$i18n.locale()=='kz'" >Хабарландыру</h4>
+        <h3 class="mb-2 mt-3 text-center" v-if="$i18n.locale()=='kz'" >Хабарландыру</h3>
         <b-card  v-if="$i18n.locale()=='kz'"  bg-variant="light" text-variant="black" >
             <b-card-text v-for="(d,i) in contents" :key="i">
                 <p v-html="d.contentText"></p>
-           
-                 
-                
-                   
             </b-card-text>       
         </b-card>    
     
-        <h4 class="mb-2 mt-3 text-center"  v-if="$i18n.locale()=='ru'">Объявление</h4>
+        <h3 class="mb-2 mt-3 text-center"  v-if="$i18n.locale()=='ru'">Объявление</h3>
         <b-card  v-if="$i18n.locale()=='ru'" bg-variant="light" text-variant="black">
             <b-card-text v-for="(d,i) in contents" :key="i">
                 <p v-html="d.contentTextRu"></p>
@@ -20,18 +16,17 @@
     </div>
 </template>
 <script>
-import {apiDomain,getHeader} from "@/config/config";
+import {apiDomain} from "@/config/config";
 import axios from 'axios';
-import {VueEditor} from "vue2-editor";
 export default {
     name : "Home",
     components:{
-        VueEditor,        
+              
     },
     
     data(){
         return{        
-            contents:[]         
+            contents:[]        
             
         }
     },

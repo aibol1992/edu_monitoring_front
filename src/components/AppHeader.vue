@@ -48,22 +48,24 @@
              <b-icon icon="globe" aria-hidden="true"></b-icon>
             {{$t('mainMenu.currentLang')}}           
           </template>
-          <b-dropdown-item href="javascript:void(0)"  v-for="locale in $i18n.locales()" :key="'i81n-' + locale" @click="$i18n.set(locale)">
-			      <b-icon icon="globe" aria-hidden="true"></b-icon>
-            {{"  "+"  "+locale}}
+          <b-dropdown-item href="javascript:void(0)" v-for="locale in $i18n.locales()" :key="'i81n-' + locale" @click="$i18n.set(locale)">
+            <b-icon icon="globe" aria-hidden="true"/>
+            {{locale}}
           </b-dropdown-item>
+          
         </b-nav-item-dropdown> 
         
         <b-nav-item-dropdown right>          
           <template #button-content>
             <b-icon icon="person-circle" scale="1.3" aria-hidden="true" ></b-icon> 
-            {{loginedUser.lastName + ' ' + loginedUser.firstName}}
+            {{loginedUser.lastName}} {{loginedUser.firstName}}
           </template>
           <!-- <b-dropdown-item href="javascript:void(0)">Құпия сөз</b-dropdown-item> -->
           <b-dropdown-item href="javascript:void(0)" variant="info" @click="logOut">
             <b-icon icon="power" aria-hidden="true"></b-icon>
             {{$t('logOut')}}
           </b-dropdown-item>
+          
           
         </b-nav-item-dropdown>
        

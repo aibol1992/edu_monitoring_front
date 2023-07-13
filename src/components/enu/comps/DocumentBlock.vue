@@ -51,7 +51,7 @@
                                 <option value="1">{{$t('enu.block.leaverYes')}}</option>
                                 <option value="2">{{$t('enu.block.leaverNo')}}</option>                                
                             </select>  
-                        </b-col>            
+                        </b-col>    
                         <b-col sm="auto" md="12">
                             <label for="blockName">{{$t('enu.blockForm.blockName')}}</label>
                             <b-form-input
