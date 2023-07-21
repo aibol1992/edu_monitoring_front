@@ -109,7 +109,7 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(blockName)="row">
-                        {{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}
+                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}</span>
                     </template>
                     <template #head(docCatName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -121,14 +121,14 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docName)="row">
-                        <span style="max-width:200px; word-wrap:break-word; display:inline-block;">{{row.item.docName}}</span>
+                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{row.item.docName}}</span>
                     </template>                    
                   
                     <template #head(subdivision)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(subdivision)="row">
-                        {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
+                        <span style="max-width:250px; word-wrap:break-word; display:inline-block;">{{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}</span>
                     </template> 
                     <template #head(docwarning)="data">
                         <span class="text-info" >{{$t(data.label)}}</span>
@@ -152,7 +152,14 @@
                     </template>
                     <template v-slot:cell(agreeComment)="row">
                         <span style="max-width:200px; word-wrap:break-word; display:inline-block;">{{row.item.desagreeComment}}</span>
-                    </template>                                                  
+                    </template>  
+                    <template #head(status)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(status)="row" >
+                        <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
+                        <b-alert variant="danger" class="status"  show v-if="row.item.checkedUserId==null" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
+                    </template>                                                
                    
                 </b-table>
             </b-col>
@@ -233,6 +240,10 @@ export default {
                 {
                     key: 'agreeComment',
                     label: 'enu.teacherDocList.agreeComment',
+                }, 
+                {
+                    key: 'status',
+                    label: 'enu.teacherDocList.status',
                 }, 
             
             ],
@@ -379,7 +390,7 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                //   alert(JSON.stringify(result));
+                   //alert(JSON.stringify(result));
                 return(result.items)
             })
             .catch(error => {
@@ -444,6 +455,14 @@ export default {
             display: show !important;
             width:100% !important;
         }
+    }
+    .status{
+        border-radius: 10px;
+        padding: 0.25em 0.5rem;
+        text-transform: uppercase;
+        font-weight: 900;
+        font-size: 11px;
+        letter-spacing: .2px;
     } 
 </style>
 

@@ -75,13 +75,7 @@
                     </template>                    
                      <template #head(docActions)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
-                    <template #head(agreeComment)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
-                    </template>
-                    <template v-slot:cell(agreeComment)="row">                        
-                        {{row.item.desagreeComment}}
-                    </template>
+                    </template>                   
                     <template v-slot:cell(docActions)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                             <b-button variant="info" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
@@ -91,7 +85,19 @@
                             </b-button>
                         </span>
                     </template> 
-                                  
+                    <template #head(agreeComment)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(agreeComment)="row">                        
+                        {{row.item.desagreeComment}}
+                    </template>
+                    <template #head(status)="data">
+                        <span class="text-info">{{$t(data.label)}}</span>
+                    </template>
+                    <template v-slot:cell(status)="row" >
+                        <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
+                        <b-alert variant="danger" class="status"  show v-if="row.item.checkedUserId==null" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
+                    </template>                     
                    
                 </b-table>
             </b-col>
@@ -158,12 +164,16 @@ export default {
                 },
                 {
                     key: 'docActions',
-                    label: 'enu.teacherDocList.docActions',
+                    label: 'enu.teacherDocList.downloadDocument',
                 },
                 {
                     key: 'agreeComment',
                     label: 'enu.teacherDocList.agreeComment',
-                }, 
+                },
+                {
+                    key: 'status',
+                    label: 'enu.teacherDocList.status',
+                },  
 
             
             ],
@@ -292,5 +302,12 @@ export default {
 }
 </script>
 <style scoped>
-
+.status{
+        border-radius: 10px;
+        padding: 0.25em 0.5rem;
+        text-transform: uppercase;
+        font-weight: 900;
+        font-size: 11px;
+        letter-spacing: .2px;
+    } 
 </style>
