@@ -306,7 +306,8 @@ export default {
             giftStatusShow:false,
             documentForm:{
                 blockId:0
-            }
+            },
+            docCatPersentBall:[]
            
         }
     },
@@ -500,10 +501,8 @@ export default {
             
         },
 
-      
-
         updateRecord(){
-
+            this.updateRecord1();
             if(this.selectedRows.length==1){
                 let id = this.selectedRows[0].docCatId;
                 if(id && id>0){
@@ -525,6 +524,36 @@ export default {
             }
         
         },
+        //aralyk dengeylerdi kaitaradi
+        updateRecord1(){
+           
+            if(this.selectedRows.length==1){
+                let id = this.selectedRows[0].docCatId;
+                if(id && id>0){
+                    axios.post(apiDomain+'/admin/enu/ref/getListPersent',{refId:id},{headers:getHeader()})
+                    .then(response=>{
+                        let rData = response.data;
+                        const rDataGen=rData.map(item => [
+                                { "min": "", "value": item.persent_min.toString() },
+                                { "max": "", "value": item.persent_max.toString() },
+                                { "ball": "", "value": item.ball.toString() }
+                            ]);
+                        //alert(JSON.stringify(rDataGen))
+                        EventBus.$emit('documentCategory1',rDataGen);
+                        
+                    })
+                    .catch(error => {
+                        //console.log(error.message)
+                        this.$bvToast.toast(error.message, {
+                            title: 'қате',
+                            autoHideDelay: 5000
+                        })
+                    }) 
+                }
+            }
+        
+        },
+       
 
         submitForm(evt){
             evt.preventDefault();
@@ -607,6 +636,7 @@ export default {
         this.getRefs(30);
         this.getRefs(31);
         this.getRefsName('block');
+        
     }
 }
 </script>

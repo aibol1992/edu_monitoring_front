@@ -251,8 +251,7 @@ export default {
             isBusy:false,
             totalRows:0,
             currentPage:1,
-            perPage: 100,
-             
+            perPage: 100,             
             filter:"",
             selectedRows:[],
             departments:[],
@@ -276,7 +275,7 @@ export default {
             EventBus.$emit('changeTeacherConfirm',docRow.item.complaintId);
         },
         
-         hasRole(roleName){
+        hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
                 //alert(JSON.stringify(roleNames));
@@ -290,8 +289,7 @@ export default {
                 return false;
             }
         
-        },
-       
+        },       
 
         deleteRecord(){
             let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
@@ -410,18 +408,19 @@ export default {
         }
         
     },
-     created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);
-     this.getRefs(21);       
+    created(){
+        // this.downGradeCat(ctx);
+        this.getRefs(17);        
+        this.getRefs(3);
+        this.getRefs(15);
+        this.getRefs(18);
+        this.getRefs(21);       
          
        
 
     },
-     computed:{
+    
+    computed:{
     ...mapState([
             'loginedUser'
         ])

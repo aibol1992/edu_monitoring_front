@@ -384,6 +384,8 @@ export default {
 	"enu.teacherDocList.notViewed":"Не просмотрено",
 	"enu.teacherDocList.feedBackHis":"Отправленные",
 	"enu.teacherDocList.answered":"Ответил",
+	"enu.addDocList.averageLevel":"Добавить средний уровень выполнения",
+	
 
 };
 

@@ -403,5 +403,6 @@ export default {
 	"enu.teacherDocList.notViewed":"Қаралмады",
 	"enu.teacherDocList.feedBackHis":"Жіберілгендер",
 	"enu.teacherDocList.answered":"Жауап берілді",
+	"enu.addDocList.averageLevel":"Орташа өнімділік деңгейін қосыңыз",
 	
 };

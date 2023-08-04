@@ -87,7 +87,37 @@
                         step="any" 
                         :placeholder="$t('enu.docCatList.maxPoint')"
                     ></b-form-input>  
-                </b-col>                
+                </b-col> 
+                <b-col class="pt-2">
+                    <label for="maxValue">{{$t('enu.addDocList.averageLevel')}}</label>                                       
+                    <div v-for="(row, rowIndex) in rows" :key="rowIndex">
+                        <b-row class="pt-2" lg="12">
+                            <b-col  v-for="(item, colIndex) in row" :key="colIndex" >
+                                 <b-form-input 
+                                    v-model="item.value" 
+                                    :placeholder="getPlaceholder(colIndex)"
+                                    required  
+                                    type="number" 
+                                    step="0.01" 
+                                    min="0.00"
+                                >
+                                </b-form-input>
+                            </b-col>
+                            <b-col>
+                                <b-button @click="removeRow(rowIndex)" variant="danger" pill size="sm" v-b-tooltip :title="$t('commissionList.delete')">
+                                    <b-icon icon="trash" scale="1.5"  ></b-icon>
+                                </b-button>
+                            </b-col>
+                        </b-row>
+                    </div>
+                    <div class="pt-2" >
+                        <b-button @click="addFormInput" variant="primary"  size="sm" pill v-b-tooltip :title="$t('enu.addDocList.averageLevel')">
+                            <b-icon icon="plus" scale="1.5"  ></b-icon>
+                        </b-button>                        
+                    </div>
+                                        
+                </b-col>
+                                              
             </b-form-row>
             <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
             <b-button type="reset" variant="danger">{{$t('system.cancelButtonText')}}</b-button>
@@ -121,12 +151,37 @@ export default {
                isCathedra1:false,
                isCathedra:false,
                isPercent1:false,
-               isPercent:false
+               isPercent:false,
+               inputRowsValues:[]
             },
-            blocks:[]
+            blocks:[],
+            rows: [],
+            lastRowIndex: -1
         }
     },
     methods:{
+        
+        addFormInput() {
+            this.rows.push([{ min: "" }, { max: "" },{ ball: "" }]);
+            this.lastRowIndex = this.rows.length - 1;
+        },
+        removeRow(rowIndex) {
+            this.rows.splice(rowIndex, 1);
+            this.lastRowIndex = this.rows.length - 1; 
+        },
+       
+        getPlaceholder(colIndex) {           
+            if (colIndex === 0) {
+                return Vue.i18n.locale()=='kz' ? "Бастапқы %":"Пороговый %";
+                } else if (colIndex === 1) {
+                return Vue.i18n.locale()=='kz' ? "Жоғарғы %":"максимальный %";
+                }else if (colIndex === 2) {
+                    return Vue.i18n.locale()=='kz' ? "Сәйкес балл %":"Соответствующий балл %";
+                } else {
+                return "";
+            }
+        },
+            
         clearForm(){
             this.documentCategoryForm={
                 blockId:0,
@@ -140,8 +195,10 @@ export default {
                 isRektor:false,
                 isCathedra:false,
                 isPercent1:false,
-                isPercent:false
-            }
+                isPercent:false,
+                
+            },
+            this.rows= []
         },
         updateRecord(rData){
             // alert(rData.blockId);
@@ -156,11 +213,17 @@ export default {
             rData.isDecan==1 ?    this.documentCategoryForm.isDecan1=true : this.documentCategoryForm.isDecan1=false;
             rData.isRector==1 ?   this.documentCategoryForm.isRektor1=true : this.documentCategoryForm.isRektor1=false;
             rData.isCathedra==1 ? this.documentCategoryForm.isCathedra1=true : this.documentCategoryForm.isCathedra1=false;
-            rData.isPercent==1 ? this.documentCategoryForm.isPercent1=true : this.documentCategoryForm.isPercent1=false;
-           
+            rData.isPercent==1 ? this.documentCategoryForm.isPercent1=true : this.documentCategoryForm.isPercent1=false;           
             this.$bvModal.show('modal');
         },
+        updateRecordPersent(rDataGen){
+            //alert(JSON.stringify(rDataGen));
+            this.rows=rDataGen;
+        },
         submitForm(evt){
+            let valuesList = this.rows.flatMap(row => row.map(item => item.value));
+            this.documentCategoryForm.inputRowsValues=valuesList;
+            //alert(JSON.stringify(this.rows));
             evt.preventDefault();
             if(this.documentCategoryForm.downGrade1){
                 this.documentCategoryForm.downGrade=1;
@@ -200,7 +263,7 @@ export default {
                 })
                 return ;
             }
-            // alert(JSON.stringify(this.documentCategoryForm))
+            //alert(JSON.stringify(this.documentCategoryForm))
             axios.post(apiDomain+'/admin/enu/kpi/postdocumentcategory',this.documentCategoryForm,{headers:getHeader()})
             .then(()=>{
                 this.clearForm();
@@ -218,7 +281,7 @@ export default {
                 }
             ) 
         },
-
+      
         getRefs(refType){
             axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:'block'},{headers:getHeader()})
                 .then(response=>{
@@ -239,6 +302,7 @@ export default {
     created(){
         var vm = this;
         EventBus.$on("documentCategory", (rData)=> vm.updateRecord(rData));
+        EventBus.$on("documentCategory1", (rDataGen)=> vm.updateRecordPersent(rDataGen));
     }
     
     
