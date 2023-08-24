@@ -96,7 +96,7 @@
 
             <b-col >
                 <b-row>
-                    <a  href="/doc/guide.rar" target="_blank" >{{$t('kpi.tutorial')}}</a>
+                    <a  href="https://drive.google.com/u/1/uc?id=1x57lC1Psf8n3HOEK1pPD0vbPDjMyEh5d&export=download" target="_blank" >{{$t('kpi.tutorial')}}</a>
                     <b-col class="text-right">
                     <b-button variant="warning" v-b-tooltip="{ title: $t('enu.users.feedback')}" @click="$bvModal.show('feedbackModal')">
                         <b-icon icon="chat-dots"  font-scale="2"></b-icon>            

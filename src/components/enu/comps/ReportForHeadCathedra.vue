@@ -313,7 +313,7 @@ export default {
     },
     created(){    
         this.getRefs(15);
-        this.getRefs(9);
+        //this.getRefs(9);
         this.getReportData();
     },
     

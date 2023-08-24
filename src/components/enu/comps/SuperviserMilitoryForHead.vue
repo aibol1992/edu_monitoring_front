@@ -747,9 +747,9 @@ export default {
                 this.roles=response.data;
             }
             if(refType==39){
-            const res=response.data;
-            this.countNewMsg=res[0].coutMsg                  
-        }
+                const res=response.data;
+                this.countNewMsg=res[0].coutMsg                  
+            }
                             
           })
              .catch(() => {             

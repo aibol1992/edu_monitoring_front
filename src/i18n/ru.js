@@ -13,6 +13,7 @@ export default {
 		unSelectAll:'Снять все',
 		status:'Статус',
 		yes:'да',
+		have:'Есть',
 		no:'Нет',
 		backbutton:'< назад',
 		announcement:'Объявьление',
@@ -385,8 +386,10 @@ export default {
 	"enu.teacherDocList.feedBackHis":"Отправленные",
 	"enu.teacherDocList.answered":"Ответил",
 	"enu.addDocList.averageLevel":"Добавить средний уровень выполнения",
-	
-
+	"enu.giftList.addGift":"Назначить вознаграждение",
+	"blockList.lockGiftForSub":"Наблюдатель",
+	"enu.doccathedraList.acDegree":"Если есть ученый степень",
+	"userList.academicDegree":"Ученый степень"
 };
 
 

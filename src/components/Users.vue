@@ -145,12 +145,18 @@
           <template v-slot:cell(departmentName)="row">
               {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
           </template>
-            <template #head(cathedraName)="data">
+          <template #head(cathedraName)="data">
             <span class="text-info">{{$t(data.label)}}</span>
           </template>
           <template v-slot:cell(cathedraName)="row">
               {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
-          </template>            
+          </template> 
+          <template #head(academicDegree)="data">
+            <span class="text-info">{{$t(data.label)}}</span>
+          </template>
+          <template v-slot:cell(academicDegree)="row">
+              {{row.item.academicDegree===1 ? $t('system.have'):$t('system.no') }}
+          </template>                
           <template v-slot:table-busy>
             <div class="text-center text-info my-2">
               <b-spinner class="align-middle"></b-spinner>
@@ -222,6 +228,14 @@
 
                       </b-col>
                       
+                      <b-col sm="auto" md="12">
+                        <label for="isDegree">{{$t('enu.doccathedraList.acDegree')}}</label>
+                        <b-form-checkbox
+                            id="isDegree"
+                            v-model="userForm.isDegree1"
+                        ></b-form-checkbox>    
+                      </b-col>
+
                       <b-col sm="auto" md="12">
                           <label for="lastName">{{$t('userList.lastName')}}</label>
                           <b-form-input
@@ -298,7 +312,7 @@
                   </b-col>
 
                   <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==15">
-
+academicDegree
                     <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>                    
                     <select 
                       v-model="userForm.subdivisionId" id="subdivisionId" class="form-control ">                                                                               
@@ -405,9 +419,13 @@ export default {
             key: 'roleName',
             label:'userList.role',
           },
-           {
+          {
             key: 'subdivisionName',
             label:'userList.subdivisionName',
+          },
+          {
+            key: 'academicDegree',
+            label:'userList.academicDegree',
           }
       ],
       isBusy:false,
@@ -435,7 +453,9 @@ export default {
         subdivisionName:"",
         subdivisionNameRu:"",
         subdivisionId:0,       
-        docCats:[]
+        docCats:[],
+        isDegree1:false,
+        isDegree:false
         
       },
 
@@ -509,8 +529,9 @@ export default {
         if(userId>0){
           axios.get(apiDomain+'/admin/getuser/'+userId,{headers:getHeader()})
           .then(response=>{
-            // alert(JSON.stringify(response.data));
+            //alert(JSON.stringify(response.data));            
             this.userForm=response.data;
+            this.userForm.isDegree1=response.data.isDegree;            
             this.$bvModal.show('userModal')    
           })
           .catch(error => {
@@ -539,7 +560,8 @@ export default {
         departmentId:0,
         cathedraId:0,
         subdivisionId:0,
-        
+        isDegree1:false,
+        isDegree:false
       }
     },
 
@@ -553,7 +575,11 @@ export default {
         if(!this.userForm.docCats){
           this.userForm.docCats=[];
         }
-        
+        if(this.userForm.isDegree1){
+          this.userForm.isDegree=true;
+        }else{
+          this.userForm.isDegree=false;
+        }
         axios.post(apiDomain+'/admin/core/postuser/',this.userForm,{headers:getHeader()})
           .then(response=>{
             let localVariant = "info";
@@ -604,7 +630,7 @@ export default {
         const result = response.data;
         this.isBusy = false
         this.totalRows=result.recordCount;
-        // alert(JSON.stringify(result));
+         //alert(JSON.stringify(result));
         return(result.items)
       }).catch(() => {
         this.isBusy = false

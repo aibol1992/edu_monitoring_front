@@ -32,15 +32,7 @@
                 <br><br>
                 <b-col lg="10"> 
                     <b-row>
-                        <b-button class="mr-2 my-2" size="sm"  @click="showGift" v-if="giftStatusShow==true" variant="outline-info">
-                            <b-icon icon="cash-stack"  class="mr-2" aria-hidden="true"></b-icon>
-                            <span>{{$t("blockList.addGift")}} </span>                         
-                        </b-button>
-                        <b-button class="mr-2 my-2" size="sm"  @click="showGift" v-if="giftStatusShow==false" variant="outline-danger">
-                            <b-icon icon="cash-stack" aria-hidden="true" class="mr-2"></b-icon> 
-                           <span>{{$t("blockList.addGift")}} </span>                                                 
-                        </b-button>
-                        
+                       
                         <b-button class="mr-2 my-2" size="sm"  @click="addDocLock" v-if="addDocStatus==true" variant="outline-info">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{$t("system.addDocStatus")}} </span>                         
@@ -85,6 +77,25 @@
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             <span>{{$t("blockList.addAppelExpert")}} </span>
                         </b-button>
+                        <b-button class="mr-2 my-2" size="sm"  @click="showGiftForSub" v-if="giftStatusForSub==true" variant="outline-info">
+                            <b-icon icon="unlock"  class="mr-2" aria-hidden="true"></b-icon>
+                            <span>{{$t("blockList.lockGiftForSub")}} </span>                         
+                        </b-button>
+                        <b-button class="mr-2 my-2" size="sm"  @click="showGiftForSub" v-if="giftStatusForSub==false" variant="outline-danger">
+                            <b-icon icon="lock" aria-hidden="true" class="mr-2"></b-icon> 
+                           <span>{{$t("blockList.lockGiftForSub")}} </span>                                                 
+                        </b-button>
+
+                        <b-button class="mr-2 my-2" size="sm"  @click="showGift" v-if="giftStatusShow==true" variant="outline-info">
+                            <b-icon icon="cash-stack"  class="mr-2" aria-hidden="true"></b-icon>
+                            <span>{{$t("blockList.addGift")}} </span>                         
+                        </b-button>
+                        <b-button class="mr-2 my-2" size="sm"  @click="showGift" v-if="giftStatusShow==false" variant="outline-danger">
+                            <b-icon icon="cash-stack" aria-hidden="true" class="mr-2"></b-icon> 
+                           <span>{{$t("blockList.addGift")}} </span>                                                 
+                        </b-button>
+
+                       
                     
                     </b-row>
                 </b-col>
@@ -304,6 +315,7 @@ export default {
             compExpertStatus:false,
             expertDecanHeadStatus:false,
             giftStatusShow:false,
+            giftStatusForSub:false,
             documentForm:{
                 blockId:0
             },
@@ -382,6 +394,11 @@ export default {
                     this.giftStatusShow=giftStatus[0].configValue;
                         //  alert(JSON.stringify(compExStatus[0].configValue));
                 }
+                if(refType==40){
+                    const giftStatusSub=response.data;
+                    this.giftStatusForSub=giftStatusSub[0].configValue;
+                        //  alert(JSON.stringify(compExStatus[0].configValue));
+                }
                 //console.log(error.message)
                 //alert("kate");
             })
@@ -448,6 +465,25 @@ export default {
             axios.post(apiDomain+'/admin/enu/kpibuisness/postGiftLock',{},{headers:getHeader()})
             .then(()=>{
                 this.getRefs(31);
+                // EventBus.$emit('addDocStatus');
+                    
+            })
+            .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        variant:'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 5000
+                    })
+                }
+            )  
+            
+        },
+        showGiftForSub(evt){
+            evt.preventDefault();
+            axios.post(apiDomain+'/admin/enu/kpibuisness/postForSubGiftLock',{},{headers:getHeader()})
+            .then(()=>{
+                this.getRefs(40);
                 // EventBus.$emit('addDocStatus');
                     
             })
@@ -635,6 +671,7 @@ export default {
         this.getRefs(29);
         this.getRefs(30);
         this.getRefs(31);
+        this.getRefs(40);
         this.getRefsName('block');
         
     }

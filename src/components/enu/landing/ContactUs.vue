@@ -8,7 +8,7 @@
 <p>Садвокасов Рустем Калиаскарович, Tел: 31-215, Email: <a href="mailto:sadvokassov_rk@enu.kz">sadvokassov_rk@enu.kz</a></p>
 <hr>
             <p>ААЖ-ның техникалық сұрақтары бойынша / По техническим вопросам работы АИС:</p>
-<p>Бесембаева Айғаным Қанағатқызы, Tел: 31-372, Email: <a href="mailto:bessembayeva_ak_1@enu.kz">bessembayeva_ak_1@enu.kz</a></p>
+<p>Бесембаева Айғаным Қанағатқызы, Tел: 31-182, Email: <a href="mailto:bessembayeva_ak_1@enu.kz">bessembayeva_ak_1@enu.kz</a></p>
 <p>&nbsp;</p>
 </b-card-text>
     </b-card>

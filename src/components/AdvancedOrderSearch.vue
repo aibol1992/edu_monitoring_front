@@ -559,7 +559,7 @@
             }
         },
         created(){
-            this.getRefs(7);    
+           // this.getRefs(7);    
             this.getRefs(11);    
         },
         computed:{

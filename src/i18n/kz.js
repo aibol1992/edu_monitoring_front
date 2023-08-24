@@ -14,6 +14,7 @@ export default {
 		unSelectAll:'Барлығын алып тастау',
 		status:'Статус',
 		yes:'Иә',
+		have:'Бар',
 		no:'Жоқ',
 		backbutton:'< артқа',
 		announcement:'Хабарлама',
@@ -404,5 +405,9 @@ export default {
 	"enu.teacherDocList.feedBackHis":"Жіберілгендер",
 	"enu.teacherDocList.answered":"Жауап берілді",
 	"enu.addDocList.averageLevel":"Орташа өнімділік деңгейін қосыңыз",
-	
+	"enu.giftList.addGift":"Сыйақы тағайындау",
+	"blockList.lockGiftForSub":"Бақылаушы",
+	"enu.doccathedraList.acDegree":"Ғылыми дәреже бар болса",
+	"userList.academicDegree":"Ғылыми дәреже"
+
 };
