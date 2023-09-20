@@ -1,7 +1,6 @@
 <template>
   <div>
-  <b-navbar toggleable="lg" type="dark" variant="info" class="fixed-top">
-    
+  <b-navbar toggleable="lg" type="dark" variant="info" class="fixed-top">    
     <b-navbar-brand href="#" >{{$t('logoName')}}</b-navbar-brand>
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
     
@@ -9,7 +8,7 @@
       <b-navbar-nav>  
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/AllRealTeachForAdmin">{{$t('mainMenu.AllRealTeachForAdmin')}}</b-nav-item>
+        <!-- <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/AllRealTeachForAdmin">{{$t('mainMenu.AllRealTeachForAdmin')}}</b-nav-item> -->
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>        
         <b-nav-item v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>   
         <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
@@ -25,8 +24,7 @@
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
        
        
-        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item> -->
-       
+        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item> -->       
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/DecanReportTemplate">{{$t('mainMenu.DecanReportTemplate')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>

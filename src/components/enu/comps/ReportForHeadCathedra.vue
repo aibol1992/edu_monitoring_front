@@ -1,8 +1,8 @@
 <template>    
     <b-row>
-        <b-col lg="12" class="pt-2">
-            <b-col lg="1">                     
-                    <br> <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+        <b-col lg="6" class="pt-2">
+            <b-col lg="1.5">                     
+                    <br> <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-info" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
             </b-col> 
             <h5 class="text-center text-info pl-2">{{$t('enu.refUniver.reportCathedra')}}</h5><br>
             <b-col lg="3">                    
@@ -173,6 +173,9 @@
                 </b-col>
             </b-col>          
         </b-col>
+        <b-col>
+            
+        </b-col>
         
           
     </b-row>
@@ -184,6 +187,8 @@ import {apiDomain,getHeader} from "@/config/config";
 import axios from 'axios';
 export default {
     name : "RefortUniversity",
+    components:{
+},
     
     data(){
         return{
@@ -272,13 +277,9 @@ export default {
             this.$refs.recordTable.refresh();
         },
 
-        // recordProvider(ctx){
-            
-        //     return [];
-        // },
+      
 
-        getReportData(){
-            
+        getReportData(){            
             axios.post(apiDomain+'/admin/enu/expert/headrepcalc',{depId:this.departmentId},{headers:getHeader()})
             .then(response=>{
               this.reportData=response.data;  

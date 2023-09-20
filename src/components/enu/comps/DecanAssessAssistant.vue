@@ -159,18 +159,24 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
+                                                <!-- rastau -->
                                                 <b-button v-if="expertDecanHeadStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>                                                                                             
-                                                <br>
-                                                <br>
+                                                
+                                                <!-- bastartu -->
                                                 <b-button v-if="expertDecanHeadStatus==1" variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
                                                     {{$t('commissionList.disagree')}}
-                                                </b-button>                                         
+                                                </b-button> 
+                                                  <!-- bagalay -->                                                 
+                                                <b-button pill v-if="expertDecanHeadStatus==1 && ac.item.poinType!=1" size="sm" id=addSelectBall) variant="btn btn-warning"   class="mt-2 mr-2" @click="addSelectBall(ac,1)">                                                   
+                                                    {{ $t('commissionList.downGrade') }}
+                                                </b-button>                                        
                                                 <b-button v-if="Number(row.item.isExpert)==1 "
                                                     variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
                                                 </b-button>  
+
                                             </template>
                                                
                                         </b-table>

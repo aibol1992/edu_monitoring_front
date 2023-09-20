@@ -17,8 +17,7 @@
                     </b-col>                      
                 </b-row>
             </b-col>  
-        </b-col>
-        
+        </b-col>        
         
         <b-row>
             
@@ -34,7 +33,7 @@
                     :filter="filter"
                     :select-mode="'multi'"            
                     selected-variant="danger"
-                   @row-selected="onSelected"
+                    @row-selected="onSelected"
                     >
                     <!-- block ashatin icon -->
 
@@ -117,8 +116,7 @@
                                                      v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
 
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
-                                                 
+                                                </b-button>                                                 
                                                 <br>
                                             </template>
                                               <template #head(subdivision)="data">
@@ -155,8 +153,6 @@
                                     </b-card>
                                 </template>
                             </b-table>
-                          
-                           
                         </b-card>
                     </template>
 
@@ -264,8 +260,6 @@
 
         </b-row>
        
-        
-        
     </b-col>
         
 </template>
@@ -332,9 +326,6 @@ export default {
                     label: 'enu.teacherDocList.docActions',
                 }
                
-                                
-                
-                
             ],
            
             fields: [
@@ -394,6 +385,7 @@ export default {
                 
                 
             ],
+
             documentForm:{
                refType:"cathrelteach",  
                refId:0,
@@ -403,7 +395,6 @@ export default {
              
               
             },
-
           
             isSmall:false,
             isBusy:false,
@@ -428,8 +419,7 @@ export default {
     methods:{
         changeConfirm(docRow,isAgree){
             EventBus.$emit('changeTeacherConfirm',docRow.item.docId,isAgree,docRow.item.userId);
-        },
-      
+        },      
         
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
@@ -445,8 +435,7 @@ export default {
                 return false;
             }
         
-        },
-             
+        },             
        
         downloadDoc(teacherDocRelId,fileName){
             //alert("here ");
@@ -500,15 +489,13 @@ export default {
        
         },
         onSelected(items){
-            this.selectedRows=items;
-          
-            
+            this.selectedRows=items;        
         },
         refreshTable(){
         this.$refs.recordTable.refresh();
          },
         getRefs(refType){
-            axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
+           axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             if(refType==3){
                 this.userRoles=this.userRoles.concat(response.data);
@@ -547,34 +534,26 @@ export default {
         recordProvider(ctx){
             
             this.isBusy = true;
-            ctx.departmentId=this.departmentId;
-         
-            ctx.roleId=this.roleId;                      
-          
+            ctx.departmentId=this.departmentId;         
+            ctx.roleId=this.roleId;                     
             let promise = axios.post(apiDomain+'/admin/enu/rektorrelcathedra/critforrektorcathedra',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
                 const result = response.data;
                 this.isBusy = false;
-                this.totalRows=result.recordCount;
-                  
+                this.totalRows=result.recordCount;                  
                 // alert(JSON.stringify(result));
-                return(result.items)
-                
+                return(result.items)                
             })
             .catch(error => {
                 this.isBusy = false
-                alert(error.message);
-                
+                alert(error.message);                
                 return [];
             });
         },
         refreshRecordTable(){
-            this.$refs.recordTable.refresh();
-        
+            this.$refs.recordTable.refresh();        
         },
-
-       
 
     },
 
@@ -587,8 +566,7 @@ export default {
     },
     mounted(){
         var vm = this; 
-        EventBus.$on("expertDecanHeadStatus",()=> vm.getRefs(30));
-        
+        EventBus.$on("expertDecanHeadStatus",()=> vm.getRefs(30));        
     },
 
     computed:{

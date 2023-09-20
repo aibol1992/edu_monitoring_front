@@ -101,7 +101,7 @@ export default {
             axios.post(apiDomain+'/admin/enu/teachlogs/statiareportNotdeg',{},{headers:getHeader()})
             .then(response=>{       
                 this.participants=response.data;                
-                console.log(this.participants);
+                //console.log(this.participants);
             })
             .catch(() => {
                 // console.log(error.message)

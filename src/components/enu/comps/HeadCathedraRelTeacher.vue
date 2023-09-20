@@ -153,8 +153,7 @@
                                                  <b-button variant="warning" size="sm" class="float-left" 
                                                      v-if="dow.item.fileName!='' && dow.item.fileName" @click="downloadDoc(row,dow.item.teacherDocRelId,dow.item.fileName)">
                                                      {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>
-                                                 
+                                                </b-button>                                                 
                                                 <br>
                                             </template>
                                               <template #head(subdivision)="data">
@@ -181,19 +180,24 @@
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
-                                            <template v-slot:cell(docActions)="row">
-                                                <b-button v-if="expertDecanHeadStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                            <template v-slot:cell(docActions)="ac">
+                                                <!-- rastau -->
+                                                <b-button pill v-if="expertDecanHeadStatus==1 && ac.item.poinType==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(ac,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>                                                                                             
-                                                <br>
-                                                <br>
-                                                <b-button v-if="expertDecanHeadStatus==1" variant="danger" size="sm" class="mr-2" @click="changeConfirm(row,0)">
+                                                
+                                                <!-- bas tartu -->
+                                                <b-button  pill v-if="expertDecanHeadStatus==1 && ac.item.poinType==1" variant="danger" size="sm" class="mt-2" @click="changeConfirm(ac,0)">
                                                     {{$t('commissionList.disagree')}}
                                                 </b-button>                                         
-                                                <b-button v-if="Number(row.item.isExpert)==1 "
-                                                    variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
+                                                <b-button pill v-if="Number(ac.item.isExpert)==1 && ac.item.poinType==1"
+                                                    variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(ac.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
                                                 </b-button>  
+                                                  <!-- bagalay -->                                                 
+                                                <b-button pill v-if="expertDecanHeadStatus==1 && ac.item.poinType!=1" size="sm" id=addSelectBall) variant="btn btn-warning"   class="mt-2 mr-2" @click="addSelectBall(ac,1)">                                                   
+                                                    {{ $t('commissionList.downGrade') }}
+                                                </b-button>
                                             </template>
                                                
                                         </b-table>
@@ -204,9 +208,7 @@
                                         </b-row>
                                     </b-card>
                                 </template>
-                            </b-table>
-                          
-                           
+                            </b-table>                         
                         </b-card>
                     </template>
 
@@ -247,8 +249,7 @@
                     </template>           
                     <template v-slot:cell(cathedraName)="row">
                          {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
-                    </template>                         
-                    
+                    </template>                        
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -305,12 +306,11 @@
                         <b-button class="mt-3 " size="sm" variant="outline-danger" block @click="deleteDocument">Ok</b-button>
                         <b-button class="mt-2" size="sm" variant="outline-warning" block @click="hideModal">Cancel</b-button>
                     </b-overlay>
-                </b-modal>
-                
-            </b-col>
-           
+                </b-modal>                
+            </b-col>           
           <AddComment :refreshRecordTable="refreshRecordTable"/>
           <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
+          <AddBallHeadForTeacher :refreshRecordTable="refreshRecordTable"/>
 
         </b-row>
        
@@ -325,6 +325,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
 import AddComment from "@/components/enu/modal/AddComment";
+import AddBallHeadForTeacher from "@/components/enu/modal/AddBallHeadForTeacher";
 import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
@@ -335,7 +336,7 @@ export default {
     components:{
         AddExpertDocument,
         AddComment,
-        
+        AddBallHeadForTeacher
     },
     data(){
         return{
@@ -486,6 +487,10 @@ export default {
     },
 
     methods:{
+        addSelectBall(docRow,isAgree){ 
+           // alert(JSON.stringify(docRow.item.maxPoint,isAgree));
+            EventBus.$emit('addBallHeadTeacher',Number(docRow.item.teacherDocRelId),isAgree,docRow.item.maxPoint,docRow.item.downBall,docRow.item.userId,docRow.item.docId);
+        },
         showDocCats(row){
             row.toggleDetails();
           // detect by userId who was expanded before refreshing 
@@ -556,8 +561,7 @@ export default {
             }
             
         },
-       
-        
+               
         hasRole(roleName){
             let roleNames = this.loginedUser.roles;
             if(roleNames.length>0){
@@ -573,11 +577,7 @@ export default {
             }
         
         },
-           
-       
-       
-      
-       
+                  
         hideModal() {
             //alert("hide detected");
             this.delTeacherDocRelId=null;
