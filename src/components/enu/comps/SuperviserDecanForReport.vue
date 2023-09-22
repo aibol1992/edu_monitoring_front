@@ -6,6 +6,11 @@
                 <b-col lg="3" class="pt-2">
                     <b-button @click="toRefortForDecan"  variant="outline-info" size="sm" class="mr-2 no-print" block> {{$t('enu.teacherDocList.RefortForDecan')}}</b-button>                    
                 </b-col>
+                <b-col lg="1" class="pt-2">
+                    <b-button @click="toRefortCart"  variant="outline-info" size="sm" class="mr-2 no-print" block> 
+                        <b-icon icon="bar-chart-line" scale="1.5"></b-icon>
+                    </b-button>                    
+                </b-col>
                 <b-col class="pt-2">                   
                     <b-button class="float-right  mr-1 no-print" @click="printPage" variant="outline-info">
                          <b-icon icon="printer" scale="1.5"></b-icon>
@@ -681,7 +686,10 @@ export default {
       
         toRefortForDecan(){
             this.$router.push({name:"ReportForDecan"});
-        },    
+        },
+        toRefortCart(){
+            this.$router.push({name:"ReportChart"});
+        },     
        
         downloadDoc(row){
             

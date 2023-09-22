@@ -51,7 +51,7 @@ import ForStatiaHeadCathedra from '@/components/enu/comps/ForStatiaHeadCathedra'
 import ForStatiaMilitoryHead from '@/components/enu/comps/ForStatiaMilitoryHead';
 import ForStatiaMilitoryHaveDegre from '@/components/enu/comps/ForStatiaMilitoryHaveDegre';
 import ForStatiaMilitoryNotHaveDegre from '@/components/enu/comps/ForStatiaMilitoryNotHaveDegre';
-
+import ReportChart from '@/components/enu/comps/ReportChart';
 
 Vue.use(Router);
 export default new Router({
@@ -354,6 +354,12 @@ export default new Router({
                     path: '/ForStatiaMilitoryNotHaveDegre',
                     name: 'ForStatiaMilitoryNotHaveDegre',
                     component: ForStatiaMilitoryNotHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ReportChart',
+                    name: 'ReportChart',
+                    component: ReportChart,
                     meta:{requiresAuth:true}
                 },
               

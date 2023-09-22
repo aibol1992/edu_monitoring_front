@@ -677,9 +677,7 @@ export default {
         toReportForHeadCathedra(){
             this.$router.push({name:"ReportForHeadCathedra"});
         },
-        toRefortForDecan(){
-            this.$router.push({name:"ReportForDecan"});
-        },    
+    
        
         downloadDoc(row){
             

@@ -662,6 +662,9 @@ export default {
             let promise = axios.post(apiDomain+'/admin/enu/expertCathedra/cathreldoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
+
+
+                
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;

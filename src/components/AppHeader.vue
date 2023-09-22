@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="pt-4">
   <b-navbar toggleable="lg" type="dark" variant="info" class="fixed-top">    
     <b-navbar-brand href="#" >{{$t('logoName')}}</b-navbar-brand>
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>

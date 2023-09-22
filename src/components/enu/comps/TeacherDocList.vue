@@ -1,7 +1,7 @@
 <template>    
     <b-col lg="12 ">
        
-        <b-col lg="12 my-1">       
+        <b-col lg="12" class="mb-3">       
             <b-row>
                 <!-- <b-col  >
                     <b-button @click="toDecanList"  v-if="hasRole('ROLE_DECAN')" variant="outline-info" size="sm" class="mr-2" block>

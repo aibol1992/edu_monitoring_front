@@ -53,7 +53,7 @@
                             this.$router.push({name:'ForStatia'});                            
                         }
                         if(r.roleName=='ROLE_SUPERVISER'){
-                            this.$router.push({name:'SuperviserTecherForReport'});
+                            this.$router.push({name:'SuperviserDecanForReport'});
                         }
                                             
                         

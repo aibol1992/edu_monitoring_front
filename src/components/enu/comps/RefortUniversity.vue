@@ -24,8 +24,14 @@
                 </select>                
             </b-col>
         </b-col>
+        <div v-if="isDataLoaded==false" class="text-center text-info my-2">
+            <div >
+                <b-spinner class="align-middle"></b-spinner>
+                <strong>Жүктелуде...</strong>
+            </div>
+        </div>
+        <div v-else>
 
-        <b-col lg="12"> 
             <b-col lg="12" class="pt-2">
                 <table  class=" table-bordered" >                    
                     <tr> 
@@ -112,7 +118,7 @@
                             <td>{{reportData.TEACHER.ninehundred}}</td> 
                             <td> 86-95 %</td><td>1118-1247 балл</td><td>900 000 тенге</td>                            
                         </tr>
-                       
+                    
                         <tr>
                             <td>{{reportData.PROFESSOR.million}}</td>
                             <td>{{reportData.ASPROFESSOR.million}}</td>
@@ -122,7 +128,7 @@
                         </tr>
                         <tr>
                             <td>
-                                   Итого: 
+                                Итого: 
                                 {{
                                     Number(reportData.PROFESSOR.zerotoninetynine ? reportData.PROFESSOR.zerotoninetynine : 0)  + 
                                     Number(reportData.PROFESSOR.onehundredfifty ? reportData.PROFESSOR.onehundredfifty : 0 )+                                   
@@ -151,7 +157,7 @@
                                     Number(reportData.ASPROFESSOR.eighthundred ? reportData.ASPROFESSOR.eighthundred : 0) +  
                                     Number(reportData.ASPROFESSOR.ninehundred ? reportData.ASPROFESSOR.ninehundred : 0) +                                            
                                     Number(reportData.ASPROFESSOR.million ? reportData.ASPROFESSOR.million:0)
-                                 }} 
+                                }} 
                             </td>
                             <td>
                                 Итого: 
@@ -167,7 +173,7 @@
                                     Number(reportData.SENIORTEACHER.eighthundred ? reportData.SENIORTEACHER.eighthundred : 0) +  
                                     Number(reportData.SENIORTEACHER.ninehundred ? reportData.SENIORTEACHER.ninehundred : 0) +                                 
                                     Number(reportData.SENIORTEACHER.million ? reportData.SENIORTEACHER.million:0)
-                                 }} 
+                                }} 
                             </td> 
                             <td>
                                 Итого: 
@@ -183,7 +189,7 @@
                                     Number(reportData.TEACHER.eighthundred ? reportData.TEACHER.eighthundred : 0) +  
                                     Number(reportData.TEACHER.ninehundred ? reportData.TEACHER.ninehundred : 0) +                                                
                                     Number(reportData.TEACHER.million ? reportData.TEACHER.million:0)
-                                 }} 
+                                }} 
                             </td> 
                             <td></td>
                             <td></td>
@@ -205,7 +211,7 @@
                                     Number(reportData.TEACHER.onehundredfifty ? reportData.TEACHER.onehundredfifty:0) 
                                     ) * 150000  
 
-                                     +                                   
+                                    +                                   
 
                                     (
                                     Number(reportData.PROFESSOR.twohundred ? reportData.PROFESSOR.twohundred : 0 ) +
@@ -224,7 +230,7 @@
                                     ) * 300000
 
                                     +   
-                                 
+                                
                                     (
                                     Number(reportData.PROFESSOR.fourhundred ? reportData.PROFESSOR.fourhundred: 0) + 
                                     Number(reportData.ASPROFESSOR.fourhundred ? reportData.ASPROFESSOR.fourhundred:0) + 
@@ -249,8 +255,8 @@
                                     Number(reportData.TEACHER.sixhundred ? reportData.TEACHER.sixhundred:0)
                                     ) * 600000
 
-                                     +
-                                                                      
+                                    +
+                                                                    
                                     (
                                     Number(reportData.PROFESSOR.sevenhundred ? reportData.PROFESSOR.sevenhundred : 0) + 
                                     Number(reportData.ASPROFESSOR.sevenhundred ? reportData.ASPROFESSOR.sevenhundred:0) + 
@@ -258,7 +264,7 @@
                                     Number(reportData.TEACHER.sevenhundred ? reportData.TEACHER.sevenhundred:0)
                                     ) * 700000
                                     +
-                                                                      
+                                                                    
                                     (
                                     Number(reportData.PROFESSOR.eighthundred ? reportData.PROFESSOR.eighthundred : 0) + 
                                     Number(reportData.ASPROFESSOR.eighthundred ? reportData.ASPROFESSOR.eighthundred:0) + 
@@ -266,17 +272,17 @@
                                     Number(reportData.TEACHER.eighthundred ? reportData.TEACHER.eighthundred:0)
                                     ) * 800000
                                     +
-                                                                      
+                                                                    
                                     (
                                     Number(reportData.PROFESSOR.ninehundred ? reportData.PROFESSOR.ninehundred : 0) + 
                                     Number(reportData.ASPROFESSOR.ninehundred ? reportData.ASPROFESSOR.ninehundred:0) + 
                                     Number(reportData.SENIORTEACHER.ninehundred ? reportData.SENIORTEACHER.ninehundred:0) + 
                                     Number(reportData.TEACHER.ninehundred ? reportData.TEACHER.ninehundred:0)
                                     ) * 900000
-                                                 
-                                                                   
+                                                
+                                                                
                                     +
-                                                               
+                                                            
                                     (
                                     Number(reportData.PROFESSOR.million ? reportData.PROFESSOR.million : 0)+
                                     Number(reportData.ASPROFESSOR.million ? reportData.ASPROFESSOR.million:0)+
@@ -290,17 +296,9 @@
                     </tbody>                                                           
                 </table> 
                 
-                <b-col lg="12">                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
-                        <b-icon icon="printer" scale="2"></b-icon>
-                       
-                    </b-button>
-                </b-col> 
-               
-               
             </b-col>  
-            
-        </b-col>  
+           
+        </div>  
     </b-row>
 </template>
 
@@ -360,7 +358,8 @@ export default {
             roleId:0,
             blockId:0,
             reportData:{},
-            sum:[]
+            sum:[],
+            isDataLoaded:false 
             
         }
     },
@@ -407,7 +406,8 @@ export default {
         getReportData(){            
             axios.post(apiDomain+'/admin/enu/expert/repcalc',{depId:this.departmentId},{headers:getHeader()})
             .then(response=>{
-              this.reportData=response.data;  
+              this.reportData=response.data;
+              this.isDataLoaded = true;   
             //   console.log("reportData",this.reportData)             
             })
           .catch(() => {

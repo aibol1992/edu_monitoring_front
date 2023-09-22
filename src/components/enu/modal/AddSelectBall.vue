@@ -1,7 +1,7 @@
 <template>
     <b-row>
         
-        <b-modal ref="selectBallModal" :title="$t('enu.comment.agreetext')"  hide-footer >               
+        <b-modal ref="selectBallModal" :title="$t('enu.comment.agreetext')" @hide="clearForm" hide-footer >               
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3" >                  
                     <b-col lg="12">
@@ -74,14 +74,18 @@ export default {
             this.$refs['selectBallModal'].show();         
         },
 
-        maxBallGen() {          
-          if(this.maxPoints.length<this.maxPoint){
-            var b=0;
-            for (var i = 0; i < this.maxPoint; i++){                
-                b++;
-               this.maxPoints.push({ball:b})
-            }
-            //  alert(JSON.stringify(this.maxPoints));            
+        maxBallGen() {
+            if(this.maxPoint<0){
+                this.maxPoint=Math.abs(this.maxPoint);
+            } 
+            
+            if(this.maxPoints.length<this.maxPoint){
+                var b=0;
+                for (var i = 0; i < this.maxPoint; i++){                
+                    b++;
+                this.maxPoints.push({ball:b})
+                }
+                //alert(JSON.stringify(this.maxPoints));            
           }
         },
               
@@ -105,8 +109,6 @@ export default {
                     })
                 }
             ) 
-            
-            
             
         },
         clearForm(){

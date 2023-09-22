@@ -232,11 +232,16 @@
                         id="teacherView"
                         v-model="documentForm.teacherView"
                     ></b-form-checkbox>    
-                </b-col>                      
+                </b-col> 
                 
-                
-               
-                                              
+                <b-col sm="auto" md="12">
+                     <label for="negative">{{$t('enu.addDoc.negative')}}</label>
+                    <b-form-checkbox
+                        id="negative"
+                        v-model="documentForm.negative"
+                    ></b-form-checkbox>    
+                </b-col> 
+                                  
                 
             </b-form-row>
             <b-button v-bind:disabled ="documentForm.blockId!=0 ? false:true" type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
@@ -277,7 +282,8 @@ export default {
                docFiles:"",
                docFilesRu:"",
                canAddDocCount:0,
-               teacherView:false
+               teacherView:false,
+               negative:false
               
             },
             blocks:[],
@@ -300,6 +306,7 @@ export default {
             }
             rData.isTeam==1 ? this.documentForm.isTeamF=true : this.documentForm.isTeamF=false;
             rData.teacherView==1 ?    this.documentForm.teacherView=true : this.documentForm.teacherView=false;
+            rData.negative==1 ?    this.documentForm.negative=true : this.documentForm.negative=false;
             this.documentForm.maxValue = rData.maxPoint;
             this.documentForm.canAddDocCount = rData.canAddDocCount;
             this.$bvModal.show('documentModal');
@@ -312,6 +319,12 @@ export default {
             }
             else{
                 this.documentForm.teacherView=0;
+            }
+            if(this.documentForm.negative){
+                this.documentForm.negative=1;
+            }
+            else{
+                this.documentForm.negative=0;
             }
             if(this.documentForm.isTeamF){
                 this.documentForm.isTeam=1;

@@ -293,7 +293,7 @@
                                                         <b-icon icon="check2-square"></b-icon> 
                                                     </b-button>
                                                     <!-- ozgerty ozi baga koyadi-->
-                                                    <b-button pill v-if="expertStatus==1 && ac.item.poinType==2 && ac.item.docStatus==1" size="sm" v-b-tooltip="{ title: $t('system.updateButton')}" id=downGrade  variant="btn btn-success"  class="mr-2" @click="addSelectBall(ac,1)">
+                                                    <b-button pill v-if="expertStatus==1 && ac.item.poinType==2 && ac.item.docStatus==1 && ac.item.docType!=3" size="sm" v-b-tooltip="{ title: $t('system.updateButton')}" id=downGrade  variant="btn btn-success"  class="mr-2" @click="addSelectBall(ac,1)">
                                                         <b-icon icon="pencil-square"></b-icon>  
                                                     </b-button>                                                                                                                                              
                                                     <!-- ozgertu -->                                        
@@ -591,7 +591,8 @@ export default {
             expandedCats:[], // ashilgan doc categorylar
             teacherDocRelId:0,
             roles:[],
-            countNewMsg:0
+            countNewMsg:0,
+            
            
         }
     },
@@ -674,12 +675,13 @@ export default {
         },
 
         addDownConfirm(docRow,isAgree){
-            EventBus.$emit('addDowmConfirm',docRow.item.docId,isAgree,docRow.item.userId,docRow.item.maxPoint,Number(docRow.item.teacherDocRelId),docRow.item.downBall);
+            //alert(JSON.stringify(docRow.item.docType));
+            EventBus.$emit('addDowmConfirm',docRow.item.docId,isAgree,docRow.item.userId,docRow.item.maxPoint,Number(docRow.item.teacherDocRelId),docRow.item.downBall,docRow.item.docType,docRow.item.formulaDoc,docRow.item.formulaDocRu);
         },
 
         addSelectBall(docRow,isAgree){ 
 
-            EventBus.$emit('addBallConfirm',Number(docRow.item.teacherDocRelId),isAgree,docRow.item.maxPoint,docRow.item.downBall,docRow.item.userId,docRow.item.docId);
+            EventBus.$emit('addBallConfirm',Number(docRow.item.teacherDocRelId),isAgree,docRow.item.maxPoint,docRow.item.downBall,docRow.item.userId,docRow.item.docId,docRow.item.docType);
         },
 
         changeTechDoc(rData,isExpert){ 

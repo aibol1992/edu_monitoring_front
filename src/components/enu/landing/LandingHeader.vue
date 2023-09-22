@@ -7,7 +7,7 @@
                 </b-navbar-brand>
             </b-navbar-brand>
 
-            <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
+            <b-navbar-toggle target="nav-collapse" class="pt-3"></b-navbar-toggle>
 
             <b-collapse id="nav-collapse" is-nav>
                 <b-navbar-nav>  
@@ -286,7 +286,7 @@
             </b-overlay>   
         </b-modal>
 
-        <b-modal id="loginModal" :title="$t('system.loginTxt')" hide-footer>
+        <b-modal id="loginModal" :title="$t('system.loginTxt')"  hide-footer>
             <b-form v-on:submit.prevent="handleLoginFormSubmit">
                 <b-form-row class="mb-3">
                     
@@ -529,9 +529,20 @@
                 //alert(response.data.token);
                 authUser.access_token=response.data.token;
                 //authUser.refresh_token = response.data.refresh_token;
-                window.localStorage.setItem('authUser',JSON.stringify(authUser));
-                this.$router.push({name:'AfterAuth'});
-            
+                if(authUser.access_token){
+                    window.localStorage.setItem('authUser',JSON.stringify(authUser));
+                    this.$router.push({name:'AfterAuth'});
+                }else{
+
+                    this.$bvToast.toast(Vue.i18n.translate('enu.systemlog.logpassError'), {
+                    variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 2000
+                })
+                window.localStorage.clear();
+
+                }
             })
             .catch(() => {
                    
