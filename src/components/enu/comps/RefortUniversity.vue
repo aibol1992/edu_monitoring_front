@@ -398,6 +398,31 @@ export default {
               //alert("server dr aldaa uuslee");
           }) 
         },
+
+        recordProvider(ctx){
+                                              
+            this.isBusy = true;
+            ctx.roleId=this.roleId;
+            ctx.departmentId=this.departmentId;
+            ctx.cathedraId=this.cathedraId;            
+            let promise = axios.post(apiDomain+'/admin/enu/report/decanlistforrep',ctx,{headers:getHeader()});        
+            return promise.then((response) => {
+                const result = response.data;
+                this.isBusy = false;
+                this.totalRows=result.recordCount;
+                
+                //   alert(JSON.stringify(result));
+                return(result.items)
+                
+            })
+            .catch(error => {
+                this.isBusy = false
+                alert(error.message);
+                
+                return [];
+            });
+        },
+
        
         toSuperviserTecherForReport(){
             this.$router.push({name:"SuperviserTecherForReport"});

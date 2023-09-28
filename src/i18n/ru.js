@@ -220,7 +220,7 @@ export default {
 	"enu.teacherDocList.OtherDecanList":"Другие деканы",
 	"enu.teacherDocList.agreesubdivision":"Подтверждающие подразделение ",
 	"enu.teacherDocList.appeal":"Апелляция",
-	"enu.docCatForm.downgrade":"Если это повышающий или понижающий показатель поставьте галочку",
+	"enu.docCatForm.downgrade":"Если это эксперт добавляет или понижающий показатель поставьте галочку",
 	"enu.decanList.tittle":"Деканы",
 	"enu.cathedraList.tittle":"Заведующий кафедры",
 	"enu.DepartmentEmployeeList.tittle":"Сотрудники факультета",
@@ -389,7 +389,9 @@ export default {
 	"enu.giftList.addGift":"Назначить вознаграждение",
 	"blockList.lockGiftForSub":"Наблюдатель",
 	"enu.doccathedraList.acDegree":"Если есть ученый степень",
-	"userList.academicDegree":"Ученый степень"
+	"userList.academicDegree":"Ученый степень",
+	"enu.docCatForm.isDecanAsistant":"Для заместителей деканов",
+	"enu.teacherDocForm.lowMaxball":"Mаксимальный балл : "
 };
 
 

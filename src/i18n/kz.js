@@ -227,7 +227,7 @@ export default {
 	"enu.teacherDocList.Techdescription":"Растайтын сілтеме және құжат",
 	"enu.teacherDocForm.warning":"Файл жүктеу (көп файл болғанда архивтеп жүктеу қажет)",
 	"enu.blockForm.blockNames":"Блоктар",
-	"enu.docCatForm.downgrade":"Егер бұл жоғарлатушы немесе төмендетуші критерий болса белгілеп кетіңіз",
+	"enu.docCatForm.downgrade":"Егер бұл сарапшы өзі қосатын немесе төмендетуші критерий болса белгілеп кетіңіз",
 	"enu.docList.indexType":"Көрсеткіштің түрін көрсетіңіз","enu.addDoc.positive":"Негізгі көрсеткіш",
 	"enu.addDoc.negative":"Төмендетуші көсеткіш",
 	"enu.docForm.docNameNegative":"Төмендетуші көрсеткіш атауы",
@@ -408,6 +408,8 @@ export default {
 	"enu.giftList.addGift":"Сыйақы тағайындау",
 	"blockList.lockGiftForSub":"Бақылаушы",
 	"enu.doccathedraList.acDegree":"Ғылыми дәреже бар болса",
-	"userList.academicDegree":"Ғылыми дәреже"
+	"userList.academicDegree":"Ғылыми дәреже",
+	"enu.docCatForm.isDecanAsistant":"Декан орынбасарлары үшін болса",
+	"enu.teacherDocForm.lowMaxball":"Eң жоғарғы балл : "
 
 };

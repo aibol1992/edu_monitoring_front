@@ -160,7 +160,7 @@
                                             </template>
                                             <template v-slot:cell(docActions)="row">
                                                 <!-- rastau -->
-                                                <b-button v-if="expertDecanHeadStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                                <b-button v-if="expertDecanHeadStatus==1" id=agree variant="info"  size="sm" class="mr-2 mb-2" @click="changeConfirm(row,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>                                                                                             
                                                 
@@ -169,9 +169,7 @@
                                                     {{$t('commissionList.disagree')}}
                                                 </b-button> 
                                                   <!-- bagalay -->                                                 
-                                                <b-button pill v-if="expertDecanHeadStatus==1 && ac.item.poinType!=1" size="sm" id=addSelectBall) variant="btn btn-warning"   class="mt-2 mr-2" @click="addSelectBall(ac,1)">                                                   
-                                                    {{ $t('commissionList.downGrade') }}
-                                                </b-button>                                        
+                                                                                     
                                                 <b-button v-if="Number(row.item.isExpert)==1 "
                                                     variant="danger" size="sm" class="mr-2"  @click="showConfirmModal(row.item.teacherDocRelId)">
                                                     {{$t('commissionList.delete')}}
@@ -643,6 +641,7 @@ export default {
                         
                     })
                 });
+               // alert(JSON.stringify(result.items));
                 return(result.items)
                 
             })

@@ -65,7 +65,14 @@
                         id="isPerсent"
                         v-model="documentCategoryForm.isPercent1"
                     ></b-form-checkbox>    
-                </b-col>              
+                </b-col>  
+                 <b-col sm="auto" md="12">
+                     <label for="isDecanAsistant">{{$t('enu.docCatForm.isDecanAsistant')}}</label>
+                    <b-form-checkbox
+                        id="isDecanAsistant"
+                        v-model="documentCategoryForm.isDecanAsistant1"
+                    ></b-form-checkbox>    
+                </b-col>            
                 <b-col sm="auto" md="12">
                     <label for="docCount">{{$t('enu.docCatList.insertableDocCount')}}</label>
                     <b-form-input
@@ -152,6 +159,8 @@ export default {
                isCathedra:false,
                isPercent1:false,
                isPercent:false,
+               isDecanAsistant1:false,
+               isDecanAsistant:false,
                inputRowsValues:[]
             },
             blocks:[],
@@ -196,6 +205,8 @@ export default {
                 isCathedra:false,
                 isPercent1:false,
                 isPercent:false,
+                isDecanAsistant1:false,
+                isDecanAsistant:false
                 
             },
             this.rows= []
@@ -213,7 +224,8 @@ export default {
             rData.isDecan==1 ?    this.documentCategoryForm.isDecan1=true : this.documentCategoryForm.isDecan1=false;
             rData.isRector==1 ?   this.documentCategoryForm.isRektor1=true : this.documentCategoryForm.isRektor1=false;
             rData.isCathedra==1 ? this.documentCategoryForm.isCathedra1=true : this.documentCategoryForm.isCathedra1=false;
-            rData.isPercent==1 ? this.documentCategoryForm.isPercent1=true : this.documentCategoryForm.isPercent1=false;           
+            rData.isPercent==1 ? this.documentCategoryForm.isPercent1=true : this.documentCategoryForm.isPercent1=false;
+            rData.isDecanAsistant==1 ? this.documentCategoryForm.isDecanAsistant1=true : this.documentCategoryForm.isDecanAsistant1=false;              
             this.$bvModal.show('modal');
         },
         updateRecordPersent(rDataGen){
@@ -248,6 +260,12 @@ export default {
             }
             else{
                 this.documentCategoryForm.isPercent=0;
+            }
+            if(this.documentCategoryForm.isDecanAsistant1){
+            this.documentCategoryForm.isDecanAsistant=1;
+            }
+            else{
+                this.documentCategoryForm.isDecanAsistant=0;
             }
             if(this.documentCategoryForm.isCathedra1){
                 this.documentCategoryForm.isCathedra=1;

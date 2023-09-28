@@ -295,7 +295,7 @@
                 
             </b-col>
            
-           <AddBalltoHeadCath :refreshRecordTable="refreshRecordTable"/>
+           <AddProrrektorRelDecanHeadCath :refreshRecordTable="refreshRecordTable"/>
           <AddExpertDocument :refreshRecordTable="refreshRecordTable"/>
 
         </b-row>
@@ -310,7 +310,7 @@
 
 import {apiDomain,getHeader} from "@/config/config";
 import AddExpertDocument from "@/components/enu/modal/AddExpertDocument";
-import AddBalltoHeadCath from "@/components/enu/modal/AddBalltoHeadCath";
+import AddProrrektorRelDecanHeadCath from "@/components/enu/modal/AddProrrektorRelDecanHeadCath";
 import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
@@ -320,7 +320,7 @@ export default {
 
     components:{
         AddExpertDocument,
-        AddBalltoHeadCath,                
+        AddProrrektorRelDecanHeadCath,                
     },
     data(){
         return{
@@ -494,7 +494,7 @@ export default {
             }
         },
         changeConfirm(docRow,isAgree){
-            EventBus.$emit('changeTeacherConfirm',docRow.item.docId,isAgree,docRow.item.userId);
+            EventBus.$emit('changeDecanHeadConfirm',docRow.item.docId,isAgree,docRow.item.userId,docRow.item.maxPoint);
         },
         
         hasRole(roleName){
