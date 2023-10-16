@@ -65,7 +65,7 @@ export default {
 	"system.updateButton":"Өзгерту",
 	"system.deleteButton":"Жою",
 	"system.searchText":"Іздеу мәні...",
-	"system.recordCountText":"Жазба саны",
+	"system.recordCountText":"Жалпы саны",
 	"system.defaultSearch":"Іздеу",
 	"userList.userFormTypeText":"Факультет",
 	"userList.userForm.password":"құпиясөз",
@@ -410,6 +410,10 @@ export default {
 	"enu.doccathedraList.acDegree":"Ғылыми дәреже бар болса",
 	"userList.academicDegree":"Ғылыми дәреже",
 	"enu.docCatForm.isDecanAsistant":"Декан орынбасарлары үшін болса",
-	"enu.teacherDocForm.lowMaxball":"Eң жоғарғы балл : "
+	"enu.teacherDocForm.lowMaxball":"Eң жоғарғы балл : ",
+	"enu.persentValue.text":"Есептелді",
+	"enu.chart.block":"Карта бойынша",
+	"enu.chart.cotegory":"Санаттар бойынша",
+	"enu.chart.medlePersent":"Орташа пайыз : "
 
 };

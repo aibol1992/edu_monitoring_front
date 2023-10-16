@@ -6,11 +6,11 @@
                 <b-col lg="3" class="pt-2">
                     <b-button @click="toRefortForDecan"  variant="outline-info" size="sm" class="mr-2 no-print" block> {{$t('enu.teacherDocList.RefortForDecan')}}</b-button>                    
                 </b-col>
-                <!-- <b-col lg="1" class="pt-2">
-                    <b-button @click="toRefortCart"  variant="outline-info" size="sm" class="mr-2 no-print" block> 
+                <b-col lg="1" class="pt-2">
+                    <b-button @click="toReportChart"  variant="outline-info" size="sm" class="mr-2 no-print" block> 
                         <b-icon icon="bar-chart-line" scale="1.5"></b-icon>
                     </b-button>                    
-                </b-col> -->
+                </b-col>
                 <b-col class="pt-2">                   
                     <b-button class="float-right  mr-1 no-print" @click="printPage" variant="outline-info">
                          <b-icon icon="printer" scale="1.5"></b-icon>
@@ -439,7 +439,6 @@ export default {
     },
     data(){
         return{
-            
            
             docCatFields:[
                 {
@@ -622,20 +621,8 @@ export default {
 
     methods:{ 
         
-        printPage(){
-            // this.isBusy = true;
-            // axios.post(apiDomain+'/admin/enu/report/teacherlistForRep',{},{headers:getHeader()})
-            // .then((response) => {
-            //     this.isBusy=false;
-            //      this.$htmlToPaper("printPage");
-            // })
-            // .catch(error => {
-            //     this.isBusy = false
-            //     alert(error.message);
-            //     return [];
-            // });
-            window.print();
-            
+        printPage(){            
+            window.print();            
         },
         
         deleteDocument() {
@@ -687,8 +674,8 @@ export default {
         toRefortForDecan(){
             this.$router.push({name:"ReportForDecan"});
         },
-        toRefortCart(){
-            this.$router.push({name:"ReportChart"});
+        toReportChart(){
+            this.$router.push({name:"ChartDecan"});
         },     
        
         downloadDoc(row){
@@ -759,7 +746,6 @@ export default {
             this.$refs['confirm-modal'].hide();
         },
        
-
         onSelected(items){
             this.selectedRows=items;                      
         },
@@ -770,40 +756,38 @@ export default {
             
         },
         refreshTable(){
-        this.$refs.recordTable.refresh();
-         },
+            this.$refs.recordTable.refresh();
+        },
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
           .then(response=>{
             
-            if(refType==15){
-                this.departments=response.data;
-                
-            }
-            if(refType==21){
-            this.cathedraes=response.data;
-        
-            }
-            if(refType==18){
-                this.roles=response.data;
-            }
-        
-            if(refType==39){
-            const res=response.data;
-            this.countNewMsg=res[0].coutMsg                  
-            }
+                if(refType==15){
+                    this.departments=response.data;
+                    
+                }
+                if(refType==21){
+                this.cathedraes=response.data;
+            
+                }
+                if(refType==18){
+                    this.roles=response.data;
+                }
+            
+                if(refType==39){
+                const res=response.data;
+                this.countNewMsg=res[0].coutMsg                  
+                }
                                              
                            
-          })
-          .catch(() => {
-              //console.log(error.message)
-              //alert("server dr aldaa uuslee");
-          }
+            })
+             .catch((error) => {              
+                alert("server error :"+error.message);
+            }
         ) 
         },
        
-        recordProvider(ctx){
-                                              
+        recordProvider(ctx){                                              
             this.isBusy = true;
             ctx.roleId=this.roleId;
             ctx.departmentId=this.departmentId;
@@ -813,15 +797,11 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
-                
-                //   alert(JSON.stringify(result));
-                return(result.items)
-                
+                return(result.items)                
             })
             .catch(error => {
                 this.isBusy = false
-                alert(error.message);
-                
+                alert(error.message);                
                 return [];
             });
         },
@@ -831,16 +811,14 @@ export default {
         }
     },
     created(){
-    // this.downGradeCat(ctx);
-    this.getRefs(17);
-    this.getRefs(21);        
-    this.getRefs(3);
-    this.getRefs(15);
-    this.getRefs(18);
-    this.getRefs(39); 
-    var vm = this;      
-    EventBus.$on("backrefresh", ()=> vm.reloadPage());  
-       
+        this.getRefs(17);
+        this.getRefs(21);        
+        this.getRefs(3);
+        this.getRefs(15);
+        this.getRefs(18);
+        this.getRefs(39); 
+        var vm = this;      
+        EventBus.$on("backrefresh", ()=> vm.reloadPage());         
     },
    
     computed:{

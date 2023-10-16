@@ -8,7 +8,7 @@
             </h5>
         </b-col>
         <b-row>
-            <b-col  class="mb-3">                             
+            <b-col  class="mb-3">                            
                 <b-button  variant="info" v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
                 <b-button  variant="danger"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button> 
                 <b-button  variant="success"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="addGiftToBlock">{{$t('blockList.addGift')}}</b-button>            
@@ -197,6 +197,7 @@ export default {
                     axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'block',refId:id},{headers:getHeader()})
                     .then(response=>{
                         let rbData = response.data;
+                        //alert(JSON.stringify(response.data));
                         this.updateRecordRoles();
                         EventBus.$emit('updateBlock',rbData);
                         

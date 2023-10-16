@@ -63,7 +63,7 @@ export default {
 	"system.newButton":" Новый","system.updateButton":"Изменить",
 	"system.deleteButton":"Удалить",
 	"system.searchText":"Значение поиска...",
-	"system.recordCountText":"Номер записи",
+	"system.recordCountText":"Общий количество",
 	"enu.blockForm.maxPointWr":"Возможный балл",
 	"system.defaultSearch":"Поиск",
 	"userList.userFormTypeText":"Факультет",
@@ -391,7 +391,11 @@ export default {
 	"enu.doccathedraList.acDegree":"Если есть ученый степень",
 	"userList.academicDegree":"Ученый степень",
 	"enu.docCatForm.isDecanAsistant":"Для заместителей деканов",
-	"enu.teacherDocForm.lowMaxball":"Mаксимальный балл : "
+	"enu.teacherDocForm.lowMaxball":"Mаксимальный балл : ",
+	"enu.persentValue.text":"Рассчитано",
+	"enu.chart.block":"По карте",
+	"enu.chart.cotegory":"по категориям",
+	"enu.chart.medlePersent":"Средний процент : "
 };
 
 

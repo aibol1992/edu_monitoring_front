@@ -8,6 +8,11 @@
                             {{$t('enu.teacherDocList.ReportForHeadCathedra')}}  
                         </b-button> 
                     </b-col>
+                    <b-col lg="1" class="pt-2">
+                        <b-button @click="toReportChart"  variant="outline-info" size="sm" class="mr-2 no-print" block> 
+                            <b-icon icon="bar-chart-line" scale="1.5"></b-icon>
+                        </b-button>                    
+                    </b-col>
 
                     <b-col class="pt-2">                   
                         <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
@@ -73,7 +78,7 @@
                            
                     </select>                
                 </b-col>
-                <b-col lg="3">
+                <!-- <b-col lg="3">
                     <select class="form-control w-100 no-print"
                         id="roleId"
                         v-model="roleId"  
@@ -83,7 +88,7 @@
                         {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
                         </option>
                     </select>  
-                </b-col>                                 
+                </b-col>                                  -->
          
                 <b-col>
                 <h6 class="text-right no-print"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
@@ -168,6 +173,13 @@
                                          <!-- {{row.item}} -->
                                         {{Math.round(row.item.plannedPoint)}}
                                     </template>
+                                     <!--Persent value-->>
+                                     <template #head(persentColculation)="data">
+                                        <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
+                                    <template v-slot:cell(persentColculation)="row">
+                                        <strong class="text-info">{{row.item.persentColculation}}</strong>                                                
+                                    </template>  
                                     <!-- taken point -->
                                     <template #head(takenPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
@@ -257,16 +269,16 @@
                                             <template v-slot:cell(plannedPoint)="row">
                                                 {{row.item.docType==1 ? Math.round(row.item.maxPoint) : 
                                                      Math.round(row.item.plannedPoint) }} 
-                                            </template>                                                                                         
-                                           
+                                            </template> 
+                                                        
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>
-                                                
-                                            </template>
+                                                <strong class="text-info">{{row.item.takenPoint}}</strong>                                                
+                                            </template>   
+                                           
                                             <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
@@ -469,6 +481,10 @@ export default {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
                 },
+                {
+                    key: 'persentColculation',
+                    label: 'enu.persentValue.text',
+                },
                
                 {
                     key: 'takenPoint',
@@ -621,6 +637,9 @@ export default {
     },
 
     methods:{ 
+        toReportChart(){
+            this.$router.push({name:"ChartDepartmentHeadCathedra"});
+        },     
 
         printPage(){            
             window.print();

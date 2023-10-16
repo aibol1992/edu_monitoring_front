@@ -14,11 +14,10 @@
             ]),
             getLoginedUser(result){
                 axios.post(apiDomain+'/admin/delivery/getlogineduser',{},{headers:getHeader()})
-                .then(response=>{
-                    
+                .then(response=>{                    
                     //state.loginedUser=response.data;
                     window.localStorage.setItem("loginedUser",JSON.stringify(response.data));
-                     //alert("mina hota "+ window.localStorage.getItem("loginedUser"));
+                     //alert("jaauap "+ window.localStorage.getItem("loginedUser"));
                      this.setLoginedUser();
                      result.roles.forEach(r => {
                         if(r.roleName=='ROLE_ADMIN'){                            

@@ -14,7 +14,6 @@ import AllComplaintList from "@/components/enu/comps/AllComplaintList";
 import HeadCathedraList from '@/components/enu/comps/HeadCathedraList';
 import DepartmentEmployeeList from '@/components/enu/comps/DepartmentEmployeeList';
 import CathedraEmployeeList from '@/components/enu/comps/CathedraEmployeeList';
-
 import Home from '@/components/enu/landing/Home';
 import ContactUs from '@/components/enu/landing/ContactUs';
 import TeacherFillDoc from '@/components/enu/comps/TeacherFillDoc';
@@ -28,9 +27,9 @@ import DecanAssessAssistant from '@/components/enu/comps/DecanAssessAssistant';
 import HeadCathedraRelTeacher from '@/components/enu/comps/HeadCathedraRelTeacher';
 import QualityCheckPage from '@/components/enu/comps/QualityCheckPage';
 import SuperviserTecherForReport from '@/components/enu/comps/SuperviserTecherForReport';
-import RefortUniversity from '@/components/enu/comps/RefortUniversity';
-import ReportForDecan from '@/components/enu/comps/ReportForDecan';
-import ReportForHeadCathedra from '@/components/enu/comps/ReportForHeadCathedra';
+import RefortUniversity from '@/components/enu/comps/reports/RefortUniversity';
+import ReportForDecan from '@/components/enu/comps/reports/ReportForDecan';
+import ReportForHeadCathedra from '@/components/enu/comps/reports/ReportForHeadCathedra';
 import SuperviserDecanForReport from '@/components/enu/comps/SuperviserDecanForReport';
 import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHeadCathedraForReport';
 import CountParticipant from '@/components/enu/comps/CountParticipant';
@@ -42,16 +41,28 @@ import SuperviserNotHaveDegreTecher from '@/components/enu/comps/SuperviserNotHa
 import SuperviserMilitoryForNotHaveDegre from '@/components/enu/comps/SuperviserMilitoryForNotHaveDegre';
 import SuperviserMilitoryForHaveDegre from '@/components/enu/comps/SuperviserMilitoryForHaveDegre';
 import SuperviserMilitoryForHead from '@/components/enu/comps/SuperviserMilitoryForHead';
-import RefortUniversityTeacherNotDegree from '@/components/enu/comps/RefortUniversityTeacherNotDegree';
-import RefortUniversityMilitoryHaveDegree from '@/components/enu/comps/RefortUniversityMilitoryHaveDegree';
-import RefortUniversityMilitoryNotDegree from '@/components/enu/comps/RefortUniversityMilitoryNotDegree';
+import RefortUniversityTeacherNotDegree from '@/components/enu/comps/reports/RefortUniversityTeacherNotDegree';
+import RefortUniversityMilitoryHaveDegree from '@/components/enu/comps/reports/RefortUniversityMilitoryHaveDegree';
+import RefortUniversityMilitoryNotDegree from '@/components/enu/comps/reports/RefortUniversityMilitoryNotDegree';
 import ForStatiaNotHaveDegre from '@/components/enu/comps/ForStatiaNotHaveDegre';
 import ForStatiaDecan from '@/components/enu/comps/ForStatiaDecan';
 import ForStatiaHeadCathedra from '@/components/enu/comps/ForStatiaHeadCathedra';
 import ForStatiaMilitoryHead from '@/components/enu/comps/ForStatiaMilitoryHead';
 import ForStatiaMilitoryHaveDegre from '@/components/enu/comps/ForStatiaMilitoryHaveDegre';
 import ForStatiaMilitoryNotHaveDegre from '@/components/enu/comps/ForStatiaMilitoryNotHaveDegre';
-import ReportChart from '@/components/enu/comps/ReportChart';
+import ChartDecan from '@/components/enu/comps/reports/ChartDecan';
+import ChartForCategoryDecan from '@/components/enu/comps/reports/ChartForCategoryDecan';
+import ChartDepartmentHeadCathedra from '@/components/enu/comps/reports/ChartDepartmentHeadCathedra';
+import ChartForCategoryHead from '@/components/enu/comps/reports/ChartForCategoryHead';
+import ChartDepartmentTeacherHaveDegre from '@/components/enu/comps/reports/ChartDepartmentTeacherHaveDegre';
+import ChartForCategoryTeacherHaveDegre from '@/components/enu/comps/reports/ChartForCategoryTeacherHaveDegre';
+import ChartDepartmenTeacherNotDegre from '@/components/enu/comps/reports/ChartDepartmenTeacherNotDegre';
+import ChartForCategoryTeacherNotDegre from '@/components/enu/comps/reports/ChartForCategoryTeacherNotDegre';
+import ChartForCategoryMilitoryTeacherHaveDegre from '@/components/enu/comps/reports/ChartForCategoryMilitoryTeacherHaveDegre';
+import ChartForCategoryMilitoryTeacherNotDegre from '@/components/enu/comps/reports/ChartForCategoryMilitoryTeacherNotDegre';
+import ChartCathedraHead from '@/components/enu/comps/reports/ChartCathedraHead';
+import ChartCathedraTeacherHaveDegre from '@/components/enu/comps/reports/ChartCathedraTeacherHaveDegre';
+import ChartCathedraTeacherHaveNotDegre from '@/components/enu/comps/reports/ChartCathedraTeacherHaveNotDegre';
 
 Vue.use(Router);
 export default new Router({
@@ -357,14 +368,88 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
-                    path: '/ReportChart',
-                    name: 'ReportChart',
-                    component: ReportChart,
+                    path: '/ChartDecan',
+                    name: 'ChartDecan',
+                    component: ChartDecan,
                     meta:{requiresAuth:true}
                 },
-              
-              
-              
+                {
+                    path: '/ChartForCategoryDecan',
+                    name: 'ChartForCategoryDecan',
+                    component: ChartForCategoryDecan,
+                    meta:{requiresAuth:true}
+                },
+
+                {
+                    path: '/ChartDepartmentHeadCathedra',
+                    name: 'ChartDepartmentHeadCathedra',
+                    component: ChartDepartmentHeadCathedra,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ChartForCategoryHead',
+                    name: 'ChartForCategoryHead',
+                    component: ChartForCategoryHead,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ChartDepartmentTeacherHaveDegre',
+                    name: 'ChartDepartmentTeacherHaveDegre',
+                    component: ChartDepartmentTeacherHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ChartForCategoryTeacherHaveDegre',
+                    name: 'ChartForCategoryTeacherHaveDegre',
+                    component: ChartForCategoryTeacherHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ChartDepartmenTeacherNotDegre',
+                    name: 'ChartDepartmenTeacherNotDegre',
+                    component: ChartDepartmenTeacherNotDegre,
+                    meta:{requiresAuth:true}
+                },               
+                
+                {
+                    path: '/ChartForCategoryTeacherNotDegre',
+                    name: 'ChartForCategoryTeacherNotDegre',
+                    component: ChartForCategoryTeacherNotDegre,
+                    meta:{requiresAuth:true}
+                },
+               
+                {
+                    path: '/ChartForCategoryMilitoryTeacherHaveDegre',
+                    name: 'ChartForCategoryMilitoryTeacherHaveDegre',
+                    component: ChartForCategoryMilitoryTeacherHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+             
+                {
+                    path: '/ChartForCategoryMilitoryTeacherNotDegre',
+                    name: 'ChartForCategoryMilitoryTeacherNotDegre',
+                    component: ChartForCategoryMilitoryTeacherNotDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ChartCathedraHead',
+                    name: 'ChartCathedraHead',
+                    component: ChartCathedraHead,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ChartCathedraTeacherHaveDegre',
+                    name: 'ChartCathedraTeacherHaveDegre',
+                    component: ChartCathedraTeacherHaveDegre,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/ChartCathedraTeacherHaveNotDegre',
+                    name: 'ChartCathedraTeacherHaveNotDegre',
+                    component: ChartCathedraTeacherHaveNotDegre,
+                    meta:{requiresAuth:true}
+                }                    
+                    
             ]
         }
     ]

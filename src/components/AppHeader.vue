@@ -21,10 +21,9 @@
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserNotHaveDegreTecher">{{$t('mainMenu.SuperviserNotHaveDegreTecher')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserMilitoryForHaveDegre">{{$t('mainMenu.SuperviserMilitoryForHaveDegre')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserMilitoryForNotHaveDegre">{{$t('mainMenu.SuperviserMilitoryForNotHaveDegre')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>      
        
-       
-        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item> -->       
+        <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/DecanReportTemplate">{{$t('mainMenu.DecanReportTemplate')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
@@ -35,8 +34,7 @@
         <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaNotHaveDegre">{{$t('report.ForStatiaNotHaveDegre')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHead">{{$t('report.ForStatiaMilitoryHead')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHaveDegre">{{$t('report.ForStatiaMilitoryHaveDegre')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryNotHaveDegre">{{$t('report.ForStatiaMilitoryNotHaveDegre')}}</b-nav-item>
-         
+        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryNotHaveDegre">{{$t('report.ForStatiaMilitoryNotHaveDegre')}}</b-nav-item>         
       </b-navbar-nav>
 
       <!-- Right aligned nav items -->
@@ -62,9 +60,7 @@
           <b-dropdown-item href="javascript:void(0)" variant="info" @click="logOut">
             <b-icon icon="power" aria-hidden="true"></b-icon>
             {{$t('logOut')}}
-          </b-dropdown-item>
-          
-          
+          </b-dropdown-item>         
         </b-nav-item-dropdown>
        
       </b-navbar-nav>
@@ -106,8 +102,8 @@ export default {
           this.statisticData=response.data;
 
       })
-      .catch(() => {
-          //alert(error.message)    
+      .catch((error) => {
+          alert(error.message)    
       })
     },
     logOut : function(){
@@ -158,7 +154,7 @@ export default {
         this.$router.push({name:'Calculation'});
       }
       else{
-        this.$bvToast.toast("Зөвхөн админ болон менежжер энэ үйлдэлийг хийх боломжтой", {
+        this.$bvToast.toast("only Admin", {
             title: 'Қате туралы ақпарат',
             autoHideDelay: 5000
         })  
@@ -189,10 +185,10 @@ export default {
     
   },
   created(){
-    this.setDeliveryRefs(1);
-    this.setDeliveryRefs(2);
-    this.setDeliveryRefs(9);
-    this.setDeliveryRefs(10);
+    //this.setDeliveryRefs(1);
+    //this.setDeliveryRefs(2);
+    //this.setDeliveryRefs(9);
+    //this.setDeliveryRefs(10);
   },
   computed:{
     ...mapState([

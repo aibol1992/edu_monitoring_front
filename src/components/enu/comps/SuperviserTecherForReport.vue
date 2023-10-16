@@ -9,7 +9,11 @@
                             {{$t('enu.teacherDocList.ReportUniversity')}}  
                     </b-button> 
                 </b-col>
-
+                <b-col lg="1" class="pt-2">
+                    <b-button @click="toReportChart"  variant="outline-info" size="sm" class="mr-2 no-print" block> 
+                        <b-icon icon="bar-chart-line" scale="1.5"></b-icon>
+                    </b-button>                    
+                </b-col>
                 <b-col class="pt-2">                   
                     <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
                         <b-icon icon="printer" scale="2"></b-icon>
@@ -610,12 +614,12 @@ export default {
     },
 
     methods:{ 
+        toReportChart(){
+            this.$router.push({name:"ChartDepartmentTeacherHaveDegre"});
+        }, 
 
-
-        printPage(){
-              
-        window.print();  
-        
+        printPage(){              
+            window.print(); 
         },
         
         deleteDocument() {
