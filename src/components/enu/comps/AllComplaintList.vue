@@ -50,6 +50,32 @@
                     </option>
                 </select>                
             </b-col>
+            <b-col lg="3">
+                <select 
+                v-model="subdivisionId" 
+                @change="refreshTable()"
+                required                  
+                id="subdivisionId"   
+                class="form-control ">                        
+                    <option value=0>{{$t('enu.addDocument.subdivision')}}</option>
+                    <option v-for="(sd,k) in subdivisions" :key="k" :value="sd.subdivisionId"> 
+                            {{$i18n.locale()=='kz' ? sd.subdivisionName : sd.subdivisionNameRu}}    
+                    </option>
+                </select>
+            </b-col> 
+            <b-col lg="3">                    
+                <select class="form-control w-100"
+                    id="show"
+                    v-model="show"  
+                    @change="refreshTable()"
+                    :placeholder="$t('system.searchText')"                    
+                    >                    
+                    <option value=0>{{$t('enu.repUniver.totalDepParticipat')}}</option>
+                    <option value=1>{{$t('enu.teacherDocList.viewed')}}</option>
+                    <option value=2>{{$t('enu.teacherDocList.notViewed')}}</option>
+                </select>                
+            </b-col>
+               
             <!-- <b-col lg="3">                    
                 <select class="form-control-sw w-100"
                     id="cathedraId"
@@ -133,19 +159,17 @@
                     <template #head(docwarning)="data">
                         <span class="text-info" >{{$t(data.label)}}</span>
                     </template>
-                    <template  v-slot:cell(docwarning)="row">
-                         
+                    <template  v-slot:cell(docwarning)="row">                         
                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                             {{row.item.docWarning }}
                             <hr v-if="row.item.fileName!='' && row.item.fileName">
-                        <b-button variant="warning" size="sm" class="float-left" 
-                                v-if="row.item.fileName!='' && row.item.fileName" @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">                                
-                                {{$t('enu.teacherDocList.downloadDocument')}}
+                            <b-button variant="warning" size="sm" class="float-left" 
+                                v-if="row.item.fileName!='' && row.item.fileName" @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)">                                                            
+                            <b-icon icon="download"></b-icon>
+                            <!-- {{$t('enu.teacherDocList.downloadDocument')}} -->
                         </b-button>
                         <br>
                        </span>
-                        
-                       
                     </template>
                      <template #head(agreeComment)="data">
                         <span class="text-info" >{{$t(data.label)}}</span>
@@ -181,7 +205,7 @@
 </template>
 
 <script>
-import {apiDomain,getHeader} from "@/config/config";
+import {apiDomain,getHeader,logoutMain} from "@/config/config";
 
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
@@ -256,6 +280,8 @@ export default {
             selectedRows:[],
             departments:[],
             departmentId:0,
+            show:0,
+            subdivisionId:0
         }
     },
     methods:{
@@ -364,25 +390,61 @@ export default {
                 if(refType==18){
                     this.roles=response.data;
                 }
-                // if(refType==17){
-                //     // alert(JSON.stringify(response.data));
-                //     this.isBusy = false;
-                //     this.downdoc=response.data;
-                //     return(result.items)
-                // }                           
+                        
                             
             })
-            .catch(() => {
-                //console.log(error.message)
-                //alert("server dr aldaa uuslee");
+            .catch((error) => {
+                if(error.message=="Request failed with status code 401"){                    
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime')+"!!!",{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })
+                    setTimeout(logoutMain,3000);      
+                }else{
+                    this.$bvToast.toast(error.message,{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })
+                }
+                return [];
             }
         ) 
         },
+        getRefsDoc(refType){
+            axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
+                .then(response=>{
+                    if(refType=='block'){
+                        this.blocks=response.data;
+                    }
+                    if(refType=='docCat'){
+                       // alert(JSON.stringify(response.data));
+                        this.docCats=response.data;
+                    }
+                    if(refType=='docForComplaint'){
+                        //alert(JSON.stringify(response.data));
+                        this.docs=response.data;                        
+                    }
+                    if(refType=='subdivision'){
+                        //alert(JSON.stringify(response.data));
+                        this.subdivisions=response.data;
+                    }
+                })
+                .catch(() => {
+                    //console.log(error.message)
+                    //alert("server dr aldaa uuslee");
+                }
+            ) 
+        },
         
         recordProvider(ctx){
-            // alert("yes");
             this.isBusy = true;
             ctx.departmentId=this.departmentId;
+            ctx.subdivisionId=this.subdivisionId;
+            ctx.show=this.show;            
             let promise = axios.post(apiDomain+'/admin/enu/kpi/complaintlistforsuperviser',ctx,{headers:getHeader()});
             return promise.then((response) => {
                 const result = response.data;
@@ -392,8 +454,23 @@ export default {
                 return(result.items)
             })
             .catch(error => {
-                this.isBusy = false
-                alert(error.message);
+                this.isBusy = false;
+                if(error.message=="Request failed with status code 401"){                    
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime')+"!!!",{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })
+                    setTimeout(logoutMain,3000);      
+                }else{
+                    this.$bvToast.toast(error.message,{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })
+                }
                 return [];
             });
         },
@@ -415,7 +492,7 @@ export default {
         this.getRefs(15);
         this.getRefs(18);
         this.getRefs(21);       
-         
+        this.getRefsDoc("subdivision");
        
 
     },

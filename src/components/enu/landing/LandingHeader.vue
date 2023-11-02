@@ -526,8 +526,9 @@
 
             axios.post(apiDomain+'/login',{"username":this.login.username,"password":this.login.password},{headers:getHeader()})   
             .then(response=> {
-                //alert(response.data.token);
+               
                 authUser.access_token=response.data.token;
+                
                 //authUser.refresh_token = response.data.refresh_token;
                 if(authUser.access_token){
                     window.localStorage.setItem('authUser',JSON.stringify(authUser));
@@ -540,6 +541,7 @@
                     toaster: 'b-toaster-top-center',
                     autoHideDelay: 2000
                 })
+                
                 window.localStorage.clear();
 
                 }

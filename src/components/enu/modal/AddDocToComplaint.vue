@@ -1,20 +1,17 @@
 <template>
     <b-modal id="documentModal" :title="$t('system.newRecord')" hide-footer size="xl" @show="onModalShow" @hidden="clearForm">
         <b-form v-on:submit.prevent="submitForm">
-            <b-form-row class="mb-3">
+            <b-form-row class="mb-3">                
                 <b-col lg="12">
-                    <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>
-                    <select 
-                    v-model="compForm.subdivisionId" 
-                    id="subdivisionId"   
-                    class="form-control ">                        
-                        <option value=0>{{$t('comboChooseText')}}</option>
-                        <option v-for="(sd,k) in subdivisions" :key="k" :value="sd.subdivisionId"> 
-                             {{$i18n.locale()=='kz' ? sd.subdivisionName : sd.subdivisionNameRu}}    
-                        </option>
-                    </select>
-                </b-col>    
-
+                    <b-alert variant="primary" show v-if="$i18n.locale()=='kz'" >
+                        <span style="color: rgb(0, 102, 204);"><strong>Құрметті қолданушылар!</strong> </span><br>
+                        <span style="color: rgb(0, 102, 204);">Сіз тек өзіңіз енгізген көрсеткіштерге ғана апелляциялық өтініш бере аласыз, басқа көрсеткіштер сізге көрінбейді!</span>
+                    </b-alert>
+                    <b-alert variant="primary" show v-if="$i18n.locale()=='ru'" >
+                        <span style="color: rgb(0, 102, 204);"><strong>Уважаемые пользователи!</strong> </span><br>
+                        <span style="color: rgb(0, 102, 204);">Вы можете подать апелляцию только по тем показателям, которые вы ввели, остальные показатели вам не будут видны!</span>
+                    </b-alert>    
+                </b-col>      
                 <b-col sm="auto" md="12">
                     <label for="blockId">{{$t('enu.docCatList.chooseBlock')}}</label>
                     <select v-model="compForm.blockId" id="blockId" class="form-control">
@@ -58,32 +55,20 @@
                     </list-select> 
                     
                 </b-col>
-                    
-               
-                <!-- <b-col sm="auto" lg="12" md="12" >
-                    
-                    <label for="docCatName">{{$t('enu.docList.chDocCat')}}</label>
-                     <b-form-textarea
-                        id="docCatName"
-                        v-model="compForm.docCatName"                        
-                        required
-                        :placeholder="$t('enu.docList.chDocCat')"
-                    ></b-form-textarea> 
-                 
-                </b-col>  -->
-
-                <!-- <b-col sm="auto" lg="12" md="12" >
-                    
-                    <label for="docName">{{$t('enu.docForm.docName')}}</label>
-                     <b-form-textarea
-                        id="docName"
-                        v-model="compForm.docName"
-                        required
-                        :placeholder="$t('enu.documentForm.docName')"
-                    ></b-form-textarea> 
-                
-                   
-                </b-col>   -->
+                <b-col lg="12">
+                    <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>
+                    <select 
+                    v-model="compForm.subdivisionId" 
+                    @change="checkSubdivision" 
+                    required                  
+                    id="subdivisionId"   
+                    class="form-control ">                        
+                        <option value=0>{{$t('comboChooseText')}}</option>
+                        <option v-for="(sd,k) in subdivisions" :key="k" :value="sd.subdivisionId"> 
+                             {{$i18n.locale()=='kz' ? sd.subdivisionName : sd.subdivisionNameRu}}    
+                        </option>
+                    </select>
+                </b-col>    
                
                 <b-col sm="auto" lg="12" md="12" >                    
                     <label for="docWarning">{{$t('enu.addDoc.description')}}</label>
@@ -158,33 +143,61 @@ export default {
     },
     
     methods:{
+        
+        selectDocument(selectedItem){          
+            const docId=selectedItem.docId;  
+            this.compForm.docId=docId;
+            this.selectedDoc=selectedItem;         
+        },
+        
+        checkSubdivision(){ 
+            if(this.selectedDoc.subdivisionId!=this.compForm.subdivisionId){               
+                this.compForm.subdivisionId=0;
+                this.$bvToast.toast( Vue.i18n.translate('enu.addCopmlaint.subdivisionNotEqual'),{
+                    variant:'success',
+                    toaster: 'b-toaster-top-center',
+                    position:'center',
+                    title: Vue.i18n.translate('enu.addDoc.docwarning'),
+                    autoHideDelay: 10000
+                })  
 
-        // submitForm(evt){
-        //     evt.preventDefault();
-        //     axios.post(apiDomain+'/admin/enu/ref/addcomplaint/',this.documentForm,{headers:getHeader()})
-        //     .then(()=>{            
-        //         this.$bvModal.hide('documentModal')                
-        //         this.clearForm();                
-        //         this.refreshRecordTable();
-        //     })
-        //     .catch(error => {
-        //             //console.log(error.message)
-        //             this.$bvToast.toast(error.message, {
-        //                 variant:'danger',
-        //                 title: Vue.i18n.translate('system.errorTitle'),
-        //                 autoHideDelay: 5000
-        //             })
-        //         }
-        //     )         
-        // },
+            }
 
-        selectDocument(selectedItem){            
-          this.compForm.docId=selectedItem.docId;
-          this.selectedDoc=selectedItem;
-          
-        },         
-
+        },
+        
         submitForm(evt){
+            if(this.compForm.blockId==0){
+                this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fillAllError'), {
+                    variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000
+                })    
+                return ;  
+            }
+            if(this.compForm.docCatId==0){
+                this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fillAllError'), {
+                    variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000
+                })    
+                return ;  
+            }
+            if(this.compForm.docId==0){
+                this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fillAllError'), {
+                    variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000
+                })    
+                return ;  
+            }
+            if(this.compForm.subdivisionId==0){
+                this.$bvToast.toast(Vue.i18n.translate('enu.teacherDocForm.fillAllError'), {
+                    variant:'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000
+                })    
+                return ;  
+            }
             evt.preventDefault(); 
             var formData = new FormData();
             if(this.compForm.compFile!=null){
@@ -195,6 +208,10 @@ export default {
                         variant:'danger',
                         title: Vue.i18n.translate('system.errorTitle'),
                         autoHideDelay: 5000,
+                        solid: true, // Ensures the toast has a solid background for styling
+                        appendToast: true, // Allows appending custom content to the toast
+                        // Add custom style for the text (you can adjust the 'font-size' property)
+                        toastClass: 'custom-toast-style',
                       
                     })   
                     return ;
@@ -230,7 +247,7 @@ export default {
         onModalShow(){
             this.getRefs('block');
             this.getRefs('docCat');
-            this.getRefs('docView');
+            this.getRefs('docForComplaint');
             this.getRefs('subdivision');
         },
         getRefs(refType){
@@ -243,7 +260,7 @@ export default {
                        // alert(JSON.stringify(response.data));
                         this.docCats=response.data;
                     }
-                    if(refType=='docView'){
+                    if(refType=='docForComplaint'){
                         //alert(JSON.stringify(response.data));
                         this.docs=response.data;                        
                     }
@@ -288,5 +305,5 @@ export default {
 }
 </script>
 <style scoped>
-
+      
 </style>

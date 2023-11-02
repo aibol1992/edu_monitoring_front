@@ -20,7 +20,7 @@
                         <b-icon icon="printer" scale="2"></b-icon>
                     </b-button>
                 </b-col>
-                <b-col lg="1" class="pt-2" >               
+                <b-col lg="1" class="pt-2 no-print" >               
                      <b-avatar  v-b-modal.FeedbackListForEx size="sm-xl" icon="envelope" :badge="countNewMsg" badge-top badge-offset="-0.4em"  v-b-tooltip="{ title: $t('system.message')}" variant="warning"></b-avatar>
                 </b-col> 
        
@@ -271,10 +271,10 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(lastName)="row">
-                        {{row.item.lastName}}
+                        {{row.item.lastName}}{{ " " }}{{row.item.firstName}}{{ " " }}{{row.item.thirName}}
                     </template>
                     <!-- Main  -->
-                    <template #head(firstName)="data">
+                    <!-- <template #head(firstName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(fistName)="row">
@@ -282,10 +282,10 @@
                     </template> 
                      <template #head(thirName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
-                     </template>
-                     <template v-slot:cell(thirName)="row">
+                     </template> -->
+                     <!-- <template v-slot:cell(thirName)="row">
                         {{row.item.thirName}}
-                    </template>
+                    </template> -->
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
@@ -387,11 +387,12 @@
 
 <script>
 
-import {apiDomain,getHeader} from "@/config/config";
+import {apiDomain,getHeader,logoutMain} from "@/config/config";
 import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
 import axios from 'axios';
+import Vue from 'vue';
 import FeedbackList from "@/components/enu/modal/FeedbackList";
     
 export default {
@@ -473,24 +474,25 @@ export default {
                 {
                    key: 'blockActions',
                    thClass:'no-print',
+                   tdClass:'no-print',
                    sortable: false
                     
                 },
                 {
                    key: 'lastName',
-                   label: 'userList.lastName',
+                   label: 'userPage.fullName',
                    sortable: false
                 },
-                {
-                   key: 'firstName',
-                    label: 'userList.firstName',
-                    sortable: false
-                },
-                {
-                   key: 'thirName',
-                   label: 'userList.thirName',
-                   sortable: false
-                },
+                // {
+                //    key: 'firstName',
+                //     label: 'userList.firstName',
+                //     sortable: false
+                // },
+                // {
+                //    key: 'thirName',
+                //    label: 'userList.thirName',
+                //    sortable: false
+                // },
                 {
                     key: 'departmentName',
                     label: 'userList.departmentName',
@@ -517,6 +519,7 @@ export default {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
                     thClass:'no-print',
+                    tdClass:'no-print',
                     sortable: false
                 },
                
@@ -728,10 +731,21 @@ export default {
                            
                            
           })
-             .catch(() => {             
-              alert("server error");
-            }
-        ) 
+          .catch(error => {
+                this.isLoad = false
+                if(error.message=="Request failed with status code 401"){                    
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime')+"!!!",{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })                                    
+                    setTimeout(logoutMain,3000); 
+                }else{
+                    alert(error.message);
+                }
+                return [];
+            });
         },
        
         recordProvider(ctx){            
@@ -753,9 +767,18 @@ export default {
                 
             })
             .catch(error => {
-                this.isBusy = false
-                alert(error.message);
-                
+                this.isLoad = false
+                if(error.message=="Request failed with status code 401"){                    
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime')+"!!!",{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })                  
+                    setTimeout(logoutMain,3000); 
+                }else{
+                    alert(error.message);
+                }
                 return [];
             });
         },

@@ -109,38 +109,76 @@
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(techdescription)="row">
+                                                <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                 {{row.item.techdescription}}
                                                 <br>
-                                                <hr v-if="row.item.fileName!='' && row.item.fileName">
-                                                <b-button variant="warning" size="sm" class="float-left" 
-                                                     v-if="row.item.fileName!='' && row.item.fileName" @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
+                                                
+                                                </span>
+                                                 <hr v-if="row.item.fileName!=''">                                            
+                                                <b-dropdown  id="dropdown-1" variant="warning"  :text="$t('system.download')" class="m-md-2"  v-if="row.item.isExtraCat==1">                                                   
+                                                    <b-dropdown-item 
+                                                       variant="primary"
+                                                       size="sm"                                                                                                       
+                                                       v-if="row.item.fileName!='' && row.item.fileName"
+                                                        @click="downloadDoc(row,row.item.fileName)"
+                                                    >                                                    
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocument')}}</b-dropdown-item> 
 
-                                                     {{$t('enu.teacherDocList.downloadDocument')}}
-                                                </b-button>                                                 
+                                                    <b-dropdown-item variant="primary"
+                                                        v-if="row.item.fileNameExpert!='' && row.item.fileNameExpert"
+                                                        @click="downloadDocExpert(row,row.item.teacherDocRelId,row.item.fileNameExpert)"
+                                                    >                                                        
+                                                    <b-icon icon="download"></b-icon>
+                                                    {{$t('enu.teacherDocList.downloadDocExpert')}}
+                                                    </b-dropdown-item> 
+                                                </b-dropdown>
+
                                                 <br>
                                             </template>
-                                              <template #head(subdivision)="data">
+                                            <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
-                                            </template>                                              
+                                            </template>
+                                            
+                                            <template #head(formula)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>
+                                            
+                                            <template v-slot:cell(formula)="row">
+                                                <span> {{ row.item.formulaDoc ? ( ($i18n.locale()=='kz' ? row.item.formulaDoc:row.item.formulaDocRu)+" ==>  "+row.item.formula) : "--" }}</span>                                               
+                                            </template> 
+                                            <template #head(plannedPoint)="data">
+                                                <span class="text-info">{{$t(data.label)}}</span>
+                                            </template>        
+                                            <template v-slot:cell(plannedPoint)="row">
+                                                <span v-if="row.item.isExtraCat==1">
+                                                    {{row.item.docType==1 ? Math.round(row.item.maxPoint) : Math.round(row.item.plannedPoint) }} 
+                                                </span>
+                                            </template>                                               
                                            
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <span class="text-danger">{{row.item.takenPoint}}</span>
+                                                <span v-if="row.item.isExtraCat!=1" class="text-danger">{{row.item.takenPoint}}</span>
+                                                <strong class="text-info" v-if="row.item.isExtraCat==1">{{Math.round(row.item.takenPoint)}}</strong>
                                             </template>
 
                                              <template #head(docActions)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <b-button v-if="expertDecanHeadStatus==1" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                                <b-button v-if="expertDecanHeadStatus==1 && row.item.isExtraCat==0" id=agree variant="info"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('teacherModule.assessHaedCathedraBall')}}
                                                 </b-button>
+                                                <!-- rastau-->
+                                                <b-button v-if="expertDecanHeadStatus==1 && row.item.isExtraCat==1"  size="sm" id=agree variant="info"  class="mr-2" @click="changeConfirm(row,1)">
+                                                    {{ $t('commissionList.agree') }}                                                  
+                                                </b-button> 
                                             </template>
                                                
                                            
@@ -316,6 +354,15 @@ export default {
                 {
                     key: 'techdescription',
                     label:'enu.teacherDocList.Techdescription',
+                },
+                {
+                    key: 'formula',
+                    label:'commisionList.techerRelFormula',
+                },
+                { 
+                    key: 'plannedPoint',
+                    label: 'enu.teacherDocList.plannedPoint',
+                   
                 },
                 {
                     key: 'takenPoint',

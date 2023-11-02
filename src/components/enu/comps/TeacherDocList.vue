@@ -80,8 +80,8 @@
                     <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/W3B2kNwS72I" title="ППС КАЗ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/_-kC_yLfauI" title="ППС РУС" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
                                 
-                    <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                            
+                    <!-- <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                             -->
                 </b-row>
             </b-col>
 
@@ -89,8 +89,8 @@
                 <b-row>
                     <iframe v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120"  src="https://www.youtube.com/embed/0KTUECXUNCw" title="Декан,Зав.Каф,Әскери" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     <iframe  v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/7W0dK9HZ5bI" title="Зав Декан Военная" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>  
-                    <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                                                     
+                    <!-- <iframe  v-if="$i18n.locale()=='kz'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/FrcWI6PDMqI" title="Каз аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                    <iframe  v-if="$i18n.locale()=='ru'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/eZYWya7WpYo" title="Рус аппеляция" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                                                      -->
                 </b-row>
             </b-col>                 
 
@@ -111,23 +111,6 @@
            
         </b-row>                
        
-        
-        <!-- <b-col lg="12">                       
-            <b-row>
-                <b-col>
-                    <b-col  lg="12" v-if="hasRole('ROLE_DECAN')">  
-                        <hr>                                                
-                        <DecanTemplate :refreshRecordTable="refreshRecordTable"/>                        
-                    </b-col>
-
-                    <b-col  lg="12" v-if="hasRole('ROLE_HEADCATHEDRA')">  
-                        <hr>                                             
-                        <CathedraTemplate :refreshRecordTable="refreshRecordTable"/>                        
-                    </b-col>  
-                </b-col> 
-            </b-row>  
-        </b-col> -->
-
         <b-row class="pt-3">
             <b-col lg="12" class="pt-2">
                 <b-table 
@@ -195,10 +178,17 @@
                                         <!-- {{row.item}} -->
                                     {{Math.round(row.item.plannedPoint)}}
                                 </template>
+                                 <!--Persent value-->>
+                                <template #head(persentColculation)="data" >
+                                    <span class="text-info">{{$t(data.label)}}</span>
+                                </template>
+                                <template v-slot:cell(persentColculation)="row">
+                                    <strong class="text-info">{{row.item.persentColculation}}</strong>                                                
+                                </template> 
                                 <!-- taken point -->
                                 <template #head(takenPoint)="data">
                                     <span class="text-info">{{$t(data.label)}}</span>
-                                </template>
+                                </template>                                
                                 <template v-slot:cell(takenPoint)="row">
                                     {{Math.round(row.item.takenPoint)}}
                                 </template> 
@@ -488,6 +478,11 @@ export default {
                 {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
+                },
+                
+                {
+                    key: 'persentColculation',
+                    label: 'enu.persentValue.text',
                 },
                
                 {
@@ -812,20 +807,20 @@ export default {
             EventBus.$emit('addDocument',eventType);  
         },
 
-        updateRecord(id){                 
-            axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'trDocRelUpdate',refId:id},{headers:getHeader()})
-            .then(response=>{
-                let rData = response.data;
-                EventBus.$emit('trDocRelUpdate',rData);                
-            })
-            .catch(error => {
-                this.$bvToast.toast(error.message, {
-                    title: 'қате',
-                    autoHideDelay: 5000
-                })
-            }) 
+        // updateRecord(id){                 
+        //     axios.post(apiDomain+'/admin/enu/ref/getref',{refType:'trDocRelUpdate',refId:id},{headers:getHeader()})
+        //     .then(response=>{
+        //         let rData = response.data;
+        //         EventBus.$emit('trDocRelUpdate',rData);                
+        //     })
+        //     .catch(error => {
+        //         this.$bvToast.toast(error.message, {
+        //             title: 'қате',
+        //             autoHideDelay: 5000
+        //         })
+        //     }) 
         
-        },
+        // },
        
         recordProvider(ctx){           
             this.isBusy = true;

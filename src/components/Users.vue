@@ -191,8 +191,7 @@
                               
                       </b-col>
 
-                      <b-col sm="auto" md="12">
-                      <!-- <b-col sm="auto" md="12" show v-if="userForm.userRoleId==8 || userForm.userRoleId==18 || userForm.userRoleId==14 || userForm.userRoleId==15 || userForm.userRoleId==20"> -->
+                      <b-col sm="auto" md="12">                     
                         <label for="subdivision">{{$t('enu.addDocument.subdivision')}}</label>                    
                         <select 
                           v-model="userForm.subdivisionId" id="subdivisionId" class="form-control ">                                                                               
@@ -258,8 +257,7 @@
                           <label  for="thirName">{{$t('userList.thirName')}}</label>
                           <b-form-input
                               id="thirName"
-                              v-model="userForm.thirName"
-                              
+                              v-model="userForm.thirName"                              
                               :placeholder="$t('userList.thirName')"
                           ></b-form-input>
                       </b-col>
@@ -391,14 +389,7 @@ export default {
             key: 'fullName',
             label: 'userPage.fullName',
           },
-          // {
-          //   key: 'firstName',
-          //   label: 'userList.firstName',
-          // },
-          // {
-          //   key: 'thirName',
-          //   label: 'userList.thirName',
-          // },
+         
           {
             key: 'userEmail',
             label: 'enu.landing.teacherForm.regNumber',
@@ -455,7 +446,9 @@ export default {
         subdivisionId:0,       
         docCats:[],
         isDegree1:false,
-        isDegree:false
+        isDegree:false,
+        userRoleId:0
+        
         
       },
 
@@ -466,7 +459,7 @@ export default {
       cathedraId:0,
       departmentId:0,
       roleId:0,
-      subdivisionId:0,
+      //subdivisionId:0,
       docCats:[],
       allSelected:false,
       indeterminate:false,
@@ -476,8 +469,7 @@ export default {
   methods:{
   
     toggleAll(){
-      if(this.allSelected){
-        
+      if(this.allSelected){        
         this.userForm.docCats=[];
       }
       else{

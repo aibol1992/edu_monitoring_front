@@ -15,14 +15,14 @@
         </b-col>                
       </b-row>       
       <b-row class="my-2">       
-        <b-col lg="2">
+        <b-col lg="3">
           <select class="form-control w-100 custom-select" id="chartType" v-model="chartType" @change="refreshChart()" :placeholder="$t('comboChooseText')">
             <option value=0>{{$t('enu.teacherDocList.Employe')}}</option>
             <option value=1>{{$t('enu.chart.cotegory')}}</option>
             <option value=3>{{$t('enu.teacherDocList.cathedraEmploye')}}</option>
           </select>
         </b-col>
-        <b-col lg="2.5">                    
+        <b-col lg="3">                    
             <select class="form-control w-100"
                 id="departmentId"
                 v-model="departmentId"  
@@ -34,7 +34,34 @@
                 {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
                 </option>
             </select>                
-          </b-col>
+        </b-col>
+        <b-col lg="3">                    
+          <select class="form-control w-100"
+            id="cathedraId"
+            v-model="cathedraId"  
+            @change="getReportData()"
+            :placeholder="$t('system.searchText')"
+            >
+            <option value=0>{{$t('comboChooseText.cathedra')}}</option>
+            <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
+                :key="k" :value=c.cathedraId>
+                {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}
+            </option>                 
+          </select>                
+        </b-col>
+        <b-col lg="3">
+          <select class="form-control w-100"
+            id="roleId"
+            v-model="roleId"  
+            @change="getReportData()">                  
+            <option value=0>{{$t('comboChooseText.roles')}}</option>
+            <option v-for="(d,k) in roles" :key="k" :value="d.roleId"> 
+            {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
+            </option>
+          </select>  
+        </b-col>    
+           
+
         <b-col>
           <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
         </b-col>              
@@ -63,7 +90,7 @@
 </template>
 <script>
 import Chart from 'chart.js';
-import { apiDomain, getHeader } from "@/config/config";
+import { apiDomain, getHeader,logoutMain} from "@/config/config";
 import axios from 'axios';
 import Vue from "vue";
 
@@ -77,6 +104,7 @@ export default {
       chartHeight: 100,
       departments: [],
       cathedraes: [],
+      roles:[],
       departmentId: 0,
       cathedraId: 0,
       roleId: 0,
@@ -123,27 +151,34 @@ export default {
         this.myChart.destroy();
       }
       axios
-        .post(apiDomain + '/admin/enu/report/headcathforrep', {
-          perPage: 1000,
-          currentPage: 1,
-          filter: "",
-          departmentId: this.departmentId,
-          cathedraId: 0,
-          roleId: 0
-        }, {
-          headers: getHeader()
-        })
-        .then(response => {          
-          this.totalRows=response.data.recordCount; 
-          this.blockName=response.data.items[0].blockName;
-          this.blockNameRu=response.data.items[0].blockNameRu;       
-          this.processChartData(response.data.items); 
-          this.createChart();
-          this.isLoad=false;    
-        })
-        .catch(() => {
-          alert("error");
-        });
+      .post(apiDomain + '/admin/enu/report/headcathforrep', {
+        perPage: 1000,
+        currentPage: 1,
+        filter: "",
+        departmentId: this.departmentId,
+        cathedraId: this.cathedraId,
+        roleId: this.roleId
+      }, {
+        headers: getHeader()
+      })
+      .then(response => {          
+        this.totalRows=response.data.recordCount; 
+        this.blockName=response.data.items[0].blockName;
+        this.blockNameRu=response.data.items[0].blockNameRu;       
+        this.processChartData(response.data.items); 
+        this.createChart();
+        this.isLoad=false;    
+      })
+      .catch(error => {
+        this.isLoad = false
+        if(error.message=="Request failed with status code 401"){                    
+            alert('Жүйедегі уақыт аяақталды');                  
+            logoutMain();
+        }else{
+            alert(error.message);
+        }
+        return [];
+      });
     },
     
     processChartData(data) {
@@ -270,12 +305,26 @@ export default {
       if(refType==15){
         this.departments=response.data;
           
-        }              
+      }
+      if(refType==21){
+      this.cathedraes=response.data;
+          //alert(JSON.stringify(response.data));
+      }
+      if(refType==18){
+          this.roles=response.data;
+      }              
           
-        })
-      .catch((error) => {
-        alert("server kate :"+error.message);
-      }) 
+      })
+      .catch(error => {
+        this.isBusy = false
+        if(error.message=="Request failed with status code 401"){                    
+            alert('Жүйедегі уақыт аяақталды');                  
+            logoutMain();
+        }else{
+            alert(error.message);
+        }
+        return [];
+      });
     },
   
   },
@@ -283,6 +332,8 @@ export default {
   mounted() {
     this.getReportData();
     this.getRefsResponse(15);
+    this.getRefsResponse(18);
+    this.getRefsResponse(21);
   },
   
 };

@@ -1,24 +1,20 @@
 <template>    
     <b-col lg="12">
         <b-row>
-        <b-col lg="11">
-            <br>
-            <h3>
-                <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
-            </h3>
-        </b-col>
-        <b-col lg="1"> 
-            <br>
-                <b-button  @click="toTeacherDocList" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button> 
-        </b-col> 
-        </b-row>
-        
+            <b-col lg="11">                
+                <h3>
+                    <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
+                </h3>
+            </b-col>
+            <b-col lg="1">                 
+                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button> 
+            </b-col> 
+        </b-row>        
         <b-col lg="12" class="mb-3" >        
-            <b-button variant="success"  v-if="complaintStatus==1" class="mr-2" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
+            <b-button variant="success"  v-if="complaintStatus==1" class="mr-2" size="sm" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
             <b-button variant="danger" v-if="selectedRows.length>0 && complaintStatus==1" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
         </b-col>
-        <b-row>
-          
+        <b-row>          
             <b-col class="text-right">
                 <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
             </b-col>
@@ -32,15 +28,11 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
-
                     :per-page="perPage"
                     :filter="filter"
-                    :select-mode="'multi'"
-                    
-                    
+                    :select-mode="'multi'"                  
                     selected-variant="danger"
-                    @row-selected="onSelected">
-                    
+                    @row-selected="onSelected">                    
 
                     <template #head(blockName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
@@ -59,8 +51,7 @@
                     </template>
                     <template v-slot:cell(docName)="row">
                         {{row.item.docName}}
-                    </template>                    
-                  
+                    </template>  
                     <template #head(subdivision)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
@@ -152,15 +143,11 @@ export default {
                
                 {
                     key: 'subdivision',
-                    label: 'enu.teacherDocList.agreesubdivision',
-                  
-                    
+                    label: 'enu.teacherDocList.agreesubdivision',                  
                 },
                 {
                     key: 'docwarning',
-                    label: 'enu.addDoc.description',
-                    
-                    
+                    label: 'enu.addDoc.description',                    
                 },
                 {
                     key: 'docActions',
@@ -190,16 +177,16 @@ export default {
 
         }
     },
+
     methods:{
 
         getRefs(refType){          
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})          
-            .then(response=>{              
+            .then(response=>{             
                
                 if(refType==28){
                     const compStatus=response.data;
                     this.complaintStatus=compStatus[0].configValue;
-                    //    alert(JSON.stringify(compStatus[0].configValue));
                 }
                 
             })
@@ -238,12 +225,12 @@ export default {
             }
         
         },
+
         onSelected(items){
             this.selectedRows=items;
         },
-        downloadCompDoc(comaplaintId,fileName,userId){
-            // alert(comaplaintId +" "+ fileName+" "+ userId );
-            //  let userId = row.item.userId;
+
+        downloadCompDoc(comaplaintId,fileName,userId){          
             
             axios.post(apiDomain+'/admin/enu/kpibuisness/downloadcompdoc',
                 {
@@ -266,7 +253,6 @@ export default {
                 link.click();
             });
         },
-
              
         recordProvider(ctx){
             // alert("yes");
@@ -293,14 +279,13 @@ export default {
         }
         
     },
-    created(){
-        
-        this.getRefs(28);
-       
+    created(){        
+        this.getRefs(28);       
     }
    
 }
 </script>
+
 <style scoped>
 .status{
         border-radius: 10px;

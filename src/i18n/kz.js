@@ -26,7 +26,9 @@ export default {
 		wanring: 'Назар аударыңыз!',
 		close:'Жабу',
 		send:'Жіберу',
-		message:'Хабарландыру'
+		message:'Хабарландыру',
+		notDefined:' табылмады',
+		record:' жазба'
 	},
 	mainMenu: {
 		users: 'Қолданушылар',
@@ -295,7 +297,7 @@ export default {
 	"commissionList.downGrade":"Бағалау",
 	"commissionList.delete":"Жою",
 	"enu.comment.downgrade":"Төмендету себебі",
-	"complaint.newApplication":"Өтініш қосу",
+	"complaint.newApplication":"Өтініш беру",
 	"enu.addDoc.description":"Түсініктеме",
 	"enu.docList.chDocCat":"Критерий көрсетіңіз",
 	"enu.teacherDocList.complaintList":"Апелляциядан қосылды",
@@ -414,6 +416,8 @@ export default {
 	"enu.persentValue.text":"Есептелді",
 	"enu.chart.block":"Карта бойынша",
 	"enu.chart.cotegory":"Санаттар бойынша",
-	"enu.chart.medlePersent":"Орташа пайыз : "
+	"enu.chart.medlePersent":"Орташа пайыз : ",
+	"enu.teacherDocForm.noRecordThisDoc":"Сіз бұл көрсеткішті енгізбегендіктен апелляцияға бере алмайсыз!!!",
+	"enu.addCopmlaint.subdivisionNotEqual":"Бұл құрылымдық бөлім сіз таңдаған көрсеткішті қарастырмайды!"
 
 };

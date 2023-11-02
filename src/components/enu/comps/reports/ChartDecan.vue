@@ -52,7 +52,7 @@
 </template>
 <script>
 import Chart from 'chart.js';
-import { apiDomain, getHeader } from "@/config/config";
+import { apiDomain, getHeader,logoutMain} from "@/config/config";
 import axios from 'axios';
 import {EventBus} from '@/EventBus.js';
 import Vue from "vue";
@@ -103,26 +103,33 @@ export default {
         this.myChart.destroy();
       }
       axios
-        .post(apiDomain + '/admin/enu/report/decanlistforrep', {
-          perPage: 1000,
-          currentPage: 1,
-          filter: "",
-          departmentId: 0,
-          cathedraId: 0,
-          roleId: 0
-        }, {
-          headers: getHeader()
-        })
-        .then(response => {
-          this.totalRows=response.data.recordCount;  
-          this.blockName=response.data.items[0].blockName;
-          this.blockNameRu=response.data.items[0].blockNameRu;       
-          this.processChartData(response.data.items); 
-          this.createChart();
-        })
-        .catch(() => {
-          alert("error");
-        });
+      .post(apiDomain + '/admin/enu/report/decanlistforrep', {
+        perPage: 1000,
+        currentPage: 1,
+        filter: "",
+        departmentId: 0,
+        cathedraId: 0,
+        roleId: 0
+      }, {
+        headers: getHeader()
+      })
+      .then(response => {
+        this.totalRows=response.data.recordCount;  
+        this.blockName=response.data.items[0].blockName;
+        this.blockNameRu=response.data.items[0].blockNameRu;       
+        this.processChartData(response.data.items); 
+        this.createChart();
+      })
+      .catch(error => {
+        this.isLoad = true;
+        if(error.message=="Request failed with status code 401"){                    
+            alert('Жүйедегі уақыт аяақталды');                  
+            logoutMain();
+        }else{
+            alert(error.message);
+        }
+        return [];
+      });
     },
     
     processChartData(data) {      
@@ -257,14 +264,18 @@ export default {
           }
           
       })
-      .catch((error) => {
-        alert("kate :"+error.message);
-      }) 
+      .catch(error => {
+        this.isLoad = true;
+        if(error.message=="Request failed with status code 401"){                    
+            alert('Жүйедегі уақыт аяақталды');                  
+            logoutMain();
+        }else{
+            alert(error.message);
+        }
+        return [];
+      });
     },
-    changeBlockRole(blockRole){
-      this.blockRole=blockRole;
-    }
-  
+     
   },
 
   mounted() {

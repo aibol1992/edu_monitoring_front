@@ -1,6 +1,5 @@
 <template>
-  <b-row> 
-      
+  <b-row>       
     <b-col lg="12">   
       <b-row>
         <b-col lg="1" class="pt-2">                     
@@ -45,7 +44,7 @@
 </template>
 <script>
 import Chart from 'chart.js';
-import { apiDomain, getHeader } from "@/config/config";
+import { apiDomain, getHeader,logoutMain} from "@/config/config";
 import axios from 'axios';
 import Vue from "vue";
 
@@ -105,28 +104,41 @@ export default {
         this.myChart.destroy();
       }
       axios
-        .post(apiDomain + 'admin/enu/report/haveDegreMilitorylistForRep', {
-          perPage: 1000,
-          currentPage: 1,
-          filter: "",
-          departmentId: 0,
-          cathedraId: 0,
-          roleId: 0
-        }, {
-          headers: getHeader()
-        })
-        .then(response => {          
-          this.totalRows=response.data.recordCount; 
-          this.blockName=response.data.items[0].blockName;
-          this.blockNameRu=response.data.items[0].blockNameRu;       
-          this.processChartData(response.data.items); 
-          this.createChart();
-          this.isLoad=false;    
-        })
-        .catch(() => {
-          this.isLoad=false;
-          alert(Vue.i18n.locale==="kz" ? "Жазба табылмады":"Нет запись");
-        });
+      .post(apiDomain + '/admin/enu/report/haveDegreMilitorylistForRep', {
+        perPage: 1000,
+        currentPage: 1,
+        filter: "",
+        departmentId: 0,
+        cathedraId: 0,
+        roleId: 0
+      }, {
+        headers: getHeader()
+      })
+      .then(response => {          
+        this.totalRows=response.data.recordCount; 
+        this.blockName=response.data.items[0].blockName;
+        this.blockNameRu=response.data.items[0].blockNameRu;       
+        this.processChartData(response.data.items); 
+        this.createChart();
+        this.isLoad=false;    
+      })
+      .catch(error => {
+        this.isLoad = false
+        if(error.message=="Request failed with status code 401"){                    
+          alert('Жүйедегі уақыт аяақталды');                  
+          logoutMain();
+        }
+        if(error.message=="Cannot read properties of undefined (reading 'blockName')"){
+          this.$bvToast.toast(Vue.i18n.translate('system.record')+Vue.i18n.translate('system.notDefined')+"!!!",{
+          title: Vue.i18n.translate('enu.addDoc.docwarning'),
+          toaster: 'b-toaster-top-center',
+          autoHideDelay: 5000,
+          variant:"danger",
+          })
+          
+        }    
+        return [];
+      });
     },
     
     processChartData(data) {
@@ -152,8 +164,8 @@ export default {
       });
 
       this.result = Object.values(categoryData).map(docCat => {      
-        const denominator = docCat.count !== 0 ? docCat.count : 1; 
-        const averageTakenPoint1 = docCat.maxPoint !== 0 ? (docCat.takenPoint1Total / denominator) * 100 / docCat.maxPoint : 0;
+        //const denominator = docCat.count !== 0 ? docCat.count : 1; 
+        const averageTakenPoint1 = docCat.maxPoint !== 0 ? (docCat.takenPoint1Total / this.totalRows) * 100 / docCat.maxPoint : 0;
         return {
           docCatId: this.docCatId, // Using this.docCatId if it's correctly defined
           docCatName: Vue.i18n.locale() === 'kz' ? docCat.docCatName : docCat.docCatNameRu,
@@ -250,37 +262,12 @@ export default {
       context.fillText(data, bar._model.x, bar._model.y - 5);
     });
   },
-    
-
-  getRefs(refType){
-
-    axios.post(apiDomain+'/admin/enu/ref/getdatalist',{refType:refType},{headers:getHeader()})
-      .then(response=>{
-          if(refType=='block'){
-            this.blocks=response.data;
-            //alert("response :"+JSON.stringify(this.blocks));
-          }
-          if(refType=='docCat'){                        
-              this.docCats=response.data;
-              //alert("response :"+JSON.stringify(this.docCats));
-          }
-          if(refType=='docView'){
-              this.docs=response.data;                        
-          }
-          
-      })
-      .catch((error) => {
-        alert("kate :"+error.message);
-      }) 
-    },
-  
+      
   },
 
   mounted() {
     this.getReportData();
-    this.getRefs('block');
-    this.getRefs('docCat');
-    this.getRefs('docView');
+   
   },
   
   watch: {

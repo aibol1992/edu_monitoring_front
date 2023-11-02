@@ -25,7 +25,9 @@ export default {
 		wanring: 'ВНИМАНИЕ!',
 		close:'Закрыть',
 		send:'Отправить',
-		message:'Cообщения'
+		message:'Cообщения',
+		notDefined:'не найдено',
+		record:' запись'
 	},
 	comboChooseText:'--выберите--',
 	mainMenu: {
@@ -63,7 +65,7 @@ export default {
 	"system.newButton":" Новый","system.updateButton":"Изменить",
 	"system.deleteButton":"Удалить",
 	"system.searchText":"Значение поиска...",
-	"system.recordCountText":"Общий количество",
+	"system.recordCountText":"Общее количество",
 	"enu.blockForm.maxPointWr":"Возможный балл",
 	"system.defaultSearch":"Поиск",
 	"userList.userFormTypeText":"Факультет",
@@ -395,7 +397,10 @@ export default {
 	"enu.persentValue.text":"Рассчитано",
 	"enu.chart.block":"По карте",
 	"enu.chart.cotegory":"по категориям",
-	"enu.chart.medlePersent":"Средний процент : "
+	"enu.chart.medlePersent":"Средний процент : ",
+	"enu.teacherDocForm.noRecordThisDoc":"Вы не можете подать апелляцию, поскольку вы не ввели этот показатель!!!",
+	"enu.addCopmlaint.subdivisionNotEqual":"В этом подразделе не рассматривается выбранный вами показатель!"
+	
 };
 
 

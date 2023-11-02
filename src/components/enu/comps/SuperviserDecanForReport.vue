@@ -16,7 +16,7 @@
                          <b-icon icon="printer" scale="1.5"></b-icon>
                     </b-button>
                 </b-col> 
-                <b-col lg="1" class="pt-2" >               
+                <b-col lg="1" class="pt-2 no-print" >               
                      <b-avatar  v-b-modal.FeedbackListForEx size="sm-xl" icon="envelope" :badge="countNewMsg" badge-top badge-offset="-0.4em"  v-b-tooltip="{ title: $t('system.message')}" variant="warning"></b-avatar>
                 </b-col>                    
             </b-row>
@@ -39,12 +39,13 @@
                             type="search"
                             id="colorInput"
                             size="sm"
+                            class="no-print"
                             :placeholder="$t('system.searchText')"
                         ></b-form-input>
                     </b-input-group>
                 </b-col> 
                 <b-col lg="3">                    
-                    <select class="form-control w-100"
+                    <select class="form-control w-100 no-print"
                         id="departmentId"
                         v-model="departmentId"  
                         @change="refreshTable()"
@@ -58,7 +59,7 @@
                     </select>                
                 </b-col>
                 <b-col lg="3">                    
-                    <select class="form-control w-100"
+                    <select class="form-control w-100 no-print"
                         id="cathedraId"
                         v-model="cathedraId"  
                         @change="refreshTable()"
@@ -85,7 +86,7 @@
                 </b-col>                                 
          
                 <b-col>
-                <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
+                <h6 class="text-right no-print"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
             </b-row> 
         </b-col>
@@ -104,7 +105,7 @@
                     :filter="filter"
                     :select-mode="'multi'"            
                     selected-variant="danger"                    
-                   @row-selected="onSelected"    
+                   @row-selected="onSelected"
                             
                    >
                     <!-- block ashatin icon -->
@@ -112,13 +113,13 @@
                     <template #head(blockActions)>
                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>
-                    <template v-slot:cell(blockActions)="row" >
+                    <template v-slot:cell(blockActions)="row">
                         <b-button @click="row.toggleDetails" 
-                            class="mr-2 mr-2 no-print"
                             variant="outline-info"  size="sm" >
                            <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                         </b-button>
                     </template>
+                    
                     <!-- blocktin ishindegi document categoyalari  -->
                     <template v-slot:row-details="row">
                         <b-card>
@@ -163,6 +164,13 @@
                                          <!-- {{row.item}} -->
                                         {{Math.round(row.item.plannedPoint)}}
                                     </template>
+                                       <!--Persent value-->>
+                                    <template #head(persentColculation)="data">
+                                        <span class="text-info">{{$t(data.label)}}</span>
+                                    </template>
+                                    <template v-slot:cell(persentColculation)="row">
+                                        <strong class="text-info">{{row.item.persentColculation}}</strong>                                                
+                                    </template> 
                                     <!-- taken point -->
                                     <template #head(takenPoint)="data">
                                         <span class="text-info">{{$t(data.label)}}</span>
@@ -233,7 +241,7 @@
 
                                                 <br>
                                             </template>
-                                              <template #head(subdivision)="data">
+                                            <template #head(subdivision)="data">
                                                 <span class="text-info">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
@@ -305,10 +313,10 @@
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(lastName)="row">
-                        {{row.item.lastName}}
+                        {{row.item.lastName}}{{ " " }}{{row.item.firstName}}{{ " " }}{{row.item.thirName}}
                     </template>
                     <!-- Main  -->
-                    <template #head(firstName)="data">
+                    <!-- <template #head(firstName)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(fistName)="row">
@@ -319,7 +327,7 @@
                      </template>
                      <template v-slot:cell(thirName)="row">
                         {{row.item.thirName}}
-                    </template>
+                    </template> -->
                      <template #head(departmentName)="data">
                          <span class="text-info">{{$t(data.label)}}</span>
                     </template>           
@@ -339,11 +347,11 @@
                     </template>
                     <!-- {{row.item}} -->
                     <!-- planned point -->
-                    <template #head(plannedPoint)="data">
+                    <template #head(plannedPoint)="data" >
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>                    
                       <template v-slot:cell(plannedPoint)="row">
-                       <span class='no-print'>  {{Math.round(row.item.plannedPoint)}}</span>
+                       <span class="no-print">  {{Math.round(row.item.plannedPoint)}}</span>
                     </template>
                     <!-- taken point -->
                     <template #head(takenPoint)="data">
@@ -352,14 +360,14 @@
                      <template v-slot:cell(takenPoint)="row">
                          {{ Math.round(row.item.takenPoint)}}
                     </template>
-                     <template #head(extraPoint)="data">
+                     <!-- <template #head(extraPoint)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template> 
                     <template v-slot:cell(extraPoint)="row">
                         <b-button   block  variant="info"  class="mr-2 mr-2 no-print" size="sm" @click="postConfirm(row,1)">
                             {{$t('allshowPage.addExtraBall')}}
                         </b-button>  
-                    </template>
+                    </template> -->
                     <template #head(percent)="data">
                         <span class="text-info">{{$t(data.label)}}</span>
                     </template>                   
@@ -424,12 +432,13 @@
 
 <script>
 
-import {apiDomain,getHeader} from "@/config/config";
+import {apiDomain,getHeader,logoutMain} from "@/config/config";
 import {mapState} from 'vuex';
 import {EventBus} from '@/EventBus.js';
 import AddDocRelComplaint from "@/components/enu/modal/AddDocRelComplaint";
 import axios from 'axios';
 import FeedbackList from "@/components/enu/modal/FeedbackList";
+import Vue from "vue";
 export default {
     name : "SuperviserDecanForReport",
 
@@ -461,6 +470,10 @@ export default {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
                   
+                },
+                {
+                    key: 'persentColculation',
+                    label: 'enu.persentValue.text',
                 },
                
                 {
@@ -517,26 +530,26 @@ export default {
            
             fields: [
                 {
-                    key: 'blockActions',
+                    key: 'blockActions',                   
+                    sortable: false,
                     thClass:'no-print',
-                    sortable: false
-                    
+                    tdClass:'no-print',
                 },
                 {
                    key: 'lastName',
-                   label: 'userList.lastName',
+                   label: 'userPage.fullName',
                    sortable: false
                 },
-                {
-                   key: 'firstName',
-                    label: 'userList.firstName',
-                    sortable: false
-                },
-                {
-                   key: 'thirName',
-                   label: 'userList.thirName',
-                   sortable: false
-                },
+                // {
+                //    key: 'firstName',
+                //     label: 'userList.firstName',
+                //     sortable: false
+                // },
+                // {
+                //    key: 'thirName',
+                //    label: 'userList.thirName',
+                //    sortable: false
+                // },
                 {
                  key: 'departmentName',
                  label: 'userList.departmentName',
@@ -563,6 +576,7 @@ export default {
                     key: 'plannedPoint',
                     label: 'enu.teacherDocList.plannedPoint',
                     thClass:'no-print',
+                    tdClass:'no-print',
                     sortable: false
                 },
                
@@ -781,10 +795,21 @@ export default {
                                              
                            
             })
-             .catch((error) => {              
-                alert("server error :"+error.message);
-            }
-        ) 
+            .catch(error => {
+                this.isLoad = false
+                if(error.message=="Request failed with status code 401"){                    
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime')+"!!!",{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })
+                    setTimeout(logoutMain,3000); 
+                }else{
+                    alert(error.message);
+                }
+                return [];
+            });
         },
        
         recordProvider(ctx){                                              
@@ -800,8 +825,23 @@ export default {
                 return(result.items)                
             })
             .catch(error => {
-                this.isBusy = false
-                alert(error.message);                
+                this.isLoad = false
+                if(error.message=="Request failed with status code 401"){                    
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime')+"!!!",{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })
+                    setTimeout(logoutMain,3000);      
+                }else{
+                    this.$bvToast.toast(error.message,{
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    toaster: 'b-toaster-top-center',
+                    autoHideDelay: 5000,
+                    variant:"danger",
+                    })
+                }
                 return [];
             });
         },
@@ -822,16 +862,14 @@ export default {
     },
    
     computed:{
-    ...mapState([
-        'loginedUser'
-    ]),
+        ...mapState([
+            'loginedUser'
+        ]),
    
-
     } 
 }
 </script>
 <style scoped>
-    
     @media print
     {    
         .no-print, .no-print *

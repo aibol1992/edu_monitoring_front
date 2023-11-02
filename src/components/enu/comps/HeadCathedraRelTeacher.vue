@@ -74,7 +74,7 @@
                                         <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                                     </template>
 
-                                    <template v-slot:cell(docCatActions)="row">
+                                    <template v-slot:cell(docCatActions)="row" >
                                         <b-button @click="showCatDocs(row)"
                                             variant="outline-info"  size="sm" >
                                             <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
@@ -652,22 +652,18 @@ export default {
         },
       
 
-        recordProvider(ctx){
-            
+        recordProvider(ctx){            
             this.isBusy = true;
-            ctx.departmentId=this.departmentId;
-         
-            ctx.roleId=this.roleId;                      
-          
+            ctx.departmentId=this.departmentId;         
+            ctx.roleId=this.roleId;                    
             let promise = axios.post(apiDomain+'/admin/enu/expertCathedra/cathreldoclist',ctx,{headers:getHeader()});        
 
             return promise.then((response) => {
 
-
-                
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows=result.recordCount;
+
                 result.items.forEach(su => {
                     this.expandedUsers.forEach(cu=>{
                         if(Number(su.userId)==cu.item.userId) su._showDetails=true;      
@@ -681,7 +677,6 @@ export default {
                     })
                 });
                   
-                //  alert(JSON.stringify(result));
                 return(result.items)
                 
             })

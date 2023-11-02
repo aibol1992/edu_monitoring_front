@@ -6,7 +6,7 @@
            <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-info" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
           </b-col>
           <b-col class="pt-3 text-center">
-            <h5><strong >{{$i18n.locale()=='kz'? shortenBlockName(blockName):shortenBlockName(blockNameRu)}}</strong></h5> 
+            <h5><strong >  {{$i18n.locale()=='kz'? shortenBlockName(blockName):shortenBlockName(blockNameRu)}}</strong></h5> 
             <b-row>
               <b-col class="text-center">
                 <h5><strong >{{ $t('enu.chart.medlePersent') }}</strong>{{averagePersent}}% </h5> 
@@ -66,7 +66,7 @@
   </template>
   <script>
   import Chart from 'chart.js';
-  import { apiDomain, getHeader } from "@/config/config";
+  import { apiDomain, getHeader,logoutMain} from "@/config/config";
   import axios from 'axios';
   import {EventBus} from '@/EventBus.js';
   import Vue from "vue";
@@ -138,8 +138,15 @@
             this.createChart();
             this.isLoad=true;    
           })
-          .catch(() => {
-            alert("server kate");
+          .catch(error => {
+            this.isLoad = true;
+            if(error.message=="Request failed with status code 401"){                    
+                alert('Жүйедегі уақыт аяақталды');                  
+                logoutMain();
+            }else{
+                alert(error.message);
+            }
+            return [];
           });
       },
       
@@ -275,9 +282,16 @@
       }              
         
       })
-      .catch((error) => {
-        alert("error :"+error.message);
-      }) 
+      .catch(error => {
+        this.isLoad = true;
+        if(error.message=="Request failed with status code 401"){                    
+            alert('Жүйедегі уақыт аяақталды');                  
+            logoutMain();
+        }else{
+            alert(error.message);
+        }
+        return [];
+      });
     },
     
 },

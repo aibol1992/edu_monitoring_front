@@ -46,7 +46,7 @@
 </template>
 <script>
 import Chart from 'chart.js';
-import { apiDomain, getHeader } from "@/config/config";
+import { apiDomain, getHeader,logoutMain} from "@/config/config";
 import axios from 'axios';
 import Vue from "vue";
 
@@ -120,9 +120,16 @@ export default {
           this.createChart();
           this.isLoad=false;
         })
-        .catch(() => {
-          alert("error");
-        });
+        .catch(error => {
+        this.isLoad = false
+        if(error.message=="Request failed with status code 401"){                    
+            alert('Жүйедегі уақыт аяақталды');                  
+            logoutMain();
+        }else{
+            alert(error.message);
+        }
+        return [];
+      });
     },
     
     processChartData(data) {
@@ -148,8 +155,8 @@ export default {
       });
     
       this.result = Object.values(categoryData).map(docCat => {      
-        const denominator = docCat.count !== 0 ? docCat.count : 1; 
-        const averageTakenPoint1 = docCat.maxPoint !== 0 ? (docCat.takenPoint1Total / denominator) * 100 / docCat.maxPoint : 0;
+        //const denominator = docCat.count !== 0 ? docCat.count : 1; 
+        const averageTakenPoint1 = docCat.maxPoint !== 0 ? (docCat.takenPoint1Total / this.totalRows) * 100 / docCat.maxPoint : 0;
         return {
           docCatId: this.docCatId, // Using this.docCatId if it's correctly defined
           docCatName: Vue.i18n.locale() === 'kz' ? docCat.docCatName : docCat.docCatNameRu,
@@ -265,9 +272,16 @@ export default {
           }
           
       })
-      .catch((error) => {
-        alert("kate :"+error.message);
-      }) 
+      .catch(error => {
+        this.isBusy = false
+        if(error.message=="Request failed with status code 401"){                    
+            alert('Жүйедегі уақыт аяақталды');                  
+            logoutMain();
+        }else{
+            alert(error.message);
+        }
+        return [];
+      });
     },
   
   },

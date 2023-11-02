@@ -18,6 +18,7 @@
                     </option>
                 </select>                
             </b-col>
+
             <div>
                 <div v-if="isDataLoaded==false">
                     <div class="text-center text-info my-2">
@@ -25,44 +26,44 @@
                         <strong>Жүктелуде...</strong>
                     </div>
                 </div>
-                <div v-else>
-                    <b-row>
-                        <b-col lg="12" class="pt-2">
-                            <table class="table table-bordered" id="printPage">
-                                <thead>
-                                    <tr> 
-                                    <th class="align-middle text-center" rowspan="2" style="width:25%;">{{$t('enu.repUniver.countDecan')}}</th>                          
-                                    <th class="align-middle text-center" rowspan="2" >{{$t('enu.repUniver.intervalPercent')}}</th>
-                                    <th class="align-middle text-center" rowspan="2" style="width:20%;">{{$t('enu.repUniver.sumCurrentPoint')}}</th>
-                                    <th class="align-middle text-center" rowspan="2">{{$t('enu.repUniver.sizeRewards')}}</th>
-                                    </tr>
-                                </thead>                            
-                                <tbody>
-                                    <tr v-for="gift in giftTemlates" :key="gift.giftId">  
-                                    <td > {{ countGifts(gift.moneyVolume) }}</td>                         
-                                    <td>{{ gift.minPersent }}-{{  gift.maxPersent+" "}}%</td>
-                                    <td>{{ gift.minBall }}-{{ gift.maxBall+" "}}балл</td>
-                                    <td>{{ gift.moneyVolume+" "}}тенге</td>
-                                    </tr>
-                                    <tr>
-                                        <td>Ʃ={{ totalGiftCount() }}</td>
-                                        <td colspan="1"></td>
-                                        <td colspan="1"></td>
-                                        <td colspan="1">{{totalSumCountMoneyVolume()+" "}}тенге</td>
-                                    </tr>
-                                </tbody>                        
-                            </table>                            
-                           
-                            <b-col lg="12">                   
-                                <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
-                                    <b-icon icon="printer" scale="2"></b-icon>
-                                        <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
-                                    </b-button>
-                            </b-col>
+              
+                <b-row>
+                    <b-col lg="12" class="pt-2">
+                        <table class="table table-bordered" id="printPage" v-if="giftTemlates.length !== 0 && responseData.length !== 0">
+                            <thead>
+                                <tr> 
+                                <th class="align-middle text-center" rowspan="2" style="width:25%;">{{$t('enu.repUniver.countCathedra')}}</th>                          
+                                <th class="align-middle text-center" rowspan="2" >{{$t('enu.repUniver.intervalPercent')}}</th>
+                                <th class="align-middle text-center" rowspan="2" style="width:20%;">{{$t('enu.repUniver.sumCurrentPoint')}}</th>
+                                <th class="align-middle text-center" rowspan="2">{{$t('enu.repUniver.sizeRewards')}}</th>
+                                </tr>
+                            </thead>                            
+                            <tbody>
+                                <tr v-for="gift in giftTemlates" :key="gift.giftId">  
+                                <td > {{countGifts(gift.moneyVolume)}}</td>                         
+                                <td>{{ gift.minPersent }}-{{  gift.maxPersent+" "}}%</td>
+                                <td>{{ gift.minBall }}-{{ gift.maxBall+" "}}балл</td>
+                                <td>{{ gift.moneyVolume+" "}}тенге</td>
+                                </tr>
+                                <tr v-if="giftTemlates.length !== 0">
+                                    <td>Ʃ={{ sumColumn() }}</td>
+                                    <td colspan="1"></td>
+                                    <td colspan="1"></td>
+                                    <td colspan="1">{{totalSumCountMoneyVolume()+" "}}тенге</td>
+                                </tr>
+                            </tbody>                        
+                        </table>                            
                         
-                        </b-col>                        
-                    </b-row>
-                </div>
+                        <b-col lg="12">                   
+                            <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
+                                <b-icon icon="printer" scale="2"></b-icon>
+                                    <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
+                                </b-button>
+                        </b-col>
+                    
+                    </b-col>                        
+                </b-row>
+                
             </div>
                     
         </b-col>
@@ -72,7 +73,7 @@
 </template>
 
 <script>
-import {apiDomain,getHeader} from "@/config/config";
+import {apiDomain,getHeader,logoutMain} from "@/config/config";
 import axios from 'axios';
 
 export default {
@@ -131,19 +132,53 @@ export default {
             reportData:{},
             sum:[],
             giftTemlates:[],
-            count:0
-            
+            count:0,
+            responseData:[],
+            totalParcipant:0
         }
     },
     methods:{
-        countGifts(moneyVolume) {
-            const count = this.reportData.HEADCATHEDRA[moneyVolume] || 0;
-            return count;
+        // countGifts(moneyVolume) {
+        //     const count = this.reportData.HEADCATHEDRA[moneyVolume] || 0;
+        //     return count;
+        // },
+        // totalGiftCount() {
+        //     const totalCount = Object.values(this.reportData.HEADCATHEDRA).reduce((acc, count) => acc + count, 0);
+        //     return totalCount;
+        // },
+        
+        // sumColumn() {
+        //     let totalDecan = 0;
+        //     const decanElements = document.querySelectorAll('#headcath');         
+        //     decanElements.forEach((element) => {
+        //         const value = parseInt(element.textContent);
+        //         if (!isNaN(value)) {
+        //             totalDecan += value;
+        //         }
+        //     });
+        //     return totalDecan;
+        // },
+
+        sumColumn() {
+            let totalSum = 0;
+            for (const gift of this.giftTemlates) {
+                totalSum += this.countGifts(gift.moneyVolume);
+            }
+            return totalSum;
         },
-        totalGiftCount() {
-            const totalCount = Object.values(this.reportData.HEADCATHEDRA).reduce((acc, count) => acc + count, 0);
-            return totalCount;
+
+        countGifts(moneyVolume) {         
+            let totalsizeRewards = 0;            
+            this.responseData.items.forEach((item) => {
+                if (item.sizeRewards === moneyVolume) {                
+                    totalsizeRewards += 1;
+                }
+               
+            });
+            //this.totalParcipant+=totalsizeRewards;
+            return totalsizeRewards;
         },
+
         totalSumCountMoneyVolume() {
             let totalSum = 0;
             for (const gift of this.giftTemlates) {
@@ -159,17 +194,48 @@ export default {
             this.$router.push({name:"SuperviserHeadCathedraForReport"});
         },
        
-        getReportData(){            
-            axios.post(apiDomain+'/admin/enu/expert/headrepcalc',{depId:this.departmentId},{headers:getHeader()})
-            .then(response=>{
-              this.reportData=response.data;
-              this.isDataLoaded = true;              
-            })
-            .catch((error) => {
-              alert("Қате :",error.message);
-            })
-        },
+        // getReportData(){            
+        //     axios.post(apiDomain+'/admin/enu/expert/headrepcalc',{depId:this.departmentId},{headers:getHeader()})
+        //     .then(response=>{
+        //       this.reportData=response.data;
+        //       this.isDataLoaded = true;              
+        //     })
+        //     .catch((error) => {
+        //       alert("Қате :",error.message);
+        //     })
+        // },
          
+        getReportData() { 
+            this.isDataLoaded=false;
+            axios
+            .post(apiDomain + '/admin/enu/report/headcathforrep', {
+                perPage: 1000,
+                currentPage: 1,
+                filter: "",
+                departmentId: this.departmentId,
+                cathedraId: 0,
+                roleId: 0
+            }, {
+                headers: getHeader()
+            })
+            .then(response => {          
+                this.responseData=response.data;
+                this.getRefs(15);
+                this.getRefs(42); 
+                this.isDataLoaded=true;
+            })
+            .catch(error => {
+                this.isLoad = false
+                if(error.message=="Request failed with status code 401"){                    
+                    alert('Жүйедегі уақыт аяақталды');                  
+                    logoutMain();
+                }else{
+                    alert(error.message);
+                }
+                return [];
+            });
+        },
+
         getRefs(refType){
             axios.get(apiDomain+'/admin/delivery/refs/'+refType,{headers:getHeader()})
             .then(response=>{
@@ -188,9 +254,8 @@ export default {
         },
       
     },
-    created(){    
-        this.getRefs(15);
-        this.getRefs(42);          
+    created(){   
+                 
         this.getReportData();
     },
         

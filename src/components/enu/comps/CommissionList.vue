@@ -601,7 +601,7 @@ export default {
         
         showDocCats(row){
             row.toggleDetails();
-          // detect by userId who was expanded before refreshing 
+            // detect by userId who was expanded before refreshing 
             if(!row.detailsShowing){// ashih turgan user degen soz 
                 let inserted=false;
                 this.expandedUsers.forEach((u)=>{
@@ -791,7 +791,13 @@ export default {
             })
             .catch(error => {
                 this.delOverlay=false;
-                alert(error.message);
+                if(error.message=="Request failed with status code 401"){                    
+                    alert('Жүйедегі уақыт аяақталды');                  
+                    logoutMain();
+                }else{
+                    alert(error.message);
+                }
+                return [];
             });
             
         },
