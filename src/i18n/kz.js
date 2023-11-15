@@ -392,7 +392,8 @@ export default {
 	"complaintList.Warning":"Егер сіз бұл көрсеткішті растасаңыз, онда бұл көрсеткішті Қатысушының толтырған картасынан тауыпалып растауыңыз қажет!!! <br/> Олай болмаған жағдайда қатысушыға ұпай қосылмайды! <br/>Егер бұл көрсеткішті растамасаңыз, бұл терезені жаба салсаңыз болады!",
 	"report.ForStatiaHaveDegre":"ППС с уч.",
 	"report.ForStatiaNotHaveDegre":"ППС без уч.",
-	"report.HeadCathedra":"Завкафедра","report.Decan":"Декан",
+	"report.HeadCathedra":"Завкафедра",
+	"report.Decan":"Декан",
 	"report.ForStatiaMilitoryHead":"Зав военный кафедры",
 	"report.ForStatiaMilitoryHaveDegre":"СВК с уч.",
 	"report.ForStatiaMilitoryNotHaveDegre":"СВК без уч.",
@@ -418,6 +419,7 @@ export default {
 	"enu.chart.cotegory":"Санаттар бойынша",
 	"enu.chart.medlePersent":"Орташа пайыз : ",
 	"enu.teacherDocForm.noRecordThisDoc":"Сіз бұл көрсеткішті енгізбегендіктен апелляцияға бере алмайсыз!!!",
-	"enu.addCopmlaint.subdivisionNotEqual":"Бұл құрылымдық бөлім сіз таңдаған көрсеткішті қарастырмайды!"
-
+	"enu.addCopmlaint.subdivisionNotEqual":"Бұл құрылымдық бөлім сіз таңдаған көрсеткішті қарастырмайды!",
+	"enu.block.militoryCath":"Әскери кафедра",
+	"enu.block.ifMilitoryCath":"Егер бұл әскери кафедра болса"
 };

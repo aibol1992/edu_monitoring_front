@@ -66,7 +66,7 @@
       </b-navbar-nav>
     </b-collapse>
   </b-navbar>
-  <OrderLoan v-if="showOrderLoanModal"></OrderLoan>
+ 
 </div>  
 </template>
 
@@ -75,7 +75,7 @@ import {mapActions,mapState} from 'vuex';
 import axios from 'axios';
 import {apiDomain,getHeader} from "../config/config";
 //  import { mdbContainer, mdbRow, mdbCol } from 'mdbvue';
-import OrderLoan from "./OrderLoan.vue";
+
 export default {
   name: 'AppHeader',
   data(){
@@ -85,7 +85,6 @@ export default {
     }
   },
   components:{
-    OrderLoan,
     // mdbContainer,
     // mdbRow,
     // mdbCol

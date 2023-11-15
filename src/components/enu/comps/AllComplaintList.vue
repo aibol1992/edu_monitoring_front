@@ -290,11 +290,11 @@ export default {
         },
       
         onSelected(items){
-        this.selectedRows=items;
+            this.selectedRows=items;
         },
         postConfirm(docRow,isExpert){ 
             //alert(JSON.stringify(docRow));   
-        EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
+            EventBus.$emit('postTechConfirm',docRow.item.userId,docRow.item.blockId,docRow.item.userName,isExpert);  
         },         
           
         changeConfirm(docRow){
@@ -370,7 +370,7 @@ export default {
         },
 
         refreshTable(){
-        this.$refs.recordTable.refresh();
+            this.$refs.recordTable.refresh();
         },
 
         getRefs(refType){

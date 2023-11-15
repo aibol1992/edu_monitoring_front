@@ -399,7 +399,9 @@ export default {
 	"enu.chart.cotegory":"по категориям",
 	"enu.chart.medlePersent":"Средний процент : ",
 	"enu.teacherDocForm.noRecordThisDoc":"Вы не можете подать апелляцию, поскольку вы не ввели этот показатель!!!",
-	"enu.addCopmlaint.subdivisionNotEqual":"В этом подразделе не рассматривается выбранный вами показатель!"
+	"enu.addCopmlaint.subdivisionNotEqual":"В этом подразделе не рассматривается выбранный вами показатель!",
+	"enu.block.militoryCath":"Военный кафедра",
+	"enu.block.ifMilitoryCath":"Если это военная кафедра"
 	
 };
 

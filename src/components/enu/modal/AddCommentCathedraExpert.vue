@@ -3,7 +3,6 @@
         <b-modal id="agreeModal" :title="$t('system.newComment')"  hide-footer >
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3" >
-                            
                     <b-col lg="12" class="mb-3">                    
                         <textarea  
                             class="form-control" 

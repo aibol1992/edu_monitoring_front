@@ -221,7 +221,7 @@ export default {
                     axios.post(apiDomain+'/admin/enu/ref/getrefblockrole',{refType:'blockRoles',refId:id},{headers:getHeader()})
                     .then(response=>{
                         let selected1 = response.data;                  
-                        var selected = this.getFields(selected1, "roleId");
+                        var selected = this.getFields(selected1, "roleId");                        
                         EventBus.$emit('updateBlockRoles',selected);
                         
                     })
@@ -241,6 +241,9 @@ export default {
             var output = [];
             for (var i=0; i < input.length ; ++i)
                 output.push(input[i][field]);
+                output = output.filter(function(item) {
+                   return item !== null;
+                });
             return output;
         },
 
