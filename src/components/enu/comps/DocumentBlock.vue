@@ -138,7 +138,6 @@ export default {
 
         submitForm(evt) {
             evt.preventDefault();
-
             axios.post(apiDomain + '/admin/enu/kpi/addblock/', this.blockForm, { headers: getHeader() })
                 .then(() => {
                     let alertMsg = Vue.i18n.translate('system.successMsg');

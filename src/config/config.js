@@ -1,48 +1,47 @@
-export const  apiDomain = "http://localhost:8080";
+export const apiDomain = "http://localhost:8080";
 //export const  apiDomain = ""
-export const loginUrl = apiDomain+"/login";
-export const getHeader = function(){
+export const loginUrl = apiDomain + "/login";
+export const getHeader = function () {
   const tokenData = JSON.parse(window.localStorage.getItem("authUser"));
-  if(tokenData){
-    const headers= {
-        'Accept':'application/json',
-        'Authorization':'Bearer ' + tokenData.access_token
+  if (tokenData) {
+    const headers = {
+      'Accept': 'application/json',
+      'Authorization': 'Bearer ' + tokenData.access_token
     }
     //alert(tokenData.access_token)
     return headers;
   }
   else {
-      return null;
+    return null;
   }
 }
-export const logoutMain=function(){
-  window.location.href="/#/home";
-  window.localStorage.clear();  
+export const logoutMain = function () {
+  window.location.href = "/#/home";
+  window.localStorage.clear();
 }
-export const getXlsHeader = function(){
+export const getXlsHeader = function () {
   const tokenData = JSON.parse(window.localStorage.getItem("authUser"));
-  const headers= {
+  const headers = {
     'Accept': 'application/vnd.openxmlformats-officedocument'
-           + '.spreadsheetml.sheet',
+      + '.spreadsheetml.sheet',
 
-    'Authorization':'Bearer ' + tokenData.access_token
+    'Authorization': 'Bearer ' + tokenData.access_token
   }
   return headers;
 }
-export const getMultipartHeader = function (){
+export const getMultipartHeader = function () {
   const tokenData = JSON.parse(window.localStorage.getItem("authUser"));
-  
-  const headers= {
+
+  const headers = {
     'Accpet': 'application/json',
     'Content-Type': 'multipart/form-data',
-    'Authorization':'Bearer ' + tokenData.access_token
+    'Authorization': 'Bearer ' + tokenData.access_token
   }
   return headers;
 
 }
 
-export const testFunction= function(){
-  //alert("");
+export const testFunction = function () {
   // let u go main test 
-  //console.log("ene bol busgui chini");  
+  //console.log("bul ");  
 }
