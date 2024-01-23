@@ -15,6 +15,7 @@ export const getHeader = function () {
     return null;
   }
 }
+
 export const logoutMain = function () {
   window.location.href = "/#/home";
   window.localStorage.clear();
