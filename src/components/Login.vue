@@ -1,6 +1,6 @@
 <template>
  <div class="app"> 
-   <LandingHeader/>
+   <LandingHeader />
  
     <b-container  fluid>
       <b-row class="pt-5 mt-5"> 

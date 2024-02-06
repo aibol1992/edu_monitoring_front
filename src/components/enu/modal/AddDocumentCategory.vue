@@ -25,14 +25,7 @@
                     <label for="downGrade">{{ $t('enu.docCatForm.downgrade') }}</label>
                     <b-form-checkbox id="downGrade" v-model="documentCategoryForm.downGrade1"></b-form-checkbox>
                 </b-col>
-                <b-col sm="auto" md="12">
-                    <label for="isCathedra">{{ $t('enu.docCatForm.isCathedra') }}</label>
-                    <b-form-checkbox id="isCathedra" v-model="documentCategoryForm.isCathedra1"></b-form-checkbox>
-                </b-col>
-                <b-col sm="auto" md="12">
-                    <label for="isDecan">{{ $t('enu.docCatForm.isDecan') }}</label>
-                    <b-form-checkbox id="isDecan" v-model="documentCategoryForm.isDecan1"></b-form-checkbox>
-                </b-col>
+               
                 <b-col sm="auto" md="12">
                     <label for="isRektor">{{ $t('enu.docCatForm.isRektor') }}</label>
                     <b-form-checkbox id="isRektor" v-model="documentCategoryForm.isRektor1"></b-form-checkbox>
@@ -41,10 +34,7 @@
                     <label for="isPerсent">{{ $t('enu.docCatForm.isPerсent') }}</label>
                     <b-form-checkbox id="isPerсent" v-model="documentCategoryForm.isPercent1"></b-form-checkbox>
                 </b-col>
-                <b-col sm="auto" md="12">
-                    <label for="isDecanAsistant">{{ $t('enu.docCatForm.isDecanAsistant') }}</label>
-                    <b-form-checkbox id="isDecanAsistant" v-model="documentCategoryForm.isDecanAsistant1"></b-form-checkbox>
-                </b-col>
+               
                 <b-col sm="auto" md="12">
                     <label for="docCount">{{ $t('enu.docCatList.insertableDocCount') }}</label>
                     <b-form-input id="docCount" v-model="documentCategoryForm.docCount" type="number" required step="any"

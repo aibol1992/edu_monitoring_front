@@ -22,19 +22,19 @@
                         >
 
                         <template #head(fullName)="data"> 
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template #head(contact)="data"> 
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(contact)="row">
                             {{"email :"}}{{row.item.email}}<br>{{" тел :"}}{{row.item.phoneNumber}}
                         </template>
                         <template #head(subdivisionName)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template #head(content)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(content)="row">
                             <b-alert variant="success" show v-if="row.item.isActive==1" >
@@ -48,21 +48,21 @@
                         </template>
 
                         <template #head(createdDate)="data"> 
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(createdDate)="row">
                             {{timeFormat(row.item.createdDate)}}
                         </template>
 
                         <template #head(modiDate)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template> 
                         <template v-slot:cell(modiDate)="row">
                             {{timeFormat(row.item.modiDate)}}
                         </template> 
 
                         <template #head(status)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                                
                         <template v-slot:cell(status)="row" >
@@ -87,7 +87,7 @@
                         :per-page="perPage"
                         align="fill"
                         size="sm"
-                        class="my-0"
+                        class="my-0 custom-pagination"
                         
                     ></b-pagination>
                 </b-col>

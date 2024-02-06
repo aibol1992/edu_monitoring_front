@@ -1,10 +1,10 @@
 <template>
     <div class="app">
         <AppHeader/>
-        <b-container class="pt-5 mt-2" fluid>
+        <b-container class="pt-5 mt-2" fluid style="min-height: 825px; max-height: 5000px;">
             <router-view></router-view>
         </b-container>
-        <b-navbar toggleable="lg" type="dark" class="mt-5" variant="info">
+        <b-navbar toggleable="lg" type="dark" class="mt-5 header-color" >
           <b-navbar-brand href="javascript:void(0)"><i>{{$t('logoName')}}</i> </b-navbar-brand>
         </b-navbar>
    </div>

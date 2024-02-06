@@ -1,5 +1,5 @@
 export default {
-	logoName:'KPI автоматтандырылған ақпараттық жүйесі',
+	logoName:'Әкімшілік-басқару және басқа да қызметкерлерінің КРІ ААЖ',
 	comboChooseText:'--Таңдау--',
 	logOut:'шығу',
 	system:{
@@ -45,7 +45,7 @@ export default {
 		CountParticipant:'Статистика ',
 		DecanReportTemplate:'Декан',		
 		Complaintlist:' Апелляция  ',
-		
+		Subdivisions:' Құрылымдық бөлімдер  ',
 		fillDocument : 'Құжатты толтыру'
 	},
 	teacherModule:{
@@ -77,8 +77,8 @@ export default {
 	"enu.departmentList.title":"Бөлім тізімі",
 	"enu.userList.mainTitle":"Қолданушылар базасы",
 	"enu.departmentList.departmentNameRu":"Бөлімнің атауы орысша",
-	"userList.departmentName":"Факультет",
-	"userList.cathedraName":"Кафедра",
+	"userList.departmentName":"Бөлім",
+	"userList.cathedraName":"Сектор",
 	"enu.documentCategory.title":"Критерий",
 	"enu.docCatList.docCatName":"Китерия атауы",
 	"enu.docCatList.docCount":"Көрсетуге болатын саны",
@@ -88,13 +88,13 @@ export default {
 	"enu.docCatList.docCatNameRu":"Көрсеткіштің атауы (орысша)",
 	"enu.docCatList.insertableDocCount":"Критерий бойынша енгізілетін көрсеткіштер саны",
 	"enu.documentModule.title":"Құжат модулі",
-	"enu.blockForm.blockName":"Блок атауы қаз",
-	"enu.blockForm.blockNameRu":"Блоктың атауы рус",
+	"enu.blockForm.blockName":"Грейд атауы қаз",
+	"enu.blockForm.blockNameRu":"Грейд атауы рус",
 	"enu.blockForm.maxPoint":"Максималды ұпай",
 	"enu.blockForm.maxPointWr":"Мүмкін ұпай",
-	"enu.blockList.title":"Карталар",
-	"enu.docCatList.chooseBlock":"KPI картаны таңдаңыз",
-	"enu.documentCategory.blockListName":"KPI карта",
+	"enu.blockList.title":"Грейдтер",
+	"enu.docCatList.chooseBlock":"KPI грейд таңдаңыз",
+	"enu.documentCategory.blockListName":"KPI грейд",
 	"system.error.chooseBlock":"Блокты таңдаңыз",
 	"enu.error.wrongPointMsg":"Сіз рұқсат етілгеннен көп балл енгіздіңіз. Мүмкін болатын максималды балл",
 	"enu.error.unKnownError":"Қате пайта болды, әрекетті қайталап көріңіз.",
@@ -127,9 +127,9 @@ export default {
 	"enu.teacherDocListSunDocCatListTitle":"Құжат санаттары",
 	"enu.system.closeSubCategory":"Жинау",
 	"enu.system.closeSubDocument":"Жинау",
-	"enu.landing.mainMenu.top100":"KPI АВТОМАТТАНДЫРЫЛҒАН АҚПАРАТТЫҚ ЖҮЙЕСІ",
+	"enu.landing.mainMenu.top100":"Әкімшілік-басқару және басқа да қызметкерлерідің КРІ АВТОМАТТАНДЫРЫЛҒАН АҚПАРАТТЫҚ ЖҮЙЕСІ",
 	"enu.landing.copyrightText":"© Л.Н.Гумилев атындағы Еуразия ұлттық университеті",
-	"enu.landing.departmentsText":"Факультеттер",
+	"enu.landing.departmentsText":"Департаменттер",
 	"enu.landing.teacherForm.workPosition":"Лауазымы",
 	"enu.landing.teacherForm.dateOfBirth":"Туған күні, айы, жылы",
 	"enu.landing.teacherForm.dateOfPositionShort":"Жұмыс өтілі",
@@ -350,7 +350,7 @@ export default {
 	"enu.docCatList.catNameRu":"Критерий атауы(орысша)",
 	"enu.block.blockView":"Кім картаны көре алады",
 	"enu.blockForm.academicYear":"Жыл",
-	"enu.block.blockType":"Блок түрі",
+	"enu.block.blockType":"Грейд түрі",
 	"home.content":"Хабарландыру қазақша",
 	"home.contentRu":"Хабарландыру орысша",
 	"enu.block.role":"Қай қызметкерге арналған",
@@ -421,5 +421,11 @@ export default {
 	"enu.teacherDocForm.noRecordThisDoc":"Сіз бұл көрсеткішті енгізбегендіктен апелляцияға бере алмайсыз!!!",
 	"enu.addCopmlaint.subdivisionNotEqual":"Бұл құрылымдық бөлім сіз таңдаған көрсеткішті қарастырмайды!",
 	"enu.block.militoryCath":"Әскери кафедра",
-	"enu.block.ifMilitoryCath":"Егер бұл әскери кафедра болса"
+	"enu.block.ifMilitoryCath":"Егер бұл әскери кафедра болса",
+	"enu.block.adm-manager":"Әкімшілік-басқару қызметкерлер",
+	"enu.block.adm-economic":"Әкімшілік-шаруашылық қызметкерлер",
+	"enu.block.study-assistant":"Оқу-көмекші қызметкер",
+	"enu.block.service-worker":"Қызмет көрсетуші қызметкер",
+	
+
 };

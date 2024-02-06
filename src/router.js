@@ -19,6 +19,7 @@ import ContactUs from '@/components/enu/landing/ContactUs';
 import TeacherFillDoc from '@/components/enu/comps/TeacherFillDoc';
 import AllRealTeachForAdmin from '@/components/enu/comps/AllRealTeachForAdmin';
 import logTeacher from '@/components/enu/comps/logTeacher';
+import DepartmentList from '@/components/enu/comps/DepartmentList';
 import ProRecktorPage from '@/components/enu/comps/ProRecktorPage';
 import ProRectorAssessDecan from '@/components/enu/comps/ProRectorAssessDecan';
 import ProRectorAssessHeadCathedra from '@/components/enu/comps/ProRectorAssessHeadCathedra';
@@ -183,6 +184,13 @@ export default new Router({
                     component: logTeacher,
                     meta:{requiresAuth:true}
                 },
+                {
+                    path: '/departmentList',
+                    name: 'DepartmentList',
+                    component: DepartmentList,
+                    meta:{requiresAuth:true}
+                },
+                
                 {
                     path: '/ProRecktorPage',
                     name: 'ProRecktorPage',

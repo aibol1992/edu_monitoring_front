@@ -115,7 +115,7 @@
                     selected-variant="danger"
                     @row-selected="onSelected">
                     <template #head(fullName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(fullName)="row">
                         {{row.item.lastName+" "+row.item.firstName+" "+row.item.thirName}}
@@ -124,7 +124,7 @@
                     
                    
                      <template #head(departmentName)="data">
-                         <span class="text-info">{{$t(data.label)}}</span>
+                         <span class="text-clr">{{$t(data.label)}}</span>
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName+' --> ' : row.item.departmentNameRu+' --> '}}{{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
@@ -132,32 +132,32 @@
                                   
 
                     <template #head(blockName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(blockName)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}</span>
                     </template>
                     <template #head(docCatName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docCatName)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{ row.item.docCatName }}</span>
                     </template>
                     <template #head(docName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docName)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{row.item.docName}}</span>
                     </template>                    
                   
                     <template #head(subdivision)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(subdivision)="row">
                         <span style="max-width:250px; word-wrap:break-word; display:inline-block;">{{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}</span>
                     </template> 
                     <template #head(docwarning)="data">
-                        <span class="text-info" >{{$t(data.label)}}</span>
+                        <span class="text-clr" >{{$t(data.label)}}</span>
                     </template>
                     <template  v-slot:cell(docwarning)="row">                         
                        <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
@@ -172,13 +172,13 @@
                        </span>
                     </template>
                      <template #head(agreeComment)="data">
-                        <span class="text-info" >{{$t(data.label)}}</span>
+                        <span class="text-clr" >{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(agreeComment)="row">
                         <span style="max-width:200px; word-wrap:break-word; display:inline-block;">{{row.item.desagreeComment}}</span>
                     </template>  
                     <template #head(status)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(status)="row" >
                         <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
@@ -195,7 +195,7 @@
                     :limit="20" 
                     align="fill"
                     size="sm"
-                    class="my-0"
+                    class="my-0 custom-pagination"
                     
                 ></b-pagination>
             </b-col>

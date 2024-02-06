@@ -18,7 +18,7 @@
                     @row-selected="onSelected">
 
                     <template #head(departmentName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(departmentName)="row">
                         {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
@@ -34,7 +34,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-info my-2">
+                        <div class="text-center text-success my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>
@@ -48,7 +48,7 @@
                     :per-page="perPage"
                     align="fill"
                     size="sm"
-                    class="my-0"
+                    class="my-0 custom-pagination"
                     
                 ></b-pagination>
             </b-col>

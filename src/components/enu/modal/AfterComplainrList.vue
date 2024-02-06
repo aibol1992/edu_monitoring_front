@@ -24,21 +24,21 @@
                     >
 
                     <template #head(docCatName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docCatName)="row">
                         {{$i18n.locale()=='kz' ? row.item.docCatName : row.item.docCatNameRu}}
                     </template>
                    
                     <template #head(docName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docName)="row">
                         {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
                     </template>  
                    
                     <template #head(maxPoint)="data"> 
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
 
                     <template v-slot:cell(maxPoint)="row">
@@ -48,7 +48,7 @@
                     </template>
 
                     <template #head(appeal3)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(plannedPoint)="row">
                         {{row.item.docType==1 ? row.item.maxPoint : 
@@ -56,11 +56,11 @@
                     </template>  
 
                     <template #head(techdescription)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
 
                     <template #head(subdivision)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(subdivision)="row">
                         {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
@@ -69,14 +69,14 @@
                     <template v-slot:cell(techdescription)="row">
                         <br>
                         <hr v-if="row.item.fileName!='' && row.item.fileName">
-                        <b-button variant="info" v-if="row.item.fileName!='' && row.item.fileName" size="sm" class="float-left" 
+                        <b-button variant="success" v-if="row.item.fileName!='' && row.item.fileName" size="sm" class="float-left" 
                             @click="downloadDoc(row.item.teacherDocRelId,row.item.fileName)">
                             {{$t('enu.teacherDocList.downloadDocument')}}
                         </b-button>
                     </template>                                           
                                        
                     <template #head(takenPoint)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(takenPoint)="row">
                         <span class="text-danger">{{row.item.takenPoint }}</span>                             
@@ -91,7 +91,7 @@
                     :per-page="perPage"
                     align="fill"
                     size="sm"
-                    class="my-0"
+                    class="my-0 custom-pagination"
                     
                 ></b-pagination>
             </b-col>

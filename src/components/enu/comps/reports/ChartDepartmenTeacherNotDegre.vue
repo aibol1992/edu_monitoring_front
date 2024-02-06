@@ -3,7 +3,7 @@
     <b-col lg="12">       
       <b-row>
         <b-col lg="1" class="pt-2">                     
-            <b-button  @click="toSuperviserTecherForReport" size="sm" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+            <b-button  @click="toSuperviserTecherForReport" size="sm" variant="btn btn-outline-success" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
         </b-col>        
         <b-col class="pt-2 text-center">
           <h5><strong >{{$i18n.locale()=='kz'? shortenBlockName(blockName):shortenBlockName(blockNameRu)}}</strong></h5> 
@@ -29,7 +29,7 @@
       </b-row> 
      
       <div v-if="isLoad!=false" class="my-2">
-        <div class="text-center text-info my-2">
+        <div class="text-center text-success my-2">
             <b-spinner class="align-middle"></b-spinner>
             <strong>Жүктелуде...</strong>
         </div>
@@ -41,7 +41,7 @@
         </b-col>
       </b-row>
       <b-col class="pt-2">                   
-        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
+        <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
             <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
               <b-icon icon="printer" scale="2"></b-icon>
         </b-button>

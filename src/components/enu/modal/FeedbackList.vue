@@ -32,41 +32,41 @@
                         >
 
                         <template #head(fullName)="data"> 
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template #head(contact)="data"> 
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(contact)="row">
                             {{"email :"}}{{row.item.email}}<br>{{" тел :"}}{{row.item.phoneNumber}}
                         </template>
                         <template #head(subdivisionName)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(subdivisionName)="row">
                             <span style="max-width:250px; word-wrap:break-word; display:inline-block;">{{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}</span>
                         </template>
 
                         <template #head(description)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         
                         <template #head(createdDate)="data"> 
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(createdDate)="row">
                             {{timeFormat(row.item.createdDate)}}
                         </template>
 
                         <template #head(modiDate)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template> 
                         <template v-slot:cell(modiDate)="row">
                             {{timeFormat(row.item.modiDate)}}
                         </template> 
 
                         <template #head(status)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                                
                         <template v-slot:cell(status)="row" >                           
@@ -75,7 +75,7 @@
                             <b-alert variant="success" class="status"  show v-if="row.item.status==2" >{{$t('enu.teacherDocList.answered')}}</b-alert>                           
                         </template>
                         <template #head(docActions)="data">
-                            <span class="text-info">{{$t(data.label)}}</span>
+                            <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(docActions)="row"> 
                             <span style="max-width:100px; word-wrap:break-word; display:inline-block;">                      
@@ -83,7 +83,7 @@
                                     <b-button pill size="sm" @click="submitForm(row.item.feedbackId,1)" class="text-right mr-2" variant="primary"  v-b-tooltip="{ title: $t('enu.teacherDocList.viewed')}">
                                         <b-icon icon="check2"></b-icon>                                                    
                                     </b-button>                             
-                                    <b-button pill size="sm" @click="submitForm(row.item.feedbackId,2)"  class="mr-2 "  variant="info" v-b-tooltip :title="$t('enu.teacherDocList.answered')">
+                                    <b-button pill size="sm" @click="submitForm(row.item.feedbackId,2)"  class="mr-2 "  variant="success" v-b-tooltip :title="$t('enu.teacherDocList.answered')">
                                         <b-icon icon="check2-all" aria-hidden="true"></b-icon>                                
                                     </b-button>
                                 </b-row>
@@ -106,7 +106,7 @@
                         :per-page="perPage"
                         align="fill"
                         size="sm"
-                        class="my-0"
+                        class="my-0 custom-pagination"
                         
                     ></b-pagination>
                 </b-col>

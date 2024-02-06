@@ -5,7 +5,7 @@
         <b-col lg="12" >
             <b-row>
                 <!-- <b-col lg="3">                        
-                    <b-button @click="toRefortUniversity"  variant="outline-info" size="sm" class="mr-2 no-print" block>
+                    <b-button @click="toRefortUniversity"  variant="outline-success" size="sm" class="mr-2 no-print" block>
                             {{$t('enu.teacherDocList.ReportUniversity')}}  
                     </b-button> 
                 </b-col> -->
@@ -13,7 +13,7 @@
                     <h4>  <span class="text-center">{{$t('enu.teacherDocList.ReportMilitory')}}</span> </h4>
                 </b-col>      
                 <b-col class="pt-2">                   
-                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-info">
+                    <b-button class="float-right  mr-2 no-print" @click="printPage" variant="outline-success">
                         <b-icon icon="printer" scale="2"></b-icon>
                     </b-button>
                 </b-col>
@@ -109,11 +109,11 @@
                    >
                     <!-- block ashatin icon -->
                     <template #head(blockActions)>
-                        <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
+                        <span class="text-success pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>                    
                     <template v-slot:cell(blockActions)="row">
                         <b-button @click="row.toggleDetails" 
-                            variant="outline-info"  size="sm" 
+                            variant="outline-success"  size="sm" 
                             class="no-print"
                             >
                            <b-icon icon="chevron-compact-down" font-scale="1.5" ></b-icon>
@@ -132,19 +132,19 @@
                                     table-variant="warning" :items="row.item.docCats">
 
                                     <template #head(docCatActions)>
-                                        <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
+                                        <span class="text-success pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                                     </template>
 
                                     <template v-slot:cell(docCatActions)="row"  >
                                         <b-button @click="row.toggleDetails"                                            
-                                            variant="outline-info"  size="sm" >
+                                            variant="outline-success"  size="sm" >
                                             <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                                         </b-button>    
                                      </template>
 
                                     <!-- docCatName name --> 
                                     <template #head(docCatName)="data">
-                                        <span class="text-info">{{$t(data.label)}}</span>
+                                        <span class="text-clr">{{$t(data.label)}}</span>
                                     </template>
                                     <template v-slot:cell(docCatName)="row">
                                         {{$i18n.locale()=='kz' ? row.item.docCatName : row.item.docCatNameRu}}
@@ -152,12 +152,12 @@
                                 
                                     <!-- maximum point -->
                                     <template #head(maxPoint)="data">
-                                        <span class="text-info">{{$t(data.label)}}</span>
+                                        <span class="text-clr">{{$t(data.label)}}</span>
                                     </template>
                                                                 
                                     <!-- planned point -->
                                     <template #head(plannedPoint)="data">
-                                        <span class="text-info">{{$t(data.label)}}</span>
+                                        <span class="text-clr">{{$t(data.label)}}</span>
                                     </template>
                                      <template v-slot:cell(plannedPoint)="row">
                                          <!-- {{row.item}} -->
@@ -165,7 +165,7 @@
                                     </template>
                                     <!-- taken point -->
                                     <template #head(takenPoint)="data">
-                                        <span class="text-info">{{$t(data.label)}}</span>
+                                        <span class="text-clr">{{$t(data.label)}}</span>
                                     </template>
                                     <template v-slot:cell(takenPoint)="row">
                                         {{Math.round(row.item.takenPoint)}}
@@ -179,7 +179,7 @@
                                             table-variant="success" :items="row.item.docs">
                                             <!-- docCatName name --> 
                                             <template #head(docName)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docName)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.docName : row.item.docNameRu}}
@@ -187,7 +187,7 @@
                                         
                                             <!-- maximum point ball -->
                                             <template #head(maxPoint)="data"> 
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
 
                                             <template v-slot:cell(maxPoint)="row">
@@ -196,7 +196,7 @@
                                             </template>
                                               <!-- URL and doc-->
                                             <template #head(techdescription)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(techdescription)="row">
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
@@ -226,19 +226,19 @@
                                                 <br>
                                             </template>
                                               <template #head(subdivision)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
                                             </template> 
                                             <template #head(agreeComment)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{row.item.agreeComment||row.item.desagreeComment}}
                                             </template>
                                             <template #head(formula)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             
                                             <template v-slot:cell(formula)="row">
@@ -246,7 +246,7 @@
                                             </template>     
                                             <!-- planned point -->
                                             <template #head(plannedPoint)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(plannedPoint)="row">
                                                 {{row.item.docType==1 ? row.item.maxPoint : 
@@ -255,14 +255,14 @@
 
                                             <!-- taken point -->
                                             <template #head(takenPoint)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
-                                                <strong class="text-info">{{Math.round(row.item.takenPoint)}}</strong>
+                                                <strong class="text-clr">{{Math.round(row.item.takenPoint)}}</strong>
                                                 
                                             </template>
                                             <template #head(docActions)="data">
-                                                <span class="text-info">{{$t(data.label)}}</span>
+                                                <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                              <template v-slot:cell(docActions)="row">
                                                 <!-- v-if="Number(row.item.catDownGrade)==1 || Number(row.item.isExpert)==1 " -->
@@ -287,7 +287,7 @@
                             
                             <b-row>                               
                                 <b-col lg="12" class="text-right py-2">                                   
-                                    <b-button size="sm" variant="info" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
+                                    <b-button size="sm" variant="success" @click="row.toggleDetails">{{$t('enu.system.closeSubCategory')}}</b-button>
                                 </b-col>
                             </b-row>
                         </b-card>
@@ -295,76 +295,76 @@
 
                     <!-- block name -->                     
                     <template #head(blockName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(blockName)="row">
                         {{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}
                     </template>
                     <template #head(lastName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(lastName)="row">
                         {{row.item.lastName}}{{ " " }}{{row.item.firstName}}{{ " " }}{{row.item.thirName}}
                     </template>
                     <!-- Main  -->
                     <!-- <template #head(firstName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(fistName)="row">
                         {{row.item.firatName}}
                     </template> 
                      <template #head(thirName)="data">
-                         <span class="text-info">{{$t(data.label)}}</span>
+                         <span class="text-clr">{{$t(data.label)}}</span>
                      </template>
                      <template v-slot:cell(thirName)="row">
                         {{row.item.thirName}}
                     </template> -->
                      <template #head(departmentName)="data">
-                         <span class="text-info">{{$t(data.label)}}</span>
+                         <span class="text-clr">{{$t(data.label)}}</span>
                     </template>           
                     <template v-slot:cell(departmentName)="row">
                          {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
                     </template> 
                      <template #head(cathedraName)="data">
-                         <span class="text-info">{{$t(data.label)}}</span>
+                         <span class="text-clr">{{$t(data.label)}}</span>
                     </template>           
                     <template v-slot:cell(cathedraName)="row">
                          {{$i18n.locale()=='kz' ? row.item.cathedraName : row.item.cathedraNameRu}}
                     </template>
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <!-- planned point -->
                     <template #head(plannedPoint)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>                    
                       <template v-slot:cell(plannedPoint)="row">
                          <span class='no-print'> {{Math.round(row.item.plannedPoint)}}</span>
                     </template>
                     <!-- taken point -->
                     <template #head(takenPoint)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(takenPoint)="row">
                          {{Math.round(row.item.takenPoint)}}
                     </template>
                      <template #head(extraPoint)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template> 
                     <template v-slot:cell(extraPoint)="row">
-                        <b-button   block  variant="info"  size="sm" class="mr-2 no-print" @click="postConfirm(row,1)">
+                        <b-button   block  variant="success"  size="sm" class="mr-2 no-print" @click="postConfirm(row,1)">
                             {{$t('allshowPage.addExtraBall')}}
                         </b-button>  
                     </template>  
                     <template #head(percent)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>                  
                     <template #head(intervalPercent)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template #head(sizeRewards)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
 
                     <template v-slot:cell(departmentId)="{rowSelected}">
@@ -378,7 +378,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-info my-2">
+                        <div class="text-center text-success my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>
@@ -395,7 +395,7 @@
                     align="fill"
                     size="sm"
                     :limit="20"
-                    class="my-0 no-print"
+                    class="my-0 no-print custom-pagination"
                     
                 ></b-pagination>
                 <b-modal ref="confirm-modal" hide-footer :title="$t('system.confirmMsg')" @hide="hideModal">

@@ -13,7 +13,7 @@
                     <b-col lg="12" class="my-3">
                     
                         <b-button variant="success" size="sm" class="mr-2" v-b-modal.workListPriceModal>Шинэ</b-button>
-                        <b-button variant="info" v-if="selectedWorkPriceRows.length==1" size="sm" @click="updateWorkPriceRecord" class="mr-2">Засах</b-button>
+                        <b-button variant="success" v-if="selectedWorkPriceRows.length==1" size="sm" @click="updateWorkPriceRecord" class="mr-2">Засах</b-button>
                         <b-button variant="danger" v-if="selectedWorkPriceRows.length>0" size="sm" class="mr-2" @click="deleteWorkPriceRecord">Устгах</b-button>
                     </b-col>
                     <b-row>
@@ -47,7 +47,7 @@
                                 @row-selected="onWorkPriceSelected">
                                 
                                 <template v-slot:table-busy>
-                                    <div class="text-center text-info my-2">
+                                    <div class="text-center text-success my-2">
                                     <b-spinner class="align-middle"></b-spinner>
                                     <strong>Жүктелуде...</strong>
                                     </div>
@@ -63,7 +63,7 @@
                                 :per-page="workPricePerPage"
                                 align="fill"
                                 size="sm"
-                                class="my-0"
+                                class="my-0 custom-pagination"
                                 
                             ></b-pagination>
                         </b-col>
@@ -277,5 +277,7 @@ export default {
 }
 </script>
 <style scoped>
-
+.custom-pagination .page-item.active .page-link {
+  background-color: #28a745; 
+  border-color: #28a745; }
 </style>

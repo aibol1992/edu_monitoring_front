@@ -124,7 +124,7 @@
                                         </b-col>
 
                                         <b-col lg="12" class="pt-3">
-                                            <b-alert variant="info" show v-if="docCountInformation!=null" >
+                                            <b-alert variant="success" show v-if="docCountInformation!=null" >
                                                 {{$t('enu.teacherForm.docCountInformationMsg')}}<br>
                                                 <hr>
                                                 <span> {{$t('enu.teacherForm.allowedUploadSizeMsg')+':'}} <strong>{{docCountInformation.permittedCount}}</strong></span><br>

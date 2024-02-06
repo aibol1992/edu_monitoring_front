@@ -5,13 +5,12 @@
                 <span class="bd-content-title">{{$t('enu.departmentList.title')}}</span>
             </h5>
         </b-col>
-        <b-col lg="12" class="mb-3">
-        
-            <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>
+        <b-col lg="12" class="mb-3">        
+            <b-button  size="sm" class="mr-2 btn-clr" v-b-modal.modal>
                 <b-icon icon="plus" scale="1.5"></b-icon>
                 {{$t('system.newButton')}}
             </b-button>
-            <b-button variant="info" v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
+            <b-button v-if="selectedRows.length==1" size="sm" @click="updateRecord" class="mr-2 btn-clr">{{$t('system.updateButton')}}</b-button>
             <b-button variant="danger" v-if="selectedRows.length>0" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
         </b-col>
         <b-row>
@@ -43,18 +42,15 @@
                     :fields="fields"
                     :busy.sync="isBusy"
                     :current-page="currentPage"
-
                     :per-page="perPage"
                     :filter="filter"
                     :select-mode="'multi'"
-                    
-                    
                     selected-variant="danger"
                     @row-selected="onSelected">
                     
 
                     <template #head(departmentName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(departmentName)="row">
                         {{$i18n.locale()=='kz' ? row.item.departmentName : row.item.departmentNameRu}}
@@ -72,22 +68,21 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-info my-2">
+                        <div class="text-center text-success my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>
                     </template>
                 </b-table>
             </b-col>
-            <b-col lg="12">
+            <b-col lg="12" >
                 <b-pagination
                     v-model="currentPage"
                     :total-rows="totalRows"
                     :per-page="perPage"
                     align="fill"
                     size="sm"
-                    class="my-0"
-                    
+                    class="my-0 custom-pagination"          
                 ></b-pagination>
             </b-col>
         </b-row>
@@ -214,6 +209,9 @@ export default {
     }
 }
 </script>
-<style scoped>
+
+<style>
+
+
 
 </style>

@@ -1,40 +1,45 @@
 <template>
   <div class="pt-4">
-  <b-navbar toggleable="lg" type="dark" variant="info" class="fixed-top">    
+  <b-navbar toggleable="lg" type="dark" class="fixed-top header-color">    
     <b-navbar-brand href="#" >{{$t('logoName')}}</b-navbar-brand>
     <b-navbar-toggle target="nav-collapse"></b-navbar-toggle>
     
     <b-collapse id="nav-collapse" is-nav>
       <b-navbar-nav>  
-        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>
+        
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>        
         <!-- <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/AllRealTeachForAdmin">{{$t('mainMenu.AllRealTeachForAdmin')}}</b-nav-item> -->
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/departmentList">{{$t('mainMenu.Subdivisions')}}</b-nav-item>
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>    
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>        
         <b-nav-item v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>   
         <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_ASRECTOR') " href="/#/ProRecktorPage">{{$t('mainMenu.ProRecktorPage')}}</b-nav-item>
         <!-- <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/QualityCheckPage">{{$t('mainMenu.QualityCheckPage')}}</b-nav-item> -->
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserDecanForReport">{{$t('mainMenu.SuperviserDecanForReport')}}</b-nav-item>       
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserHeadCathedraForReport">{{$t('mainMenu.SuperviserHeadCathedraForReport')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserMilitoryForHead">{{$t('mainMenu.SuperviserMilitoryForHead')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserTecherForReport">{{$t('mainMenu.SuperviserTecherForReport')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserNotHaveDegreTecher">{{$t('mainMenu.SuperviserNotHaveDegreTecher')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserMilitoryForHaveDegre">{{$t('mainMenu.SuperviserMilitoryForHaveDegre')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/SuperviserMilitoryForNotHaveDegre">{{$t('mainMenu.SuperviserMilitoryForNotHaveDegre')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>      
-       
+        <b-nav-item-dropdown :text="$t('enu.chart.block')"  right v-if="hasRole('ROLE_SUPERVISER') ">
+          <b-dropdown-item  href="/#/SuperviserDecanForReport">{{$t('mainMenu.SuperviserDecanForReport')}}</b-dropdown-item>       
+          <b-dropdown-item  href="/#/SuperviserHeadCathedraForReport">{{$t('mainMenu.SuperviserHeadCathedraForReport')}}</b-dropdown-item>
+          <b-dropdown-item  href="/#/SuperviserMilitoryForHead">{{$t('mainMenu.SuperviserMilitoryForHead')}}</b-dropdown-item>
+          <b-dropdown-item  href="/#/SuperviserTecherForReport">{{$t('mainMenu.SuperviserTecherForReport')}}</b-dropdown-item>
+          <b-dropdown-item  href="/#/SuperviserNotHaveDegreTecher">{{$t('mainMenu.SuperviserNotHaveDegreTecher')}}</b-dropdown-item>
+          <b-dropdown-item  href="/#/SuperviserMilitoryForHaveDegre">{{$t('mainMenu.SuperviserMilitoryForHaveDegre')}}</b-dropdown-item>
+          <b-dropdown-item  href="/#/SuperviserMilitoryForNotHaveDegre">{{$t('mainMenu.SuperviserMilitoryForNotHaveDegre')}}</b-dropdown-item>
+          <b-dropdown-item  href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-dropdown-item>      
+        </b-nav-item-dropdown>
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/CountParticipant">{{$t('mainMenu.CountParticipant')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/DecanReportTemplate">{{$t('mainMenu.DecanReportTemplate')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/TextEditer">{{$t('mainMenu.TextEditer')}}</b-nav-item> -->
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>  -->
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaDecan">{{$t('report.Decan')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaHeadCathedra">{{$t('report.HeadCathedra')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatia">{{$t('report.ForStatiaHaveDegre')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaNotHaveDegre">{{$t('report.ForStatiaNotHaveDegre')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHead">{{$t('report.ForStatiaMilitoryHead')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHaveDegre">{{$t('report.ForStatiaMilitoryHaveDegre')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryNotHaveDegre">{{$t('report.ForStatiaMilitoryNotHaveDegre')}}</b-nav-item>         
+        
+          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaDecan">{{$t('report.Decan')}}</b-nav-item>
+          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaHeadCathedra">{{$t('report.HeadCathedra')}}</b-nav-item>
+          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatia">{{$t('report.ForStatiaHaveDegre')}}</b-nav-item>
+          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaNotHaveDegre">{{$t('report.ForStatiaNotHaveDegre')}}</b-nav-item>
+          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHead">{{$t('report.ForStatiaMilitoryHead')}}</b-nav-item>
+          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHaveDegre">{{$t('report.ForStatiaMilitoryHaveDegre')}}</b-nav-item>
+          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryNotHaveDegre">{{$t('report.ForStatiaMilitoryNotHaveDegre')}}</b-nav-item>         
+        
       </b-navbar-nav>
 
       <!-- Right aligned nav items -->
@@ -57,7 +62,7 @@
             {{loginedUser.lastName}} {{loginedUser.firstName}}
           </template>
           <!-- <b-dropdown-item href="javascript:void(0)">Құпия сөз</b-dropdown-item> -->
-          <b-dropdown-item href="javascript:void(0)" variant="info" @click="logOut">
+          <b-dropdown-item href="javascript:void(0)" class="text-clr" @click="logOut">
             <b-icon icon="power" aria-hidden="true"></b-icon>
             {{$t('logOut')}}
           </b-dropdown-item>         
@@ -128,17 +133,8 @@ export default {
         'setDeliveryFormObject'
     ]),
     newDelivery(){
-      //alert("hey");
       let reqData = {deliveryId:0};
       this.setDeliveryFormObject(reqData);
-      this.setDeliveryRefs(2);
-      this.setDeliveryRefs(9);
-      this.setDeliveryRefs(10);
-      this.setDeliveryRefs(7);
-      this.setDeliveryRefs(11);
-      this.setDeliveryRefs(12);
-      this.setDeliveryRefs(13);
-      this.setDeliveryRefs(14);
       if(this.$route.name.trim()!='NewDelivery'){
         this.$router.push({name:'NewDelivery'});
       }
@@ -146,7 +142,6 @@ export default {
     },
    
     doCalculation1(){
-      //alert("yes");
       let roleName1='ADMIN';
       let roleName2="MANAGER";
       if(this.hasRole(roleName1) || this.hasRole(roleName2)){
@@ -164,7 +159,6 @@ export default {
         if(this.loginedUser.roles){
           let roleNames = this.loginedUser.roles;
           if(roleNames.length>0){
-            // alert(JSON.stringify(roleNames));
             for(let r=0;r<roleNames.length;r++){
               
               if(roleNames[r].roleName===roleName){
@@ -184,10 +178,6 @@ export default {
     
   },
   created(){
-    //this.setDeliveryRefs(1);
-    //this.setDeliveryRefs(2);
-    //this.setDeliveryRefs(9);
-    //this.setDeliveryRefs(10);
   },
   computed:{
     ...mapState([

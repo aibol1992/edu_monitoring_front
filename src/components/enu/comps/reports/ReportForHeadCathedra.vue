@@ -2,9 +2,9 @@
     <b-row>
         <b-col lg="12" class="pt-2">
             <b-col lg="1">                     
-                <br> <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-info" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+                <br> <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-success" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
             </b-col> 
-            <h5 class="text-center text-info pl-2">{{$t('enu.refUniver.reportCathedra')}}</h5><br>
+            <h5 class="text-center text-success pl-2">{{$t('enu.refUniver.reportCathedra')}}</h5><br>
             <b-col lg="3">                    
                 <select class="form-control w-100"
                     id="departmentId"
@@ -21,7 +21,7 @@
 
             <div>
                 <div v-if="isDataLoaded==false">
-                    <div class="text-center text-info my-2">
+                    <div class="text-center text-success my-2">
                         <b-spinner class="align-middle"></b-spinner>
                         <strong>Жүктелуде...</strong>
                     </div>

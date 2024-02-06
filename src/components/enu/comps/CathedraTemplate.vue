@@ -1,7 +1,7 @@
 <template>    
     <b-row>
         <b-col lg="12">
-            <h5 class="text-center text-info pl-2">{{$t('enu.teacherDocList.cathedraInfo')}}</h5>
+            <h5 class="text-center text-success pl-2">{{$t('enu.teacherDocList.cathedraInfo')}}</h5>
        
         
             <b-col lg="12" class="pt-2">
@@ -25,43 +25,43 @@
                                        
                    >  
                    <template #head(countProfessor)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(countProfessor)="row">
                         {{row.item.countProfessor}}
                     </template>
                      <template #head(ProfessorPercent)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(ProfessorPercent)="row">
                         {{row.item.professorPercent}}
                     </template>
                     <template #head(scinsePercent)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(scinsePercent)="row">
                         {{row.item.scinsePercent}}
                     </template>
                      <template #head(levelOfEducation)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(levelOfEducation)="row">
                         {{row.item.levelOfEducation}}
                     </template>
                      <template #head(bachelor)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(bachelor)="row">
                         {{row.item.bachelor}}
                     </template>
                      <template #head(magister)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                      <template v-slot:cell(magister)="row">
                         {{row.item.magister}}
                     </template>
                      <template #head(doctoral)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(doctoral)="row">
                         {{row.item.doctoral}}
@@ -73,7 +73,7 @@
 
             
                 <b-button v-if="hasRole('ROLE_HEADCATHEDRA')" variant="danger" class="float-right mr-2" size="sm"  @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
-                <b-button v-if="hasRole('ROLE_HEADCATHEDRA')" variant="outline-info" size="sm" class="float-right mr-2" v-b-modal.cathmodal>{{$t('system.newButton.adddata')}}</b-button>              
+                <b-button v-if="hasRole('ROLE_HEADCATHEDRA')" variant="outline-success" size="sm" class="float-right mr-2" v-b-modal.cathmodal>{{$t('system.newButton.adddata')}}</b-button>              
             </b-col>          
         </b-col>
         

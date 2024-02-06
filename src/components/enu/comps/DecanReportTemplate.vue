@@ -75,7 +75,7 @@
 
       </table> 
       <br>
-        <div class="text-center text-info my-2" v-if="departments==0">           
+        <div class="text-center text-success my-2" v-if="departments==0">           
               <b-spinner class="align-middle" ></b-spinner>              
                            
             </div>          
@@ -87,16 +87,14 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import AddDepartment from "@/components/enu/modal/AddDepartment";
 import axios from 'axios';
 import {EventBus} from '@/EventBus.js';
-import Vue from 'vue';
 export default {
 
   name : "RefortUniversity",
 
   components:{
-      AddDepartment
+     
   },
   data(){
     return{
@@ -116,14 +114,9 @@ export default {
       this.yearId=year;            
       axios.post(apiDomain+'/admin/enu/statictics/reportdecan',{yearId:this.yearId},{headers:getHeader()})
       .then(response=>{        
-        this.departments=response.data;
-        
-         // alert(this.yearId);
-        // console.log("reportData",this.departments)  
-                 
+        this.departments=response.data;             
       })
       .catch(() => {
-          console.log(error.message)
           alert("server kate");
       })
     }, 

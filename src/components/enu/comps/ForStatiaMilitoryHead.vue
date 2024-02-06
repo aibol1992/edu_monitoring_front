@@ -30,9 +30,9 @@
                             </tr> 
                         </tbody>                 
                     </table>
-                    <div class="text-center text-info my-2" v-if="documents==0 || participants==0">           
+                    <div class="text-center text-success my-2" v-if="documents==0 || participants==0">           
                     <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;"></b-spinner>              
-                    <strong variant="info">Жүктелуде...</strong>              
+                    <strong variant="success">Жүктелуде...</strong>              
                     </div>
                 </b-col>
             </b-row>
@@ -100,11 +100,10 @@ export default {
         getReportData(){                 
             axios.post(apiDomain+'/admin/enu/teachlogs/statiareportMilitoryHead',{},{headers:getHeader()})
             .then(response=>{       
-                this.participants=response.data;                
-                console.log(this.participants);
+                this.participants=response.data;               
+        
             })
             .catch(() => {
-                // console.log(error.message)
                 alert("server kate");
             })
         },

@@ -7,7 +7,7 @@
                 </h3>
             </b-col>
             <b-col lg="1">                 
-                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-info" class="mr-2">{{$t('system.backbutton')}}</b-button> 
+                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-success" class="mr-2">{{$t('system.backbutton')}}</b-button> 
             </b-col> 
         </b-row>        
         <b-col lg="12" class="mb-3" >        
@@ -35,41 +35,41 @@
                     @row-selected="onSelected">                    
 
                     <template #head(blockName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(blockName)="row">
                         {{$i18n.locale()=='kz' ? row.item.blockName : row.item.blockNameRu}}
                     </template>
                     <template #head(docCatName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docCatName)="row">
                         {{ row.item.docCatName }}
                     </template>
                     <template #head(docName)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docName)="row">
                         {{row.item.docName}}
                     </template>  
                     <template #head(subdivision)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(subdivision)="row">
                         {{$i18n.locale()=='kz' ? row.item.subdivisionName : row.item.subdivisionNameRu}}
                     </template> 
                     <template #head(docwarning)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(docwarning)="row">
                         {{row.item.docWarning }}
                     </template>                    
                      <template #head(docActions)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>                   
                     <template v-slot:cell(docActions)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
-                            <b-button variant="info" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
+                            <b-button variant="success" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
                                 @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)" 
                                 v-b-tooltip="{ title: $t('enu.teacherDocList.downloadDocument')}">
                                  <b-icon icon="download"></b-icon>                              
@@ -77,13 +77,13 @@
                         </span>
                     </template> 
                     <template #head(agreeComment)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(agreeComment)="row">                        
                         {{row.item.desagreeComment}}
                     </template>
                     <template #head(status)="data">
-                        <span class="text-info">{{$t(data.label)}}</span>
+                        <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(status)="row" >
                         <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
@@ -100,7 +100,7 @@
                     :limit="20" 
                     align="fill"
                     size="sm"
-                    class="my-0"
+                    class="my-0 custom-pagination"
                     
                 ></b-pagination>
             </b-col>

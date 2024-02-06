@@ -13,7 +13,7 @@
                         :select-mode="'multi'" selected-variant="danger">
 
                         <template #head(content)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(content)="row">
                             <b-alert variant="success" show v-if="row.item.isActive == 1">
@@ -27,26 +27,26 @@
                         </template>
 
                         <template #head(createdDate)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(createdDate)="row">
                             {{ timeFormat(row.item.createdDate) }}
                         </template>
 
                         <template #head(modiDate)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(modiDate)="row">
                             {{ timeFormat(row.item.modiDate) }}
                         </template>
 
                         <template #head(docActions)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(docActions)="row">
                             <b-row>
                                 <b-button pill size="sm" @click="submitForm(row.item.contentId)"
-                                    v-b-tooltip="{ title: $t('commissionList.agree') }" id=agree variant="info" class="mr-2">
+                                    v-b-tooltip="{ title: $t('commissionList.agree') }" id=agree variant="success" class="mr-2">
                                     <b-icon icon="check-circle"></b-icon>
                                 </b-button>
                                 <b-button pill size="sm" @click="updateRecord(row.item.contentId)" class="mr-2 "
@@ -73,7 +73,7 @@
                 </b-col>
                 <b-col lg="12">
                     <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
-                        class="my-0"></b-pagination>
+                        class="my-0 custom-pagination"></b-pagination>
                 </b-col>
             </b-row>
 

@@ -6,7 +6,7 @@
       </h3>
     </b-col>
     <b-col lg="4" class="mt-3">
-      <DepartmentList />
+      <DepartmentList/>
     </b-col>
     <b-col lg="8" class="mt-3">
       <b-row>
@@ -18,11 +18,11 @@
         <b-col lg="12">
           <b-row>
             <b-col lg="6">
-              <b-button variant="success" size="sm" class="mr-2" v-b-modal.userModal>
+              <b-button size="sm" class="mr-2 btn-clr" v-b-modal.userModal @click="resetUserForm">
                 <b-icon icon="plus" scale="1.5"></b-icon>
                 {{ $t('system.newButton') }}
               </b-button>
-              <b-button variant="info" v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2">{{
+              <b-button v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2 btn-clr">{{
                 $t('system.updateButton') }}
               </b-button>
               <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2" @click="deleteRecord">{{
@@ -83,60 +83,62 @@
             </template>
           </template>
           <template #head(fullName)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
+            <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
           <template v-slot:cell(fullName)="row">
             <span style="max-width:600px; word-wrap:break-word; display:inline-block;">{{ row.item.lastName + " " }}{{
               row.item.firstName + " " }}{{ row.item.thirName }}</span>
           </template>
-          <template #head(userEmail)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
+          <template #head(userName)="data">
+            <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
-          <template v-slot:cell(userEmail)="row">
+          <template v-slot:cell(userName)="row">
             {{ row.item.userName }}
           </template>
-          <template #head(phoneNumber)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
-          </template>
+         
           <template #head(roleName)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
+            <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
           <template v-slot:cell(roleName)="row">
             {{ $i18n.locale() == 'kz' ? row.item.roleName : row.item.roleNameRu }}
           </template>
+          <template #head(workPosition)="data">
+            <span class="text-clr">{{ $t(data.label) }}</span>
+          </template>
+          <template v-slot:cell(workPosition)="row">
+            {{ $i18n.locale() == 'kz' ? row.item.workPosition : row.item.workPositionRu }}
+          </template>
           <template #head(subdivisionName)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
+            <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
           <template v-slot:cell(subdivisionName)="row">
             {{ $i18n.locale() == 'kz' ? row.item.subdivisionName : row.item.subdivisionNameRu }}
           </template>
           <template #head(departmentName)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
+            <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
           <template v-slot:cell(departmentName)="row">
             {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
           </template>
           <template #head(cathedraName)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
+            <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
           <template v-slot:cell(cathedraName)="row">
             {{ $i18n.locale() == 'kz' ? row.item.cathedraName : row.item.cathedraNameRu }}
           </template>
-          <template #head(academicDegree)="data">
-            <span class="text-info">{{ $t(data.label) }}</span>
+          <template #head(phoneNumber)="data">
+            <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
-          <template v-slot:cell(academicDegree)="row">
-            {{ row.item.academicDegree === 1 ? $t('system.have') : $t('system.no') }}
-          </template>
+         
           <template v-slot:table-busy>
-            <div class="text-center text-info my-2">
+            <div class="text-center text-success my-2">
               <b-spinner class="align-middle"></b-spinner>
               <strong>Жүктелуде...</strong>
             </div>
           </template>
         </b-table>
         <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
-          class="my-0"></b-pagination>
+          class="my-0 custom-pagination"></b-pagination>
 
         <b-modal id="userModal" :title="$t('userList.userModal')" @hidden="resetUserForm" @show="onModalShown" hide-footer
           size="xl">
@@ -206,7 +208,7 @@
               </b-col>
               <b-col sm="auto" md="12">
                 <label>{{ $t('enu.landing.teacherForm.regNumber') }}</label>
-                <input class="form-control" v-model="userForm.userEmail" type="Text" required
+                <input class="form-control" v-model="userForm.userName" type="Text" required
                   :placeholder="$t('enu.landing.teacherForm.regNumber')" />
               </b-col>
               <b-col sm="auto" md="12">
@@ -231,7 +233,7 @@
 
 <script>
 import axios from 'axios';
-import { apiDomain, getHeader } from "../config/config";
+import { apiDomain, getHeader, logoutMain } from "../config/config";
 import DepartmentList from "@/components/enu/comps/DepartmentList";
 import Vue from 'vue'
 export default {
@@ -254,13 +256,18 @@ export default {
         },
 
         {
-          key: 'userEmail',
+          key: 'userName',
           label: 'enu.landing.teacherForm.regNumber',
         },
         {
-          key: 'phoneNumber',
-          label: 'userList.phoneNumber',
+          key: 'roleName',
+          label: 'userList.role',
         },
+        {
+          key: 'workPosition',
+          label: 'enu.landing.teacherForm.workPosition',
+        },        
+        
         {
           key: 'departmentName',
           label: 'userList.departmentName',
@@ -269,18 +276,16 @@ export default {
           key: 'cathedraName',
           label: 'userList.cathedraName',
         },
-        {
-          key: 'roleName',
-          label: 'userList.role',
-        },
+      
         {
           key: 'subdivisionName',
           label: 'userList.subdivisionName',
         },
         {
-          key: 'academicDegree',
-          label: 'userList.academicDegree',
-        }
+          key: 'phoneNumber',
+          label: 'userList.phoneNumber',
+        },
+        
       ],
       isBusy: false,
       totalRows: 0,
@@ -296,7 +301,7 @@ export default {
         lastName: "",
         firstName: "",
         thirName: "",
-        userEmail: "",
+        userName: "",
         userPhone: "",
         userPassword: "",
         userType: 0,
@@ -309,7 +314,8 @@ export default {
         docCats: [],
         isDegree1: false,
         isDegree: false,
-        userRoleId: 0
+        userRoleId: 0,
+        isUpdate:0
       },
 
       subdivisions: [],
@@ -360,8 +366,11 @@ export default {
 
     },
     updateRecord() {
+      this.resetUserForm();     
       if (this.selectedRows.length == 1) {
+        
         let userId = this.selectedRows[0].userId;
+        
         if (userId > 0) {
           axios.get(apiDomain + '/admin/getuser/' + userId, { headers: getHeader() })
             .then(response => {
@@ -385,7 +394,7 @@ export default {
         lastName: "",
         firstName: "",
         thirName: "",
-        userEmail: "",
+        userName: "",
         userPhone: "",
         userPassword: "",
         userRoleId: 0,
@@ -395,7 +404,7 @@ export default {
         cathedraId: 0,
         subdivisionId: 0,
         isDegree1: false,
-        isDegree: false
+        isDegree: false,
       }
     },
 
@@ -420,6 +429,10 @@ export default {
           let alertMsg = Vue.i18n.translate('system.successMsg');
           if (response.data === 'dublicated') {
             alertMsg = Vue.i18n.translate('system.dublicationMsg');
+            localVariant = "danger";
+          }
+          if (response.data === 'noPassword') {
+            alertMsg = Vue.i18n.translate('enu.teacherDocForm.fillAllError');
             localVariant = "danger";
           }
           else {
@@ -461,10 +474,26 @@ export default {
         this.isBusy = false
         this.totalRows = result.recordCount;
         return (result.items)
-      }).catch(() => {
-        this.isBusy = false
-        return []
-      })
+      }).catch(error => {
+        this.isLoad = false
+        if (error.message == "Request failed with status code 401") {
+          this.$bvToast.toast(Vue.i18n.translate('system.inTime') + "!!!", {
+            title: Vue.i18n.translate('system.errorTitle'),
+            toaster: 'b-toaster-top-center',
+            autoHideDelay: 5000,
+            variant: "danger",
+          })
+          setTimeout(logoutMain, 3000);
+        } else {
+          this.$bvToast.toast(error.message, {
+            title: Vue.i18n.translate('system.errorTitle'),
+            toaster: 'b-toaster-top-center',
+            autoHideDelay: 5000,
+            variant: "danger",
+          })
+        }
+        return [];
+      });
     },
 
     getRefs(refType) {

@@ -2,7 +2,7 @@
     <b-row>  
         <b-col lg="12" class="pt-2">
             <b-col lg="1">                     
-                <br> <b-button  @click="toSuperviserTecherForReport" variant="btn btn-outline-info" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+                <br> <b-button  @click="toSuperviserTecherForReport" variant="btn btn-outline-success" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
             </b-col>
 
             <h5 class="text-center text pl-2">{{$t('enu.refUniver.reportUniversity')}}</h5><br>
@@ -20,7 +20,7 @@
                 </select>                
             </b-col>
        
-            <div v-if="isDataLoaded==false" class="text-center text-info my-2">
+            <div v-if="isDataLoaded==false" class="text-center text-success my-2">
                 <div >
                     <b-spinner class="align-middle"></b-spinner>
                     <strong>Жүктелуде...</strong>

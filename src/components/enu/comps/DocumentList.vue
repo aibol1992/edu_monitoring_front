@@ -13,7 +13,7 @@
                             <b-icon icon="plus" scale="1.5"></b-icon>
                             {{ $t('system.newButton') }}
                         </b-button>
-                        <b-button variant="info" v-if="selectedRows.length == 1" size="sm" @click="updateRecord"
+                        <b-button variant="success" v-if="selectedRows.length == 1" size="sm" @click="updateRecord"
                             class="mr-2">{{ $t('system.updateButton') }}</b-button>
                         <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2"
                             @click="deleteRecord">{{ $t('system.deleteButton') }}</b-button>
@@ -63,19 +63,19 @@
                         :select-mode="'multi'" selected-variant="danger" @row-selected="onSelected">
 
                         <template #head(blockName)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(blockName)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.blockName : row.item.blockNameRu }}
                         </template>
                         <template #head(docCatName)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(docCatName)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.docCatName : row.item.docCatNameRu }}
                         </template>
                         <template #head(docName)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(docName)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.docName : row.item.docNameRu }}
@@ -84,26 +84,26 @@
                             <span class="text-danger">{{ $t(data.label) }}</span>
                         </template>
                         <template #head(formula)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(formula)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.formula : row.item.formulaRu }}
                         </template>
                         <template #head(agreeDoc)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(agreeDoc)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.docUrl : row.item.docUrlRu }}
                             <!-- {{$i18n.locale()=='kz' ? row.item.docFiles || row.item.docUrl : row.item.docFilesRu || row.item.docUrlRu }} -->
                         </template>
                         <template #head(subdivision)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(subdivision)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.subdivisionName : row.item.subdivisionNameRu }}
                         </template>
                         <template #head(docwarning)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(docwarning)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.docWarning : row.item.docWarningRu }}
@@ -120,7 +120,7 @@
                             </template>
                         </template>
                         <template v-slot:table-busy>
-                            <div class="text-center text-info my-2">
+                            <div class="text-center text-success my-2">
                                 <b-spinner class="align-middle"></b-spinner>
                                 <strong>Жүктелуде...</strong>
                             </div>
@@ -137,7 +137,7 @@
                 </transition>
                 <b-col lg="12">
                     <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
-                        class="my-0"></b-pagination>
+                        class="my-0 custom-pagination"></b-pagination>
                 </b-col>
             </b-row>
             <AddDocument :refreshRecordTable="refreshRecordTable" />
@@ -146,7 +146,7 @@
 </template>
 
 <script>
-import { apiDomain, getHeader } from "@/config/config";
+import { apiDomain, getHeader, logoutMain } from "@/config/config";
 import AddDocument from "@/components/enu/modal/AddDocument";
 import { EventBus } from '@/EventBus.js';
 import axios from 'axios';
@@ -292,18 +292,31 @@ export default {
                             EventBus.$emit('updateDocument', rData);
                         })
                         .catch(error => {
-                            this.$bvToast.toast(error.message, {
-                                title: 'қате',
-                                autoHideDelay: 5000
-                            })
-                        })
+                            this.isBusy = false
+                            if (error.message == "Request failed with status code 401") {
+                                this.$bvToast.toast(Vue.i18n.translate('system.inTime') + "!!!", {
+                                    title: Vue.i18n.translate('system.errorTitle'),
+                                    toaster: 'b-toaster-top-center',
+                                    autoHideDelay: 5000,
+                                    variant: "danger",
+                                })
+                                setTimeout(logoutMain, 3000);
+                            } else {
+                                this.$bvToast.toast(error.message, {
+                                    title: Vue.i18n.translate('system.errorTitle'),
+                                    toaster: 'b-toaster-top-center',
+                                    autoHideDelay: 5000,
+                                    variant: "danger",
+                                })
+                            }
+                            return [];
+                        });
                 }
             }
 
         },
 
         recordProvider(ctx) {
-            //alert("yes");
             this.isBusy = true;
             ctx.blockId = this.documentForm.blockId;
             ctx.docCatId = this.documentForm.docCatId;
@@ -314,12 +327,26 @@ export default {
                 this.isBusy = false;
                 this.totalRows = result.recordCount;
                 return (result.items)
-            })
-                .catch(error => {
-                    this.isBusy = false
-                    alert(error.message);
-                    return [];
-                });
+            }).catch(error => {
+                this.isBusy = false
+                if (error.message == "Request failed with status code 401") {
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime') + "!!!", {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    })
+                    setTimeout(logoutMain, 3000);
+                } else {
+                    this.$bvToast.toast(error.message, {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    })
+                }
+                return [];
+            });
         },
         refreshRecordTable() {
             this.$refs.recordTable.refresh();
@@ -335,10 +362,26 @@ export default {
                     }
 
                 })
-                .catch(() => {
-                    //console.log(error.message)
-                }
-                )
+                .catch(error => {
+                    this.isLoad = false
+                    if (error.message == "Request failed with status code 401") {
+                        this.$bvToast.toast(Vue.i18n.translate('system.inTime') + "!!!", {
+                            title: Vue.i18n.translate('system.errorTitle'),
+                            toaster: 'b-toaster-top-center',
+                            autoHideDelay: 5000,
+                            variant: "danger",
+                        })
+                        setTimeout(logoutMain, 3000);
+                    } else {
+                        this.$bvToast.toast(error.message, {
+                            title: Vue.i18n.translate('system.errorTitle'),
+                            toaster: 'b-toaster-top-center',
+                            autoHideDelay: 5000,
+                            variant: "danger",
+                        })
+                    }
+                    return [];
+                });
         },
 
     },

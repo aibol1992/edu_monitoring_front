@@ -1,53 +1,51 @@
 <template>
     <div>
-        <b-navbar toggleable="lg" type="dark" style="background: linear-gradient(90deg,#0388e5 0,#07bdf4)" class="fixed-top">
+        <b-navbar toggleable="lg" type="dark" class="fixed-top header-color" >
+            <!--style="background: linear-gradient(90deg,#0a8323 0,#06ca2d)" -->
             <b-navbar-brand href="/#/home">
                 <b-navbar-brand href="/#/home">
-                    <img width="110" src="@/assets/logo_w.png" alt="Kitten">
+                    <img width="140" src="@/assets/logo-bl.svg" alt="Kitten">
                 </b-navbar-brand>
             </b-navbar-brand>
 
             <b-navbar-toggle target="nav-collapse" class="pt-3"></b-navbar-toggle>
-
             <b-collapse id="nav-collapse" is-nav>
-                <b-navbar-nav>  
+                <b-navbar-nav>
                     <b-nav-item href="/#/home">
-                        <span class="text-uppercase text-light h6">{{$t('enu.landing.mainMenu.top100')}}</span>
-                    </b-nav-item>                   
+                        <span class="text-uppercase text-light h5">{{ $t('enu.landing.mainMenu.top100') }}</span>
+                    </b-nav-item>
                 </b-navbar-nav>
                 <!-- Right aligned nav items -->
                 <b-navbar-nav class="ml-auto">
                     <b-button size="sm" variant="light" class="mr-3 " v-b-modal.loginModal>
                         <b-icon icon="person" aria-hidden="true"></b-icon>
-                        {{$t('system.loginTxt')}}</b-button>
-                     <b-nav-item class="ml-auto mr-3" href="/#/contactus">
+                        {{ $t('system.loginTxt') }}</b-button>
+                    <b-nav-item class="ml-auto mr-3" href="/#/contactus">
                         <b-icon icon="telephone" font-scale="1.7" aria-hidden="true"></b-icon>
-                        <span></span>
-                        <!-- <span class="text">{{$t('enu.system.contactUsTxt')}}</span> -->
-                    </b-nav-item>                    
-                    <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->                    
-                    <b-nav-item-dropdown right >
+                    </b-nav-item>
+                    <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->
+                    <b-nav-item-dropdown right>
                         <template #button-content>
                             <b-icon icon="globe" aria-hidden="true"></b-icon>
-                            {{$t('mainMenu.currentLang')}}           
+                            {{ $t('mainMenu.currentLang') }}
                         </template>
-                    <b-dropdown-item href="javascript:void(0)"  
-                        v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
-                        @click="$i18n.set(locale)">
-                        <b-icon icon="globe" aria-hidden="true"></b-icon>
-                        {{"  "+locale}}
+                        <b-dropdown-item href="javascript:void(0)" v-for="locale in $i18n.locales()" :key="'i81n-' + locale"
+                            @click="$i18n.set(locale)">
+                            <b-icon icon="globe" aria-hidden="true"></b-icon>
+                            {{ " " + locale }}
                         </b-dropdown-item>
                     </b-nav-item-dropdown>
                 </b-navbar-nav>
             </b-collapse>
         </b-navbar>
 
-        <b-modal id="userModal" :title="$t('userList.userModal')" @hidden="resetUserForm" @show="onModalShown" hide-footer size="xl">
+        <b-modal id="userModal" :title="$t('userList.userModal')" @hidden="resetUserForm" @show="onModalShown" hide-footer
+            size="xl">
             <b-overlay :show="isPost" rounded="sm">
-            <b-form v-on:submit.prevent="submitUser">
-                
-                <b-form-row class="mb-3">
-                    <!-- <b-col sm="auto" md="12">
+                <b-form v-on:submit.prevent="submitUser">
+
+                    <b-form-row class="mb-3">
+                        <!-- <b-col sm="auto" md="12">
                       <label  for="userRoleName">{{$t('userList.role')}}</label>
                       <select 
                       class="form-control"
@@ -63,50 +61,40 @@
                         
                     </b-col> -->
 
-                    <b-col sm="auto" md="12">
-                        <label for="userType">{{$t('userList.userFormTypeText')}}</label>
-                        <select class="form-control"
-                            id="userType"
-                            v-model="userForm.departmentId">
+                        <b-col sm="auto" md="12">
+                            <label for="userType">{{ $t('userList.userFormTypeText') }}</label>
+                            <select class="form-control" id="userType" v-model="userForm.departmentId">
 
-                            <option value=0>{{$t('comboChooseText')}}</option>
-                            <option v-for="(d,k) in departments" :key="k" :value="d.departmentId"> 
-                            {{$i18n.locale()=='kz' ? d.departmentName : d.departmentNameRu}}    
-                            </option>
-                        </select>
-                    </b-col>
-                    <b-col sm="auto" md="12">
-                            <label for="cathedra">{{$t('enu.doccathedraList.chooseBlock')}}</label>
+                                <option value=0>{{ $t('comboChooseText') }}</option>
+                                <option v-for="(d, k) in departments" :key="k" :value="d.departmentId">
+                                    {{ $i18n.locale() == 'kz' ? d.departmentName : d.departmentNameRu }}
+                                </option>
+                            </select>
+                        </b-col>
+                        <b-col sm="auto" md="12">
+                            <label for="cathedra">{{ $t('enu.doccathedraList.chooseBlock') }}</label>
 
-                            <select  v-model="userForm.cathedraId" id="cathedraId"  class="form-control" >
-                               <option value=0>{{$t('comboChooseText')}} </option>
-                                <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==userForm.departmentId)" 
-                                :key="k" :value=c.cathedraId>
-                               {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}</option>   
+                            <select v-model="userForm.cathedraId" id="cathedraId" class="form-control">
+                                <option value=0>{{ $t('comboChooseText') }} </option>
+                                <option v-for="(c, k) in cathedraes.filter(c => c.departmentId == userForm.departmentId)"
+                                    :key="k" :value=c.cathedraId>
+                                    {{ $i18n.locale() == 'kz' ? c.cathedraName : c.cathedraNameRu }}</option>
                             </select>
 
-                        </b-col>                                     
-                    
-                    <b-col sm="auto" md="12">
-                        <label for="lastName">{{$t('userList.lastName')}}</label>
-                        <b-form-input
-                            id="lastName"
-                            v-model="userForm.lastName"
-                            required
-                            :placeholder="$t('userList.lastName')"
-                        ></b-form-input>
-                    </b-col>
-                    <b-col sm="auto" md="12">
-                        <label  for="firstName">{{$t('userList.firstName')}}</label>
-                        <b-form-input
-                            id="firstName"
-                            v-model="userForm.firstName"
-                            required
-                            :placeholder="$t('userList.firstName')"
-                        ></b-form-input>
-                    </b-col>
-                    
-                     <!-- <b-col sm="auto" md="12">
+                        </b-col>
+
+                        <b-col sm="auto" md="12">
+                            <label for="lastName">{{ $t('userList.lastName') }}</label>
+                            <b-form-input id="lastName" v-model="userForm.lastName" required
+                                :placeholder="$t('userList.lastName')"></b-form-input>
+                        </b-col>
+                        <b-col sm="auto" md="12">
+                            <label for="firstName">{{ $t('userList.firstName') }}</label>
+                            <b-form-input id="firstName" v-model="userForm.firstName" required
+                                :placeholder="$t('userList.firstName')"></b-form-input>
+                        </b-col>
+
+                        <!-- <b-col sm="auto" md="12">
                         <label  for="firstName">{{$t('enu.teacherForm.thirdName')}}</label>
                         <b-form-input
                             id="thirdName"
@@ -115,7 +103,7 @@
                             :placeholder="$t('enu.teacherForm.thirdName')"
                         ></b-form-input>
                     </b-col> -->
-                    <!-- <b-col sm="auto" md="12">
+                        <!-- <b-col sm="auto" md="12">
 
                         <label for="positionId">{{$t('enu.landing.teacherForm.workPosition')}}</label>
                         <select class="form-control"
@@ -137,7 +125,7 @@
                             class="w-100 form-control-sm"
                             v-model="userForm.dateOfBirth" :placeholder="$t('enu.landing.teacherForm.dateOfBirth')"></datepicker>
                     </b-col> -->
-                    <!-- <b-col sm="auto" md="12">
+                        <!-- <b-col sm="auto" md="12">
                         <label  for="isFifteen">{{$t('enu.landing.teacherForm.dateOfPositionShort')}}</label>
                         <select class="form-control"
                             id="isFifteen"
@@ -190,19 +178,14 @@
                             :placeholder="$t('enu.landing.teacherForm.prise')"
                         ></b-form-textarea>
                     </b-col> -->
-                  
-                    <b-col sm="auto" md="12">
-                        <label  for="userPhone">{{$t('userList.phoneNumber')}}</label>
-                        <b-form-input
-                            id="userPhone"
-                            v-model="userForm.userPhone"
-                            type="Text"
-                            required
-                            :placeholder="$t('userList.phoneNumber')"
-                        ></b-form-input>
-                    </b-col>
-                    <!-- begining of the password information -->
-                    <!-- <b-col sm="auto" md="12">
+
+                        <b-col sm="auto" md="12">
+                            <label for="userPhone">{{ $t('userList.phoneNumber') }}</label>
+                            <b-form-input id="userPhone" v-model="userForm.userPhone" type="Text" required
+                                :placeholder="$t('userList.phoneNumber')"></b-form-input>
+                        </b-col>
+                        <!-- begining of the password information -->
+                        <!-- <b-col sm="auto" md="12">
                        <h5>
                            {{$t('enu.teacherForm.idCardGroupTxt')}}
                        </h5>
@@ -245,194 +228,165 @@
                             <option value=1>{{$t('enu.teacherForm.givenOrg2')}}</option>
                         </select>
                     </b-col> -->
-                    <!-- end of the password information -->
-                    <b-col sm="auto" md="12">
-                            <label  for="userEmail">{{$t('userList.email')}}</label>
-                            <input
-                                class="form-control"
-                                id="userEmail"
-                                v-model="userForm.userEmail"
-                                type="email"
-                                required
-                                :placeholder="$t('userList.email')"
-                            />
+                        <!-- end of the password information -->
+                        <b-col sm="auto" md="12">
+                            <label for="userEmail">{{ $t('userList.email') }}</label>
+                            <input class="form-control" id="userEmail" v-model="userForm.userEmail" type="email" required
+                                :placeholder="$t('userList.email')" />
                         </b-col>
 
-                    <b-col sm="auto" md="12">
-                        <label  for="userPassword">{{$t('userList.userForm.password')}}</label>
-                        <b-form-input
-                            id="userPassword"
-                            v-model="userForm.userPassword"
-                            type="password"
-                            required
-                            :placeholder="$t('userList.userForm.password')"
-                        ></b-form-input>
-                    </b-col>
-                    <b-col sm="auto" md="12">
-                        <label  for="reuserPassword">{{$t('enu.teacherForm.reEnterPassword')}}</label>
-                        <b-form-input
-                            id="reuserPassword"
-                            v-model="userForm.reuserPassword"
-                            type="password"
-                            required
-                            :placeholder="$t('enu.teacherForm.reEnterPassword')"
-                        ></b-form-input>
-                    </b-col>
-                   
-                </b-form-row>
-                <b-button type="submit" variant="primary" class="mr-2">{{$t('system.submitButtonText')}}</b-button>
-                <b-button type="reset" variant="danger">{{$t('system.cancelButtonText')}}</b-button>
-            </b-form> 
-            </b-overlay>   
+                        <b-col sm="auto" md="12">
+                            <label for="userPassword">{{ $t('userList.userForm.password') }}</label>
+                            <b-form-input id="userPassword" v-model="userForm.userPassword" type="password" required
+                                :placeholder="$t('userList.userForm.password')"></b-form-input>
+                        </b-col>
+                        <b-col sm="auto" md="12">
+                            <label for="reuserPassword">{{ $t('enu.teacherForm.reEnterPassword') }}</label>
+                            <b-form-input id="reuserPassword" v-model="userForm.reuserPassword" type="password" required
+                                :placeholder="$t('enu.teacherForm.reEnterPassword')"></b-form-input>
+                        </b-col>
+
+                    </b-form-row>
+                    <b-button type="submit" variant="primary" class="mr-2">{{ $t('system.submitButtonText') }}</b-button>
+                    <b-button type="reset" variant="danger">{{ $t('system.cancelButtonText') }}</b-button>
+                </b-form>
+            </b-overlay>
         </b-modal>
 
-        <b-modal id="loginModal" :title="$t('system.loginTxt')"  hide-footer>
+        <b-modal id="loginModal" :title="$t('system.loginTxt')" hide-footer>
             <b-form v-on:submit.prevent="handleLoginFormSubmit">
                 <b-form-row class="mb-3">
-                    
+
                     <b-col sm="auto" md="12">
-                        <label for="userName">{{$t('system.login.userName')}}</label>
-                        <b-form-input
-                            id="userName"
-                            v-model="login.username"
-                            type="text"
-                            required
-                        ></b-form-input>
+                        <label for="userName">{{ $t('system.login.userName') }}</label>
+                        <b-form-input id="userName" v-model="login.username" type="text" required></b-form-input>
                     </b-col>
                     <b-col sm="auto" md="12">
-                        <label for="userPassword">{{$t('system.login.userPassword')}}</label>
-                        <div v-if="!passwordHidden"> 
-                            <b-input-group> 
-                                <b-form-input
-                                    id="userPassword"
-                                    v-model="login.password"
-                                    type="password"
-                                    required
-                                ></b-form-input>
+                        <label for="userPassword">{{ $t('system.login.userPassword') }}</label>
+                        <div v-if="!passwordHidden">
+                            <b-input-group>
+                                <b-form-input id="userPassword" v-model="login.password" type="password"
+                                    required></b-form-input>
                                 <b-input-group-prepend is-text>
-                                    <b-icon icon="eye"  @click="hidePassword"></b-icon>
+                                    <b-icon icon="eye" @click="hidePassword"></b-icon>
                                 </b-input-group-prepend>
-                           
+
                             </b-input-group>
                         </div>
-                        <div v-if="passwordHidden">  
-                            <b-input-group> 
-                                <b-form-input
-                                    id="userPassword"
-                                    v-model="login.password"
-                                    type="text"
-                                    required
-                                ></b-form-input>
+                        <div v-if="passwordHidden">
+                            <b-input-group>
+                                <b-form-input id="userPassword" v-model="login.password" type="text"
+                                    required></b-form-input>
                                 <b-input-group-prepend is-text>
-                                    <b-icon icon="eye-slash"  @click="showPassword"></b-icon>
-                                </b-input-group-prepend>                           
+                                    <b-icon icon="eye-slash" @click="showPassword"></b-icon>
+                                </b-input-group-prepend>
                             </b-input-group>
                         </div>
                     </b-col>
-                   
+
                 </b-form-row>
-                <b-button type="submit" variant="primary" class="mr-2">{{$t('system.loginTxt')}}</b-button>
-                
-            </b-form>    
+                <b-button type="submit" class="mr-2 btn-clr">{{ $t('system.loginTxt') }}</b-button>
+
+            </b-form>
         </b-modal>
-    </div> 
+    </div>
 </template>
 <script>
-  import axios from 'axios';
-  import {apiDomain,getHeader} from "@/config/config";
-  import Vue from 'vue'
-  //const cl = btoa("mysecretistoosecuresonoecanguessit");
-  //import Datepicker from 'vuejs-datepicker';
-  const moment = require('moment')
-  const authUser = {};
-    export default {
-        components:{
-           // Datepicker
-        },
-        name:"LandingHeader" ,
-        data(){
-            return {
-                login:{
-                    username:'',
-                    password:''
-                },
-                //begining of the form submission
-                userForm:{
-                   
-                    userId:0,
-                    lastName:"",
-                    firstName:"",
-                    userEmail:"",
-                    userPhone:"",
-                    userPassword:"",
-                    userRoleId:7,
-                    userType:0,
-                    loanLimit:0,
-                    departmentId : 0,
-                    cathedraId:0,
-                    docCats:[],
-                    reuserPassword:""
-                },
-                departments:[],
-                workPositions:[],
-                educations : [],
-                isPost:false,
-                cathedraes:[],
-                passwordHidden:false
-            }
-            
-            
-              
-        },
-        methods:{
-            hidePassword() {
-                this.passwordHidden = true;
+import axios from 'axios';
+import { apiDomain, getHeader } from "@/config/config";
+import Vue from 'vue'
+//const cl = btoa("mysecretistoosecuresonoecanguessit");
+//import Datepicker from 'vuejs-datepicker';
+const moment = require('moment')
+const authUser = {};
+export default {
+    components: {
+        // Datepicker
+    },
+    name: "LandingHeader",
+    data() {
+        return {
+            login: {
+                username: '',
+                password: ''
             },
-            showPassword() {
-                this.passwordHidden = false;
+            //begining of the form submission
+            userForm: {
+
+                userId: 0,
+                lastName: "",
+                firstName: "",
+                userEmail: "",
+                userPhone: "",
+                userPassword: "",
+                userRoleId: 7,
+                userType: 0,
+                loanLimit: 0,
+                departmentId: 0,
+                cathedraId: 0,
+                docCats: [],
+                reuserPassword: ""
             },
-            submitUser(evt){
+            departments: [],
+            workPositions: [],
+            educations: [],
+            isPost: false,
+            cathedraes: [],
+            passwordHidden: false
+        }
+
+
+
+    },
+    methods: {
+        hidePassword() {
+            this.passwordHidden = true;
+        },
+        showPassword() {
+            this.passwordHidden = false;
+        },
+        submitUser(evt) {
             evt.preventDefault();
-            if(this.userForm.departmentId==0){
+            if (this.userForm.departmentId == 0) {
                 this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.missingDepartmentMsg'), {
-                    variant:'danger',
+                    variant: 'danger',
 
                     title: Vue.i18n.translate('system.errorTitle'),
                     autoHideDelay: 5000
                 })
-                return ;
+                return;
             }
-            
-            if(this.userForm.userPassword.trim()!=this.userForm.reuserPassword.trim()){
+
+            if (this.userForm.userPassword.trim() != this.userForm.reuserPassword.trim()) {
                 this.$bvToast.toast(Vue.i18n.translate('enu.teacherForm.notSamePasswordMsg'), {
-                    variant:'danger',
+                    variant: 'danger',
 
                     title: Vue.i18n.translate('system.errorTitle'),
                     autoHideDelay: 5000
                 })
-                return ;
+                return;
             }
-            if(!this.userForm.docCats){
-                this.userForm.docCats=[];
+            if (!this.userForm.docCats) {
+                this.userForm.docCats = [];
             }
-            this.isPost=true;
-            this.userForm.dateOfBirth=moment(this.userForm.dateOfBirth).format('DD-MM-YYYY');
-            this.userForm.idCardDate=moment(this.userForm.idCardDate).format('DD-MM-YYYY');
-            axios.post(apiDomain+'/login/enu/landing/postuser',this.userForm,{headers:getHeader()})
-                .then(response=>{
-                    this.isPost=false;
+            this.isPost = true;
+            this.userForm.dateOfBirth = moment(this.userForm.dateOfBirth).format('DD-MM-YYYY');
+            this.userForm.idCardDate = moment(this.userForm.idCardDate).format('DD-MM-YYYY');
+            axios.post(apiDomain + '/login/enu/landing/postuser', this.userForm, { headers: getHeader() })
+                .then(response => {
+                    this.isPost = false;
                     let localVariant = "info";
                     let alertMsg = Vue.i18n.translate('system.successMsg');
-                    if(response.data==='dublicated'){
-                        alertMsg=Vue.i18n.translate('system.dublicationMsg');
-                        localVariant="danger";
+                    if (response.data === 'dublicated') {
+                        alertMsg = Vue.i18n.translate('system.dublicationMsg');
+                        localVariant = "danger";
                     }
-                    else{
+                    else {
                         this.$bvModal.hide('userModal')
                     }
                     this.resetUserForm();
                     this.$bvToast.toast(alertMsg, {
-                        variant:localVariant,
+                        variant: localVariant,
                         title: Vue.i18n.translate('system.successTitle'),
                         autoHideDelay: 5000
                     });
@@ -440,126 +394,153 @@
                 })
                 .catch(error => {
                     //console.log(error.message)
-                    this.isPost=false;
+                    this.isPost = false;
                     this.$bvToast.toast(error.message, {
-                        variant:'danger',
+                        variant: 'danger',
 
                         title: Vue.i18n.translate('system.errorTitle'),
                         autoHideDelay: 5000
                     })
                 }
-            ) 
+                )
         },
-        resetUserForm(){
-            this.userForm={
-                thirdName : "",
-                positionId:0,
-                dateOfBirth:"",
-                workExperience:"",
-                isFifteen:0,
-                educationInfo:"",
-                educationDegreeId:0,
-                constAdress:"",
+        resetUserForm() {
+            this.userForm = {
+                thirdName: "",
+                positionId: 0,
+                dateOfBirth: "",
+                workExperience: "",
+                isFifteen: 0,
+                educationInfo: "",
+                educationDegreeId: 0,
+                constAdress: "",
 
 
-                givenOrg:0,
-                passwordNumber:0,
-                idCardNumber:0,
-                idCardDate:"",
+                givenOrg: 0,
+                passwordNumber: 0,
+                idCardNumber: 0,
+                idCardDate: "",
 
-                prize:"",
-                userId:0,
-                lastName:"",
-                firstName:"",
-                userEmail:"",
-                userPhone:"",
-                userPassword:"",
-                userRoleId:7,
-                userType:0,
-                loanLimit:0,
-                cathedraId:0,
-                departmentId : 0,
-                docCats:[],
-                reuserPassword:""
+                prize: "",
+                userId: 0,
+                lastName: "",
+                firstName: "",
+                userEmail: "",
+                userPhone: "",
+                userPassword: "",
+                userRoleId: 7,
+                userType: 0,
+                loanLimit: 0,
+                cathedraId: 0,
+                departmentId: 0,
+                docCats: [],
+                reuserPassword: ""
             }
         },
-        onModalShown(){
+        onModalShown() {
             this.getRefData("department");
             this.getRefData("cathedra");
             this.getRefData("workPosition");
             this.getRefData("educationDegree");
-        
+
 
         },
-        getRefData(refName){
-                axios.post(apiDomain+'/login/enu/landing/getrefs',{refType:refName},{headers:getHeader()})
-            .then(response=>{
-                // if(refType==3){
-                // this.userRoles=this.userRoles.concat(response.data);
-                // }
-                if(refName=='department'){
-                    this.departments=response.data;
-                }
-                
-                if(refName=='cathedra'){
-                    this.cathedraes=response.data;
-                }
-                if(refName=='workPosition'){
-                    this.workPositions=response.data;
-                }
-                if(refName=='educationDegree'){
+        getRefData(refName) {
+            axios.post(apiDomain + '/login/enu/landing/getrefs', { refType: refName }, { headers: getHeader() })
+                .then(response => {
+                    // if(refType==3){
+                    // this.userRoles=this.userRoles.concat(response.data);
+                    // }
+                    if (refName == 'department') {
+                        this.departments = response.data;
+                    }
 
-                    this.educations=response.data;
-                }
-                
-            })
-            .catch(error => {
-                //console.log(error.message)
-                this.$bvToast.toast(error.message, {
-                    title: 'қате',
-                    autoHideDelay: 5000
+                    if (refName == 'cathedra') {
+                        this.cathedraes = response.data;
+                    }
+                    if (refName == 'workPosition') {
+                        this.workPositions = response.data;
+                    }
+                    if (refName == 'educationDegree') {
+
+                        this.educations = response.data;
+                    }
+
                 })
-            }) 
+                .catch(error => {
+                    //console.log(error.message)
+                    this.$bvToast.toast(error.message, {
+                        title: 'қате',
+                        autoHideDelay: 5000
+                    })
+                })
         },
 
-        handleLoginFormSubmit () {
+        handleLoginFormSubmit() {
 
-            axios.post(apiDomain+'/login',{"username":this.login.username,"password":this.login.password},{headers:getHeader()})   
-            .then(response=> {
-               
-                authUser.access_token=response.data.token;
-                
-                //authUser.refresh_token = response.data.refresh_token;
-                if(authUser.access_token){
-                    window.localStorage.setItem('authUser',JSON.stringify(authUser));
-                    this.$router.push({name:'AfterAuth'});
-                }else{
+            axios.post(apiDomain + '/login', { "username": this.login.username, "password": this.login.password }, { headers: getHeader() })
+                .then(response => {
+
+                    authUser.access_token = response.data.token;
+
+                    //authUser.refresh_token = response.data.refresh_token;
+                    if (authUser.access_token) {
+                        window.localStorage.setItem('authUser', JSON.stringify(authUser));
+                        this.$router.push({ name: 'AfterAuth' });
+                    } else {
+
+                        this.$bvToast.toast(Vue.i18n.translate('enu.systemlog.logpassError'), {
+                            variant: 'danger',
+                            title: Vue.i18n.translate('system.errorTitle'),
+                            toaster: 'b-toaster-top-center',
+                            autoHideDelay: 2000
+                        })
+
+                        window.localStorage.clear();
+
+                    }
+                })
+                .catch(() => {
 
                     this.$bvToast.toast(Vue.i18n.translate('enu.systemlog.logpassError'), {
-                    variant:'danger',
-                    title: Vue.i18n.translate('system.errorTitle'),
-                    toaster: 'b-toaster-top-center',
-                    autoHideDelay: 2000
+                        variant: 'danger',
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        autoHideDelay: 2000
+                    })
+                    window.localStorage.clear();
                 })
-                
-                window.localStorage.clear();
 
-                }
-            })
-            .catch(() => {
-                   
-                this.$bvToast.toast(Vue.i18n.translate('enu.systemlog.logpassError'), {
-                    variant:'danger',
-                    title: Vue.i18n.translate('system.errorTitle'),
-                    autoHideDelay: 2000
-                })
-                 window.localStorage.clear();
-            }) 
-                
-            
+
         }
 
-      }        
-    } 
-    
+    }
+}
+
 </script>
+<style>
+.header-color {
+    background-color:  #15a877ed
+}
+
+.text-clr {
+    color: #089667ed;
+    font-size:0.9em
+}
+
+.btn-clr {
+    background-color:#15a877ed
+}
+.btn-outline-clr {
+    border-color: #07b192ed;
+    color: #07b192ed;
+    background-color: #ffffffed;
+}
+.custom-pagination .page-item.active .page-link {
+  background-color: #15a877ed; 
+  border-color: #1bba9eed;
+  color: #fff
+}
+.custom-pagination .page-item .page-link {
+color: #6c757d
+}
+</style>

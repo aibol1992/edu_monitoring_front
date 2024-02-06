@@ -51,10 +51,10 @@
                     <!-- block ashatin icon -->
 
                     <template #head(blockActions)>
-                        <span class="text-info pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
+                        <span class="text-success pl-2"><b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon></span>
                     </template>
                     <template v-slot:cell(blockActions)="row">
-                        <b-button @click="row.toggleDetails" variant="outline-info" size="sm">
+                        <b-button @click="row.toggleDetails" variant="outline-success" size="sm">
                             <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                         </b-button>
                     </template>
@@ -71,19 +71,19 @@
                             <b-table striped :fields="docCatFields" hover table-variant="warning" :items="row.item.docCats">
 
                                 <template #head(docCatActions)>
-                                    <span class="text-info pl-2"><b-icon icon="chevron-compact-down"
+                                    <span class="text-success pl-2"><b-icon icon="chevron-compact-down"
                                             font-scale="1.5"></b-icon></span>
                                 </template>
 
                                 <template v-slot:cell(docCatActions)="row">
-                                    <b-button @click="row.toggleDetails" variant="outline-info" size="sm">
+                                    <b-button @click="row.toggleDetails" variant="outline-success" size="sm">
                                         <b-icon icon="chevron-compact-down" font-scale="1.5"></b-icon>
                                     </b-button>
                                 </template>
 
                                 <!-- docCatName name -->
                                 <template #head(docCatName)="data">
-                                    <span class="text-info">{{ $t(data.label) }}</span>
+                                    <span class="text-clr">{{ $t(data.label) }}</span>
                                 </template>
                                 <template v-slot:cell(docCatName)="row">
                                     {{ $i18n.locale() == 'kz' ? row.item.docCatName : row.item.docCatNameRu }}
@@ -98,32 +98,32 @@
                                             :items="row.item.docs">
                                             <!-- docCatName name -->
                                             <template #head(docName)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(docName)="row">
                                                 {{ $i18n.locale() == 'kz' ? row.item.docName : row.item.docNameRu }}
                                             </template>
 
                                             <template #head(agreeComment)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{ row.item.agreeComment || row.item.desagreeComment }}
                                             </template>
                                             <template #head(createdDate)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(createdDate)="row">
                                                 <span class="text-danger">{{ row.item.createdDate }}</span>
                                             </template>
                                             <template #head(modiDate)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(modiDate)="row">
                                                 <span class="text-danger">{{ row.item.modiDate }}</span>
                                             </template>
                                             <template #head(status)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(status)="row">
                                                 <span class="text-danger" v-if="row.item.checkedUserId !== 0">                                                    
@@ -134,19 +134,19 @@
                                                 </span>
                                             </template>
                                             <template #head(ipAddress)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(ipAddress)="row">
                                                 <span class="text-danger">{{ row.item.ipAddress }}</span>
                                             </template>
                                             <template #head(checkedUser)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(checkedUser)="row">
                                                 {{ row.item.checkedUserFullName ? row.item.checkedUserFullName : "-" }}
                                             </template>
                                             <template #head(subdivision)="data">
-                                                <span class="text-info">{{ $t(data.label) }}</span>
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{ $i18n.locale() == 'kz' ? row.item.subdivisionName :
@@ -167,7 +167,7 @@
 
                             <b-row>
                                 <b-col lg="12" class="text-right py-2">
-                                    <b-button size="sm" variant="info" @click="row.toggleDetails">{{
+                                    <b-button size="sm" variant="success" @click="row.toggleDetails">{{
                                         $t('enu.system.closeSubCategory') }}</b-button>
                                 </b-col>
                             </b-row>
@@ -176,26 +176,26 @@
 
                     <!-- block name -->
                     <template #head(blockName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(blockName)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.blockName : row.item.blockNameRu }}
                     </template>
                     <template #head(lastName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(lastName)="row">
                         {{ row.item.lastName }}{{ " " }}{{ row.item.firstName }}{{ " " }}{{ row.item.thirName }}
                     </template>
 
                     <template #head(departmentName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(departmentName)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
                     </template>
                     <template #head(cathedraName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(cathedraName)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.cathedraName : row.item.cathedraNameRu }}
@@ -213,7 +213,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-info my-2">
+                        <div class="text-center text-success my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>
@@ -224,7 +224,7 @@
 
             <b-col lg="12">
                 <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
-                    :limit="20" class="my-0 no-print"></b-pagination>
+                    :limit="20" class="my-0 no-print custom-pagination"></b-pagination>
                 <b-modal ref="confirm-modal" hide-footer :title="$t('system.confirmMsg')" @hide="hideModal">
                     <b-overlay :show="delOverlay" rounded="sm">
                         <!-- <div class="d-block text-center">

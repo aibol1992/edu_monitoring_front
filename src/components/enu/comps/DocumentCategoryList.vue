@@ -35,7 +35,7 @@
                     <b-row>
 
                         <b-button class="mr-2 my-2" size="sm" @click="addDocLock" v-if="addDocStatus == true"
-                            variant="outline-info">
+                            variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("system.addDocStatus") }} </span>
                         </b-button>
@@ -46,7 +46,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="expertLock" v-if="expertStatus == true"
-                            variant="outline-info">
+                            variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.expert") }} </span>
                         </b-button>
@@ -57,7 +57,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="expertDecanHeadLock"
-                            v-if="expertDecanHeadStatus == true" variant="outline-info">
+                            v-if="expertDecanHeadStatus == true" variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addDecanExpertHead") }} </span>
                         </b-button>
@@ -68,7 +68,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="complaintLock" v-if="complaintStatus == true"
-                            variant="outline-info">
+                            variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppel") }} </span>
                         </b-button>
@@ -79,7 +79,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="complaintExpertLock" v-if="compExpertStatus == true"
-                            variant="outline-info">
+                            variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppelExpert") }} </span>
                         </b-button>
@@ -89,7 +89,7 @@
                             <span>{{ $t("blockList.addAppelExpert") }} </span>
                         </b-button>
                         <b-button class="mr-2 my-2" size="sm" @click="showGiftForSub" v-if="giftStatusForSub == true"
-                            variant="outline-info">
+                            variant="outline-success">
                             <b-icon icon="unlock" class="mr-2" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.lockGiftForSub") }} </span>
                         </b-button>
@@ -100,7 +100,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="showGift" v-if="giftStatusShow == true"
-                            variant="outline-info">
+                            variant="outline-success">
                             <b-icon icon="cash-stack" class="mr-2" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addGift") }} </span>
                         </b-button>
@@ -136,7 +136,7 @@
                         <b-icon icon="plus" scale="1.5"></b-icon>
                         {{ $t('system.newButton') }}
                     </b-button>
-                    <b-button variant="info" v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2">{{
+                    <b-button variant="success" v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2">{{
                         $t('system.updateButton') }}</b-button>
                     <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2"
                         @click="deleteRecord">{{ $t('system.deleteButton') }}</b-button>
@@ -186,16 +186,16 @@
 
 
                         <template #head(docCatName)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template #head(docCount)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template #head(maxPoint)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template #head(blockName)="data">
-                            <span class="text-info">{{ $t(data.label) }}</span>
+                            <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(blockName)="row">
                             {{ $i18n.locale() == 'kz' ? row.item.blockName : row.item.blockNameRu }}
@@ -217,7 +217,7 @@
                             </template>
                         </template>
                         <template v-slot:table-busy>
-                            <div class="text-center text-info my-2">
+                            <div class="text-center text-success my-2">
                                 <b-spinner class="align-middle"></b-spinner>
                                 <strong>Жүктелуде...</strong>
                             </div>
@@ -226,7 +226,7 @@
                 </b-col>
                 <b-col lg="12">
                     <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
-                        class="my-0"></b-pagination>
+                        class="my-0 custom-pagination"></b-pagination>
                 </b-col>
 
             </b-row>

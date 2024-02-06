@@ -31,10 +31,10 @@
                 </b-row>
             </b-col>
             <b-col lg="2" class="pt-3 text-right">
-                <b-button @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')" variant="btn btn-outline-info"
+                <b-button @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')" variant="btn btn-outline-success"
                     class="mr-2">{{ $t('system.backbutton') }}</b-button>
                 <b-button @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"
-                    variant="btn btn-outline-info" class="mr-2">{{ $t('system.backbutton') }}</b-button>
+                    variant="btn btn-outline-success" class="mr-2">{{ $t('system.backbutton') }}</b-button>
                 <b-col class="pt-3">
                     <strong>{{ $t('system.recordCountText') }}:</strong> {{ totalRows }}
                 </b-col>
@@ -67,7 +67,7 @@
                     :filter="filter" :select-mode="'multi'" selected-variant="danger" @row-selected="onSelected">
 
                     <template #head(fullName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(fullName)="row">
                         {{ row.item.lastName + " " }}{{ row.item.firstName + " " }}{{ row.item.thirName }}
@@ -75,43 +75,43 @@
                     <!--  -->
 
                     <template #head(departmentName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(departmentName)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.departmentName + " --> " : row.item.departmentNameRu + " --> "
                         }}{{ $i18n.locale() == 'kz' ? row.item.cathedraName : row.item.cathedraNameRu }}
                     </template>
                     <template #head(cathedraName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
 
                     <template #head(blockName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(blockName)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.blockName : row.item.blockNameRu }}
                     </template>
                     <template #head(docCatName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(docCatName)="row">
                         {{ row.item.docCatName }}
                     </template>
                     <template #head(docName)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(docName)="row">
                         {{ row.item.docName }}
                     </template>
 
                     <template #head(subdivision)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(subdivision)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.subdivisionName : row.item.subdivisionNameRu }}
                     </template>
                     <template #head(docwarning)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(docwarning)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
@@ -129,14 +129,14 @@
                         <br>
                     </template>
                     <template #head(agreeComment)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(agreeComment)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{
                             row.item.desagreeComment }}</span>
                     </template>
                     <template #head(status)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(status)="row">
                         <b-alert variant="success" class="status" show v-if="row.item.checkedUserId != null">{{
@@ -145,7 +145,7 @@
                             $t('enu.teacherDocList.notViewed') }}</b-alert>
                     </template>
                     <template #head(docActions)="data">
-                        <span class="text-info">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(docActions)="row">
                         <b-row>
@@ -155,7 +155,7 @@
                                 <!-- {{$t('commissionList.agreeOrdisagree')}} -->
                                 <b-icon icon="chat-text"></b-icon>
                             </b-button>
-                            <!-- <b-button  v-if="compExpertStatus==true"  v-b-tooltip :title="$t('commissionList.addDocument')" variant="info"  size="sm" class="mr-2" @click="postConfirm(row,1)">
+                            <!-- <b-button  v-if="compExpertStatus==true"  v-b-tooltip :title="$t('commissionList.addDocument')" variant="success"  size="sm" class="mr-2" @click="postConfirm(row,1)">
                                 <b-icon icon="plus"></b-icon> 
                             </b-button> -->
                         </b-row>
@@ -166,7 +166,7 @@
             </b-col>
             <b-col lg="12">
                 <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
-                    class="my-0"></b-pagination>
+                    class="my-0 custom-pagination"></b-pagination>
             </b-col>
         </b-row>
         <AddDocRelComplaint :refreshRecordTable="refreshRecordTable" />

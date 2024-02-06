@@ -17,30 +17,13 @@
                             <select name="blockType" v-model="blockForm.blockType" required id="blockType"
                                 class="form-control">
                                 <option value="0">{{ $t('enu.block.blockType') }}</option>
-                                <option value="1">Декан</option>
-                                <option value="2">Завкафедра</option>
-                                <option value="3">ППС</option>
+                                <option value="1">{{ $t('enu.block.adm-manager') }}</option>
+                                <option value="2">{{ $t('enu.block.adm-economic') }}</option>
+                                <option value="3">{{ $t('enu.block.study-assistant') }}</option>
+                                <option value="3">{{ $t('enu.block.service-worker') }}</option>
                             </select>
                         </b-col>
-                        <b-col sm="auto" md="12" class="ml-1">
-                            <label>{{ $t('enu.block.blockView') }}</label>
-                            <b-form-checkbox-group v-model="blockForm.selected" :options="roles" class="mb-3"
-                                value-field="roleId" text-field="roleDefination" disabled-field="notEnabled">
-                            </b-form-checkbox-group>
-                        </b-col>
-                        <b-col sm="auto" md="12">
-                            <b-row class="ml-1">
-                                <b-form-checkbox id="isDegree" v-model="blockForm.isDegree"></b-form-checkbox>
-                                <label for="isDegree">{{ $t('enu.doccathedraList.acDegree') }}</label>
-                            </b-row>
-                        </b-col>
-                        <b-col sm="auto" md="12">
-                            <b-row class="ml-1">
-                                <b-form-checkbox id="CathedraType" v-model="blockForm.cathedraType"></b-form-checkbox>
-                                <label for="CathedraType">{{ $t('enu.block.ifMilitoryCath') }}</label>
-                            </b-row>
-                        </b-col>
-
+                        
                         <b-col sm="auto" md="12">
                             <label for="blockName">{{ $t('enu.blockForm.blockName') }}</label>
                             <b-form-input id="blockName" v-model="blockForm.blockName" type="text" required
@@ -72,6 +55,7 @@ import axios from 'axios';
 import Vue from "vue";
 import { EventBus } from '@/EventBus.js';
 import BlockList from '@/components/enu/comps/BlockList'
+
 export default {
     name: "DocumentBlock",
     components: {

@@ -75,7 +75,7 @@
       </table> 
       <br>
       <div class="text-center" v-if="departments==0">
-          <b-spinner variant="info" label="Text Centered" ></b-spinner>
+          <b-spinner variant="success" label="Text Centered" ></b-spinner>
       </div>  
        
     </b-col>
@@ -86,16 +86,14 @@
 
 <script>
 import {apiDomain,getHeader} from "@/config/config";
-import AddDepartment from "@/components/enu/modal/AddDepartment";
+
 import axios from 'axios';
 import {EventBus} from '@/EventBus.js';
-import Vue from 'vue';
 export default {
 
   name : "HeadCathReportTemplate",
 
   components:{
-      AddDepartment
   },
   data(){
     return{
@@ -116,14 +114,9 @@ export default {
       this.yearId=year;            
       axios.post(apiDomain+'/admin/enu/statictics/reportheadcath',{yearId:this.yearId},{headers:getHeader()})
       .then(response=>{        
-        this.departments=response.data;
-        
-         // alert(this.yearId);
-        // console.log("reportData",this.departments)  
-                 
+        this.departments=response.data;                        
       })
       .catch(() => {
-          console.log(error.message)
           alert("server kate");
       })
     }, 

@@ -66,7 +66,7 @@
                     
                 </b-overlay>
                 <b-col lg="12">
-                    <b-button class="float-right w-25 no-print" @click="saveYearPlan" variant="outline-info">{{$t('system.submitButtonText')}}</b-button>
+                    <b-button class="float-right w-25 no-print" @click="saveYearPlan" variant="outline-success">{{$t('system.submitButtonText')}}</b-button>
                     <b-button class="float-right w-25 mr-2 no-print" @click="printPage" variant="outline-success">{{$t('enu.teacherDocList.FillDocPrint')}}</b-button>
                 </b-col>
             </b-col>
