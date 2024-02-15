@@ -14,8 +14,8 @@
             ]),
             getLoginedUser(result){
                 axios.post(apiDomain+'/admin/delivery/getlogineduser',{},{headers:getHeader()})
-                .then(response=>{                    
-                    //state.loginedUser=response.data;
+                .then(response=>{                   
+                   
                     window.localStorage.setItem("loginedUser",JSON.stringify(response.data));
                      //alert("jaauap "+ window.localStorage.getItem("loginedUser"));
                      this.setLoginedUser();
@@ -48,9 +48,7 @@
                         if(r.roleName=='ROLE_ASRECTOR'){                            
                             this.$router.push({name:'ProRecktorPage'});                            
                         }
-                        if(r.roleName=='ROLE_QUALITYCHECK'){                            
-                            this.$router.push({name:'ForStatia'});                            
-                        }
+                        
                         if(r.roleName=='ROLE_SUPERVISER'){
                             this.$router.push({name:'SuperviserDecanForReport'});
                         }
@@ -59,7 +57,6 @@
                     });
                 })
                 .catch(error => {
-                    // console.log(error.message)
                     this.$bvToast.toast(error.message, {
                         title: 'Қате',
                         autoHideDelay: 5000
@@ -72,7 +69,6 @@
             return promise.then((response) => {
                 const result = response.data;
                 this.getLoginedUser(result);
-                //alert(JSON.stringify(result));
                 
             }).catch(()=> {   
                 alert("ИИН или пароль не неправильный");                     

@@ -69,7 +69,7 @@ export default {
 	"system.searchText":"Іздеу мәні...",
 	"system.recordCountText":"Жалпы саны",
 	"system.defaultSearch":"Іздеу",
-	"userList.userFormTypeText":"Факультет",
+	"userList.userFormTypeText":"Бөлім",
 	"userList.userForm.password":"құпиясөз",
 	"system.submitButtonText":"Сақтау",
 	"system.cancelButtonText":"Бас тарту",
@@ -157,6 +157,7 @@ export default {
 	"enu.teacherForm.givenOrg2":"ҚР ӘМ",
 	"enu.teacherForm.givenOrgChooseText":"Берген органды таңдаңыз",
 	"enu.teacherForm.missingPositionTxt":"Лауазымын көрсетіңіз",
+	"enu.teacherForm.departmentPositionType":"Бөлім бойынша лауазым түрлері",
 	"enu.teacherForm.missingDegreeTxt":"Ғылыми атағын көрсетіңіз",
 	"enu.teacherForm.missingDateOfBirthTxt":"Туған күніңізді көрсетіңіз",
 	"enu.teacherForm.missingIdCardDateTxt":"Жеке куәліктің берілген күнін көрсетіңіз",
@@ -246,7 +247,7 @@ export default {
 	"enu.teacherDocList.bachelor":"бакалавриат",
 	"enu.teacherDocList.magister":"магистратура",
 	"enu.teacherDocList.doctoral":"докторантура",
-	"teacherModule.teacherPage":"Оқытушының жеке парақшасы",
+	"teacherModule.teacherPage":"Қатысушының жеке жеке парақшасы",
 	"teacherModule.decanPage":"Деканның жеке парақшасы",
 	"teacherModule.headcathedra":"Кафедра меңгерушісінің жеке парақшасы",
 	"teacherModule.professorPage":"Профессордың жеке парақшасы",
@@ -390,13 +391,6 @@ export default {
 	"enu.allShow.titleHaveDegreMilitory":"Ғылыми дәрежесі бар әскери кафедра қызметкері үшін сараптаудан кейінгі нәтиже",
 	"enu.allShow.titleNotHaveDegreMilitory":"Ғылыми дәрежесі жоқ әскери кафедра қызметкері үшін сараптаудан кейінгі нәтиже",
 	"complaintList.Warning":"Егер сіз бұл көрсеткішті растасаңыз, онда бұл көрсеткішті Қатысушының толтырған картасынан тауыпалып растауыңыз қажет!!! <br/> Олай болмаған жағдайда қатысушыға ұпай қосылмайды! <br/>Егер бұл көрсеткішті растамасаңыз, бұл терезені жаба салсаңыз болады!",
-	"report.ForStatiaHaveDegre":"ППС с уч.",
-	"report.ForStatiaNotHaveDegre":"ППС без уч.",
-	"report.HeadCathedra":"Завкафедра",
-	"report.Decan":"Декан",
-	"report.ForStatiaMilitoryHead":"Зав военный кафедры",
-	"report.ForStatiaMilitoryHaveDegre":"СВК с уч.",
-	"report.ForStatiaMilitoryNotHaveDegre":"СВК без уч.",
 	"documentCotegorilist.textEditor.contentHistoryList":"Хабарлама тарихы",
 	"documentCotegorilist.textEditor.content":"Хабарлама мәтіні",
 	"documentCotegorilist.textEditor.contentRu":"Хабарлама мәтіні орысша",
@@ -426,6 +420,8 @@ export default {
 	"enu.block.adm-economic":"Әкімшілік-шаруашылық қызметкерлер",
 	"enu.block.study-assistant":"Оқу-көмекші қызметкер",
 	"enu.block.service-worker":"Қызмет көрсетуші қызметкер",
+	"enu.block.updateList":"Тізімді жаңарту",
+	"enu.loading.smartenu":"Егер сіз smart.enu.kz тен құрылымдық бөлімдерді жаңартып қайта жүкегіңіз келсе растау батырмасын басыңыз"
 	
 
 };

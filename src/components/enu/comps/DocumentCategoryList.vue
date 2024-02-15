@@ -56,16 +56,16 @@
                             <span>{{ $t("blockList.expert") }} </span>
                         </b-button>
 
-                        <b-button class="mr-2 my-2" size="sm" @click="expertDecanHeadLock"
+                        <!-- <b-button class="mr-2 my-2" size="sm" @click="expertDecanHeadLock"
                             v-if="expertDecanHeadStatus == true" variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addDecanExpertHead") }} </span>
-                        </b-button>
-                        <b-button class="mr-2 my-2" size="sm" @click="expertDecanHeadLock"
+                        </b-button> -->
+                        <!-- <b-button class="mr-2 my-2" size="sm" @click="expertDecanHeadLock"
                             v-if="expertDecanHeadStatus == false" variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addDecanExpertHead") }} </span>
-                        </b-button>
+                        </b-button> -->
 
                         <b-button class="mr-2 my-2" size="sm" @click="complaintLock" v-if="complaintStatus == true"
                             variant="outline-success">

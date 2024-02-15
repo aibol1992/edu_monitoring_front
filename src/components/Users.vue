@@ -6,7 +6,7 @@
       </h3>
     </b-col>
     <b-col lg="4" class="mt-3">
-      <DepartmentList/>
+      <Structure/>
     </b-col>
     <b-col lg="8" class="mt-3">
       <b-row>
@@ -118,14 +118,15 @@
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
           <template v-slot:cell(departmentName)="row">
-            {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
+            <span>{{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}</span>
           </template>
-          <template #head(cathedraName)="data">
+          
+          <!-- <template #head(cathedraName)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
           <template v-slot:cell(cathedraName)="row">
-            {{ $i18n.locale() == 'kz' ? row.item.cathedraName : row.item.cathedraNameRu }}
-          </template>
+            <span v-if="row.item.parentId>0">{{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}</span>
+          </template> -->
           <template #head(phoneNumber)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
@@ -174,22 +175,21 @@
                   </option>
                 </select>
               </b-col>
-              <b-col sm="auto" md="12">
-                <label for="cathedra">{{ $t('enu.doccathedraList.chooseBlock') }}</label>
+             <b-col sm="auto" md="12">
+                <label for="userType">{{ $t('enu.landing.teacherForm.workPosition') }}</label>
+                <select class="form-control" id="userType" v-model="userForm.positionId">
+                  <option value=0>{{ $t('comboChooseText') }}</option>
 
-                <select v-model="userForm.cathedraId" id="cathedraId" class="form-control">
-                  <option value=0>{{ $t('comboChooseText') }} </option>
-                  <option v-for="(c, k) in cathedraes.filter(c => c.departmentId == userForm.departmentId)" :key="k"
-                    :value=c.cathedraId>
-                    {{ $i18n.locale() == 'kz' ? c.cathedraName : c.cathedraNameRu }}</option>
+                  <option v-for="(p, k) in positions" :key="k" :value="p.positionId">
+                    {{ $i18n.locale() == 'kz' ? p.positionName : p.positionNameRu }}
+                  </option>
                 </select>
-
               </b-col>
 
-              <b-col sm="auto" md="12">
+              <!-- <b-col sm="auto" md="12">
                 <label for="isDegree">{{ $t('enu.doccathedraList.acDegree') }}</label>
                 <b-form-checkbox id="isDegree" v-model="userForm.isDegree1"></b-form-checkbox>
-              </b-col>
+              </b-col> -->
 
               <b-col sm="auto" md="12">
                 <label for="lastName">{{ $t('userList.lastName') }}</label>
@@ -211,11 +211,11 @@
                 <input class="form-control" v-model="userForm.userName" type="Text" required
                   :placeholder="$t('enu.landing.teacherForm.regNumber')" />
               </b-col>
-              <b-col sm="auto" md="12">
+              <!-- <b-col sm="auto" md="12">
                 <label for="userPhone">{{ $t('userList.phoneNumber') }}</label>
                 <b-form-input id="userPhone" v-model="userForm.userPhone" type="Text" required
                   :placeholder="$t('userList.phoneNumber')"></b-form-input>
-              </b-col>
+              </b-col> -->
               <b-col sm="auto" md="12">
                 <label for="userPassword">{{ $t('userList.userForm.password') }}</label>
                 <b-form-input id="userPassword" v-model="userForm.userPassword" type="password" required
@@ -234,14 +234,16 @@
 <script>
 import axios from 'axios';
 import { apiDomain, getHeader, logoutMain } from "../config/config";
-import DepartmentList from "@/components/enu/comps/DepartmentList";
+//import DepartmentList from "@/components/enu/comps/DepartmentList";
 import Vue from 'vue'
+import Structure from './enu/comps/Structure.vue';
 export default {
 
   name: 'Users',
   components: {
-    DepartmentList
-  },
+    //DepartmentList,
+    Structure
+},
   data() {
     return {
 
@@ -272,19 +274,16 @@ export default {
           key: 'departmentName',
           label: 'userList.departmentName',
         },
-        {
-          key: 'cathedraName',
-          label: 'userList.cathedraName',
-        },
+       
       
         {
           key: 'subdivisionName',
           label: 'userList.subdivisionName',
         },
-        {
-          key: 'phoneNumber',
-          label: 'userList.phoneNumber',
-        },
+        // {
+        //   key: 'phoneNumber',
+        //   label: 'userList.phoneNumber',
+        // },
         
       ],
       isBusy: false,
@@ -311,11 +310,11 @@ export default {
         subdivisionName: "",
         subdivisionNameRu: "",
         subdivisionId: 0,
-        docCats: [],
         isDegree1: false,
         isDegree: false,
         userRoleId: 0,
-        isUpdate:0
+        isUpdate:0,
+        positionId:0
       },
 
       subdivisions: [],
@@ -323,10 +322,10 @@ export default {
       cathedraes: [],
       roles: [],
       userRoles: [],
+      positions:[],
       cathedraId: 0,
       departmentId: 0,
       roleId: 0,
-      docCats: [],
       allSelected: false,
       indeterminate: false,
 
@@ -405,6 +404,7 @@ export default {
         subdivisionId: 0,
         isDegree1: false,
         isDegree: false,
+        positionId:0
       }
     },
 
@@ -530,6 +530,9 @@ export default {
           if (refType == 'subdivision') {
             this.subdivisions = response.data;
           }
+          if (refType == 'position') {
+            this.positions = response.data;
+          }
         })
         .catch(error => {
           this.$bvToast.toast(error.message, {
@@ -543,6 +546,7 @@ export default {
       this.getRefs(15);
       this.getEnuRefs("cathedra");
       this.getEnuRefs('subdivision');
+      this.getEnuRefs('position');
     },
 
   },

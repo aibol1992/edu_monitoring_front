@@ -1,5 +1,5 @@
 <template>    
-    <div style="min-height: 720px; max-height: 5000px;">       
+    <div style="min-height: 760px; max-height: 5000px;">       
         <h3 class="mb-2 mt-3 text-center" v-if="$i18n.locale()=='kz'" >Хабарландыру</h3>
         <b-card  v-if="$i18n.locale()=='kz'"  bg-variant="light" text-variant="black" >
             <b-card-text v-for="(d,i) in contents" :key="i">

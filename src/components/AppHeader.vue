@@ -8,14 +8,13 @@
       <b-navbar-nav>  
         
         <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/users">{{$t('mainMenu.users')}}</b-nav-item>        
-        <!-- <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/AllRealTeachForAdmin">{{$t('mainMenu.AllRealTeachForAdmin')}}</b-nav-item> -->
-        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/departmentList">{{$t('mainMenu.Subdivisions')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>    
-        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>        
+        <!-- <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/AllRealTeachForAdmin">{{$t('mainMenu.AllRealTeachForAdmin')}}</b-nav-item> -->       
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/documentcategorylist">{{$t('mainMenu.documentCategoryList')}}</b-nav-item>  
+        <!-- <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/Structure">{{$t('mainMenu.Subdivisions')}}</b-nav-item>  
+        <b-nav-item v-if="hasRole('ROLE_ADMIN') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>         -->
         <b-nav-item v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"  href="/#/teacherdoclist">{{$t('mainMenu.fillDocument')}}</b-nav-item>   
         <b-nav-item v-if="hasRole('ROLE_CHECKER') " href="/#/CommissionList">{{$t('mainMenu.CommissionList')}}</b-nav-item>
-        <b-nav-item v-if="hasRole('ROLE_ASRECTOR') " href="/#/ProRecktorPage">{{$t('mainMenu.ProRecktorPage')}}</b-nav-item>
-        <!-- <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/QualityCheckPage">{{$t('mainMenu.QualityCheckPage')}}</b-nav-item> -->
+        <b-nav-item v-if="hasRole('ROLE_ASRECTOR') " href="/#/ProRecktorPage">{{$t('mainMenu.ProRecktorPage')}}</b-nav-item>       
         <b-nav-item-dropdown :text="$t('enu.chart.block')"  right v-if="hasRole('ROLE_SUPERVISER') ">
           <b-dropdown-item  href="/#/SuperviserDecanForReport">{{$t('mainMenu.SuperviserDecanForReport')}}</b-dropdown-item>       
           <b-dropdown-item  href="/#/SuperviserHeadCathedraForReport">{{$t('mainMenu.SuperviserHeadCathedraForReport')}}</b-dropdown-item>
@@ -32,13 +31,6 @@
         <!-- <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/AllComplaintList">{{$t('mainMenu.Complaintlist')}}</b-nav-item>
         <b-nav-item v-if="hasRole('ROLE_SUPERVISER') " href="/#/logTeacher">{{$t('mainMenu.logTeacher')}}</b-nav-item>  -->
         
-          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaDecan">{{$t('report.Decan')}}</b-nav-item>
-          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaHeadCathedra">{{$t('report.HeadCathedra')}}</b-nav-item>
-          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatia">{{$t('report.ForStatiaHaveDegre')}}</b-nav-item>
-          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaNotHaveDegre">{{$t('report.ForStatiaNotHaveDegre')}}</b-nav-item>
-          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHead">{{$t('report.ForStatiaMilitoryHead')}}</b-nav-item>
-          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryHaveDegre">{{$t('report.ForStatiaMilitoryHaveDegre')}}</b-nav-item>
-          <b-nav-item v-if="hasRole('ROLE_QUALITYCHECK') " href="/#/ForStatiaMilitoryNotHaveDegre">{{$t('report.ForStatiaMilitoryNotHaveDegre')}}</b-nav-item>         
         
       </b-navbar-nav>
 
@@ -59,7 +51,7 @@
         <b-nav-item-dropdown right>          
           <template #button-content>
             <b-icon icon="person-circle" scale="1.3" aria-hidden="true" ></b-icon> 
-            {{loginedUser.lastName}} {{loginedUser.firstName}}
+            {{loginedUser.lastName}} {{loginedUser.firstName}} {{loginedUser.thirdName}}
           </template>
           <!-- <b-dropdown-item href="javascript:void(0)">Құпия сөз</b-dropdown-item> -->
           <b-dropdown-item href="javascript:void(0)" class="text-clr" @click="logOut">
@@ -111,17 +103,14 @@ export default {
       })
     },
     logOut : function(){
-      //alert("Server taliin token arilgahaa martavaa Bek chuhal shvv!!! ");
-     
+      //token tazartatyn jer     
       axios.post(apiDomain+'/logout')
      .then(function () {
-        //alert("logout success");
         window.localStorage.removeItem("authUser");
         window.localStorage.clear();
         window.location.href = "/#/home";    
      })
      .catch(function () {
-        //alert(err)
         window.localStorage.removeItem("authUser");
         window.localStorage.clear();
         window.location.href = "/#/home";

@@ -26,7 +26,6 @@ import ProRectorAssessHeadCathedra from '@/components/enu/comps/ProRectorAssessH
 import DecanAssessHeadCathedra from '@/components/enu/comps/DecanAssessHeadCathedra';
 import DecanAssessAssistant from '@/components/enu/comps/DecanAssessAssistant';
 import HeadCathedraRelTeacher from '@/components/enu/comps/HeadCathedraRelTeacher';
-import QualityCheckPage from '@/components/enu/comps/QualityCheckPage';
 import SuperviserTecherForReport from '@/components/enu/comps/SuperviserTecherForReport';
 import RefortUniversity from '@/components/enu/comps/reports/RefortUniversity';
 import ReportForDecan from '@/components/enu/comps/reports/ReportForDecan';
@@ -36,7 +35,6 @@ import SuperviserHeadCathedraForReport from '@/components/enu/comps/SuperviserHe
 import CountParticipant from '@/components/enu/comps/CountParticipant';
 import DecanReportTemplate from '@/components/enu/comps/DecanReportTemplate';
 import HeadCathReportTemplate from '@/components/enu/comps/HeadCathReportTemplate';
-import ForStatia from '@/components/enu/comps/ForStatia';
 // import TextEditer from '@/components/enu/comps/TextEditer';
 import SuperviserNotHaveDegreTecher from '@/components/enu/comps/SuperviserNotHaveDegreTecher';
 import SuperviserMilitoryForNotHaveDegre from '@/components/enu/comps/SuperviserMilitoryForNotHaveDegre';
@@ -45,12 +43,6 @@ import SuperviserMilitoryForHead from '@/components/enu/comps/SuperviserMilitory
 import RefortUniversityTeacherNotDegree from '@/components/enu/comps/reports/RefortUniversityTeacherNotDegree';
 import RefortUniversityMilitoryHaveDegree from '@/components/enu/comps/reports/RefortUniversityMilitoryHaveDegree';
 import RefortUniversityMilitoryNotDegree from '@/components/enu/comps/reports/RefortUniversityMilitoryNotDegree';
-import ForStatiaNotHaveDegre from '@/components/enu/comps/ForStatiaNotHaveDegre';
-import ForStatiaDecan from '@/components/enu/comps/ForStatiaDecan';
-import ForStatiaHeadCathedra from '@/components/enu/comps/ForStatiaHeadCathedra';
-import ForStatiaMilitoryHead from '@/components/enu/comps/ForStatiaMilitoryHead';
-import ForStatiaMilitoryHaveDegre from '@/components/enu/comps/ForStatiaMilitoryHaveDegre';
-import ForStatiaMilitoryNotHaveDegre from '@/components/enu/comps/ForStatiaMilitoryNotHaveDegre';
 import ChartDecan from '@/components/enu/comps/reports/ChartDecan';
 import ChartForCategoryDecan from '@/components/enu/comps/reports/ChartForCategoryDecan';
 import ChartDepartmentHeadCathedra from '@/components/enu/comps/reports/ChartDepartmentHeadCathedra';
@@ -64,7 +56,7 @@ import ChartForCategoryMilitoryTeacherNotDegre from '@/components/enu/comps/repo
 import ChartCathedraHead from '@/components/enu/comps/reports/ChartCathedraHead';
 import ChartCathedraTeacherHaveDegre from '@/components/enu/comps/reports/ChartCathedraTeacherHaveDegre';
 import ChartCathedraTeacherHaveNotDegre from '@/components/enu/comps/reports/ChartCathedraTeacherHaveNotDegre';
-
+import Structure from '@/components/enu/comps/Structure';
 Vue.use(Router);
 export default new Router({
    
@@ -118,12 +110,7 @@ export default new Router({
                     component: TeacherDocList,
                     meta:{requiresAuth:true}
                 },
-                {
-                    path: '/qualityCheckPage',
-                    name: 'QualityCheckPage',
-                    component: QualityCheckPage,
-                    meta:{requiresAuth:true}
-                },
+              
                 {
                     path: '/teacherfilldoc',
                     name: 'TeacherFillDoc',
@@ -333,48 +320,7 @@ export default new Router({
                     component: RefortUniversityMilitoryNotDegree,
                     meta:{requiresAuth:true}
                 },
-                {
-                    path: '/ForStatiaNotHaveDegre',
-                    name: 'ForStatiaNotHaveDegre',
-                    component: ForStatiaNotHaveDegre,
-                    meta:{requiresAuth:true}
-                },
-                {
-                    path: '/ForStatia',
-                    name: 'ForStatia',
-                    component: ForStatia,
-                    meta:{requiresAuth:true}
-                },
-                {
-                    path: '/ForStatiaDecan',
-                    name: 'ForStatiaDecan',
-                    component: ForStatiaDecan,
-                    meta:{requiresAuth:true}
-                },
-                {
-                    path: '/ForStatiaHeadCathedra',
-                    name: 'ForStatiaHeadCathedra',
-                    component: ForStatiaHeadCathedra,
-                    meta:{requiresAuth:true}
-                },
-                {
-                    path: '/ForStatiaMilitoryHead',
-                    name: 'ForStatiaMilitoryHead',
-                    component: ForStatiaMilitoryHead,
-                    meta:{requiresAuth:true}
-                },
-                {
-                    path: '/ForStatiaMilitoryHaveDegre',
-                    name: 'ForStatiaMilitoryHaveDegre',
-                    component: ForStatiaMilitoryHaveDegre,
-                    meta:{requiresAuth:true}
-                },
-                {
-                    path: '/ForStatiaMilitoryNotHaveDegre',
-                    name: 'ForStatiaMilitoryNotHaveDegre',
-                    component: ForStatiaMilitoryNotHaveDegre,
-                    meta:{requiresAuth:true}
-                },
+                
                 {
                     path: '/ChartDecan',
                     name: 'ChartDecan',
@@ -456,7 +402,14 @@ export default new Router({
                     name: 'ChartCathedraTeacherHaveNotDegre',
                     component: ChartCathedraTeacherHaveNotDegre,
                     meta:{requiresAuth:true}
-                }                    
+                },
+                {
+                    path: '/Structure',
+                    name: 'Structure',
+                    component: Structure,
+                    meta:{requiresAuth:true}
+                },
+                                       
                     
             ]
         }

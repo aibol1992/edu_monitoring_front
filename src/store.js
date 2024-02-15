@@ -53,7 +53,6 @@ const store= new Vuex.Store({
     SET_KUSOK_FORM_OBJECT(state,reqData){
       axios.post(apiDomain+'/admin/order/newpvhkusok',reqData,{headers:getHeader()})
       .then(response => {
-        //alert(JSON.stringify(response.data));
         state.kusokFormObject=response.data;  
       }).catch(()=>{
           //console.log(error);
@@ -62,7 +61,6 @@ const store= new Vuex.Store({
     SET_DELIVERY_FORM_OBJECT(state,reqData){
       axios.post(apiDomain+'/admin/order/neworder',reqData,{headers:getHeader()})
       .then(response => {
-        //alert(JSON.stringify(response.data));
         state.deliveryFormObject=response.data;
       }).catch(()=>{
           //console.log(error);
@@ -84,11 +82,9 @@ const store= new Vuex.Store({
                 state.detailProducts=response.data;
               }
               if(refType==9){
-                //alert(JSON.stringify(response.data));
                 state.wareHouses=response.data;
               }
               if(refType==10){
-                //alert(JSON.stringify(response.data));
                 state.wareHouseProducts=response.data;
               }
               if(refType==7){
@@ -114,14 +110,12 @@ const store= new Vuex.Store({
       ) 
     },
     SET_LOGINED_USER(state){
-      //alert("yess");
       state.loginedUser=JSON.parse(window.localStorage.getItem('loginedUser'));
     }
    
   },
   actions: {
     setDeliveryRefs:(context,refType)=>{
-      //alert("ref type "+refType);
       context.commit("SET_DELIVERY_REFS",refType);
     },
     setDeliveryFormObject:(context,reqData)=>{
@@ -131,7 +125,6 @@ const store= new Vuex.Store({
       context.commit("SET_KUSOK_FORM_OBJECT",reqData);
     },
     setLoginedUser(context){
-      //alert("it shoild be call the state");
       context.commit("SET_LOGINED_USER");  
     }
   }

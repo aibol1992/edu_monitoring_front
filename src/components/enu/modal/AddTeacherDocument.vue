@@ -152,7 +152,7 @@
 </template>
 
 <script>
-import { apiDomain, getHeader, getMultipartHeader } from "@/config/config";
+import { apiDomain, getHeader, getMultipartHeader,logoutMain } from "@/config/config";
 import axios from 'axios';
 import Vue from "vue";
 import { EventBus } from '@/EventBus.js';
@@ -510,11 +510,26 @@ export default {
                     }
 
                 })
-                .catch(() => {
-                    //console.log(error.message)
-                    //alert("server dr aldaa uuslee");
-                }
-                )
+                .catch(error => {
+                    this.isLoad = false
+                    if (error.message == "Request failed with status code 401") {
+                        this.$bvToast.toast(Vue.i18n.translate('system.inTime') + "!!!", {
+                            title: Vue.i18n.translate('system.errorTitle'),
+                            toaster: 'b-toaster-top-center',
+                            autoHideDelay: 5000,
+                            variant: "danger",
+                        })
+                        setTimeout(logoutMain, 3000);
+                    } else {
+                        this.$bvToast.toast(error.message, {
+                            title: Vue.i18n.translate('system.errorTitle'),
+                            toaster: 'b-toaster-top-center',
+                            autoHideDelay: 5000,
+                            variant: "danger",
+                        })
+                    }
+                    return [];
+                });
         },
 
     },
