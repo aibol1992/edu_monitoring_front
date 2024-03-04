@@ -122,7 +122,7 @@
 
                 <b-col sm="auto" md="12">
                     <label for="docValueId">{{ $t('enu.docList.chooseValue') }}</label>
-                    <select v-model="documentForm.docType" class="form-control">
+                    <select v-model="documentForm.docType" class="form-control" @click="formulaSetDefoult(documentForm.docType)">
                         <option value=0>{{ $t('comboChooseText') }}</option>
                         <option value=3>{{ $t('enu.addDoc.formulaType') }}</option>
                         <!-- <option value=2>{{$t('enu.addDoc.san')}}</option> -->
@@ -217,6 +217,14 @@ export default {
     },
 
     methods: {
+
+        formulaSetDefoult(docType){
+            if(docType!=3){
+                this.documentForm.formula="";
+                this.documentForm.formulaRu="";
+            }            
+        },
+
         updateRecord(rData) {
 
             this.documentForm = rData;
@@ -245,14 +253,8 @@ export default {
             else {
                 this.documentForm.negative = 0;
             }
-            if (this.documentForm.isTeamF) {
-                this.documentForm.isTeam = 1;
-            }
-            else {
-                this.documentForm.isTeam = 0;
-            }
-            if (this.documentForm.blockId == 5
-                || this.documentForm.docCatId == 5) {
+           
+            if (this.documentForm.blockId == 0 || this.documentForm.docCatId == 0) {
 
                 this.$bvToast.toast(Vue.i18n.translate('system.error.chooseBlockOrDocCat'), {
                     variant: 'danger',
@@ -262,7 +264,7 @@ export default {
                 return;
             }
             if (this.documentForm.docType == 0) {
-                alert("hate msj");
+                alert("error no docType");
                 return;
             }
             axios.post(apiDomain + '/admin/enu/kpi/postdocument', this.documentForm, { headers: getHeader() })
@@ -289,11 +291,13 @@ export default {
                 )
 
         },
+        
         onModalShow() {
             this.getRefs('block');
             this.getRefs('docCatForAdmin');
             this.getRefs('subdivision');
         },
+
         getRefs(refType) {
             axios.post(apiDomain + '/admin/enu/ref/getdatalist', { refType: refType }, { headers: getHeader() })
                 .then(response => {
@@ -328,6 +332,7 @@ export default {
                 return [];
             })
         },
+
         clearForm() {
             this.documentForm = {
                 blockId: 0,
@@ -360,6 +365,7 @@ export default {
 
 
     },
+
     created() {
         var vm = this;
 

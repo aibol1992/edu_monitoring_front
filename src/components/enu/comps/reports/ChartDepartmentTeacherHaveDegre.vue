@@ -90,7 +90,7 @@ export default {
   
   methods: {
     toSuperviserTecherForReport(){
-      this.$router.push({name:"SuperviserTecherForReport"});
+      this.$router.push({name:"SuperviserAllReport"});
     }, 
     printPage(){            
       window.print();            

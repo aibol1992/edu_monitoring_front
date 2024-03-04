@@ -91,7 +91,7 @@ export default {
       window.print();            
     },
     toSuperviserTecherForReport(){
-      this.$router.push({name:"SuperviserDecanForReport"});
+      this.$router.push({name:"SuperviserAllReport"});
     },
     shortenBlockName(fullName) {
       const commaIndex = fullName.indexOf(" ");

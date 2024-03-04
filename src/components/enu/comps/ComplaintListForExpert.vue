@@ -18,7 +18,7 @@
                 </b-col>
             </b-col>
 
-            <b-col lg="7">
+            <!-- <b-col lg="7">
                 <b-row>
                     <iframe v-if="$i18n.locale() == 'kz'" class="mr-1 pt-1" width="300" height="120"
                         src="https://www.youtube.com/embed/Kf1IavIqIso" title="каз апелляция" frameborder="0"
@@ -29,15 +29,15 @@
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowfullscreen></iframe>
                 </b-row>
-            </b-col>
-            <b-col lg="2" class="pt-3 text-right">
+            </b-col> -->
+            <b-col  class="pt-3 float-right">
                 <b-button @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')" variant="btn btn-outline-success"
-                    class="mr-2">{{ $t('system.backbutton') }}</b-button>
-                <b-button @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"
-                    variant="btn btn-outline-success" class="mr-2">{{ $t('system.backbutton') }}</b-button>
-                <b-col class="pt-3">
-                    <strong>{{ $t('system.recordCountText') }}:</strong> {{ totalRows }}
-                </b-col>
+                    class="mr-2 ">{{ $t('system.backbutton') }}</b-button>
+                <b-button @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') "
+                    variant="btn btn-outline-success" class="mr-2">{{ $t('system.backbutton') }}</b-button>                
+            </b-col>
+            <b-col class="pt-3 text-right">
+                <strong>{{ $t('system.recordCountText') }}:</strong> {{ totalRows }}
             </b-col>
         </b-row>
 

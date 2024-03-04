@@ -18,9 +18,9 @@
                                 class="form-control">
                                 <option value="0">{{ $t('enu.block.blockType') }}</option>
                                 <option value="1">{{ $t('enu.block.adm-manager') }}</option>
-                                <option value="2">{{ $t('enu.block.adm-economic') }}</option>
+                                <!-- <option value="2">{{ $t('enu.block.adm-economic') }}</option>
                                 <option value="3">{{ $t('enu.block.study-assistant') }}</option>
-                                <option value="3">{{ $t('enu.block.service-worker') }}</option>
+                                <option value="3">{{ $t('enu.block.service-worker') }}</option> -->
                             </select>
                         </b-col>
                         

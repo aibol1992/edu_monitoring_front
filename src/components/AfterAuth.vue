@@ -50,7 +50,7 @@
                         }
                         
                         if(r.roleName=='ROLE_SUPERVISER'){
-                            this.$router.push({name:'SuperviserDecanForReport'});
+                            this.$router.push({name:'SuperviserAllReport'});
                         }
                                             
                         

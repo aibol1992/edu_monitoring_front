@@ -9,13 +9,13 @@
                 <h4 class="pt-3"> <span class="text-center">{{$t('enu.documentComList.title')}}</span> </h4>  
             </b-col>
           
-            <b-col lg="6" class="pt-2" >
+            <!-- <b-col lg="6" class="pt-2" >
                 <b-row>                          
                     <iframe v-if="$i18n.locale()=='kz'" class="mr-2" width="300" height="120" src="https://www.youtube.com/embed/v46W9QG-mck" title="каз эксперт 2022"  frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>                     
                     <iframe v-if="$i18n.locale()=='ru'" class="mr-2"  width="300" height="120" src="https://www.youtube.com/embed/sSv-uIs2LU8" title="рус эксперт 2022" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                 </b-row>
-            </b-col>
-            <b-col lg="1" class="pt-3" >               
+            </b-col> -->
+            <b-col  class="pt-3 text-right" >               
                 <b-avatar class="float-right" v-b-modal.FeedbackListForEx size="lg"  icon="envelope" :badge="countNewMsg" badge-top badge-offset="-0.5em"  v-b-tooltip="{ title: $t('enu.teacherDocList.feedBackHis')}" variant="warning"></b-avatar>
             </b-col>
                   
@@ -197,11 +197,11 @@
                                                 <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
 
-                                            <template v-slot:cell(techdescription)="dow">
+                                            <template v-slot:cell(techdescription)="dow" >
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">                                                                                               
                                                 {{dow.item.techdescription}}                                                                                                                                           
                                                 <hr v-if="(dow.item.fileName!='' || dow.item.fileNameExpert!='') || (dow.item.fileName || dow.item.fileNameExpert)">
-                                                <b-dropdown id="dropdown-1" variant="warning" v-b-tooltip :title="$t('system.download')" class="m-md-2"> 
+                                                <b-dropdown v-if="dow.item.fileName!=null " id="dropdown-1" variant="warning" v-b-tooltip :title="$t('system.download')" class="m-md-2"> 
                                                     <template #button-content>
                                                         <b-icon icon="download" aria-hidden="true"></b-icon>
                                                     </template>                                               

@@ -63,6 +63,7 @@
                                 </list-select>
 
                             </b-col>
+
                             <b-col lg="12" class="pt-3">
                                 <b-alert variant="warning" show v-if="selectedDoc.docId > 0">
                                     <span> {{ $t('enu.teacherForm.docwarning') + ':' }}
@@ -73,16 +74,14 @@
                                 </b-alert>
                             </b-col>
 
-                            <b-col lg="12" class="pt-3">
-                                <b-alert variant="success" show v-if="selectedDoc.docId > 0">
-                                    <span> {{ $t('enu.teacherForm.successDoc') + ':' }}
-                                        <strong>{{ $i18n.locale() == 'kz' ? selectedDoc.docUrl : selectedDoc.docUrlRu }}
-                                        </strong>
-                                    </span><br>
-                                </b-alert>
+                            <!-- <b-col sm="auto" md="12">
+                                <label for="docDetail">{{ $t('enu.teacherDocForm.descriptionCategory') }}</label>
+                                <b-form-textarea id="docDetail" v-model="teacherForm.docDetails.categoryDescription"
+                                    :placeholder="$t('enu.teacherDocForm.descriptionCategory')"></b-form-textarea>
+                            </b-col> -->
 
-                            </b-col>
-                            <b-col lg="12" class="pt-3">
+
+                            <b-col lg="12" class="pt-1">
                                 <b-alert variant="warning" show v-if="formulaValue != null">
                                     <span> {{ $t('enu.teacherForm.yourAddedValue') + ':' }}
                                         <strong>{{ formulaValue }} </strong>
@@ -92,10 +91,23 @@
 
                             <b-col lg="12">
                                 <b-row>
+                                  
                                     <b-col lg="6" v-for="(p, pi) in parameters" :key="pi">
-                                        <label class="w-100">{{ p.name.replace("{", "").replace("}", "") }}</label>
-                                        <input required type="number" step="0.01" min="0.00" class="form-control"
-                                            v-model=p.value>
+                                        <label class="w-100">{{ p.name.replace("{", "").replace("}", "") }}   <strong>Max:{{ selectedDoc.maxBall }}</strong></label>    
+                                       
+                                        <input required type="number" step="0.01" min="0.00" :max=selectedDoc.maxBall class="form-control" v-model=p.value>
+                                            
+
+                                    </b-col>
+
+                                    <b-col lg="12" class="pt-3">
+                                        <b-alert variant="success" show v-if="selectedDoc.docId > 0">
+                                            <span> {{ $t('enu.teacherForm.successDoc') + ':' }}
+                                                <strong>{{ $i18n.locale() == 'kz' ? selectedDoc.docUrl :
+                                                    selectedDoc.docUrlRu }}
+                                                </strong>
+                                            </span><br>
+                                        </b-alert>
 
                                     </b-col>
 
@@ -123,6 +135,7 @@
                                         </b-form-file>
 
                                     </b-col>
+
 
                                     <b-col lg="12" class="pt-3">
                                         <b-alert variant="success" show v-if="docCountInformation != null">
@@ -152,7 +165,7 @@
 </template>
 
 <script>
-import { apiDomain, getHeader, getMultipartHeader,logoutMain } from "@/config/config";
+import { apiDomain, getHeader, getMultipartHeader, logoutMain } from "@/config/config";
 import axios from 'axios';
 import Vue from "vue";
 import { EventBus } from '@/EventBus.js';
@@ -186,6 +199,7 @@ export default {
                     docWarning: "",
                     docWarningRu: "",
                     teacherDocRelId: 0,
+                    categoryDescription: ""
                 }
 
             },
@@ -204,6 +218,7 @@ export default {
     },
 
     methods: {
+
         getTwoOfDoc(docName) {
             try {
                 let mainArr = docName;
@@ -214,17 +229,20 @@ export default {
                 return "nodocs";
             }
         },
+
         eventVar(eventType) {
             this.update = eventType;
             this.$bvModal.show('modal');
             this.reset();
         },
+
         onModalShow(rData) {
             this.$bvModal.show('modal')
             this.update = 1;
             this.teacherForm.docDetails.teacherDocRelId = rData.teacherDocRelId;
             this.teacherForm.docDetails.blockId = rData.blockId;
             this.teacherForm.docDetails.docCatId = rData.docCatId;
+            this.teacherForm.docDetails.categoryDescription = rData.categoryDescription;
             this.formulaValue = rData.formulaValue;
             this.teacherForm.description = rData.description;
             this.selectedDoc = this.docs.filter(d => d.docId == rData.docId)[0];
@@ -260,7 +278,8 @@ export default {
                     docFile: [],
                     docWarning: "",
                     docWarningRu: "",
-                    teacherDocRelId: 0
+                    teacherDocRelId: 0,
+                    categoryDescription: ""
                 }
 
             },
@@ -454,6 +473,7 @@ export default {
                                 docWarning: "",
                                 docWarningRu: "",
                                 teacherDocRelId: 0,
+                                categoryDescription: ""
 
                             }
                         },
@@ -551,6 +571,7 @@ export default {
 
 }
 </script>
+
 <style>
 @media (min-width: 992px) {
     .modal .modal-huge {

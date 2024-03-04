@@ -57,6 +57,8 @@ import ChartCathedraHead from '@/components/enu/comps/reports/ChartCathedraHead'
 import ChartCathedraTeacherHaveDegre from '@/components/enu/comps/reports/ChartCathedraTeacherHaveDegre';
 import ChartCathedraTeacherHaveNotDegre from '@/components/enu/comps/reports/ChartCathedraTeacherHaveNotDegre';
 import Structure from '@/components/enu/comps/Structure';
+import StructureLists from '@/components/enu/comps/StructureLists';
+import SuperviserAllReport from '@/components/enu/comps/SuperviserAllReport';
 Vue.use(Router);
 export default new Router({
    
@@ -407,6 +409,18 @@ export default new Router({
                     path: '/Structure',
                     name: 'Structure',
                     component: Structure,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/SuperviserAllReport',
+                    name: 'SuperviserAllReport',
+                    component: SuperviserAllReport,
+                    meta:{requiresAuth:true}
+                },
+                {
+                    path: '/StructureLists',
+                    name: 'StructureLists',
+                    component: StructureLists,
                     meta:{requiresAuth:true}
                 },
                                        

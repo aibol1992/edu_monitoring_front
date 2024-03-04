@@ -5,7 +5,7 @@
                 <span class="bd-content-title py-3">{{ $t('enu.departmentList.title') }}</span>
             </h5>
         </b-col>
-        <b-row>
+        <!-- <b-row>
             <b-col lg="7">
                 <b-button size="sm" class="mr-2 btn-clr" v-b-modal.modal>
                     <b-icon icon="plus" scale="1.5"></b-icon>
@@ -23,10 +23,10 @@
             <b-col lg="5" class="text-right">
                 <strong>{{ $t('system.recordCountText') }} :</strong> {{ totalRows }}
             </b-col>
-        </b-row>
+        </b-row> -->
 
-        <b-row>
-            <b-col lg="12" class="mt-2">
+        <b-row class="pt-2">
+            <b-col lg="12" class="mt-2 pt-4">
                 <b-input-group size="sm" class="mb-3 ml-2">
                     <b-input-group-prepend is-text>
                         <b-icon icon="search"></b-icon>

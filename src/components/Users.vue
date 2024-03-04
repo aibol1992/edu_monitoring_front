@@ -180,7 +180,7 @@
                 <select class="form-control" id="userType" v-model="userForm.positionId">
                   <option value=0>{{ $t('comboChooseText') }}</option>
 
-                  <option v-for="(p, k) in positions" :key="k" :value="p.positionId">
+                  <option v-for="(p, k) in positions.filter(p=>p.departmentId==userForm.departmentId)" :key="k" :value="p.positionId">
                     {{ $i18n.locale() == 'kz' ? p.positionName : p.positionNameRu }}
                   </option>
                 </select>

@@ -6,19 +6,15 @@
             </h5>
         </b-col>
         <b-col lg="12" class="mb-3">
-            <b-button size="sm" class="mr-2 btn-clr" v-b-modal.modal>
+            <b-button size="sm" class="mr-2 btn-clr" v-b-modal.modal-left>
                 <b-icon icon="plus" scale="1.5"></b-icon>
                 {{ $t('system.newButton') }}
             </b-button>
-            <b-button v-if="selectedRows.length == 1" size="sm" @click="updateRecord"
-                class="mr-2 btn-clr">{{ $t('system.updateButton') }}</b-button>
-            <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2"
-                @click="deleteRecord">{{ $t('system.deleteButton') }}</b-button>
-            <b-button size="sm" @click="showConfirmModal" class="mr-2 btn-clr" v-b-tooltip
+            <b-button size="sm" @click="showUploadModal" class="mr-2 btn-clr" v-b-tooltip
                 :title="$t('enu.block.updateList')">
                 <b-icon icon="arrow-clockwise" scale="1"></b-icon>
-                <!-- {{$t('enu.block.updateList')}} -->
             </b-button>
+
         </b-col>
         <b-row>
             <b-col lg="8">
@@ -49,7 +45,6 @@
                         {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
                     </template>
 
-
                     <template v-slot:cell(departmentId)="{ rowSelected }">
                         <template v-if="rowSelected">
                             <span aria-hidden="true">&check;</span>
@@ -60,6 +55,32 @@
                             <span class="sr-only">Not selected</span>
                         </template>
                     </template>
+                    <template #head(docActions)="data">
+                        <span class="text-clr">{{ $t(data.label) }}</span>
+                    </template>
+                    <template v-slot:cell(docActions)="row">
+                        <b-row>
+                            <!-- <b-button size="sm" @click="updateRecord"
+                                class="mr-2 btn-clr">{{
+                                    $t('system.updateButton') }}</b-button>
+                            <b-button variant="danger"  size="sm" class="mr-2"
+                                @click="deleteRecord">{{ $t('system.deleteButton') }}
+                            </b-button>                           -->
+                                
+                            <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')" variant="success"
+                                class="mr-2 " @click="updateRecord(row.item.departmentId)">
+                                <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
+                            </b-button>
+
+                            <b-button pill variant="danger" size="sm" class="float-left" v-b-tooltip
+                                :title="$t('system.deleteButton')"
+                                @click="deleteRecord(row.item.departmentId)">
+                                <b-icon icon="x-circle" aria-hidden="true"></b-icon>
+                            </b-button>
+                        </b-row>
+
+                    </template>
+
                     <template v-slot:table-busy>
                         <div class="text-center text-success my-2">
                             <b-spinner class="align-middle"></b-spinner>
@@ -67,17 +88,19 @@
                         </div>
                     </template>
                 </b-table>
+                
             </b-col>
+           
             <b-col lg="12">
                 <b-modal ref="confirm-modal" hide-footer :title="$t('system.confirmMsg')" @hide="hideModal">
                     <b-overlay :show="delOverlay" rounded="sm">
                         <div class="d-block text-center">
                             <h4>{{ $t('enu.loading.smartenu') }}</h4>
                         </div>
-                        <b-button class="mt-3 " size="sm" variant="outline-success" block
-                            @click="udateStructure">{{ $t('commissionList.agree') }}</b-button>
-                        <b-button class="mt-2" size="sm" variant="outline-danger" block
-                            @click="hideModal">{{ $t('system.cancelButtonText') }}</b-button>
+                        <b-button class="mt-3 " size="sm" variant="outline-success" block @click="udateStructure">{{
+                            $t('commissionList.agree') }}</b-button>
+                        <b-button class="mt-2" size="sm" variant="outline-danger" block @click="hideModal">{{
+                            $t('system.cancelButtonText') }}</b-button>
                     </b-overlay>
                 </b-modal>
             </b-col>
@@ -85,9 +108,14 @@
                 <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
                     class="my-0 custom-pagination"></b-pagination>
             </b-col>
+
+            
+
         </b-row>
+        
         <AddDepartment :refreshRecordTable="refreshRecordTable" />
     </b-col>
+    
 </template>
 
 <script>
@@ -99,7 +127,7 @@ import Vue from 'vue';
 export default {
     name: "DepartmentList",
     components: {
-        AddDepartment
+        AddDepartment,
     },
     data() {
         return {
@@ -109,12 +137,17 @@ export default {
                     key: 'departmentName',
                     label: 'enu.departmentList.departmentName',
                 },
+                {
+                    key: 'docActions',
+                    label: 'enu.teacherDocList.docActions',
+                   
+                }
             ],
             isSmall: false,
             isBusy: false,
             totalRows: 0,
             currentPage: 1,
-            perPage: 20,
+            perPage: 80,
             filter: "",
             selectedRows: [],
             isCheck: false,
@@ -128,13 +161,14 @@ export default {
         hideModal() {
             this.$refs['confirm-modal'].hide();
         },
-        deleteRecord() {
+        deleteRecord(departmentId) {
             let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
-
+            //alert(this.selectedRows)
             if (warn) {
-                if (this.selectedRows.length > 0) {
+               
+                if (departmentId > 0) {
                     let o = new Object();
-                    o.selectedRows = this.selectedRows;
+                    o.selectedRows = [{"departmentId":departmentId,"departmentName":" ","departmentNameRu":" "}]
                     o.type = 'enu_department';
                     axios.post(apiDomain + '/admin/delivery/deleteref', o, { headers: getHeader() })
                         .then(() => {
@@ -156,26 +190,26 @@ export default {
         udateStructure() {
             this.hideModal();
             axios.post(apiDomain + '/admin/enu/kpibuisness/uploadPosAndDepartment', {}, { headers: getHeader() })
-            .then(response => {
-                let alertMsg = Vue.i18n.translate('system.successMsg');
-                if(response.data=='success'){
-                    this.$bvToast.toast(alertMsg, {
-                        variant:'success',                        
-                        title: Vue.i18n.translate('system.successTitle'),
-                        autoHideDelay: 5000      
+                .then(response => {
+                    let alertMsg = Vue.i18n.translate('system.successMsg');
+                    if (response.data == 'success') {
+                        this.$bvToast.toast(alertMsg, {
+                            variant: 'success',
+                            title: Vue.i18n.translate('system.successTitle'),
+                            autoHideDelay: 5000
 
-                    });
-                }                
-                this.refreshRecordTable();
+                        });
+                    }
+                    this.refreshRecordTable();
 
-            })
-            .catch(error => {
-
-                this.$bvToast.toast(error.message, {
-                    title: 'қате',
-                    autoHideDelay: 5000
                 })
-            })
+                .catch(error => {
+
+                    this.$bvToast.toast(error.message, {
+                        title: 'қате',
+                        autoHideDelay: 5000
+                    })
+                })
 
         },
 
@@ -183,9 +217,10 @@ export default {
             this.selectedRows = items;
         },
 
-        updateRecord() {
-            if (this.selectedRows.length == 1) {
-                let id = this.selectedRows[0].departmentId;
+        updateRecord(departmentId) {            
+
+            if (departmentId>0) {
+                let id = departmentId;
                 if (id && id > 0) {
                     axios.post(apiDomain + '/admin/enu/ref/getref', { refType: 'department', refId: id }, { headers: getHeader() })
                         .then(response => {

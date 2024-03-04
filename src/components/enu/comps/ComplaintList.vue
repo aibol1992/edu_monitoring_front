@@ -6,8 +6,8 @@
                     <span class="bd-content-title">{{$t('enu.teacherDocList.fillTitle')}}</span>
                 </h3>
             </b-col>
-            <b-col lg="1">                 
-                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-success" class="mr-2">{{$t('system.backbutton')}}</b-button> 
+            <b-col class="pt-2 text-rigth">                 
+                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-success" class="mr-2" size="sm">{{$t('system.backbutton')}}</b-button> 
             </b-col> 
         </b-row>        
         <b-col lg="12" class="mb-3" >        

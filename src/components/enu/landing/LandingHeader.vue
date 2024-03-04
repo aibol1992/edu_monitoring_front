@@ -18,7 +18,7 @@
                 <!-- Right aligned nav items -->
                 <b-navbar-nav class="ml-auto">
                     <b-button size="sm" variant="light" class="mr-3 " v-b-modal.loginModal>
-                        <b-icon icon="person" aria-hidden="true"></b-icon>
+                        <b-icon icon="person" aria-hidden="true"></b-icon>                         
                         {{ $t('system.loginTxt') }}</b-button>
                     <b-nav-item class="ml-auto mr-3" href="/#/contactus">
                         <b-icon icon="telephone" font-scale="1.7" aria-hidden="true"></b-icon>

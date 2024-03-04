@@ -273,7 +273,7 @@ export default {
         },
        
         toSuperviserTecherForReport(){
-            this.$router.push({name:"SuperviserTecherForReport"});
+            this.$router.push({name:"SuperviserAllReport"});
         }, 
 
         // getReportData(){            

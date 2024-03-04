@@ -1,133 +1,69 @@
 <template>
     <b-col lg="12 ">
 
-        <b-col lg="12" class="mb-3">
-            <b-row>
-
-                <b-col>
-                    <b-button @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_DECAN')" size="sm"
-                        class="mr-2 btn-outline-clr" block>
-                        {{ $t('enu.teacherDocList.Employe') }}
-                    </b-button>
-                </b-col>
-                <b-col>
-                    <b-button @click="toDecanAssessHeadCathedra" v-if="hasRole('ROLE_DECAN')" size="sm"
-                        class="mr-2 btn-outline-clr" block style="font-size: small;">
-                        {{ $t('teacherModule.assessHaedCathedra') }}
-                    </b-button>
-                </b-col>
-                <b-col>
-                    <b-button @click="toDecanAssessAssistant" v-if="hasRole('ROLE_DECAN')" class="mr-2 btn-outline-clr"
-                        block style="font-size: small;">
-                        {{ $t('teacherModule.decanAssessAssistant') }}
-                    </b-button>
-                </b-col>
-                <b-col>
-                    <b-button @click="toComplaintListForExpert" v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')"
-                        size="sm" class="mr-2 btn-outline-clr" block>
-                        {{ $t('enu.teacherDocList.appeals') }}
-                    </b-button>
-                </b-col>
-                <b-col>
-                    <b-button @click="toComplaintList" size="sm" class="mr-2 btn-outline-clr" block>
-                        {{ $t('enu.teacherDocList.appeal') }}
-                    </b-button>
-                </b-col>
-                <b-col>
-                    <b-button @click="toHeadCathedraRelTeacher" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm"
-                        class="mr-2 btn-outline-clr" block>
-                        {{ $t('enu.teacherDocList.CathedraRelTeacher') }}
-                    </b-button>
-                </b-col>
-
-                <b-col>
-                    <b-button @click="toCathedraEmployeeList" v-if="hasRole('ROLE_HEADCATHEDRA')" size="sm"
-                        class="mr-2 btn-outline-clr" block>
-                        {{ $t('enu.teacherDocList.cathedraEmploye') }}
-                    </b-button>
-                </b-col>
-            </b-row>
-        </b-col>
         <b-row>
-            <b-col lg="3 my-1">
-                <h2 class="pt-2">
-                    <span class="bd-content-title" v-if="hasRole('ROLE_DECAN')">{{ $t('teacherModule.decanPage') }}</span>
-                    <span class="bd-content-title" v-if="hasRole('ROLE_HEADCATHEDRA')">{{ $t('teacherModule.headcathedra')
-                    }}</span>
-                    <span class="bd-content-title" v-if="hasRole('ROLE_TEACHER')">{{ $t('teacherModule.teacherPage')
-                    }}</span>
-                    <span class="bd-content-title" v-if="hasRole('ROLE_PROFESSOR')">{{ $t('teacherModule.professorPage')
-                    }}</span>
-                    <span class="bd-content-title" v-if="hasRole('ROLE_ASPROFESSOR')">{{ $t('teacherModule.asprofessorPage')
-                    }}</span>
-                    <span class="bd-content-title" v-if="hasRole('ROLE_SENIORTEACHER')">{{
-                        $t('teacherModule.seniorTeacherPage') }}</span>
-                </h2>
-                <b-col class="pt-3">
-                    <b-button size="sm" class="mr-2" variant="outline-success" v-if="addDocStatus == 1"
-                        @click="addDocument">
-                        <b-icon icon="plus-square" aria-hidden="true" class="mr-3"></b-icon>
-                        {{ $t('teacherModule.newDocument') }}
-                    </b-button>
-                    <b-row v-if="addDocStatus != 1">
-                        <p v-if="$i18n.locale() == 'kz'" class="mr-2 text-danger">{{ $t('teacherModule.noAccessAddDoc') }}
-                        </p>
-                        <p v-if="$i18n.locale() == 'ru'" class="mr-2 text-danger">{{ $t('teacherModule.noAccessAddDoc') }}
-                        </p>
-                    </b-row>
-
-                </b-col>
-            </b-col>
-            <!-- <b-col
-                v-if="hasRole('ROLE_TEACHER') || hasRole('ROLE_PROFESSOR') || hasRole('ROLE_ASPROFESSOR') || hasRole('ROLE_SENIORTEACHER')">
+            <b-col lg="12 my-1">
                 <b-row>
-                    <iframe v-if="$i18n.locale() == 'kz'" class="mr-2" width="300" height="120"
-                        src="https://www.youtube.com/embed/W3B2kNwS72I" title="ППС КАЗ" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-                    <iframe v-if="$i18n.locale() == 'ru'" class="mr-2" width="300" height="120"
-                        src="https://www.youtube.com/embed/_-kC_yLfauI" title="ППС РУС" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
+                    <b-col class="pt-2">
+                        <h2>
+                            <span class="bd-content-title" v-if="hasRole('ROLE_TEACHER')">{{ $t('teacherModule.teacherPage')
+                            }}</span>
+                        </h2>
+                    </b-col>
+                    <!-- <b-col>
+                        <b-nav tabs>
+                            <b-nav-item   @click="toDepartmentEmployeeList" v-if="hasRole('ROLE_TEACHER')" size="sm"
+                                class=" btn-outline-clr">
+                                <DepartmentEmployeeList/>
+                                {{ $t('enu.teacherDocList.Employe') }}
+                            </b-nav-item>
 
-                </b-row>
-            </b-col>
+                            <b-nav-item @click="toComplaintList" size="sm" class="btn-outline-clr">
+                                {{ $t('enu.teacherDocList.appeal') }}
+                            </b-nav-item>
+                        </b-nav>
 
-            <b-col v-if="hasRole('ROLE_DECAN') || hasRole('ROLE_HEADCATHEDRA')">
-                <b-row>
-                    <iframe v-if="$i18n.locale() == 'kz'" class="mr-2" width="300" height="120"
-                        src="https://www.youtube.com/embed/0KTUECXUNCw" title="Декан,Зав.Каф,Әскери" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-                    <iframe v-if="$i18n.locale() == 'ru'" class="mr-2" width="300" height="120"
-                        src="https://www.youtube.com/embed/7W0dK9HZ5bI" title="Зав Декан Военная" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen></iframe>
-
-                </b-row>
-            </b-col> -->
-
-            <b-col>
-                <b-row>
-                    
-                    <a href="https://drive.google.com/u/1/uc?id=1x57lC1Psf8n3HOEK1pPD0vbPDjMyEh5d&export=download"
-                    class="pt-5" target="_blank">
-                    <b-icon icon="cloud-download" font-scale="1"></b-icon>
-                    {{ $t('kpi.tutorial') }}</a>
+                    </b-col> -->
                     <b-col class="text-right">
-                        <b-button class="btn-outline-clr" v-b-tooltip="{ title: $t('enu.users.feedback') }"
+                        <a href="https://drive.google.com/u/1/uc?id=1x57lC1Psf8n3HOEK1pPD0vbPDjMyEh5d&export=download"
+                            class="mr-2" target="_blank">
+                            <b-icon icon="cloud-download" font-scale="1"></b-icon>
+                            {{ $t('kpi.tutorial') }}</a>
+
+                        <b-button class="btn-outline-clr text-right" v-b-tooltip="{ title: $t('enu.users.feedback') }"
                             @click="$bvModal.show('feedbackModal')">
                             <b-icon icon="chat-dots" font-scale="2"></b-icon>
                         </b-button>
+                        <!-- <b-row>
+                            <a href="/doc/instruction.rar" target="_blank">
+                                <b-icon icon="cloud-download" font-scale="1"></b-icon>
+                                {{ $t('kpi.instruction') }}
+                            </a>
+                        </b-row> -->
+
                     </b-col>
                 </b-row>
-                <b-row>
-                    <a href="/doc/instruction.rar" target="_blank">
-                        <b-icon icon="cloud-download" font-scale="1"></b-icon>
-                        {{ $t('kpi.instruction') }}
-                    </a>
-                </b-row>
 
+                <b-row>
+
+                    <b-col class="pt-3">
+                        <b-button size="sm" class="mr-2" variant="outline-success" v-if="addDocStatus == 1"
+                            @click="addDocument">
+                            <b-icon icon="plus-square" aria-hidden="true" class="mr-3"></b-icon>
+                            {{ $t('teacherModule.newDocument') }}
+                        </b-button>
+                        <b-row v-if="addDocStatus != 1">
+                            <p v-if="$i18n.locale() == 'kz'" class="mr-2 text-danger">{{ $t('teacherModule.noAccessAddDoc')
+                            }}
+                            </p>
+                            <p v-if="$i18n.locale() == 'ru'" class="mr-2 text-danger">{{ $t('teacherModule.noAccessAddDoc')
+                            }}
+                            </p>
+                        </b-row>
+
+                    </b-col>
+                   
+                </b-row>
             </b-col>
 
         </b-row>
@@ -221,6 +157,13 @@
                                             <template v-slot:cell(docName)="row">
                                                 {{ $i18n.locale() == 'kz' ? row.item.docName : row.item.docNameRu }}
                                             </template>
+                                            <!-- docCatName name -->
+                                            <template #head(categoryDescription)="data">
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
+                                            </template>
+                                            <template v-slot:cell(categoryDescription)="row">
+                                                {{ row.item.categoryDescription }}
+                                            </template>
 
                                             <!-- maximum point ball -->
                                             <template #head(maxPoint)="data">
@@ -248,7 +191,14 @@
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                     {{ row.item.techdescription }}
                                                     <hr v-if="row.item.fileName != '' && row.item.fileName">
-                                                    <b-dropdown id="dropdown-1" variant="success"
+                                                    <b-button v-if="row.item.fileName != '' && row.item.fileName" size="sm"
+                                                        class="float-left" variant="success" v-b-tooltip
+                                                        :title="$t('system.download')"
+                                                        @click="downloadDoc(row.item.teacherDocRelId, row.item.fileName)">
+                                                        <b-icon icon="download"></b-icon>
+                                                        <!-- {{ $t('enu.teacherDocList.downloadDocument')}} -->
+                                                    </b-button>
+                                                    <!-- <b-dropdown id="dropdown-1" variant="success"
                                                         :text="$t('system.download')" class="m-md-2">
                                                         <b-dropdown-item variant="success"
                                                             v-if="row.item.fileName != '' && row.item.fileName" size="sm"
@@ -264,7 +214,7 @@
                                                             <b-icon icon="download"></b-icon>
                                                             {{ $t('enu.teacherDocList.downloadDocExpert') }}
                                                         </b-dropdown-item>
-                                                    </b-dropdown>
+                                                    </b-dropdown> -->
 
                                                 </span>
                                             </template>
@@ -304,22 +254,25 @@
                                             <template v-slot:cell(agreeComment)="row">
                                                 {{ row.item.agreeComment || row.item.desagreeComment }}
                                             </template>
-                                            <!-- docCatName name -->
+                                            <!-- Action -->
                                             <template #head(docActions)="data">
                                                 <span class="text-clr">{{ $t(data.label) }}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                <!-- <b-button v-if="addDocStatus == 1" size="sm" class="mr-2 " variant="success"
-                                                    @click="updateRecord(row.item.teacherDocRelId)">
-                                                    <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
-                                                    {{ $t('system.updateButton') }}
-                                                </b-button><br><br> -->
-                                                <b-button variant="danger" size="sm" class="float-left"
-                                                    v-if="addDocStatus == 1"
-                                                    @click="showConfirmModal(row.item.teacherDocRelId)">
-                                                    <b-icon icon="x-circle" aria-hidden="true"></b-icon>
-                                                    {{ $t('system.deleteButton') }}
-                                                </b-button>
+                                                <b-row>
+                                                    <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')"
+                                                        variant="success" class="mr-2 " v-if="addDocStatus == 1"
+                                                        @click="updateRecord(row.item.teacherDocRelId)">
+                                                        <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
+                                                    </b-button>
+
+                                                    <b-button pill variant="danger" size="sm" class="float-left" v-b-tooltip
+                                                        :title="$t('system.deleteButton')" v-if="addDocStatus == 1"
+                                                        @click="showConfirmModal(row.item.teacherDocRelId)">
+                                                        <b-icon icon="x-circle" aria-hidden="true"></b-icon>
+                                                    </b-button>
+                                                </b-row>
+
                                             </template>
                                         </b-table>
                                         <b-row>
@@ -350,19 +303,7 @@
                         <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(lastName)="row">
-                        {{ row.item.lastName }}
-                    </template>
-                    <template #head(firstName)="data">
-                        <span class="text-clr">{{ $t(data.label) }}</span>
-                    </template>
-                    <template v-slot:cell(fistName)="row">
-                        {{ row.item.firstName }}
-                    </template>
-                    <template #head(thirName)="data">
-                        <span class="text-clr">{{ $t(data.label) }}</span>
-                    </template>
-                    <template v-slot:cell(thirName)="row">
-                        {{ row.item.thirName }}
+                        {{ row.item.lastName }}{{ " " }}{{ row.item.firstName }}{{ " " }}{{ row.item.thirName }}
                     </template>
                     <template #head(departmentName)="data">
                         <span class="text-clr">{{ $t(data.label) }}</span>
@@ -370,12 +311,7 @@
                     <template v-slot:cell(departmentName)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
                     </template>
-                    <template #head(cathedraName)="data">
-                        <span class="text-clr">{{ $t(data.label) }}</span>
-                    </template>
-                    <template v-slot:cell(cathedraName)="row">
-                        {{ $i18n.locale() == 'kz' ? row.item.cathedraName : row.item.cathedraNameRu }}
-                    </template>
+                    
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-clr">{{ $t(data.label) }}</span>
@@ -394,7 +330,7 @@
                     <template v-slot:cell(takenPoint)="row">
                         {{ Math.round(row.item.takenPoint) }}
                     </template>
-                    <template #head(complaintList)="data">
+                    <!-- <template #head(complaintList)="data">
                         <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(complaintList)="row">
@@ -403,7 +339,7 @@
                             <b-icon icon="list-task" aria-hidden="true" class="mt-2"></b-icon>
                             {{ $t("enu.teacherDocList.showComplaintList") }}
                         </b-button>
-                    </template>
+                    </template> -->
                     <template #head(percent)="data">
                         <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
@@ -459,8 +395,6 @@ import { apiDomain, getHeader, logoutMain } from "@/config/config";
 import AddTeacherDocument from "@/components/enu/modal/AddTeacherDocument";
 import AfterComplainrList from "@/components/enu/modal/AfterComplainrList";
 import { mapState } from 'vuex';
-//import DecanTemplate from "@/components/enu/comps/DecanTemplate";
-//import CathedraTemplate from "@/components/enu/comps/CathedraTemplate";
 import Feedback from "@/components/enu/modal/Feedback";
 import { EventBus } from '@/EventBus.js';
 import axios from 'axios';
@@ -470,8 +404,6 @@ export default {
 
     components: {
         AddTeacherDocument,
-        //DecanTemplate,
-        //CathedraTemplate,
         AfterComplainrList,
         Feedback
     },
@@ -516,13 +448,11 @@ export default {
 
                 },
                 {
-                    key: 'subdivision',
-                    label: 'enu.teacherDocList.agreesubdivision',
+                    key: 'categoryDescription',
+                    label: 'enu.teacherDocForm.descriptionCategory',
                 },
-                // {
-                //     key: 'comment',
-                //     label:'enu.teacherDocList.agreesubdivision',
-                // },
+
+
                 {
                     key: 'techdescription',
                     label: 'enu.teacherDocList.Techdescription',
@@ -539,6 +469,10 @@ export default {
                 {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
+                },
+                {
+                    key: 'subdivision',
+                    label: 'enu.teacherDocList.agreesubdivision',
                 },
                 {
                     key: 'agreeComment',
@@ -559,25 +493,14 @@ export default {
                 },
                 {
                     key: 'lastName',
-                    label: 'userList.lastName',
+                    label: 'userPage.fullName',
                 },
-                {
-                    key: 'firstName',
-                    label: 'userList.firstName',
-                },
-                {
-                    key: 'thirName',
-                    label: 'userList.thirName',
-                },
+
                 {
                     key: 'departmentName',
                     label: 'userList.departmentName',
                 },
-                {
-                    key: 'cathedraName',
-                    label: 'userList.cathedraName',
-                },
-
+               
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
@@ -596,10 +519,10 @@ export default {
                     key: 'takenPoint',
                     label: 'enu.teacherDocList.takenPoint',
                 },
-                {
-                    key: 'complaintList',
-                    label: 'enu.teacherDocList.complaintList',
-                },
+                // {
+                //     key: 'complaintList',
+                //     label: 'enu.teacherDocList.complaintList',
+                // },
                 {
                     key: 'percent',
                     label: 'enu.teacherDocList.Percent',
@@ -652,6 +575,7 @@ export default {
                 })
             }
         },
+
 
         showCatDocs(catRow) {
             catRow.toggleDetails();
@@ -835,20 +759,20 @@ export default {
             EventBus.$emit('addDocument', eventType);
         },
 
-        // updateRecord(id) {
-        //     axios.post(apiDomain + '/admin/enu/ref/getref', { refType: 'trDocRelUpdate', refId: id }, { headers: getHeader() })
-        //         .then(response => {
-        //             let rData = response.data;
-        //             EventBus.$emit('trDocRelUpdate', rData);
-        //         })
-        //         .catch(error => {
-        //             this.$bvToast.toast(error.message, {
-        //                 title: 'қате',
-        //                 autoHideDelay: 5000
-        //             })
-        //         })
+        updateRecord(id) {
+            axios.post(apiDomain + '/admin/enu/ref/getref', { refType: 'trDocRelUpdate', refId: id }, { headers: getHeader() })
+                .then(response => {
+                    let rData = response.data;
+                    EventBus.$emit('trDocRelUpdate', rData);
+                })
+                .catch(error => {
+                    this.$bvToast.toast(error.message, {
+                        title: 'қате',
+                        autoHideDelay: 5000
+                    })
+                })
 
-        // },
+        },
 
         recordProvider(ctx) {
             this.isBusy = true;
@@ -858,6 +782,18 @@ export default {
                 const result = response.data;
                 this.isBusy = false;
                 this.totalRows = result.recordCount;
+                result.items.forEach(su => {
+                    this.expandedUsers.forEach(cu => {
+                        if (Number(su.userId) == cu.item.userId) su._showDetails = true;
+                    });
+                    su.docCats.forEach(sc => {
+                        this.expandedCats.forEach(cc => {
+                            if (Number(sc.docCatId) == Number(cc.item.docCatId)
+                                && cc.item.userId == Number(su.userId)) { sc._showDetails = true; }
+                        })
+
+                    })
+                });
                 return (result.items)
 
             })

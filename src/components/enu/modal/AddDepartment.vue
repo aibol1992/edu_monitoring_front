@@ -1,5 +1,5 @@
 <template>
-    <b-modal id="modal" :title="$t('newRecord')" hide-footer>
+    <b-modal id="modal-left" :title="$t('newRecord')" hide-footer v-bind:style="{ 'top': '0', 'left': '0' }">
         <b-form v-on:submit.prevent="submitForm">
             <b-form-row class="mb-3">
 
@@ -46,7 +46,7 @@ export default {
             this.departmentForm.refId = rData.departmentId;
             this.departmentForm.refName = rData.departmentName;
             this.departmentForm.refNameRu = rData.departmentNameRu;
-            this.$bvModal.show('modal');
+            this.$bvModal.show('modal-left');
         },
         submitForm(evt) {
             evt.preventDefault();
@@ -59,7 +59,7 @@ export default {
                         title: Vue.i18n.translate('system.successTitle'),
                         autoHideDelay: 5000
                     });
-                    this.$bvModal.hide('modal')
+                    this.$bvModal.hide('modal-left')
                     this.departmentForm = {
                         refType: "department",
                         refId: 0,
@@ -87,4 +87,6 @@ export default {
 
 }
 </script>
-<style scoped></style>
+<style scoped>
+
+</style>
