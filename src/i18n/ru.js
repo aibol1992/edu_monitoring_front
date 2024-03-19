@@ -28,7 +28,11 @@ export default {
 		send:'Отправить',
 		message:'Cообщения',
 		notDefined:'не найдено',
-		record:' запись'
+		record:' запись',
+		finded:'Найдено',		
+		access:'Доступ',
+		accessDenied:'Запретить доступ'
+		
 	},
 	
 	mainMenu: {
@@ -406,7 +410,10 @@ export default {
 	"enu.block.service-worker":"Қызмет көрсетуші қызметкер",
 	"enu.block.updateList":"Обновить список",
 	"enu.loading.smartenu":"Если вы хотите обновить и перезагрузить структурные разделы со smart.enu.kz, нажмите кнопку «Подтвердить»",
-	"enu.teacherDocForm.descriptionCategory":"Название услуги, выполняемой по критерию"
+	"enu.teacherDocForm.descriptionCategory":"Название услуги, выполняемой по критерию",
+	"enu.user.personalAccessList":"Персонально уполномоченные сотрудники",
+	"enu.user.personalAccess":"Персонально дать доступ",
+	"enu.user.generalАccess":"Открыть и закрыть общий доступ"
 };
 
 

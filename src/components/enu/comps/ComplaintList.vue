@@ -113,6 +113,7 @@
 import {apiDomain,getHeader} from "@/config/config";
 import AddDocToComplaint from "@/components/enu/modal/AddDocToComplaint";
 //import {EventBus} from '@/EventBus.js';
+import { mapState } from 'vuex';
 import axios from 'axios';
 import Vue from 'vue';
 export default {
@@ -171,8 +172,8 @@ export default {
             perPage: 20, 
             filter:"",
             selectedRows:[],
-            complaintStatus:0
-         
+            complaintStatus:0,
+            addComplaint: false       
 
 
         }
@@ -187,6 +188,9 @@ export default {
                 if(refType==28){
                     const compStatus=response.data;
                     this.complaintStatus=compStatus[0].configValue;
+                    if(compStatus[0].configValue==0){
+                        this.complaintStatus=this.addComplaint;
+                    }
                 }
                 
             })
@@ -275,11 +279,38 @@ export default {
         },
         toTeacherDocList(){
             this.$router.push({name:"TeacherDocList"});
-        }
+        },
+        checkUser() {
+            if (this.loginedUser.userId > 0) {
+                let userId = this.loginedUser.userId;
+                axios.post(apiDomain + '/admin/enu/ref/getStatus', {userId}, { headers: getHeader() })
+                .then(response => {
+                    const result = response.data;
+                    this.addComplaint=result[0].addComplaint==1 ? true:false
+                                     
+                }).catch(error => {
+                    this.$bvToast.toast(Vue.i18n.translate('system.notDefined') + error.message, {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    });
+
+
+                });
+
+            }
+        },
         
     },
-    created(){        
+    created(){
+        this.checkUser();        
         this.getRefs(28);       
+    },
+    computed: {
+        ...mapState([
+            'loginedUser'
+        ])
     }
    
 }

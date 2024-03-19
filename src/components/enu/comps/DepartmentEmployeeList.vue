@@ -145,8 +145,8 @@
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                     {{ dow.item.techdescription }}
                                                     <hr
-                                                        v-if="(dow.item.fileName != '' || dow.item.fileNameExpert != '') || (dow.item.fileName || dow.item.fileNameExpert)">
-                                                    <b-dropdown id="dropdown-1" variant="warning" v-b-tooltip
+                                                        v-if="(dow.item.fileName !=null  || dow.item.fileNameExpert != null) || (dow.item.fileName || dow.item.fileNameExpert)">
+                                                    <b-dropdown v-if="dow.item.fileName!=null" id="dropdown-1" variant="warning" v-b-tooltip
                                                         :title="$t('system.download')" class="m-md-2">
                                                         <template #button-content>
                                                             <b-icon icon="download" aria-hidden="true"></b-icon>

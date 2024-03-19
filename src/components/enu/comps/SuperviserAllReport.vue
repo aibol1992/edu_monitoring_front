@@ -624,7 +624,6 @@ export default {
 
 
         postConfirm(docRow, isExpert) {
-            //    alert(JSON.stringify(docRow));   
             EventBus.$emit('postTechConfirm', docRow.item.userId, docRow.item.blockId, docRow.item.userName, isExpert);
         },
 

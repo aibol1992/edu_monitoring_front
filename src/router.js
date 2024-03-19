@@ -150,7 +150,7 @@ export default new Router({
                     meta:{requiresAuth:true}
                 },
                 {
-                     path: '/ComplaintList',
+                    path: '/ComplaintList',
                     name: 'ComplaintList',
                     component: ComplaintList,
                     meta:{requiresAuth:true}

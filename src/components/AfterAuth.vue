@@ -27,27 +27,27 @@
                         if(r.roleName=='ROLE_TEACHER'){ 
                             this.$router.push({name:'TeacherDocList'});                            
                         }
-                        if(r.roleName=='ROLE_SENIORTEACHER'){
-                            this.$router.push({name:'TeacherDocList'});                            
-                        }
-                        if(r.roleName=='ROLE_ASPROFESSOR'){
-                            this.$router.push({name:'TeacherDocList'});
-                        }
-                        if(r.roleName=='ROLE_PROFESSOR'){
-                            this.$router.push({name:'TeacherDocList'});                            
-                        }
-                        if(r.roleName=='ROLE_DECAN'){                            
-                            this.$router.push({name:'TeacherDocList'});                            
-                        }
-                        if(r.roleName=='ROLE_HEADCATHEDRA'){                           
-                            this.$router.push({name:'TeacherDocList'});
-                        }
+                        // if(r.roleName=='ROLE_SENIORTEACHER'){
+                        //     this.$router.push({name:'TeacherDocList'});                            
+                        // }
+                        // if(r.roleName=='ROLE_ASPROFESSOR'){
+                        //     this.$router.push({name:'TeacherDocList'});
+                        // }
+                        // if(r.roleName=='ROLE_PROFESSOR'){
+                        //     this.$router.push({name:'TeacherDocList'});                            
+                        // }
+                        // if(r.roleName=='ROLE_DECAN'){                            
+                        //     this.$router.push({name:'TeacherDocList'});                            
+                        // }
+                        // if(r.roleName=='ROLE_HEADCATHEDRA'){                           
+                        //     this.$router.push({name:'TeacherDocList'});
+                        // }
                         if(r.roleName=='ROLE_CHECKER'){
                             this.$router.push({name:'CommissionList'});
                         }
-                        if(r.roleName=='ROLE_ASRECTOR'){                            
-                            this.$router.push({name:'ProRecktorPage'});                            
-                        }
+                        // if(r.roleName=='ROLE_ASRECTOR'){                            
+                        //     this.$router.push({name:'ProRecktorPage'});                            
+                        // }
                         
                         if(r.roleName=='ROLE_SUPERVISER'){
                             this.$router.push({name:'SuperviserAllReport'});
@@ -69,7 +69,7 @@
             return promise.then((response) => {
                 const result = response.data;
                 this.getLoginedUser(result);
-                
+                //console.log("result :"+JSON.stringify(result))
             }).catch(()=> {   
                 alert("ИИН или пароль не неправильный");                     
                 this.$router.push({name:'Home'});

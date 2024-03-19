@@ -34,56 +34,45 @@
                 <b-col lg="10">
                     <b-row>
 
-                        <b-button class="mr-2 my-2" size="sm" @click="addDocLock" v-if="addDocStatus == true"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(1)" v-if="addDocStatus == true"
                             variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("system.addDocStatus") }} </span>
                         </b-button>
-                        <b-button class="mr-2 my-2" size="sm" @click="addDocLock" v-if="addDocStatus == false"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(1)" v-if="addDocStatus == false"
                             variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             <span>{{ $t("system.addDocStatus") }} </span>
                         </b-button>
 
-                        <b-button class="mr-2 my-2" size="sm" @click="expertLock" v-if="expertStatus == true"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(2)" v-if="expertStatus == true"
                             variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.expert") }} </span>
                         </b-button>
-                        <b-button class="mr-2 my-2" size="sm" @click="expertLock" v-if="expertStatus == false"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(2)" v-if="expertStatus == false"
                             variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.expert") }} </span>
                         </b-button>
 
-                        <!-- <b-button class="mr-2 my-2" size="sm" @click="expertDecanHeadLock"
-                            v-if="expertDecanHeadStatus == true" variant="outline-success">
-                            <b-icon icon="unlock" aria-hidden="true"></b-icon>
-                            <span>{{ $t("blockList.addDecanExpertHead") }} </span>
-                        </b-button> -->
-                        <!-- <b-button class="mr-2 my-2" size="sm" @click="expertDecanHeadLock"
-                            v-if="expertDecanHeadStatus == false" variant="outline-danger">
-                            <b-icon icon="lock" aria-hidden="true"></b-icon>
-                            <span>{{ $t("blockList.addDecanExpertHead") }} </span>
-                        </b-button> -->
-
-                        <b-button class="mr-2 my-2" size="sm" @click="complaintLock" v-if="complaintStatus == true"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(3)" v-if="complaintStatus == true"
                             variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppel") }} </span>
                         </b-button>
-                        <b-button class="mr-2 my-2" size="sm" @click="complaintLock" v-if="complaintStatus == false"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(3)" v-if="complaintStatus == false"
                             variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppel") }} </span>
                         </b-button>
 
-                        <b-button class="mr-2 my-2" size="sm" @click="complaintExpertLock" v-if="compExpertStatus == true"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(4)" v-if="compExpertStatus == true"
                             variant="outline-success">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppelExpert") }} </span>
                         </b-button>
-                        <b-button class="mr-2 my-2" size="sm" @click="complaintExpertLock" v-if="compExpertStatus == false"
+                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(4)" v-if="compExpertStatus == false"
                             variant="outline-danger">
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppelExpert") }} </span>
@@ -238,6 +227,8 @@
         <AddDocumentCategory :refreshRecordTable="refreshRecordTable" />
         <DocumentBlock />
         <TextEditer :refreshRecordTable="refreshRecordTable" />
+        <AccessModal :refreshRecordTable="refreshRecordTable" />
+      
     </b-row>
 </template>
 
@@ -249,6 +240,7 @@ import AddDocumentCategory from "@/components/enu/modal/AddDocumentCategory";
 import TextEditer from "@/components/enu/modal/TextEditer";
 import DocumentBlock from "@/components/enu/comps/DocumentBlock";
 import { EventBus } from '@/EventBus.js';
+import AccessModal from "@/components/enu/modal/AccessModal";
 import axios from 'axios';
 import Vue from 'vue';
 // import { BootstrapVue, BootstrapVueIcons } from 'bootstrap-vue'
@@ -260,7 +252,8 @@ export default {
         AddDocumentCategory,
         DocumentList,
         DocumentBlock,
-        TextEditer
+        TextEditer,
+        AccessModal
 
     },
     data() {
@@ -315,11 +308,17 @@ export default {
             documentForm: {
                 blockId: 0
             },
-            docCatPersentBall: []
+            docCatPersentBall: [],
+            
 
         }
     },
     methods: {
+        accessChange(statusType){
+            EventBus.$emit('access-modal',statusType);
+            
+        },
+
         deleteRecord() {
             let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
 
@@ -363,17 +362,34 @@ export default {
                         const addStatus = response.data;
                         this.addDocStatus = addStatus[0].configValue;
                     }
+                    if (refType == 47) {
+                        const addStatus = response.data;                       
+                        this.addDocStatus = addStatus[0].count>0 ? true:false;
+                       
+                    }
                     if (refType == 27) {
                         const exStatus = response.data;
                         this.expertStatus = exStatus[0].configValue;
+                    }
+                    if (refType == 48) {
+                        const exStatus = response.data;
+                        this.expertStatus = exStatus[0].count>0 ? 1:0;
                     }
                     if (refType == 28) {
                         const compStatus = response.data;
                         this.complaintStatus = compStatus[0].configValue;
                     }
+                    if (refType == 49) {
+                        const compStatus = response.data;
+                        this.complaintStatus = compStatus[0].count>0 ? 1:0;
+                    }
                     if (refType == 29) {
                         const compExStatus = response.data;
                         this.compExpertStatus = compExStatus[0].configValue;
+                    }
+                    if (refType == 50) {
+                        const compExStatus = response.data;
+                        this.compExpertStatus = compExStatus[0].count>0 ? 1:0;
                     }
                     if (refType == 30) {
                         const decanHeadExStatus = response.data;
@@ -387,6 +403,7 @@ export default {
                         const giftStatusSub = response.data;
                         this.giftStatusForSub = giftStatusSub[0].configValue;
                     }
+                    
                     //console.log(error.message)
                     //alert("kate");
                 })
@@ -660,8 +677,13 @@ export default {
         this.getRefs(30);
         this.getRefs(31);
         this.getRefs(40);
+        this.getRefs(47);
+        this.getRefs(48);
+        this.getRefs(49);
+        this.getRefs(50);
         this.getRefsName('block');
-
+        var vm = this;
+        EventBus.$on('accessStatus',(refValue)=>vm.getRefs(refValue))
     }
 }
 </script>

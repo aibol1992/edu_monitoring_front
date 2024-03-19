@@ -59,14 +59,7 @@
                         <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(docActions)="row">
-                        <b-row>
-                            <!-- <b-button size="sm" @click="updateRecord"
-                                class="mr-2 btn-clr">{{
-                                    $t('system.updateButton') }}</b-button>
-                            <b-button variant="danger"  size="sm" class="mr-2"
-                                @click="deleteRecord">{{ $t('system.deleteButton') }}
-                            </b-button>                           -->
-                                
+                        <b-row>                                
                             <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')" variant="success"
                                 class="mr-2 " @click="updateRecord(row.item.departmentId)">
                                 <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
@@ -215,6 +208,7 @@ export default {
 
         onSelected(items) {
             this.selectedRows = items;
+           
         },
 
         updateRecord(departmentId) {            

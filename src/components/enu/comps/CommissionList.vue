@@ -440,6 +440,7 @@ import ChangeTechDocs from "@/components/enu/modal/ChangeTechDocs";
 import {EventBus} from '@/EventBus.js';
 import axios from 'axios';
 import FeedbackList from "@/components/enu/modal/FeedbackList";
+import Vue from 'vue';
 
 export default {
     name : "CommissionList",
@@ -592,7 +593,7 @@ export default {
             teacherDocRelId:0,
             roles:[],
             countNewMsg:0,
-            
+            docExpert:0
            
         }
     },
@@ -660,6 +661,10 @@ export default {
                 if(refType==27){
                     const exStatus=response.data;
                     this.expertStatus=exStatus[0].configValue;
+
+                    if(exStatus[0].configValue==0){
+                        this.expertStatus=this.docExpert;
+                    }
                 }
                 if(refType==39){
                   const res=response.data;
@@ -850,11 +855,33 @@ export default {
         },
         reloadPage() {
             window.location.reload();
-        }
+        },
+        checkUser() {
+            if (this.loginedUser.userId > 0) {
+                let userId = this.loginedUser.userId;
+                axios.post(apiDomain + '/admin/enu/ref/getStatus', {userId}, { headers: getHeader() })
+                .then(response => {
+                    const result = response.data;                   
+                    this.docExpert=result[0].docExpert;
+                                     
+                }).catch(error => {
+                    this.$bvToast.toast(Vue.i18n.translate('system.notDefined') + error.message, {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    });
+
+
+                });
+
+            }
+        },
 
     },
 
     created(){
+        this.checkUser();
         this.getRefs(17);        
         this.getRefs(3);
         this.getRefs(15);

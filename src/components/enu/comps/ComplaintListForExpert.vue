@@ -256,7 +256,9 @@ export default {
             selectedRows: [],
             departments: [],
             departmentId: 0,
-            compExpertStatus: false
+            compExpertStatus: false,
+            complaintExpert:false
+
 
 
 
@@ -365,6 +367,9 @@ export default {
                     if (refType == 29) {
                         const compExStatus = response.data;
                         this.compExpertStatus = compExStatus[0].configValue;
+                        if(compExStatus[0].configValue==0){
+                            this.compExpertStatus=this.complaintExpert;
+                        }
                     }
 
                 })
@@ -401,10 +406,32 @@ export default {
         },
         toTeacherDocList() {
             this.$router.push({ name: "TeacherDocList" });
-        }
+        },
+        checkUser() {
+            if (this.loginedUser.userId > 0) {
+                let userId = this.loginedUser.userId;
+                axios.post(apiDomain + '/admin/enu/ref/getStatus', {userId}, { headers: getHeader() })
+                .then(response => {
+                    const result = response.data;                   
+                    this.complaintExpert=result[0].complaintExpert==1;
+                                     
+                }).catch(error => {
+                    this.$bvToast.toast(Vue.i18n.translate('system.notDefined') + error.message, {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    });
+
+
+                });
+
+            }
+        },
 
     },
     created() {
+        this.checkUser();
         this.getRefs(17);
         this.getRefs(3);
         this.getRefs(15);

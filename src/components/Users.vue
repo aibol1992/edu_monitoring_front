@@ -6,7 +6,7 @@
       </h3>
     </b-col>
     <b-col lg="4" class="mt-3">
-      <Structure/>
+      <Structure />
     </b-col>
     <b-col lg="8" class="mt-3">
       <b-row>
@@ -21,13 +21,7 @@
               <b-button size="sm" class="mr-2 btn-clr" v-b-modal.userModal @click="resetUserForm">
                 <b-icon icon="plus" scale="1.5"></b-icon>
                 {{ $t('system.newButton') }}
-              </b-button>
-              <b-button v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2 btn-clr">{{
-                $t('system.updateButton') }}
-              </b-button>
-              <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2" @click="deleteRecord">{{
-                $t('system.deleteButton') }}
-              </b-button>
+              </b-button>           
             </b-col>
             <b-col lg="4">
               <b-input-group size="sm" class="mb-2">
@@ -70,67 +64,102 @@
         </b-col>
         <b-table ref="userTable" striped hover selectable :items="userProvider" :fields="fields" :busy.sync="isBusy"
           :current-page="currentPage" :per-page="perPage" :filter="filter" :select-mode="selectMode"
-          selected-variant="danger" @row-selected="onUserSelected">
+          selected-variant="danger" >
 
           <template v-if="selectedRows.length == 1" v-slot:cell(userId)="{ rowSelected }">
             <template v-if="rowSelected">
               <span aria-hidden="true">&check;</span>
               <span class="sr-only">Selected</span>
             </template>
+
             <template v-else>
               <span aria-hidden="true">&nbsp;</span>
               <span class="sr-only">Not selected</span>
             </template>
           </template>
+
           <template #head(fullName)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
+
           <template v-slot:cell(fullName)="row">
             <span style="max-width:600px; word-wrap:break-word; display:inline-block;">{{ row.item.lastName + " " }}{{
-              row.item.firstName + " " }}{{ row.item.thirName }}</span>
+          row.item.firstName + " " }}{{ row.item.thirName }}</span>
           </template>
+
           <template #head(userName)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
+
           <template v-slot:cell(userName)="row">
             {{ row.item.userName }}
           </template>
-         
+
           <template #head(roleName)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
+
           <template v-slot:cell(roleName)="row">
             {{ $i18n.locale() == 'kz' ? row.item.roleName : row.item.roleNameRu }}
           </template>
+
           <template #head(workPosition)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
+
           <template v-slot:cell(workPosition)="row">
             {{ $i18n.locale() == 'kz' ? row.item.workPosition : row.item.workPositionRu }}
           </template>
+
           <template #head(subdivisionName)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
+
           <template v-slot:cell(subdivisionName)="row">
             {{ $i18n.locale() == 'kz' ? row.item.subdivisionName : row.item.subdivisionNameRu }}
           </template>
+
           <template #head(departmentName)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
+
           <template v-slot:cell(departmentName)="row">
             <span>{{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}</span>
           </template>
-          
-          <!-- <template #head(cathedraName)="data">
-            <span class="text-clr">{{ $t(data.label) }}</span>
-          </template>
-          <template v-slot:cell(cathedraName)="row">
-            <span v-if="row.item.parentId>0">{{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}</span>
-          </template> -->
+
+
           <template #head(phoneNumber)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
-         
+
+          <template #head(docActions)="data">
+            <span class="text-clr">{{ $t(data.label) }}</span>
+          </template>
+
+          <template v-slot:cell(docActions)="row">       
+            <b-row>
+              <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')"
+              variant="success" class="mr-2 " @click="updateRecord(row.item.userId)">
+              <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
+            </b-button>
+          
+            <!-- <b-button pill size="sm" v-if="row.item.academicDegree==0" v-b-tooltip :title="$t('teacherModule.noAccessAddDoc')" variant="info" class="mr-2 "
+              @click="updateRecord(row.item.userId)">
+              <b-icon icon="lock" aria-hidden="true"></b-icon>
+            </b-button>
+            <b-button pill size="sm" v-if="row.item.academicDegree==1" v-b-tooltip :title="$t('teacherModule.noAccessAddDoc')" variant="info" class="mr-2 "
+              @click="updateRecord(row.item.userId)">
+              <b-icon icon="unlock" aria-hidden="true"></b-icon>
+            </b-button> -->
+        
+            <b-button pill size="sm" variant="danger"  class="float-left" v-b-tooltip
+              :title="$t('system.deleteButton')" @click="deleteRecord(row.item.userId)">
+              <b-icon icon="x-circle" aria-hidden="true"></b-icon>
+            </b-button> 
+            </b-row>   
+            
+          </template>
+
           <template v-slot:table-busy>
             <div class="text-center text-success my-2">
               <b-spinner class="align-middle"></b-spinner>
@@ -141,8 +170,8 @@
         <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
           class="my-0 custom-pagination"></b-pagination>
 
-        <b-modal id="userModal" :title="$t('userList.userModal')" @hidden="resetUserForm" @show="onModalShown" hide-footer
-          size="xl">
+        <b-modal id="userModal" :title="$t('userList.userModal')" @hidden="resetUserForm" @show="onModalShown"
+          hide-footer size="xl">
           <b-form v-on:submit.prevent="submitUser">
             <b-form-row class="mb-3">
               <b-col sm="auto" md="12">
@@ -175,12 +204,13 @@
                   </option>
                 </select>
               </b-col>
-             <b-col sm="auto" md="12">
+              <b-col sm="auto" md="12">
                 <label for="userType">{{ $t('enu.landing.teacherForm.workPosition') }}</label>
                 <select class="form-control" id="userType" v-model="userForm.positionId">
                   <option value=0>{{ $t('comboChooseText') }}</option>
 
-                  <option v-for="(p, k) in positions.filter(p=>p.departmentId==userForm.departmentId)" :key="k" :value="p.positionId">
+                  <option v-for="(p, k) in positions.filter(p => p.departmentId == userForm.departmentId)" :key="k"
+                    :value="p.positionId">
                     {{ $i18n.locale() == 'kz' ? p.positionName : p.positionNameRu }}
                   </option>
                 </select>
@@ -243,7 +273,7 @@ export default {
   components: {
     //DepartmentList,
     Structure
-},
+  },
   data() {
     return {
 
@@ -268,23 +298,24 @@ export default {
         {
           key: 'workPosition',
           label: 'enu.landing.teacherForm.workPosition',
-        },        
-        
+        },
+
         {
           key: 'departmentName',
           label: 'userList.departmentName',
         },
-       
-      
+
+
         {
           key: 'subdivisionName',
           label: 'userList.subdivisionName',
         },
-        // {
-        //   key: 'phoneNumber',
-        //   label: 'userList.phoneNumber',
-        // },
-        
+        {
+          key: 'docActions',
+          label: 'enu.teacherDocList.docActions',
+          thStyle: { "width": "170px" }
+        }
+
       ],
       isBusy: false,
       totalRows: 0,
@@ -313,8 +344,8 @@ export default {
         isDegree1: false,
         isDegree: false,
         userRoleId: 0,
-        isUpdate:0,
-        positionId:0
+        isUpdate: 0,
+        positionId: 0
       },
 
       subdivisions: [],
@@ -322,7 +353,7 @@ export default {
       cathedraes: [],
       roles: [],
       userRoles: [],
-      positions:[],
+      positions: [],
       cathedraId: 0,
       departmentId: 0,
       roleId: 0,
@@ -346,11 +377,11 @@ export default {
       }
     },
 
-    deleteRecord() {
+    deleteRecord(userId) {
       let warn = confirm("Сіз сенімдісіз бе ?");
       if (warn) {
-        if (this.selectedRows.length > 0) {
-          axios.post(apiDomain + '/admin/deleterecord/', this.selectedRows, { headers: getHeader() })
+        if (userId> 0) {
+          axios.post(apiDomain + '/admin/delivery/deleteUser', {userId}, { headers: getHeader() })
             .then(() => {
               this.$refs.userTable.refresh();
             })
@@ -364,12 +395,9 @@ export default {
       }
 
     },
-    updateRecord() {
+    updateRecord(userId) {
       this.resetUserForm();     
-      if (this.selectedRows.length == 1) {
-        
-        let userId = this.selectedRows[0].userId;
-        
+
         if (userId > 0) {
           axios.get(apiDomain + '/admin/getuser/' + userId, { headers: getHeader() })
             .then(response => {
@@ -384,7 +412,7 @@ export default {
               })
             })
         }
-      }
+      
     },
 
     resetUserForm() {
@@ -404,7 +432,7 @@ export default {
         subdivisionId: 0,
         isDegree1: false,
         isDegree: false,
-        positionId:0
+        positionId: 0
       }
     },
 
@@ -461,9 +489,7 @@ export default {
 
     },
 
-    onUserSelected(items) {
-      this.selectedRows = items;
-    },
+   
     userProvider(ctx) {
       this.isBusy = false
       ctx.departmentId = this.departmentId;

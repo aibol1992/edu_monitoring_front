@@ -29,6 +29,9 @@ export default {
 		message:'Хабарландыру',
 		notDefined:' табылмады',
 		record:' жазба',
+		finded:'Табылды',		
+		access:'Рұқсат беру',
+		accessDenied:'Рұқсатты алыа тастау'
 	},
 	mainMenu: {
 		users: 'Қолданушылар',
@@ -416,5 +419,8 @@ export default {
 	"enu.block.service-worker":"Қызмет көрсетуші қызметкер",
 	"enu.block.updateList":"Тізімді жаңарту",
 	"enu.loading.smartenu":"Егер сіз smart.enu.kz тен құрылымдық бөлімдерді жаңартып қайта жүкегіңіз келсе растау батырмасын басыңыз",
-	"enu.teacherDocForm.descriptionCategory":"Критерий бойынша атқарылатын қызметтің атауы"
+	"enu.teacherDocForm.descriptionCategory":"Критерий бойынша атқарылатын қызметтің атауы",
+	"enu.user.personalAccessList":"Жеке рұқсат берілген қызметкерлер",
+	"enu.user.personalAccess":"Жеке рұқсат беру",
+	"enu.user.generalАccess":"Жалпыға қолжетімділікті ашу және жабу"
 };

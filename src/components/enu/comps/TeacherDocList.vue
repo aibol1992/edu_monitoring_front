@@ -6,7 +6,8 @@
                 <b-row>
                     <b-col class="pt-2">
                         <h2>
-                            <span class="bd-content-title" v-if="hasRole('ROLE_TEACHER')">{{ $t('teacherModule.teacherPage')
+                            <span class="bd-content-title" v-if="hasRole('ROLE_TEACHER')">{{
+                                $t('teacherModule.teacherPage')
                             }}</span>
                         </h2>
                     </b-col>
@@ -47,22 +48,25 @@
                 <b-row>
 
                     <b-col class="pt-3">
+
                         <b-button size="sm" class="mr-2" variant="outline-success" v-if="addDocStatus == 1"
                             @click="addDocument">
                             <b-icon icon="plus-square" aria-hidden="true" class="mr-3"></b-icon>
                             {{ $t('teacherModule.newDocument') }}
                         </b-button>
                         <b-row v-if="addDocStatus != 1">
-                            <p v-if="$i18n.locale() == 'kz'" class="mr-2 text-danger">{{ $t('teacherModule.noAccessAddDoc')
+                            <p v-if="$i18n.locale() == 'kz'" class="mr-2 text-danger">{{
+                                $t('teacherModule.noAccessAddDoc')
                             }}
                             </p>
-                            <p v-if="$i18n.locale() == 'ru'" class="mr-2 text-danger">{{ $t('teacherModule.noAccessAddDoc')
+                            <p v-if="$i18n.locale() == 'ru'" class="mr-2 text-danger">{{
+                                $t('teacherModule.noAccessAddDoc')
                             }}
                             </p>
                         </b-row>
 
                     </b-col>
-                   
+
                 </b-row>
             </b-col>
 
@@ -93,7 +97,8 @@
                                     <h6>{{ $t('enu.teacherDocListSunDocCatListTitle') }}</h6>
                                 </b-col>
                             </b-row>
-                            <b-table striped :fields="docCatFields" hover table-variant="warning" :items="row.item.docCats">
+                            <b-table striped :fields="docCatFields" hover table-variant="warning"
+                                :items="row.item.docCats">
 
                                 <template #head(docCatActions)="data">
                                     <span class="text-success pl-2"><b-icon icon="chevron-compact-down"
@@ -172,7 +177,7 @@
 
                                             <template v-slot:cell(maxPoint)="row">
                                                 {{ row.item.docType == 1 ? Math.round(row.item.maxPoint) :
-                                                    Math.round(row.item.plannedPoint) }}
+                                Math.round(row.item.plannedPoint) }}
                                             </template>
 
                                             <template #head(subdivision)="data">
@@ -180,7 +185,7 @@
                                             </template>
                                             <template v-slot:cell(subdivision)="row">
                                                 {{ $i18n.locale() == 'kz' ? row.item.subdivisionName :
-                                                    row.item.subdivisionNameRu }}
+                                row.item.subdivisionNameRu }}
                                             </template>
                                             <!-- URL and doc-->
                                             <template #head(techdescription)="data">
@@ -188,11 +193,12 @@
                                             </template>
                                             <template v-slot:cell(techdescription)="row">
 
-                                                <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
+                                                <span
+                                                    style="max-width:300px; word-wrap:break-word; display:inline-block;">
                                                     {{ row.item.techdescription }}
                                                     <hr v-if="row.item.fileName != '' && row.item.fileName">
-                                                    <b-button v-if="row.item.fileName != '' && row.item.fileName" size="sm"
-                                                        class="float-left" variant="success" v-b-tooltip
+                                                    <b-button v-if="row.item.fileName != '' && row.item.fileName"
+                                                        size="sm" class="float-left" variant="success" v-b-tooltip
                                                         :title="$t('system.download')"
                                                         @click="downloadDoc(row.item.teacherDocRelId, row.item.fileName)">
                                                         <b-icon icon="download"></b-icon>
@@ -224,8 +230,9 @@
 
                                             <template v-slot:cell(formula)="row">
                                                 {{ row.item.formulaDoc ? (($i18n.locale() == 'kz' ?
-                                                    row.item.formulaDoc : row.item.formulaDocRu) + " ==> " + row.item.formula) :
-                                                    "--"
+                                row.item.formulaDoc : row.item.formulaDocRu) + " ==> " +
+                                row.item.formula) :
+                                "--"
                                                 }}
                                             </template>
 
@@ -236,7 +243,7 @@
 
                                             <template v-slot:cell(plannedPoint)="row">
                                                 {{ Math.round(row.item.docType == 1 ? row.item.maxPoint :
-                                                    row.item.plannedPoint) }}
+                                row.item.plannedPoint) }}
                                             </template>
 
                                             <!-- taken point -->
@@ -245,8 +252,8 @@
                                             </template>
                                             <template v-slot:cell(takenPoint)="row">
                                                 <strong class="text-clr">{{ row.item.operationType != 2 &&
-                                                    row.item.operationType != 1 ? Math.round(row.item.takenPoint) :
-                                                    0 }}</strong>
+                                row.item.operationType != 1 ? Math.round(row.item.takenPoint) :
+                                0 }}</strong>
                                             </template>
                                             <template #head(agreeComment)="data">
                                                 <span class="text-clr">{{ $t(data.label) }}</span>
@@ -260,14 +267,16 @@
                                             </template>
                                             <template v-slot:cell(docActions)="row">
                                                 <b-row>
-                                                    <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')"
-                                                        variant="success" class="mr-2 " v-if="addDocStatus == 1"
+                                                    <b-button pill size="sm" v-b-tooltip
+                                                        :title="$t('system.updateButton')" variant="success"
+                                                        class="mr-2 " v-if="addDocStatus == 1"
                                                         @click="updateRecord(row.item.teacherDocRelId)">
                                                         <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
                                                     </b-button>
 
-                                                    <b-button pill variant="danger" size="sm" class="float-left" v-b-tooltip
-                                                        :title="$t('system.deleteButton')" v-if="addDocStatus == 1"
+                                                    <b-button pill variant="danger" size="sm" class="float-left"
+                                                        v-b-tooltip :title="$t('system.deleteButton')"
+                                                        v-if="addDocStatus == 1"
                                                         @click="showConfirmModal(row.item.teacherDocRelId)">
                                                         <b-icon icon="x-circle" aria-hidden="true"></b-icon>
                                                     </b-button>
@@ -278,7 +287,7 @@
                                         <b-row>
                                             <b-col lg="12" class="text-right py-2">
                                                 <b-button size="sm" variant="warning" @click="row.toggleDetails">{{
-                                                    $t('enu.system.closeSubDocument') }}</b-button>
+                                $t('enu.system.closeSubDocument') }}</b-button>
                                             </b-col>
                                         </b-row>
                                     </b-card>
@@ -287,7 +296,7 @@
                             <b-row>
                                 <b-col lg="12" class="text-right py-2">
                                     <b-button size="sm" variant="success" @click="row.toggleDetails">{{
-                                        $t('enu.system.closeSubCategory') }}</b-button>
+                                $t('enu.system.closeSubCategory') }}</b-button>
                                 </b-col>
                             </b-row>
                         </b-card>
@@ -311,7 +320,7 @@
                     <template v-slot:cell(departmentName)="row">
                         {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
                     </template>
-                    
+
                     <!-- maximum point -->
                     <template #head(maxPoint)="data">
                         <span class="text-clr">{{ $t(data.label) }}</span>
@@ -500,7 +509,7 @@ export default {
                     key: 'departmentName',
                     label: 'userList.departmentName',
                 },
-               
+
                 {
                     key: 'blockName',
                     label: 'enu.documentCategory.blockListName',
@@ -550,7 +559,7 @@ export default {
             addDocStatus: 0,
             expandedUsers: [],// ashilgan adamdar
             expandedCats: [], // ashilgan doc categorylar                  
-
+            addDoc: 0
         }
     },
 
@@ -624,6 +633,9 @@ export default {
                         const addStatus = response.data;
                         this.addDocStatus = addStatus[0].configValue;
                         EventBus.$emit('status', this.addDocStatus);
+                        if (addStatus[0].configValue == 0) {
+                            this.addDocStatus = this.addDoc;
+                        }
                     }
 
                 })
@@ -815,12 +827,36 @@ export default {
 
         refreshRecordTable() {
             this.$refs.recordTable.refresh();
+            this.checkUser();
+        },
+
+        checkUser() {
+            if (this.loginedUser.userId > 0) {
+                let userId = this.loginedUser.userId;
+                axios.post(apiDomain + '/admin/enu/ref/getStatus', {userId}, { headers: getHeader() })
+                .then(response => {
+                    const result = response.data;
+                    this.addDoc=result[0].addDoc
+                                     
+                }).catch(error => {
+                    this.$bvToast.toast(Vue.i18n.translate('system.notDefined') + error.message, {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    });
+
+
+                });
+
+            }
         },
 
     },
 
     created() {
-        this.getRefs(26);
+        this.checkUser();
+        this.getRefs(26);        
     },
 
     mounted() {
