@@ -53,23 +53,15 @@
                         </option>
                     </select>                
                 </b-col>
-                <b-col lg="3">                    
-                    <select class="form-control w-100"
-                        id="cathedraId"
-                        v-model="cathedraId"  
-                        @change="refreshTable()"
-                        :placeholder="$t('system.searchText')"
-                        size="sm"
-                        >
-                        <option value=0>{{$t('comboChooseText.cathedra')}}</option>
-                        <option v-for="(c,k) in cathedraes.filter(c=>c.departmentId==departmentId)" 
-                            :key="k" :value=c.cathedraId>
-                            {{$i18n.locale()=='kz' ? c.cathedraName : c.cathedraNameRu}}
-                        </option> 
-                           
-                    </select>                
+                <b-col lg="3" sm="auto" md="12">
+                    <select v-model="blockId" id="blockId" class="form-control" @change="refreshTable()">
+                        <option value="0">{{ $t('enu.docCatList.chooseBlock') }}</option>
+                        <option v-for="(b, k) in blocks" :key="k" :value="b.blockId">
+                            {{ $i18n.locale() == 'kz' ? b.blockName : b.blockNameRu }}
+                        </option>
+                    </select>
                 </b-col>
-                <b-col lg="3">
+                <!-- <b-col lg="3">
                     <select class="form-control w-100"
                         id="roleId"
                         v-model="roleId"  
@@ -80,7 +72,7 @@
                         {{$i18n.locale()=='kz' ? d.roleDefination : d.roleDefinationRu}}    
                         </option>
                     </select>  
-                </b-col>
+                </b-col> -->
                 <b-col>
                 <h6 class="text-right"><strong >{{$t('system.recordCountText')}}:</strong> {{totalRows}} </h6> 
                 </b-col>            
@@ -201,7 +193,7 @@
                                                 <span style="max-width:300px; word-wrap:break-word; display:inline-block;">                                                                                               
                                                 {{dow.item.techdescription}}                                                                                                                                           
                                                 <hr v-if="(dow.item.fileName!='' || dow.item.fileNameExpert!='') || (dow.item.fileName || dow.item.fileNameExpert)">
-                                                <b-dropdown v-if="dow.item.fileName!=null " id="dropdown-1" variant="warning" v-b-tooltip :title="$t('system.download')" class="m-md-2"> 
+                                                <b-dropdown v-if="(dow.item.fileName!='' && dow.item.fileName) || dow.item.fileNameExpert!='' && dow.item.fileNameExpert" id="dropdown-1" variant="warning" v-b-tooltip :title="$t('system.download')" class="m-md-2"> 
                                                     <template #button-content>
                                                         <b-icon icon="download" aria-hidden="true"></b-icon>
                                                     </template>                                               
@@ -222,6 +214,37 @@
                                                     {{$t('enu.teacherDocList.downloadDocExpert')}}
                                                     </b-dropdown-item> 
                                                 </b-dropdown>                                             
+                                                </span>
+
+                                                <span
+                                                    style="max-width:300px; word-wrap:break-word; display:inline-block;">
+                                                    {{ row.item.techdescription }}
+                                                    <hr v-if="row.item.fileName != '' && row.item.fileName">
+                                                    <b-button v-if="row.item.fileName != '' && row.item.fileName"
+                                                        size="sm" class="float-left" variant="success" v-b-tooltip
+                                                        :title="$t('system.download')"
+                                                        @click="downloadDoc(row.item.teacherDocRelId, row.item.fileName)">
+                                                        <b-icon icon="download"></b-icon>
+                                                        <!-- {{ $t('enu.teacherDocList.downloadDocument')}} -->
+                                                    </b-button>
+                                                    <!-- <b-dropdown id="dropdown-1" variant="success"
+                                                        :text="$t('system.download')" class="m-md-2">
+                                                        <b-dropdown-item variant="success"
+                                                            v-if="row.item.fileName != '' && row.item.fileName" size="sm"
+                                                            class="float-left"
+                                                            @click="downloadDoc(row.item.teacherDocRelId, row.item.fileName)">
+                                                            <b-icon icon="download"></b-icon>
+                                                            {{ $t('enu.teacherDocList.downloadDocument')
+                                                            }}</b-dropdown-item>
+
+                                                        <b-dropdown-item variant="primary"
+                                                            v-if="row.item.fileNameExpert != '' && row.item.fileNameExpert"
+                                                            @click="downloadDocExpert(row)">
+                                                            <b-icon icon="download"></b-icon>
+                                                            {{ $t('enu.teacherDocList.downloadDocExpert') }}
+                                                        </b-dropdown-item>
+                                                    </b-dropdown> -->
+
                                                 </span>
                                             </template>
 
@@ -256,6 +279,15 @@
                                             <template v-slot:cell(takenPoint)="row">
                                                 <strong class="text-clr">{{Math.round(row.item.takenPoint)}}</strong>
                                             </template>
+                                            <template #head(status)="data">
+                                                <span class="text-clr">{{ $t(data.label) }}</span>
+                                            </template>
+                                            <template v-slot:cell(status)="row">
+                                                <b-alert variant="success" class="status" show v-if="row.item.checkedUserId != 0">{{
+                                                    $t('enu.teacherDocList.viewed') }}</b-alert>
+                                                <b-alert variant="danger" class="status" show v-if="row.item.checkedUserId == 0">{{
+                                                    $t('enu.teacherDocList.notViewed') }}</b-alert>
+                                            </template>  
                                             
                                             <template #head(agreeComment)="data">
                                                 <span class="text-clr">{{$t(data.label)}}</span>
@@ -512,6 +544,11 @@ export default {
                     thStyle:{"width":"150px"}  
                 }, 
                 {
+                    key: 'status',
+                    label: 'enu.teacherDocList.status',
+                    thStyle:{"width":"150px"}  
+                }, 
+                {
                     key: 'agreeComment',
                     label: 'enu.teacherDocList.agreeComment',
                     thStyle:{"width":"200px"}  
@@ -593,7 +630,8 @@ export default {
             teacherDocRelId:0,
             roles:[],
             countNewMsg:0,
-            docExpert:0
+            docExpert:0,
+            blocks:[]
            
         }
     },
@@ -619,10 +657,7 @@ export default {
                 })
             }
         },
-        nowff(){
-            alert("fdsjhfi");
-        },
-
+        
         showCatDocs(catRow){            
             catRow.toggleDetails();           
             if(!catRow.detailsShowing){ // ashih turgan category degen soz
@@ -640,6 +675,35 @@ export default {
                     }
                 });
             }
+        },
+        getTypeRef(refType) {
+            axios.post(apiDomain + '/admin/enu/ref/getdatalist', { refType: refType }, { headers: getHeader() })
+                .then(response => {
+                    if (refType == 'block') {
+                        this.blocks = response.data;
+                    }
+                   
+                })
+                .catch(error => {
+                this.isBusy = false
+                if (error.message == "Request failed with status code 401") {
+                    this.$bvToast.toast(Vue.i18n.translate('system.inTime') + "!!!", {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    })
+                    setTimeout(logoutMain, 3000);
+                } else {
+                    this.$bvToast.toast(error.message, {
+                        title: Vue.i18n.translate('system.errorTitle'),
+                        toaster: 'b-toaster-top-center',
+                        autoHideDelay: 5000,
+                        variant: "danger",
+                    })
+                }
+                return [];
+            })
         },
 
         getRefs(refType){
@@ -817,7 +881,7 @@ export default {
         recordProvider(ctx){                                               
             this.isBusy = false;
             ctx.departmentId=this.departmentId;
-            ctx.cathedraId=this.cathedraId;
+            ctx.blockId=this.blockId;
             ctx.roleId=this.roleId;
             let promise = axios.post(apiDomain+'/admin/enu/expert/teacherdoclist',ctx,{headers:getHeader()});   
             return promise.then((response) => {
@@ -858,7 +922,7 @@ export default {
         },
         checkUser() {
             if (this.loginedUser.userId > 0) {
-                let userId = this.loginedUser.userId;
+                let userId = this.loginedUser.userId;                
                 axios.post(apiDomain + '/admin/enu/ref/getStatus', {userId}, { headers: getHeader() })
                 .then(response => {
                     const result = response.data;                   
@@ -889,6 +953,7 @@ export default {
         this.getRefs(21);
         this.getRefs(27);
         this.getRefs(39); 
+        this.getTypeRef('block');
         var vm = this;      
         EventBus.$on("backrefresh", ()=> vm.reloadPage());
     },

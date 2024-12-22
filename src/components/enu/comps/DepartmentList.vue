@@ -42,7 +42,7 @@
                         <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(departmentName)="row">
-                        {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
+                        <span v-if="row.item.parentId>0" class="text-clr"> {{ $i18n.locale() == 'kz' ? row.item.parentDepartmentName : row.item.parentDepartmentNameRu }} <strong variant="danger"> ==> </strong></span> {{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}
                     </template>
 
                     <template v-slot:cell(departmentId)="{ rowSelected }">
@@ -275,4 +275,9 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.text-clr {
+    color: #089667ed;
+    font-size:0.9em
+}
+</style>

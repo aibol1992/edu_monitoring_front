@@ -448,7 +448,7 @@ export default {
 
 }
 </script>
-<style scoped>
+<style >
 .status {
     border-radius: 10px;
     padding: 0.25em 0.5rem;

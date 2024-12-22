@@ -7,7 +7,7 @@
     </b-list-group>
 </template>
 <script>
-import {apiDomain,getHeader} from "@/config/config";
+import {apiDomain} from "@/config/config";
 import axios from 'axios';
 export default {
     name:"DepartmentList",

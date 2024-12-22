@@ -45,7 +45,7 @@
                     <b-form-input id="maxValue" v-model="documentCategoryForm.maxValue" type="number" required step="any"
                         :placeholder="$t('enu.docCatList.maxPoint')"></b-form-input>
                 </b-col>
-                <b-col class="pt-2">
+                <!-- <b-col class="pt-2">
                     <label for="maxValue">{{ $t('enu.addDocList.averageLevel') }}</label>
                     <div v-for="(row, rowIndex) in rows" :key="rowIndex">
                         <b-row class="pt-2" lg="12">
@@ -69,7 +69,7 @@
                         </b-button>
                     </div>
 
-                </b-col>
+                </b-col> -->
 
             </b-form-row>
             <b-button type="submit" variant="primary" class="mr-2">{{ $t('system.submitButtonText') }}</b-button>

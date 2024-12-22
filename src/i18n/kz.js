@@ -422,5 +422,6 @@ export default {
 	"enu.teacherDocForm.descriptionCategory":"Критерий бойынша атқарылатын қызметтің атауы",
 	"enu.user.personalAccessList":"Жеке рұқсат берілген қызметкерлер",
 	"enu.user.personalAccess":"Жеке рұқсат беру",
-	"enu.user.generalАccess":"Жалпыға қолжетімділікті ашу және жабу"
+	"enu.user.generalАccess":"Жалпыға қолжетімділікті ашу және жабу",
+	"enu.teacherForm.searchPosition":"Лауазымы бойынша іздеу...",
 };

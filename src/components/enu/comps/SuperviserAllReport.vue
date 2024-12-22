@@ -193,7 +193,7 @@
 
                                                 </span>
                                                 <hr v-if="row.item.fileName != '' && row.item.fileName">
-                                                <b-dropdown id="dropdown-1" variant="warning" :text="$t('system.download')"
+                                                <b-dropdown  v-if="(row.item.fileName!='' && row.item.fileName) || (row.item.fileNameExpert!='' && row.item.fileNameExpert)" id="dropdown-1" variant="warning" :text="$t('system.download')"
                                                     class="m-md-2">
                                                     <b-dropdown-item variant="primary" size="sm"
                                                         v-if="row.item.fileName != '' && row.item.fileName"

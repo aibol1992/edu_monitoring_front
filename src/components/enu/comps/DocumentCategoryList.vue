@@ -99,8 +99,6 @@
                             <span>{{ $t("blockList.addGift") }} </span>
                         </b-button>
 
-
-
                     </b-row>
                 </b-col>
             </b-row>
@@ -363,8 +361,10 @@ export default {
                         this.addDocStatus = addStatus[0].configValue;
                     }
                     if (refType == 47) {
-                        const addStatus = response.data;                       
-                        this.addDocStatus = addStatus[0].count>0 ? true:false;
+                        const addStatus = response.data;  
+                        if(this.addDocStatus==false){                                                 
+                            this.addDocStatus = addStatus[0].count>0 ? true:false;                            
+                        }                      
                        
                     }
                     if (refType == 27) {
@@ -373,7 +373,9 @@ export default {
                     }
                     if (refType == 48) {
                         const exStatus = response.data;
-                        this.expertStatus = exStatus[0].count>0 ? 1:0;
+                        if(this.expertStatus==false){  
+                            this.expertStatus = exStatus[0].count>0 ? 1:0;
+                        }
                     }
                     if (refType == 28) {
                         const compStatus = response.data;
@@ -381,7 +383,9 @@ export default {
                     }
                     if (refType == 49) {
                         const compStatus = response.data;
-                        this.complaintStatus = compStatus[0].count>0 ? 1:0;
+                        if(this.complaintStatus==false){ 
+                            this.complaintStatus = compStatus[0].count>0 ? 1:0;
+                        }
                     }
                     if (refType == 29) {
                         const compExStatus = response.data;
@@ -389,7 +393,9 @@ export default {
                     }
                     if (refType == 50) {
                         const compExStatus = response.data;
-                        this.compExpertStatus = compExStatus[0].count>0 ? 1:0;
+                        if(this.compExpertStatus==false){ 
+                            this.compExpertStatus = compExStatus[0].count>0 ? 1:0;
+                        }
                     }
                     if (refType == 30) {
                         const decanHeadExStatus = response.data;
@@ -625,7 +631,6 @@ export default {
                 this.totalRows = result.recordCount;
                 //alert(JSON.stringify(result.items));
                 this.commentForm.yearId = result.items[0].activYearId;
-
                 return (result.items)
             })
                 .catch(error => {
@@ -657,7 +662,6 @@ export default {
                     if (refType == 'block') {
                         this.blocks = response.data;
                     }
-
 
                 })
                 .catch(() => {

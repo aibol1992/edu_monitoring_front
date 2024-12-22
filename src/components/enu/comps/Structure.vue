@@ -5,28 +5,9 @@
                 <span class="bd-content-title py-3">{{ $t('enu.departmentList.title') }}</span>
             </h5>
         </b-col>
-        <!-- <b-row>
-            <b-col lg="7">
-                <b-button size="sm" class="mr-2 btn-clr" v-b-modal.modal>
-                    <b-icon icon="plus" scale="1.5"></b-icon>
-                    {{ $t('system.newButton') }}
-                </b-button>
-                <b-button v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2 btn-clr">{{
-                    $t('system.updateButton') }}</b-button>
-                <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2" @click="deleteRecord">{{
-                    $t('system.deleteButton') }}</b-button>
-                <b-button size="sm" @click="showUploadModal" class="mr-2 btn-clr" v-b-tooltip
-                    :title="$t('enu.block.updateList')">
-                    <b-icon icon="arrow-clockwise" scale="1"></b-icon>
-                </b-button>
-            </b-col>
-            <b-col lg="5" class="text-right">
-                <strong>{{ $t('system.recordCountText') }} :</strong> {{ totalRows }}
-            </b-col>
-        </b-row> -->
 
-        <b-row class="pt-2">
-            <b-col lg="12" class="mt-2 pt-4">
+        <b-row class="mt-1 ">
+            <b-col lg="7">
                 <b-input-group size="sm" class="mb-3 ml-2">
                     <b-input-group-prepend is-text>
                         <b-icon icon="search"></b-icon>
@@ -35,8 +16,33 @@
                         :placeholder="$t('system.searchText')"></b-form-input>
                 </b-input-group>
             </b-col>
+
+
+            <b-col class="text-right">
+                <strong>{{ $t('system.recordCountText') }} :</strong> {{ totalRows }}
+            </b-col>
         </b-row>
 
+        <b-row>
+            <b-col lg="11">
+                <b-input-group size="sm" class="mb-2 ml-2">
+                    <b-input-group-prepend is-text>
+                        <b-icon icon="search"></b-icon>
+                    </b-input-group-prepend>
+                    <b-form-input v-model="filterByPosition" type="search" id="colorInput" size="sm"
+                        :placeholder="$t('enu.teacherForm.searchPosition')" class="no-print" @input="posirionProvider">
+                    </b-form-input>
+                </b-input-group>
+
+                <b-list-group v-if="showList == true" size="sm" flush>
+                    <b-list-group-item v-for="position in searchResults" :key="position.positionId"
+                        :class="{ 'active': selectedPositionId === position.positionId }"
+                        @click="selectPosition(position.positionId, name = $i18n.locale() == 'kz' ? position.positionName : position.positionNameRu)">
+                        {{ $i18n.locale() == 'kz' ? position.positionName : position.positionNameRu }}
+                    </b-list-group-item>
+                </b-list-group>
+            </b-col>
+        </b-row>
 
         <b-row>
             <b-col lg="12" class="pt-2">
@@ -84,8 +90,8 @@
 
                                 <template v-slot:cell(docActions)="row">
                                     <b-button pill size="sm" id=addSelectBall v-b-tooltip
-                                        @click="showConfirmModal(row.item.depPosRelId)" :title="$t('system.updateButton')"
-                                        variant="btn btn-success" class="mr-2">
+                                        @click="showConfirmModal(row.item.depPosRelId)"
+                                        :title="$t('system.updateButton')" variant="btn btn-success" class="mr-2">
                                         <b-icon icon="pencil-square"></b-icon>
                                     </b-button>
                                 </template>
@@ -94,7 +100,7 @@
                             <b-row>
                                 <b-col lg="12" class="text-right py-2">
                                     <b-button size="sm" variant="success" @click="row.toggleDetails">{{
-                                        $t('enu.system.closeSubCategory') }}</b-button>
+                    $t('enu.system.closeSubCategory') }}</b-button>
                                 </b-col>
                             </b-row>
 
@@ -126,7 +132,8 @@
                 </b-table>
 
                 <b-col lg="12">
-                    <b-modal ref="changeGradeModal" hide-footer :title="$t('enu.docCatList.chooseBlock')" @hide="hideModal">
+                    <b-modal ref="changeGradeModal" hide-footer :title="$t('enu.docCatList.chooseBlock')"
+                        @hide="hideModal">
                         <b-overlay :show="delOverlay" rounded="sm">
 
                             <select class="form-control" id="userType" v-model="greadeForm.greadeId">
@@ -138,9 +145,9 @@
 
                             <b-row></b-row>
                             <b-button class="mt-3 " size="sm" variant="outline-success" block @click="udateGreade">{{
-                                $t('system.updateButton') }}</b-button>
+                    $t('system.updateButton') }}</b-button>
                             <b-button class="mt-2" size="sm" variant="outline-danger" block @click="hideModal">{{
-                                $t('system.cancelButtonText') }}
+                    $t('system.cancelButtonText') }}
                             </b-button>
                         </b-overlay>
                     </b-modal>
@@ -152,15 +159,15 @@
                                 <h4>{{ $t('enu.loading.smartenu') }}</h4>
                             </div>
                             <b-button class="mt-3 " size="sm" variant="outline-success" block @click="udateStructure">{{
-                                $t('commissionList.agree') }}</b-button>
+                    $t('commissionList.agree') }}</b-button>
                             <b-button class="mt-2" size="sm" variant="outline-danger" block @click="hideUploadModal">{{
-                                $t('system.cancelButtonText') }}</b-button>
+                    $t('system.cancelButtonText') }}</b-button>
                         </b-overlay>
                     </b-modal>
                 </b-col>
                 <b-col lg="12">
-                    <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
-                        class="my-0 custom-pagination"></b-pagination>
+                    <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill"
+                        size="sm" class="my-0 custom-pagination"></b-pagination>
                 </b-col>
             </b-col>
 
@@ -225,6 +232,7 @@ export default {
             currentPage: 1,
             perPage: 50,
             filter: "",
+            filterByPosition: "",
             selectedRows: [],
             isCheck: false,
             departmentId: 0,
@@ -235,34 +243,89 @@ export default {
             greadeForm: {
                 depPosRelId: 0,
                 greadeId: 0
-            }
+            },
+            positionId: 0,
+            searchResults: [],
+            selectedPositionId: 0,
+            showList: true,
+            delOverlay: false,
+            positions: []
 
         }
     },
+    watch: {
+
+        filterByPosition(newValue, oldValue) {
+            if (newValue === '' && oldValue !== '') {
+                this.positionId = 0;
+                this.refreshRecordTable();
+                this.showList = true;
+
+            }            
+        },
+       
+    },
     methods: {
+        checkFunc() {
+            alert("keldi");
+        },
+
+        selectPosition(positionId, posName) {
+            this.selectedPositionId = positionId;
+            this.positionId=positionId;
+            this.filterByPosition = posName;
+            this.showList = false;
+            this.refreshRecordTable();
+        },
+
+        posirionProvider() {
+            if (this.filterByPosition.length > 2) {
+                let ctx = {
+                    filterByPosition: this.filterByPosition
+                };
+
+                axios.post(apiDomain + '/admin/delivery/positionFind', ctx, { headers: getHeader() })
+                    .then(response => {
+                        const result = response.data;
+                        this.searchResults = result.items;
+                        //this.totalRows = result.recordCount;
+                    }).catch(error => {
+                        this.$bvToast.toast(Vue.i18n.translate('system.notDefined') + error.message, {
+                            title: Vue.i18n.translate('system.errorTitle'),
+                            toaster: 'b-toaster-top-center',
+                            autoHideDelay: 5000,
+                            variant: "danger",
+                        });
+                        this.searchResults = [];
+
+                    });
+            } else {
+                this.searchResults = [];
+            }
+        },
         udateStructure() {
             this.hideModal();
             axios.post(apiDomain + '/admin/enu/kpibuisness/uploadStructure', {}, { headers: getHeader() })
-            .then(response => {
-                let alertMsg = Vue.i18n.translate('system.successMsg');
-                if(response.data=='success'){
-                    this.$bvToast.toast(alertMsg, {
-                        variant:'success',                        
-                        title: Vue.i18n.translate('system.successTitle'),
-                        autoHideDelay: 5000      
+                .then(response => {
+                    let alertMsg = Vue.i18n.translate('system.successMsg');
+                    if (response.data == 'success') {
+                        this.$bvToast.toast(alertMsg, {
+                            variant: 'success',
+                            title: Vue.i18n.translate('system.successTitle'),
+                            autoHideDelay: 5000
 
-                    });
-                }                
-                this.refreshRecordTable();
+                        });
+                    }
+                    this.refreshRecordTable();
 
-            })
-            .catch(error => {
-
-                this.$bvToast.toast(error.message, {
-                    title: 'қате',
-                    autoHideDelay: 5000
                 })
-            })
+                .catch(error => {
+
+                    this.$bvToast.toast(error.message, {
+                        title: 'қате',
+                        autoHideDelay: 5000
+                    })
+                })
 
         },
 
@@ -406,8 +469,11 @@ export default {
         },
 
         recordProvider(ctx) {
-            //alert("yes");
             this.isBusy = true;
+            ctx.positionId = this.positionId;
+            if (this.filterByPosition == '') {
+                ctx.positionId = 0;
+            }
             let promise = axios.post(apiDomain + '/admin/enu/structure/departmentlist', ctx, { headers: getHeader() });
             return promise.then((response) => {
                 const result = response.data;
@@ -438,6 +504,10 @@ export default {
                     if (refType == 'block') {
                         this.blocks = response.data;
                     }
+
+                    if (refType == 'workPosition') {
+                        this.positions = response.data;
+                    }
                 })
                 .catch(error => {
                     this.$bvToast.toast(error.message, {
@@ -448,8 +518,24 @@ export default {
                 )
         },
     },
+
+
     created() {
         this.getEnuRefs('block');
+        this.getEnuRefs('workPosition');
+    },
+    computed: {
+        filteredDepartments() {
+            if (this.positionId === 0) {
+                // If positionId is 0, no filtering is applied
+                return this.responseData; // Assuming responseData is where you store your API response data
+            } else {
+                return this.responseData.map(department => ({
+                    ...department,
+                    positions: department.positions?.filter(position => position.positionId === this.positionId) || []
+                })).filter(department => department.positions.length > 0);
+            }
+        }
     }
 }
 </script>

@@ -86,8 +86,8 @@
                         <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(status)="row" >
-                        <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
-                        <b-alert variant="danger" class="status"  show v-if="row.item.checkedUserId==null" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
+                        <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=0" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
+                        <b-alert variant="danger" class="status"  show v-if="row.item.checkedUserId==0" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
                     </template>                     
                    
                 </b-table>

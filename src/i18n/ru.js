@@ -413,7 +413,8 @@ export default {
 	"enu.teacherDocForm.descriptionCategory":"Название услуги, выполняемой по критерию",
 	"enu.user.personalAccessList":"Персонально уполномоченные сотрудники",
 	"enu.user.personalAccess":"Персонально дать доступ",
-	"enu.user.generalАccess":"Открыть и закрыть общий доступ"
+	"enu.user.generalАccess":"Открыть и закрыть общий доступ",
+	"enu.teacherForm.searchPosition":"Поиск по позиции...",
 };
 
 

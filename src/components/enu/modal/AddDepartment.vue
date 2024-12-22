@@ -13,6 +13,16 @@
                     <b-form-input id="departmentNameRu" v-model="departmentForm.refNameRu" type="text" required
                         :placeholder="$t('enu.departmentList.departmentNameRu')"></b-form-input>
                 </b-col>
+                <b-col sm="auto" md="12">
+                <label for="userType">{{ $t('userList.userFormTypeText') }}</label>
+                <select class="form-control" id="userType" v-model="departmentForm.parentId">
+                  <option value=0>{{ $t('comboChooseText') }}</option>
+
+                  <option v-for="(d, k) in departments" :key="k" :value="d.departmentId">
+                    {{ $i18n.locale() == 'kz' ? d.departmentName : d.departmentNameRu }}
+                  </option>
+                </select>
+              </b-col>
 
             </b-form-row>
             <b-button type="submit" variant="primary" class="mr-2">{{ $t('system.submitButtonText') }}</b-button>
@@ -36,8 +46,10 @@ export default {
                 refType: 'department',
                 refName: "",
                 refNameRu: "",
+                parentId:0,
                 refId: 0
-            }
+            },
+            departments:[]
         }
     },
     methods: {
@@ -46,6 +58,7 @@ export default {
             this.departmentForm.refId = rData.departmentId;
             this.departmentForm.refName = rData.departmentName;
             this.departmentForm.refNameRu = rData.departmentNameRu;
+            this.departmentForm.parentId = rData.parentId;
             this.$bvModal.show('modal-left');
         },
         submitForm(evt) {
@@ -76,17 +89,32 @@ export default {
                     })
                 }
                 )
-        }
+        },
+        getRefs(refType) {
+            axios.get(apiDomain + '/admin/delivery/refs/' + refType, { headers: getHeader() })
+                .then(response => {
+                    
+                    if (refType == 15) {
+                        this.departments = response.data;
+                    }
+                    
+                })
+                .catch(error => {
+                    this.$bvToast.toast(error.message, {
+                        title: 'қате',
+                        autoHideDelay: 5000
+                    })
+                }
+                )
+        },
     },
     created() {
         var vm = this;
-
         EventBus.$on("updateDepartment", (rData) => vm.updateRecord(rData));
+        this.getRefs(15);
     }
 
 
 }
 </script>
-<style scoped>
-
-</style>
+<style scoped></style>

@@ -176,8 +176,7 @@
                                             </template>
 
                                             <template v-slot:cell(maxPoint)="row">
-                                                {{ row.item.docType == 1 ? Math.round(row.item.maxPoint) :
-                                Math.round(row.item.plannedPoint) }}
+                                                {{ Math.round(row.item.plannedPoint) }}
                                             </template>
 
                                             <template #head(subdivision)="data">
