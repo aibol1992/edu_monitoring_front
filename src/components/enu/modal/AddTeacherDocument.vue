@@ -7,7 +7,7 @@
 
                     <b-col sm="auto" md="12">
                         <b-row>
-                            <b-col lg="12">
+                            <!-- <b-col lg="12">
                                 <b-alert variant="primary" show v-if="$i18n.locale() == 'kz'">
                                     <span style="color: rgb(0, 102, 204);"><strong>Құрметті қолданушылар!</strong>
                                     </span><br>
@@ -22,7 +22,7 @@
                                         если карта не подходит под вашу деятельность или ученую степень, обратитесь в
                                         техподдержку!</span>
                                 </b-alert>
-                            </b-col>
+                            </b-col> -->
                             <b-col lg="6">
                                 <label for="blockId">{{ $t('enu.docCatList.chooseBlock') }}</label>
                                 <select @change="docChange('block')" class="form-control-sm w-100" id="blockId"
@@ -101,7 +101,7 @@
                                     </b-col>
 
                                     <b-col lg="12" class="pt-3">
-                                        <b-alert variant="success" show v-if="selectedDoc.docId > 0">
+                                        <b-alert variant="primary" show v-if="selectedDoc.docId > 0">
                                             <span> {{ $t('enu.teacherForm.successDoc') + ':' }}
                                                 <strong>{{ $i18n.locale() == 'kz' ? selectedDoc.docUrl :
                                                     selectedDoc.docUrlRu }}
@@ -138,7 +138,7 @@
 
 
                                     <b-col lg="12" class="pt-3">
-                                        <b-alert variant="success" show v-if="docCountInformation != null">
+                                        <b-alert variant="primary" show v-if="docCountInformation != null">
                                             {{ $t('enu.teacherForm.docCountInformationMsg') }}<br>
                                             <hr>
                                             <span> {{ $t('enu.teacherForm.allowedUploadSizeMsg') + ':' }}
@@ -162,6 +162,7 @@
             </b-form>
         </b-overlay>
     </b-modal>
+    
 </template>
 
 <script>

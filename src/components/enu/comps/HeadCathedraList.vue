@@ -7,7 +7,7 @@
                     <h4> <span class="bd-content-title ">{{$t('enu.cathedraList.tittle')}}</span></h4>                      
                 </b-col>
                 <b-col lg="1"> 
-                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-success" class="mr-2">{{$t('system.backbutton')}}</b-button> 
+                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-primary" class="mr-2">{{$t('system.backbutton')}}</b-button> 
                 </b-col>
             </b-row>          
          
@@ -94,7 +94,7 @@
                                     <b-card>
                                         <h6>{{$t('enu.documentList.title')}}</h6>
                                         <b-table striped :fields="docFields" hover
-                                            table-variant="success" :items="row.item.docs">
+                                            table-variant="primary" :items="row.item.docs">
                                             <!-- docCatName name --> 
                                             <template #head(docName)="data">
                                                 <span class="text-clr">{{$t(data.label)}}</span>
@@ -164,7 +164,7 @@
                                                 <span class="text-clr">{{$t(data.label)}}</span>
                                             </template>
                                             <template v-slot:cell(docActions)="row">
-                                                 <b-button id=agree variant="success"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
+                                                 <b-button id=agree variant="primary"  size="sm" class="mr-2" @click="changeConfirm(row,1)">
                                                     {{$t('commissionList.agree')}}
                                                 </b-button>
                                                 
@@ -254,7 +254,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-success my-2">
+                        <div class="text-center text-primary my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>

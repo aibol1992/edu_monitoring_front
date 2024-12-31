@@ -75,7 +75,7 @@
       </table> 
       <br>
       <div class="text-center" v-if="departments==0">
-          <b-spinner variant="success" label="Text Centered" ></b-spinner>
+          <b-spinner variant="primary" label="Text Centered" ></b-spinner>
       </div>  
        
     </b-col>

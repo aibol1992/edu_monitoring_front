@@ -9,9 +9,9 @@
         </b-col>
         <b-row>
             <b-col  class="mb-3">                            
-                <b-button  variant="success" v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
+                <b-button  variant="primary" v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" @click="updateRecord" class="mr-2">{{$t('system.updateButton')}}</b-button>
                 <b-button  variant="danger"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button> 
-                <b-button  variant="success"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="addGiftToBlock">{{$t('blockList.addGift')}}</b-button>            
+                <b-button  variant="primary"  v-bind:disabled ="selectedRows.length==1 ? false:true" size="sm" class="mr-2" @click="addGiftToBlock">{{$t('blockList.addGift')}}</b-button>            
             </b-col>
             <b-col  class="text-right">
                 <strong>{{$t('system.recordCountText')}}:</strong> {{totalRows}}  
@@ -76,7 +76,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-success my-2">
+                        <div class="text-center text-primary my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>
@@ -122,10 +122,10 @@ export default {
                     key: 'blockName',
                     label: 'enu.blockForm.blockNames',
                 },
-                {
-                    key: 'maxPoint',
-                    label: 'enu.blockForm.maxPoint',
-                },
+                // {
+                //     key: 'maxPoint',
+                //     label: 'enu.blockForm.maxPoint',
+                // },
                 {
                     key: 'yearVal',
                     label: 'enu.blockForm.academicYear',

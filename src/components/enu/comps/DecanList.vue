@@ -7,7 +7,7 @@
                     <h4> <span class="text-center">{{$t('enu.decanList.tittle')}}</span> </h4>
                 </b-col>  
                 <b-col lg="1"> 
-                        <b-button  @click="toTeacherDocList" variant="btn btn-outline-success" class="mr-2">{{$t('system.backbutton')}}</b-button> 
+                        <b-button  @click="toTeacherDocList" variant="btn btn-outline-primary" class="mr-2">{{$t('system.backbutton')}}</b-button> 
                 </b-col>
             </b-row>                          
             <b-col >                     
@@ -92,7 +92,7 @@
                                     <b-card>
                                         <h6>{{$t('enu.documentList.title')}}</h6>
                                         <b-table striped :fields="docFields" hover
-                                            table-variant="success" :items="row.item.docs">
+                                            table-variant="primary" :items="row.item.docs">
                                             <!-- docCatName name --> 
                                             <template #head(docName)="data">
                                                 <span class="text-clr">{{$t(data.label)}}</span>
@@ -228,7 +228,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-success my-2">
+                        <div class="text-center text-primary my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>

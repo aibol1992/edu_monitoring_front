@@ -7,11 +7,11 @@
                 </h3>
             </b-col>
             <b-col class="pt-2 text-rigth">                 
-                    <b-button  @click="toTeacherDocList" variant="btn btn-outline-success" class="mr-2" size="sm">{{$t('system.backbutton')}}</b-button> 
+                    <b-button  @click="toTeacherDocList"  class="mr-2 btn-outline-clr" size="sm">{{$t('system.backbutton')}}</b-button> 
             </b-col> 
         </b-row>        
         <b-col lg="12" class="mb-3" >        
-            <b-button variant="success"  v-if="complaintStatus==1" class="mr-2" size="sm" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
+            <b-button variant="primary"  v-if="complaintStatus==1" class="mr-2" size="sm" v-b-modal.documentModal>{{$t('complaint.newApplication')}}</b-button>          
             <b-button variant="danger" v-if="selectedRows.length>0 && complaintStatus==1" size="sm" class="mr-2" @click="deleteRecord">{{$t('system.deleteButton')}}</b-button>
         </b-col>
         <b-row>          
@@ -69,7 +69,7 @@
                     </template>                   
                     <template v-slot:cell(docActions)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">
-                            <b-button variant="success" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
+                            <b-button variant="primary" v-if="fileName!='' && row.item.fileName" size="sm" class="float-left" 
                                 @click="downloadCompDoc(row.item.complaintId,row.item.fileName,row.item.userId)" 
                                 v-b-tooltip="{ title: $t('enu.teacherDocList.downloadDocument')}">
                                  <b-icon icon="download"></b-icon>                              
@@ -86,7 +86,7 @@
                         <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(status)="row" >
-                        <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=0" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
+                        <b-alert variant="primary" class="status"  show v-if="row.item.checkedUserId!=0" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
                         <b-alert variant="danger" class="status"  show v-if="row.item.checkedUserId==0" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
                     </template>                     
                    

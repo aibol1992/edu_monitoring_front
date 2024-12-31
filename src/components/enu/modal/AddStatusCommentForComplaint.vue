@@ -4,9 +4,10 @@
             <b-form v-on:submit.prevent="submitForm">
                 <b-form-row class="mb-3">
                     <b-col lg="12" class="mb-4">
-                        <textarea class="form-control" :placeholder="$t('enu.comment.agreeAnddesagreetext')"
+                        <textarea class="form-control" :placeholder=" $t('enu.comment.desagreetext') "
                             id="floatingTextarea" v-model="commentForm.disAgreeComment" type="text" required></textarea>
                     </b-col>
+
                 </b-form-row>
 
                 <b-button type="submit" variant="primary" class="mr-2">{{ $t('system.submitButtonText') }}</b-button>
@@ -40,7 +41,10 @@ export default {
             commentForm: {
                 disAgreeComment: "",
                 complaintId: 0,
-
+                status:0,
+                fileName:"",
+                reletedDocId:0,
+                userId:0
             }
         }
 
@@ -54,6 +58,10 @@ export default {
             this.commentForm = {
                 disAgreeComment: "",
                 complaintId: 0,
+                status:0,
+                fileName:"",
+                reletedDocId:0,
+                userId:0
             }
         },
 
@@ -67,7 +75,7 @@ export default {
                         this.$bvModal.hide('desagreeModal')
                         this.clearForm();
                         this.refreshRecordTable();
-                        this.$bvModal.show('my-modal')
+                        // this.$bvModal.show('my-modal')
                     })
                     .catch(error => {
                         //console.log(error.message)
@@ -83,12 +91,22 @@ export default {
 
         },
 
-        changeConfirm(complaintId) {
+        changeConfirm(complaintId,status,reletedDocId,fileName) {
             // let result =  " complaintId =  "+complaintId;
             //     let def = isAgree == 1 ? "rukhsat berdi " : " rukhsat bermedi";
             //     let final = result + def;
             // alert(result);
             this.commentForm.complaintId = complaintId;
+            this.commentForm.status=status;
+            this.commentForm.reletedDocId=reletedDocId;
+            this.commentForm.fileName=fileName;
+            
+
+            if(status==1){
+                this.commentForm.disAgreeComment="Келісем"
+            }else{
+                this.commentForm.disAgreeComment=""
+            }
             this.$bvModal.show('desagreeModal');
         }
 
@@ -98,7 +116,7 @@ export default {
     created() {
 
         var vm = this;
-        EventBus.$on("changeTeacherConfirm", (complaintId) => vm.changeConfirm(complaintId));
+        EventBus.$on("complaintConfirm", (complaintId,status,reletedDocId,fileName) => vm.changeConfirm(complaintId,status,reletedDocId,fileName));
     }
 
 

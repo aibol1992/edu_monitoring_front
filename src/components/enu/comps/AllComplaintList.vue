@@ -11,7 +11,7 @@
 
                     <b-col class="pt-5 text-right">
                         <div class="no-print">
-                            <b-button class="text-right no-print" @click="printPage" variant="outline-success">
+                            <b-button class="text-right no-print" @click="printPage" variant="outline-primary">
                             <!-- {{$t('enu.teacherDocList.FillDocPrint')}} -->
                              <b-icon class="no-print" icon="printer" scale="1.5"></b-icon>
                             </b-button>
@@ -181,7 +181,7 @@
                         <span class="text-clr">{{$t(data.label)}}</span>
                     </template>
                     <template v-slot:cell(status)="row" >
-                        <b-alert variant="success" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
+                        <b-alert variant="primary" class="status"  show v-if="row.item.checkedUserId!=null" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
                         <b-alert variant="danger" class="status"  show v-if="row.item.checkedUserId==null" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
                     </template>                                                
                    

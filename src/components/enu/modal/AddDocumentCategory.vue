@@ -26,10 +26,10 @@
                     <b-form-checkbox id="downGrade" v-model="documentCategoryForm.downGrade1"></b-form-checkbox>
                 </b-col>
                
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="isRektor">{{ $t('enu.docCatForm.isRektor') }}</label>
                     <b-form-checkbox id="isRektor" v-model="documentCategoryForm.isRektor1"></b-form-checkbox>
-                </b-col>
+                </b-col> -->
                 <b-col sm="auto" md="12">
                     <label for="isPerсent">{{ $t('enu.docCatForm.isPerсent') }}</label>
                     <b-form-checkbox id="isPerсent" v-model="documentCategoryForm.isPercent1"></b-form-checkbox>
@@ -40,11 +40,11 @@
                     <b-form-input id="docCount" v-model="documentCategoryForm.docCount" type="number" required step="any"
                         :placeholder="$t('enu.docCatList.insertableDocCount')"></b-form-input>
                 </b-col>
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="maxValue">{{ $t('enu.docCatList.maxPoint') }}</label>
                     <b-form-input id="maxValue" v-model="documentCategoryForm.maxValue" type="number" required step="any"
                         :placeholder="$t('enu.docCatList.maxPoint')"></b-form-input>
-                </b-col>
+                </b-col> -->
                 <!-- <b-col class="pt-2">
                     <label for="maxValue">{{ $t('enu.addDocList.averageLevel') }}</label>
                     <div v-for="(row, rowIndex) in rows" :key="rowIndex">

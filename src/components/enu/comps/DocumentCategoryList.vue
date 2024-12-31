@@ -9,13 +9,13 @@
                 <b-row>
                     <strong><span> {{ $t('enu.blockForm.academicYear') }} </span></strong>
                     <b-col lg="6">
-                        <select class="form-control mr-2" v-model="commentForm.yearId">
-                            <option v-for="(y, k) in years" :key="k" :value="y.yearId" variant="success">{{ y.yearVal }}
+                        <select class="form-control mr-2 " v-model="commentForm.yearId">
+                            <option v-for="(y, k) in years" :key="k" :value="y.yearId" variant="primary">{{ y.yearVal }}
                             </option>
                         </select>
                     </b-col>
                     <br>
-                    <b-button type="submit" variant="success" size="sm" class="mr-2 my-2">
+                    <b-button type="submit"  size="sm" class="mr-2 my-2 btn-clr">
                         {{ $t('system.submitButtonText') }}
                     </b-button>
                 </b-row>
@@ -34,8 +34,8 @@
                 <b-col lg="10">
                     <b-row>
 
-                        <b-button class="mr-2 my-2" size="sm" @click="accessChange(1)" v-if="addDocStatus == true"
-                            variant="outline-success">
+                        <b-button class="mr-2 my-2 " size="sm" @click="accessChange(1)" v-if="addDocStatus == true"
+                            variant="outline-primary">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("system.addDocStatus") }} </span>
                         </b-button>
@@ -46,7 +46,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="accessChange(2)" v-if="expertStatus == true"
-                            variant="outline-success">
+                            variant="outline-primary">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.expert") }} </span>
                         </b-button>
@@ -57,7 +57,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="accessChange(3)" v-if="complaintStatus == true"
-                            variant="outline-success">
+                            variant="outline-primary">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppel") }} </span>
                         </b-button>
@@ -68,7 +68,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="accessChange(4)" v-if="compExpertStatus == true"
-                            variant="outline-success">
+                            variant="outline-primary">
                             <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppelExpert") }} </span>
                         </b-button>
@@ -78,7 +78,7 @@
                             <span>{{ $t("blockList.addAppelExpert") }} </span>
                         </b-button>
                         <b-button class="mr-2 my-2" size="sm" @click="showGiftForSub" v-if="giftStatusForSub == true"
-                            variant="outline-success">
+                            variant="outline-primary">
                             <b-icon icon="unlock" class="mr-2" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.lockGiftForSub") }} </span>
                         </b-button>
@@ -89,7 +89,7 @@
                         </b-button>
 
                         <b-button class="mr-2 my-2" size="sm" @click="showGift" v-if="giftStatusShow == true"
-                            variant="outline-success">
+                            variant="outline-primary">
                             <b-icon icon="cash-stack" class="mr-2" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addGift") }} </span>
                         </b-button>
@@ -113,23 +113,23 @@
             </b-col>
             <b-row class="mb-2">
                 <b-col lg="3" v-if="selectedRows.length == 0">
-                    <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>
+                    <b-button  size="sm" class="mr-2 btn-clr" v-b-modal.modal>
                         <b-icon icon="plus" scale="1.5"></b-icon>
                         {{ $t('system.newButton') }}
                     </b-button>
                 </b-col>
                 <b-col lg="5" v-if="selectedRows.length == 1">
-                    <b-button variant="success" size="sm" class="mr-2" v-b-modal.modal>
+                    <b-button size="sm" class="mr-2 btn-clr" v-b-modal.modal>
                         <b-icon icon="plus" scale="1.5"></b-icon>
                         {{ $t('system.newButton') }}
                     </b-button>
-                    <b-button variant="success" v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2">{{
+                    <b-button variant="primary" v-if="selectedRows.length == 1" size="sm" @click="updateRecord" class="mr-2">{{
                         $t('system.updateButton') }}</b-button>
                     <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2"
                         @click="deleteRecord">{{ $t('system.deleteButton') }}</b-button>
                 </b-col>
                 <b-col lg="5">
-                    <select v-model="documentForm.blockId" id="blockId" class="form-control" size="sm"
+                    <select v-model="documentForm.blockId" id="blockId" class="form-control " size="sm"
                         @change="refreshRecordTable()">
                         <option value="0">{{ $t('enu.docCatList.chooseBlock') }}</option>
                         <option v-for="(b, k) in blocks" :key="k" :value="b.blockId">
@@ -204,7 +204,7 @@
                             </template>
                         </template>
                         <template v-slot:table-busy>
-                            <div class="text-center text-success my-2">
+                            <div class="text-center text-primary my-2">
                                 <b-spinner class="align-middle"></b-spinner>
                                 <strong>Жүктелуде...</strong>
                             </div>
@@ -277,11 +277,11 @@ export default {
                     key: 'docCount',
                     label: 'enu.docCatList.docCount',
                 },
-                {
-                    key: 'maxPoint',
-                    label: 'enu.docCatList.maxPoint',
-                    variant: 'danger'
-                },
+                // {
+                //     key: 'maxPoint',
+                //     label: 'enu.docCatList.maxPoint',
+                //     variant: 'danger'
+                // },
 
             ],
             isSmall: false,

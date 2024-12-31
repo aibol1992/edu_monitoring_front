@@ -72,7 +72,7 @@
                         <template v-slot:cell(status)="row" >                           
                             <b-alert variant="primary" class="status"  show v-if="row.item.status==1" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
                             <b-alert variant="danger" class="status"  show v-if="row.item.status==0" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
-                            <b-alert variant="success" class="status"  show v-if="row.item.status==2" >{{$t('enu.teacherDocList.answered')}}</b-alert>                           
+                            <b-alert variant="primary" class="status"  show v-if="row.item.status==2" >{{$t('enu.teacherDocList.answered')}}</b-alert>                           
                         </template>
                         <template #head(docActions)="data">
                             <span class="text-clr">{{$t(data.label)}}</span>
@@ -83,7 +83,7 @@
                                     <b-button pill size="sm" @click="submitForm(row.item.feedbackId,1)" class="text-right mr-2" variant="primary"  v-b-tooltip="{ title: $t('enu.teacherDocList.viewed')}">
                                         <b-icon icon="check2"></b-icon>                                                    
                                     </b-button>                             
-                                    <b-button pill size="sm" @click="submitForm(row.item.feedbackId,2)"  class="mr-2 "  variant="success" v-b-tooltip :title="$t('enu.teacherDocList.answered')">
+                                    <b-button pill size="sm" @click="submitForm(row.item.feedbackId,2)"  class="mr-2 "  variant="primary" v-b-tooltip :title="$t('enu.teacherDocList.answered')">
                                         <b-icon icon="check2-all" aria-hidden="true"></b-icon>                                
                                     </b-button>
                                 </b-row>

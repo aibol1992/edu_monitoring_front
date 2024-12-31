@@ -1,5 +1,5 @@
 <template>
-    <b-modal id="modal-left" :title="$t('newRecord')" hide-footer v-bind:style="{ 'top': '0', 'left': '0' }">
+    <b-modal id="modal-left" :title="$t('userList.userFormTypeText')" hide-footer v-bind:style="{ 'top': '0', 'left': '0' }">
         <b-form v-on:submit.prevent="submitForm">
             <b-form-row class="mb-3">
 
@@ -13,16 +13,7 @@
                     <b-form-input id="departmentNameRu" v-model="departmentForm.refNameRu" type="text" required
                         :placeholder="$t('enu.departmentList.departmentNameRu')"></b-form-input>
                 </b-col>
-                <b-col sm="auto" md="12">
-                <label for="userType">{{ $t('userList.userFormTypeText') }}</label>
-                <select class="form-control" id="userType" v-model="departmentForm.parentId">
-                  <option value=0>{{ $t('comboChooseText') }}</option>
-
-                  <option v-for="(d, k) in departments" :key="k" :value="d.departmentId">
-                    {{ $i18n.locale() == 'kz' ? d.departmentName : d.departmentNameRu }}
-                  </option>
-                </select>
-              </b-col>
+                
 
             </b-form-row>
             <b-button type="submit" variant="primary" class="mr-2">{{ $t('system.submitButtonText') }}</b-button>

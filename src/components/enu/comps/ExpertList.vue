@@ -54,7 +54,7 @@
                                 @click="deleteRecord">{{ $t('system.deleteButton') }}
                             </b-button>                           -->
                                 
-                            <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')" variant="success"
+                            <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')" variant="primary"
                                 class="mr-2 " @click="updateRecord(row.item.subdivisionId)">
                                 <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
                             </b-button>
@@ -69,7 +69,7 @@
                     </template>
 
                     <template v-slot:table-busy>
-                        <div class="text-center text-success my-2">
+                        <div class="text-center text-primary my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>

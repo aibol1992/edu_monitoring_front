@@ -89,7 +89,7 @@
                     <span style="max-width:100px; word-wrap:break-word; display:inline-block;">
                         <b-row>
                             <b-button pill size="sm" @click="lockUser(row.item.userId)" class="text-right mr-2"
-                                variant="success" v-b-tooltip="{ title: $t('system.accessDenied') }">
+                                variant="primary" v-b-tooltip="{ title: $t('system.accessDenied') }">
                                 <b-icon icon="unlock" aria-hidden="true"></b-icon>
                             </b-button>
 

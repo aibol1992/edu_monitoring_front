@@ -272,7 +272,7 @@
             <br>
             <div class="text-center text-success my-2" v-if="departments==0">           
               <b-spinner class="align-middle"  style="width: 3rem; height: 3rem;" ></b-spinner>              
-              <strong variant="success">Жүктелуде...</strong>              
+              <strong variant="primary">Жүктелуде...</strong>              
             </div>
           </b-col>
           <HeadCathReportTemplate/> 

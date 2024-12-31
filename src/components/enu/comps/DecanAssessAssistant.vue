@@ -7,7 +7,7 @@
                     <h4> <span class="bd-content-title ">{{ $t('teacherModule.decanAssessAssistant') }}</span></h4>
                 </b-col>
                 <b-col lg="1">
-                    <b-button @click="toTeacherDocList" variant="btn btn-outline-success" class="mr-2">{{
+                    <b-button @click="toTeacherDocList" variant="btn btn-outline-primary" class="mr-2">{{
                         $t('system.backbutton') }}</b-button>
                 </b-col>
             </b-row>
@@ -80,7 +80,7 @@
                                 <template v-slot:row-details="row">
                                     <b-card>
                                         <h6>{{ $t('enu.documentList.title') }}</h6>
-                                        <b-table striped :fields="docFields" hover table-variant="success"
+                                        <b-table striped :fields="docFields" hover table-variant="primary"
                                             :items="row.item.docs">
                                             <!-- docCatName name -->
                                             <template #head(docName)="data">
@@ -151,7 +151,7 @@
                                             </template>
                                             <template v-slot:cell(docActions)="row">
                                                 <!-- rastau -->
-                                                <b-button v-if="expertDecanHeadStatus == 1" id=agree variant="success"
+                                                <b-button v-if="expertDecanHeadStatus == 1" id=agree variant="primary"
                                                     size="sm" class="mr-2 mb-2" @click="changeConfirm(row, 1)">
                                                     {{ $t('commissionList.agree') }}
                                                 </b-button>
@@ -254,7 +254,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-success my-2">
+                        <div class="text-center text-primary my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>

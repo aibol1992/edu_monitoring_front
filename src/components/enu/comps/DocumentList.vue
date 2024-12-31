@@ -9,12 +9,12 @@
             <b-col lg="12" class="mb-3">
                 <b-row>
                     <b-col lg="6">
-                        <b-button variant="success" size="sm" class="mr-2" v-b-modal.documentModal>
+                        <b-button size="sm" class="mr-2 btn-clr" v-b-modal.documentModal>
                             <b-icon icon="plus" scale="1.5"></b-icon>
                             {{ $t('system.newButton') }}
                         </b-button>
-                        <b-button variant="success" v-if="selectedRows.length == 1" size="sm" @click="updateRecord"
-                            class="mr-2">{{ $t('system.updateButton') }}</b-button>
+                        <b-button  v-if="selectedRows.length == 1" size="sm" @click="updateRecord"
+                            class="mr-2 btn-clr">{{ $t('system.updateButton') }}</b-button>
                         <b-button variant="danger" v-if="selectedRows.length > 0" size="sm" class="mr-2"
                             @click="deleteRecord">{{ $t('system.deleteButton') }}</b-button>
                     </b-col>
@@ -120,7 +120,7 @@
                             </template>
                         </template>
                         <template v-slot:table-busy>
-                            <div class="text-center text-success my-2">
+                            <div class="text-center text-primary my-2">
                                 <b-spinner class="align-middle"></b-spinner>
                                 <strong>Жүктелуде...</strong>
                             </div>
@@ -178,25 +178,25 @@ export default {
                     label: 'enu.docList.docName',
                     variant: 'info'
                 },
-                {
-                    key: 'maxPoint',
+                // {
+                //     key: 'maxPoint',
 
-                    label: 'enu.blockForm.maxPoint',
-                    variant: 'danger'
-                },
+                //     label: 'enu.blockForm.maxPoint',
+                //     variant: 'danger'
+                // },
 
-                {
-                    key: 'formula',
-                    label: 'enu.addDoc.formulaType',
-                    variant: 'info'
+                // {
+                //     key: 'formula',
+                //     label: 'enu.addDoc.formulaType',
+                //     variant: 'info'
 
-                },
-                {
-                    key: 'agreeDoc',
-                    label: 'enu.addDoc.agreeDoc',
-                    variant: 'info'
+                // },
+                // {
+                //     key: 'agreeDoc',
+                //     label: 'enu.addDoc.agreeDoc',
+                //     variant: 'info'
 
-                },
+                // },
                 {
                     key: 'subdivision',
                     label: 'enu.addDoc.subdivision',

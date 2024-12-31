@@ -63,7 +63,7 @@
               <b-avatar variant="info" :src="imageUrl" size="3em"></b-avatar>
             </template>
             <!-- <b-dropdown-item href="javascript:void(0)">Құпия сөз</b-dropdown-item> -->
-            <b-dropdown-item variant="success" class="align-baseline">
+            <b-dropdown-item variant="primary" class="align-baseline">
               {{ loginedUser.lastName }} {{ loginedUser.firstName }} {{ loginedUser.thirdName }}
             </b-dropdown-item>
 

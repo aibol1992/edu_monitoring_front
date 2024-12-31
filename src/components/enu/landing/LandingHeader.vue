@@ -1,10 +1,10 @@
 <template>
-    <div>
-        <b-navbar toggleable="lg" type="dark" class="fixed-top header-color" >
+    <div >
+        <b-navbar toggleable="lg" type="dark" class="fixed-top pt-4 " >
             <!--style="background: linear-gradient(90deg,#0a8323 0,#06ca2d)" -->
             <b-navbar-brand href="/#/home">
                 <b-navbar-brand href="/#/home">
-                    <img width="140" src="@/assets/logo-bl.svg" alt="Kitten">
+                    <!-- <img width="140" src="@/assets/logo-bl.svg" alt="Kitten"> -->
                 </b-navbar-brand>
             </b-navbar-brand>
 
@@ -12,17 +12,27 @@
             <b-collapse id="nav-collapse" is-nav>
                 <b-navbar-nav>
                     <b-nav-item href="/#/home">
-                        <span class="text-uppercase text-light h5">{{ $t('enu.landing.mainMenu.top100') }}</span>
+                        <span class="h5" style="color:black;  font-weight: normal">{{ $t('enu.landing.mainMenu.top100') }}</span>
                     </b-nav-item>
                 </b-navbar-nav>
                 <!-- Right aligned nav items -->
                 <b-navbar-nav class="ml-auto">
-                    <b-button size="sm" variant="light" class="mr-3 " v-b-modal.loginModal>
-                        <b-icon icon="person" aria-hidden="true"></b-icon>                         
-                        {{ $t('system.loginTxt') }}</b-button>
-                    <b-nav-item class="ml-auto mr-3" href="/#/contactus">
-                        <b-icon icon="telephone" font-scale="1.7" aria-hidden="true"></b-icon>
-                    </b-nav-item>
+                   
+                    <b-nav-item-dropdown right>
+                        <template #button-content>
+                            <b-icon icon="telephone" aria-hidden="true"></b-icon>
+                            {{ $t('enu.system.contactUsTxt') }}
+                        </template>
+                        <b-dropdown-item>
+                            <template #default>
+                                <p>ААЖ-ның сұрақтары бойынша / По вопросам работы АИС:</p>
+                                <p>Садвокасов Рустем Калиаскарович, Tел: 31-215, Email: <a href="mailto:sadvokassov_rk@enu.kz">sadvokassov_rk@enu.kz</a></p>
+                                <hr>
+                                <p>ААЖ-ның техникалық сұрақтары бойынша / По техническим вопросам работы АИС:</p>
+                                <p>Бесембаева Айғаным Қанағатқызы, Tел: 31-182, Email: <a href="mailto:bessembayeva_ak_1@enu.kz">bessembayeva_ak_1@enu.kz</a></p>
+                            </template>
+                        </b-dropdown-item>
+                    </b-nav-item-dropdown>
                     <!-- <b-button size="danger" class="mr-2" v-b-modal.userModal>{{$t('system.regTxt')}}</b-button> -->
                     <b-nav-item-dropdown right>
                         <template #button-content>
@@ -39,42 +49,7 @@
             </b-collapse>
         </b-navbar>        
 
-        <b-modal id="loginModal" :title="$t('system.loginTxt')" hide-footer>
-            <b-form v-on:submit.prevent="handleLoginFormSubmit">
-                <b-form-row class="mb-3">
-
-                    <b-col sm="auto" md="12">
-                        <label for="userName">{{ $t('system.login.userName') }}</label>
-                        <b-form-input id="userName" v-model="login.username" type="text" required></b-form-input>
-                    </b-col>
-                    <b-col sm="auto" md="12">
-                        <label for="userPassword">{{ $t('system.login.userPassword') }}</label>
-                        <div v-if="!passwordHidden">
-                            <b-input-group>
-                                <b-form-input id="userPassword" v-model="login.password" type="password"
-                                    required></b-form-input>
-                                <b-input-group-prepend is-text>
-                                    <b-icon icon="eye" @click="hidePassword"></b-icon>
-                                </b-input-group-prepend>
-
-                            </b-input-group>
-                        </div>
-                        <div v-if="passwordHidden">
-                            <b-input-group>
-                                <b-form-input id="userPassword" v-model="login.password" type="text"
-                                    required></b-form-input>
-                                <b-input-group-prepend is-text>
-                                    <b-icon icon="eye-slash" @click="showPassword"></b-icon>
-                                </b-input-group-prepend>
-                            </b-input-group>
-                        </div>
-                    </b-col>
-
-                </b-form-row>
-                <b-button type="submit" class="mr-2 btn-clr">{{ $t('system.loginTxt') }}</b-button>
-
-            </b-form>
-        </b-modal>
+       
     </div>
 </template>
 <script>
@@ -241,27 +216,32 @@ export default {
 }
 
 </script>
+
+
+
 <style>
+
+
 .header-color {
-    background-color:  #15a877ed
+    background-color:  #203277;
 }
 
 .text-clr {
-    color: #089667ed;
+    color: #203277;;
     font-size:0.9em
 }
 
 .btn-clr {
-    background-color:#15a877ed
+    background-color:#203277;
 }
 .btn-outline-clr {
-    border-color: #07b192ed;
-    color: #07b192ed;
+    border-color: #203277;
+    color: #203277;
     background-color: #ffffffed;
 }
 .custom-pagination .page-item.active .page-link {
-  background-color: #15a877ed; 
-  border-color: #1bba9eed;
+  background-color: #203277; 
+  border-color:#203277;
   color: #fff
 }
 .custom-pagination .page-item .page-link {

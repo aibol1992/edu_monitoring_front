@@ -30,11 +30,12 @@
                         allowfullscreen></iframe>
                 </b-row>
             </b-col> -->
+            
             <b-col  class="pt-3 float-right">
-                <b-button @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')" variant="btn btn-outline-success"
-                    class="mr-2 ">{{ $t('system.backbutton') }}</b-button>
+                <b-button @click="toCommissionList" v-if="hasRole('ROLE_CHECKER')" 
+                    class="mr-2 btn-outline-clr ">{{ $t('system.backbutton') }}</b-button>
                 <b-button @click="toTeacherDocList" v-if="hasRole('ROLE_DECAN') "
-                    variant="btn btn-outline-success" class="mr-2">{{ $t('system.backbutton') }}</b-button>                
+                    variant="btn btn-outline-primary" class="mr-2">{{ $t('system.backbutton') }}</b-button>                
             </b-col>
             <b-col class="pt-3 text-right">
                 <strong>{{ $t('system.recordCountText') }}:</strong> {{ totalRows }}
@@ -129,7 +130,7 @@
                         <br>
                     </template>
                     <template #head(agreeComment)="data">
-                        <span class="text-clr">{{ $t(data.label) }}</span>
+                        <span class="text-clr">{{$t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(agreeComment)="row">
                         <span style="max-width:300px; word-wrap:break-word; display:inline-block;">{{
@@ -139,9 +140,9 @@
                         <span class="text-clr">{{ $t(data.label) }}</span>
                     </template>
                     <template v-slot:cell(status)="row">
-                        <b-alert variant="success" class="status" show v-if="row.item.checkedUserId != null">{{
+                        <b-alert variant="primary" class="status" show v-if="row.item.checkedUserId !=0">{{
                             $t('enu.teacherDocList.viewed') }}</b-alert>
-                        <b-alert variant="danger" class="status" show v-if="row.item.checkedUserId == null">{{
+                        <b-alert variant="danger" class="status" show v-if="row.item.checkedUserId == 0">{{
                             $t('enu.teacherDocList.notViewed') }}</b-alert>
                     </template>
                     <template #head(docActions)="data">
@@ -149,15 +150,21 @@
                     </template>
                     <template v-slot:cell(docActions)="row">
                         <b-row>
-                            <b-button v-if="compExpertStatus == true" variant="primary" v-b-tooltip
+                            <!-- <b-button v-if="compExpertStatus == true" variant="primary" v-b-tooltip
                                 :title="$t('commissionList.agreeOrdisagree')" size="sm" class="mr-2"
                                 @click="changeConfirm(row)">
-                                <!-- {{$t('commissionList.agreeOrdisagree')}} -->
                                 <b-icon icon="chat-text"></b-icon>
-                            </b-button>
-                            <!-- <b-button  v-if="compExpertStatus==true"  v-b-tooltip :title="$t('commissionList.addDocument')" variant="success"  size="sm" class="mr-2" @click="postConfirm(row,1)">
-                                <b-icon icon="plus"></b-icon> 
                             </b-button> -->
+                            <b-button pill v-if="compExpertStatus==1"   size="sm" v-b-tooltip="{ title: $t('commissionList.agree')}" 
+                            id=agree variant="primary"  class="mr-2" @click="changeConfirm(row,1)">
+                                <b-icon icon="check-circle"></b-icon>                                                    
+                            </b-button>                                                
+                                <!-- rastamau -->
+                            <b-button pill v-if="compExpertStatus==1"  size="sm" variant="danger" v-b-tooltip :title="$t('commissionList.disagree')"  
+                            class="mr-2" @click="changeConfirm(row,0)">
+                                <b-icon icon="bookmark-x-fill"></b-icon>                                                        
+                            </b-button>
+                           
                         </b-row>
                     </template>
 
@@ -274,8 +281,8 @@ export default {
         //     EventBus.$emit('postTechConfirm', docRow.item.userId, docRow.item.blockId, docRow.item.userName, isExpert);
         // },
 
-        changeConfirm(docRow) {
-            EventBus.$emit('changeTeacherConfirm', docRow.item.complaintId);
+        changeConfirm(docRow,status) {
+            EventBus.$emit('complaintConfirm', docRow.item.complaintId,status,docRow.item.reletedDocId,docRow.item.fileName);
         },
 
         hasRole(roleName) {

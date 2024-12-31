@@ -67,16 +67,16 @@
                         :placeholder="$t('enu.docForm.docNameRu')"
                     ></b-form-input>
                 </b-col> -->
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="docUrlId">{{ $t('enu.docList.chooseInfo') }}</label>
                     <select v-model="documentForm.docInfo" class="form-control">
                         <option value=0>{{ $t('comboChooseText') }}</option>
                         <option value=1>{{ $t('enu.info.url') }}</option>
                         <option value=2>{{ $t('enu.addDoc.file') }}</option>
                     </select>
-                </b-col>
+                </b-col> -->
 
-                <b-col sm="auto" lg="12" md="12" v-if="documentForm.docInfo == 1">
+                <!-- <b-col sm="auto" lg="12" md="12" v-if="documentForm.docInfo == 1">
 
                     <label for="docUrlId">{{ $t('enu.docForm.docUrl') }}</label>
                     <b-form-input id="docUrl" v-model="documentForm.docUrl" type="text" required
@@ -96,7 +96,7 @@
                     <b-form-input id="docFilesRu" v-model="documentForm.docUrlRu" type="text" required
                         :placeholder="$t('enu.docForm.docFileRu')"></b-form-input>
                 </b-col>
-                
+                -->
                 <b-col sm="auto" lg="12" md="12">
 
                     <label for="docWarning">{{ $t('enu.documentForm.docWarning') }}</label>
@@ -118,19 +118,18 @@
                         </option>
                     </select>
 
-                </b-col>
+                </b-col> 
 
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="docValueId">{{ $t('enu.docList.chooseValue') }}</label>
                     <select v-model="documentForm.docType" class="form-control" @click="formulaSetDefoult(documentForm.docType)">
                         <option value=0>{{ $t('comboChooseText') }}</option>
                         <option value=3>{{ $t('enu.addDoc.formulaType') }}</option>
-                        <!-- <option value=2>{{$t('enu.addDoc.san')}}</option> -->
                         <option value=1>{{ $t('enu.addDoc.text') }}</option>
                     </select>
-                </b-col>
+                </b-col> -->
 
-                <b-col sm="auto" lg="12" md="12" v-if="documentForm.docType == 3">
+                <!-- <b-col sm="auto" lg="12" md="12" v-if="documentForm.docType == 3">
                     <label for="formula">{{ $t('enu.docForm.formula') }}</label>
                     <b-form-input id="formula" v-model="documentForm.formula" type="text" required
                         :placeholder="$t('enu.docForm.formula')"></b-form-input>
@@ -148,17 +147,17 @@
                     <label for="canAddDocCount">{{ $t('enu.docForm.canAddDocCount') }}</label>
                     <b-form-input id="canAddDocCount" v-model="documentForm.canAddDocCount" type="text" required
                         :placeholder="$t('enu.docForm.canAddDocCount')"></b-form-input>
-                </b-col>
+                </b-col> -->
 
                 <b-col sm="auto" md="12">
                     <label for="teacherView">{{ $t('enu.docForm.teacherView') }}</label>
                     <b-form-checkbox id="teacherView" v-model="documentForm.teacherView"></b-form-checkbox>
                 </b-col>
 
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="negative">{{ $t('enu.addDoc.negative') }}</label>
                     <b-form-checkbox id="negative" v-model="documentForm.negative"></b-form-checkbox>
-                </b-col>
+                </b-col> -->
 
 
             </b-form-row>
@@ -263,10 +262,10 @@ export default {
                 })
                 return;
             }
-            if (this.documentForm.docType == 0) {
-                alert("error no docType");
-                return;
-            }
+            // if (this.documentForm.docType == 0) {
+            //     alert("error no docType");
+            //     return;
+            // }
             axios.post(apiDomain + '/admin/enu/kpi/postdocument', this.documentForm, { headers: getHeader() })
                 .then((response) => {
                     this.clearForm();

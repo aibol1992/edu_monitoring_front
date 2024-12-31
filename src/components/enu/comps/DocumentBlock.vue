@@ -34,11 +34,11 @@
                             <b-form-input id="blockNameRu" v-model="blockForm.blockNameRu" type="text" required
                                 :placeholder="$t('enu.blockForm.blockNameRu')"></b-form-input>
                         </b-col>
-                        <b-col sm="auto" md="12">
+                        <!-- <b-col sm="auto" md="12">
                             <label for="maxValue">{{ $t('enu.blockForm.maxPoint') }}</label>
                             <b-form-input id="maxValue" v-model="blockForm.maxValue" type="number" step="any" required
                                 :placeholder="$t('enu.blockForm.maxPoint')"></b-form-input>
-                        </b-col>
+                        </b-col> -->
                     </b-form-row>
                     <b-button type="submit" size="sm" variant="primary" class="mr-2">{{ $t('system.submitButtonText')
                     }}</b-button>

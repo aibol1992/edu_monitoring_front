@@ -37,7 +37,7 @@
                             <span class="text-clr">{{$t(data.label)}}</span>
                         </template>
                         <template v-slot:cell(content)="row">
-                            <b-alert variant="success" show v-if="row.item.isActive==1" >
+                            <b-alert variant="primary" show v-if="row.item.isActive==1" >
                                 <div v-if="$i18n.locale()=='kz'"  v-html="row.item.content"></div>  
                                 <div v-if="$i18n.locale()=='ru'"  v-html="row.item.contentRu"></div>  
                             </b-alert> 
@@ -68,7 +68,7 @@
                         <template v-slot:cell(status)="row" >
                             <b-alert variant="primary" class="status"  show v-if="row.item.status==1" >{{$t('enu.teacherDocList.viewed')}}</b-alert>
                             <b-alert variant="danger" class="status"  show v-if="row.item.status==0" >{{$t('enu.teacherDocList.notViewed')}}</b-alert>
-                            <b-alert variant="success" class="status"  show v-if="row.item.status==2" >{{$t('enu.teacherDocList.answered')}}</b-alert>
+                            <b-alert variant="primary" class="status"  show v-if="row.item.status==2" >{{$t('enu.teacherDocList.answered')}}</b-alert>
                         </template>
                       
 

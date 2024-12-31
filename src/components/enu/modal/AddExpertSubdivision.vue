@@ -1,5 +1,5 @@
 <template>
-    <b-modal id="modalSd" :title="$t('newRecord')" hide-footer>
+    <b-modal id="modalSd" :title="$t('userList.subdivisionName')" hide-footer>
         <b-form v-on:submit.prevent="submitForm">
             <b-form-row class="mb-3">
 

@@ -16,7 +16,7 @@
                             <span class="text-clr">{{ $t(data.label) }}</span>
                         </template>
                         <template v-slot:cell(content)="row">
-                            <b-alert variant="success" show v-if="row.item.isActive == 1">
+                            <b-alert variant="primary" show v-if="row.item.isActive == 1">
                                 <div v-if="$i18n.locale() == 'kz'" v-html="row.item.content"></div>
                                 <div v-if="$i18n.locale() == 'ru'" v-html="row.item.contentRu"></div>
                             </b-alert>
@@ -46,7 +46,7 @@
                         <template v-slot:cell(docActions)="row">
                             <b-row>
                                 <b-button pill size="sm" @click="submitForm(row.item.contentId)"
-                                    v-b-tooltip="{ title: $t('commissionList.agree') }" id=agree variant="success" class="mr-2">
+                                    v-b-tooltip="{ title: $t('commissionList.agree') }" id=agree variant="primary" class="mr-2">
                                     <b-icon icon="check-circle"></b-icon>
                                 </b-button>
                                 <b-button pill size="sm" @click="updateRecord(row.item.contentId)" class="mr-2 "

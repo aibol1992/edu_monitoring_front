@@ -2,7 +2,7 @@
     <b-row>
         <b-col lg="12" class="pt-2">
             <b-col lg="1">                     
-                <br> <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-success" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+                <br> <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-primary" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
             </b-col> 
             <h5 class="text-center text-success pl-2">{{$t('enu.refUniver.reportCathedra')}}</h5><br>
             <b-col lg="3">                    
@@ -21,7 +21,7 @@
 
             <div>
                 <div v-if="isDataLoaded==false">
-                    <div class="text-center text-success my-2">
+                    <div class="text-center text-primary my-2">
                         <b-spinner class="align-middle"></b-spinner>
                         <strong>Жүктелуде...</strong>
                     </div>
@@ -75,6 +75,7 @@
 <script>
 import {apiDomain,getHeader,logoutMain} from "@/config/config";
 import axios from 'axios';
+import { EventBus } from '@/EventBus.js';
 
 export default {
     name : "RefortUniversity",
@@ -138,27 +139,7 @@ export default {
         }
     },
     methods:{
-        // countGifts(moneyVolume) {
-        //     const count = this.reportData.HEADCATHEDRA[moneyVolume] || 0;
-        //     return count;
-        // },
-        // totalGiftCount() {
-        //     const totalCount = Object.values(this.reportData.HEADCATHEDRA).reduce((acc, count) => acc + count, 0);
-        //     return totalCount;
-        // },
         
-        // sumColumn() {
-        //     let totalDecan = 0;
-        //     const decanElements = document.querySelectorAll('#headcath');         
-        //     decanElements.forEach((element) => {
-        //         const value = parseInt(element.textContent);
-        //         if (!isNaN(value)) {
-        //             totalDecan += value;
-        //         }
-        //     });
-        //     return totalDecan;
-        // },
-
         sumColumn() {
             let totalSum = 0;
             for (const gift of this.giftTemlates) {
@@ -191,25 +172,16 @@ export default {
         },
         
         toSuperviserHeadCathedraForReport(){
-            this.$router.push({name:"SuperviserHeadCathedraForReport"});
+            this.$router.push({name:"SuperviserAllReport"});
         },
        
-        // getReportData(){            
-        //     axios.post(apiDomain+'/admin/enu/expert/headrepcalc',{depId:this.departmentId},{headers:getHeader()})
-        //     .then(response=>{
-        //       this.reportData=response.data;
-        //       this.isDataLoaded = true;              
-        //     })
-        //     .catch((error) => {
-        //       alert("Қате :",error.message);
-        //     })
-        // },
-         
+                
         getReportData() { 
             this.isDataLoaded=false;
             axios
-            .post(apiDomain + '/admin/enu/report/headcathforrep', {
+            .post(apiDomain + '/admin/enu/report/decanlistforrep', {
                 perPage: 1000,
+                blockId:this.blockId,
                 currentPage: 1,
                 filter: "",
                 departmentId: this.departmentId,
@@ -221,7 +193,7 @@ export default {
             .then(response => {          
                 this.responseData=response.data;
                 this.getRefs(15);
-                this.getRefs(42); 
+                this.getRefs(43); 
                 this.isDataLoaded=true;
             })
             .catch(error => {
@@ -243,7 +215,7 @@ export default {
                 if(refType==15){
                     this.departments=response.data;                   
                 }               
-                if(refType==42){
+                if(refType==43){
                     this.giftTemlates=response.data;
                 }
                            
@@ -252,10 +224,12 @@ export default {
                 alert("Қате :",error.message);
             }) 
         },
-      
+        reloadBlockId(blockId){
+            this.blockId=blockId;
+        }
     },
     created(){   
-                 
+        EventBus.$on("backrefresh", (blockId) => this.reloadBlockId(blockId));      
         this.getReportData();
     },
         

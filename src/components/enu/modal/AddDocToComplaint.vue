@@ -112,6 +112,7 @@ export default {
                 docName: "",
                 comment: "",
                 compFile: null,
+                reletedDocId:0
 
             },
 
@@ -129,6 +130,8 @@ export default {
         selectDocument(selectedItem) {
             const docId = selectedItem.docId;
             this.compForm.docId = docId;
+            const relDocId = selectedItem.reletedDocId;
+            this.compForm.reletedDocId=relDocId;
             this.selectedDoc = selectedItem;
         },
 
@@ -276,6 +279,7 @@ export default {
                 docName: "",
                 comment: "",
                 compFile: null,
+                reletedDocId:0
 
             },
                 this.selectedDoc = {};

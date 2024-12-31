@@ -6,7 +6,7 @@
       </h3>
     </b-col>
     <b-col lg="4" class="mt-3">
-      <Structure />
+      <DepartmentList />
     </b-col>
     <b-col lg="8" class="mt-3">
       <b-row>
@@ -50,6 +50,7 @@
               </select>
 
             </b-col>
+            
             <b-col lg="6">
               <select class="form-control w-100" id="roleId" v-model="roleId" @change="refreshTable()">
                 <option value=0>{{ $t('comboChooseText') }}</option>
@@ -103,13 +104,13 @@
             {{ $i18n.locale() == 'kz' ? row.item.roleName : row.item.roleNameRu }}
           </template>
 
-          <template #head(workPosition)="data">
+          <!-- <template #head(workPosition)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
           </template>
 
           <template v-slot:cell(workPosition)="row">
             {{ $i18n.locale() == 'kz' ? row.item.workPosition : row.item.workPositionRu }}
-          </template>
+          </template> -->
 
           <template #head(subdivisionName)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
@@ -126,7 +127,12 @@
           <template v-slot:cell(departmentName)="row">
             <span>{{ $i18n.locale() == 'kz' ? row.item.departmentName : row.item.departmentNameRu }}</span>
           </template>
-
+          <template #head(cathedraName)="data">
+            <span class="text-clr">{{ $t(data.label) }}</span>
+          </template>
+          <template v-slot:cell(cathedraName)="row">
+            {{ $i18n.locale() == 'kz' ? row.item.cathedraName : row.item.cathedraNameRu }}
+          </template>
 
           <template #head(phoneNumber)="data">
             <span class="text-clr">{{ $t(data.label) }}</span>
@@ -139,7 +145,7 @@
           <template v-slot:cell(docActions)="row">       
             <b-row>
               <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')"
-              variant="success" class="mr-2 " @click="updateRecord(row.item.userId)">
+              variant="primary" class="mr-2 " @click="updateRecord(row.item.userId)">
               <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
             </b-button>
           
@@ -161,7 +167,7 @@
           </template>
 
           <template v-slot:table-busy>
-            <div class="text-center text-success my-2">
+            <div class="text-center text-primary my-2">
               <b-spinner class="align-middle"></b-spinner>
               <strong>Жүктелуде...</strong>
             </div>
@@ -205,15 +211,15 @@
                 </select>
               </b-col>
               <b-col sm="auto" md="12">
-                <label for="userType">{{ $t('enu.landing.teacherForm.workPosition') }}</label>
-                <select class="form-control" id="userType" v-model="userForm.positionId">
-                  <option value=0>{{ $t('comboChooseText') }}</option>
+                <label for="cathedra">{{ $t('enu.doccathedraList.chooseBlock') }}</label>
 
-                  <option v-for="(p, k) in positions.filter(p => p.departmentId == userForm.departmentId)" :key="k"
-                    :value="p.positionId">
-                    {{ $i18n.locale() == 'kz' ? p.positionName : p.positionNameRu }}
-                  </option>
+                <select v-model="userForm.cathedraId" id="cathedraId" class="form-control">
+                  <option value=0>{{ $t('comboChooseText') }} </option>
+                  <option v-for="(c, k) in cathedraes.filter(c => c.departmentId == userForm.departmentId)" :key="k"
+                    :value=c.cathedraId>
+                    {{ $i18n.locale() == 'kz' ? c.cathedraName : c.cathedraNameRu }}</option>
                 </select>
+
               </b-col>
 
               <!-- <b-col sm="auto" md="12">
@@ -256,6 +262,7 @@
             <b-button type="reset" variant="danger">{{ $t('system.cancelButtonText') }}</b-button>
           </b-form>
         </b-modal>
+       
       </b-row>
     </b-col>
   </b-row>
@@ -264,15 +271,15 @@
 <script>
 import axios from 'axios';
 import { apiDomain, getHeader, logoutMain } from "../config/config";
-//import DepartmentList from "@/components/enu/comps/DepartmentList";
+import DepartmentList from "@/components/enu/comps/DepartmentList";
 import Vue from 'vue'
-import Structure from './enu/comps/Structure.vue';
+
 export default {
 
   name: 'Users',
   components: {
-    //DepartmentList,
-    Structure
+    DepartmentList,
+    
   },
   data() {
     return {
@@ -295,14 +302,19 @@ export default {
           key: 'roleName',
           label: 'userList.role',
         },
-        {
-          key: 'workPosition',
-          label: 'enu.landing.teacherForm.workPosition',
-        },
+        // {
+        //   key: 'workPosition',
+        //   label: 'enu.landing.teacherForm.workPosition',
+        // },
 
         {
           key: 'departmentName',
           label: 'userList.departmentName',
+        },
+
+        {
+          key: 'cathedraName',
+          label: 'userList.cathedraName',
         },
 
 

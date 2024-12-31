@@ -10,10 +10,10 @@
                 <b-icon icon="plus" scale="1.5"></b-icon>
                 {{ $t('system.newButton') }}
             </b-button>
-            <b-button size="sm" @click="showUploadModal" class="mr-2 btn-clr" v-b-tooltip
+             <!-- <b-button size="sm" @click="showUploadModal" class="mr-2 btn-clr" v-b-tooltip
                 :title="$t('enu.block.updateList')">
                 <b-icon icon="arrow-clockwise" scale="1"></b-icon>
-            </b-button>
+            </b-button> -->
 
         </b-col>
         <b-row>
@@ -60,7 +60,7 @@
                     </template>
                     <template v-slot:cell(docActions)="row">
                         <b-row>                                
-                            <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')" variant="success"
+                            <b-button pill size="sm" v-b-tooltip :title="$t('system.updateButton')" variant="primary"
                                 class="mr-2 " @click="updateRecord(row.item.departmentId)">
                                 <b-icon icon="pencil-square" aria-hidden="true"></b-icon>
                             </b-button>
@@ -75,7 +75,7 @@
                     </template>
 
                     <template v-slot:table-busy>
-                        <div class="text-center text-success my-2">
+                        <div class="text-center text-primary my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>
@@ -84,19 +84,7 @@
                 
             </b-col>
            
-            <b-col lg="12">
-                <b-modal ref="confirm-modal" hide-footer :title="$t('system.confirmMsg')" @hide="hideModal">
-                    <b-overlay :show="delOverlay" rounded="sm">
-                        <div class="d-block text-center">
-                            <h4>{{ $t('enu.loading.smartenu') }}</h4>
-                        </div>
-                        <b-button class="mt-3 " size="sm" variant="outline-success" block @click="udateStructure">{{
-                            $t('commissionList.agree') }}</b-button>
-                        <b-button class="mt-2" size="sm" variant="outline-danger" block @click="hideModal">{{
-                            $t('system.cancelButtonText') }}</b-button>
-                    </b-overlay>
-                </b-modal>
-            </b-col>
+            
             <b-col lg="12">
                 <b-pagination v-model="currentPage" :total-rows="totalRows" :per-page="perPage" align="fill" size="sm"
                     class="my-0 custom-pagination"></b-pagination>
@@ -276,8 +264,5 @@ export default {
 </script>
 
 <style scoped>
-.text-clr {
-    color: #089667ed;
-    font-size:0.9em
-}
+
 </style>

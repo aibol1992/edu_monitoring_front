@@ -4,7 +4,7 @@
     <b-col lg="12">  
       <b-row>
         <b-col lg="1" class="pt-2">                     
-          <b-button  @click="toSuperviserTecherForReport" variant="btn btn-outline-success" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+          <b-button  @click="toSuperviserTecherForReport" variant="btn btn-outline-primary" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
         </b-col>  
         <b-col class="pt-3 text-center">
           <h5><strong >{{$i18n.locale()=='kz'? shortenBlockName(blockName):shortenBlockName(blockNameRu)}}</strong></h5> 
@@ -29,7 +29,7 @@
       </b-row> 
      
       <div v-if="result==0" class="my-2">
-        <div class="text-center text-success my-2">
+        <div class="text-center text-primary my-2">
             <b-spinner class="align-middle"></b-spinner>
             <strong>Жүктелуде...</strong>
         </div>

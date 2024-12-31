@@ -65,7 +65,7 @@
                             
                             <b-col lg="12" class="pt-3">
                                 
-                                 <b-alert variant="success" show v-if="selectedDoc.docId>0" >
+                                 <b-alert variant="primary" show v-if="selectedDoc.docId>0" >
                                  
                                     <span> {{$t('enu.teacherForm.successDoc')+':' }} 
                                         <strong>{{  $i18n.locale()=='kz' ? selectedDoc.docUrl : selectedDoc.docUrlRu }} </strong> </span><br>

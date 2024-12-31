@@ -3,15 +3,15 @@
     <b-col lg="12"> 
       <b-row>
         <b-col lg="1" class="pt-3" >                     
-         <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-success" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
+         <b-button  @click="toSuperviserHeadCathedraForReport" variant="btn btn-outline-primary" size="sm" class="mr-2 no-print">{{$t('system.backbutton')}}</b-button> 
         </b-col>
         <b-col class="pt-3 text-center">
           <h5><strong >{{$i18n.locale()=='kz'? shortenBlockName(blockName):shortenBlockName(blockNameRu)}}</strong></h5> 
-          <b-row>
+          <!-- <b-row>
             <b-col class="text-center">
               <h5><strong >{{ $t('enu.chart.medlePersent') }}</strong>{{averagePersent}}% </h5> 
             </b-col>   
-          </b-row>
+          </b-row> -->
         </b-col>                    
       </b-row>       
       <b-row class="my-2">
@@ -28,7 +28,7 @@
       </b-row> 
      
       <div v-if="isLoad!=false" class="my-2">
-        <div class="text-center text-success my-2">
+        <div class="text-center text-primary my-2">
             <b-spinner class="align-middle"></b-spinner>
             <strong>Жүктелуде...</strong>
         </div>
@@ -90,7 +90,7 @@ export default {
   
   methods: {
     toSuperviserHeadCathedraForReport(){
-      this.$router.push({name:"SuperviserHeadCathedraForReport"});
+      this.$router.push({name:"SuperviserAllReport"});
     }, 
     printPage(){            
       window.print();            
@@ -108,11 +108,12 @@ export default {
         this.myChart.destroy();
       }
       axios
-      .post(apiDomain + '/admin/enu/report/headcathforrep', {
+      .post(apiDomain + '/admin/enu/report/decanlistforrep', {
         perPage: 1000,
         currentPage: 1,
         filter: "",
         departmentId: 0,
+        blockId:this.blockId,
         cathedraId: 0,
         roleId: 0
       }, {
@@ -281,6 +282,9 @@ export default {
         }
         return [];
       });
+    },
+    reloadBlockId(blockId){
+      this.blockId=blockId;
     }  
   },
 
@@ -291,7 +295,8 @@ export default {
     this.getRefs('docView');
   },
   created(){
-      var vm = this;
+      var vm = this;  
+      EventBus.$on("backrefresh", (blockId) => vm.reloadBlockId(blockId)); 
       EventBus.$on("pushRoleToChartDepartment", (blockRole)=>{vm.changeBlockRole(blockRole)} );
   }
   

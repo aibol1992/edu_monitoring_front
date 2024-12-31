@@ -94,7 +94,7 @@
                                 <template v-slot:row-details="row">
                                     <b-card>
                                         <h6>{{ $t('enu.documentList.title') }}</h6>
-                                        <b-table striped :fields="docFields" hover table-variant="success"
+                                        <b-table striped :fields="docFields" hover table-variant="primary"
                                             :items="row.item.docs">
                                             <!-- docCatName name -->
                                             <template #head(docName)="data">
@@ -167,7 +167,7 @@
 
                             <b-row>
                                 <b-col lg="12" class="text-right py-2">
-                                    <b-button size="sm" variant="success" @click="row.toggleDetails">{{
+                                    <b-button size="sm" variant="primary" @click="row.toggleDetails">{{
                                         $t('enu.system.closeSubCategory') }}</b-button>
                                 </b-col>
                             </b-row>
@@ -213,7 +213,7 @@
                         </template>
                     </template>
                     <template v-slot:table-busy>
-                        <div class="text-center text-success my-2">
+                        <div class="text-center text-primary my-2">
                             <b-spinner class="align-middle"></b-spinner>
                             <strong>Жүктелуде...</strong>
                         </div>
