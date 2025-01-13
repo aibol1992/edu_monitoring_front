@@ -149,10 +149,10 @@
                         :placeholder="$t('enu.docForm.canAddDocCount')"></b-form-input>
                 </b-col> -->
 
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="teacherView">{{ $t('enu.docForm.teacherView') }}</label>
                     <b-form-checkbox id="teacherView" v-model="documentForm.teacherView"></b-form-checkbox>
-                </b-col>
+                </b-col> -->
 
                 <!-- <b-col sm="auto" md="12">
                     <label for="negative">{{ $t('enu.addDoc.negative') }}</label>

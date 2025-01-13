@@ -77,7 +77,7 @@
                             <b-icon icon="lock" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.addAppelExpert") }} </span>
                         </b-button>
-                        <b-button class="mr-2 my-2" size="sm" @click="showGiftForSub" v-if="giftStatusForSub == true"
+                        <!-- <b-button class="mr-2 my-2" size="sm" @click="showGiftForSub" v-if="giftStatusForSub == true"
                             variant="outline-primary">
                             <b-icon icon="unlock" class="mr-2" aria-hidden="true"></b-icon>
                             <span>{{ $t("blockList.lockGiftForSub") }} </span>
@@ -97,7 +97,7 @@
                             variant="outline-danger">
                             <b-icon icon="cash-stack" aria-hidden="true" class="mr-2"></b-icon>
                             <span>{{ $t("blockList.addGift") }} </span>
-                        </b-button>
+                        </b-button> -->
 
                     </b-row>
                 </b-col>
@@ -307,7 +307,8 @@ export default {
                 blockId: 0
             },
             docCatPersentBall: [],
-            
+            years:[],
+            blocks:[]
 
         }
     },

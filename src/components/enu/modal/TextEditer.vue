@@ -30,7 +30,7 @@
       <br>
       <b-button @click="submitForm" variant="primary" class="mr-2">{{ $t('system.submitButtonText') }}</b-button>
       <b-button @click="hideModal" variant="danger">{{ $t('system.close') }}</b-button>
-      <ContentHistory :refreshRecordTable="refreshRecordTable" />
+      <ContentHistory />
     </b-modal>
 
   </b-row>
@@ -155,9 +155,7 @@ export default {
     },
   },
 
-  created() {
-    this.getRefs(25);
-  },
+  
   mounted() {
     var vm = this;
     EventBus.$on("toContentUpdate", (rData) => vm.onModalShow(rData));

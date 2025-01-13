@@ -62,7 +62,7 @@
 
                     </b-table>
                     <b-modal ref="confirm-modal" hide-footer :title="$t('system.confirmMsg')" @hide="hideModal">
-                        <b-overlay :show="delOverlay" rounded="sm">
+                        <b-overlay  rounded="sm">
 
                             <b-button class="mt-3 " size="sm" variant="outline-danger" block
                                 @click="deleteCont">Ok</b-button>

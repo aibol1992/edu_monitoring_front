@@ -437,4 +437,5 @@ export default {
 	"enu.teacherlist.reportandplanDownload":"Жоспар мен Есеп жүктеп алу",
 	"enu.teacherlist.planDownload":"Жоспар файлы",
 	"enu.teacherlist.reportDownload":"Есеп файлы",
+	"enu.teacherlist.twoFileSame":"Файдардың аты бірдей болуға болмайды!",
 	};

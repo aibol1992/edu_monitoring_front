@@ -5,10 +5,10 @@
         <span class="bd-content-title">{{ $t('enu.userList.mainTitle') }}</span>
       </h3>
     </b-col>
-    <b-col lg="4" class="mt-3">
+    <!-- <b-col lg="4" class="mt-3">
       <DepartmentList />
-    </b-col>
-    <b-col lg="8" class="mt-3">
+    </b-col> -->
+    <b-col lg="12" class="mt-3 ">
       <b-row>
         <b-col lg="12">
           <h5>
@@ -271,14 +271,14 @@
 <script>
 import axios from 'axios';
 import { apiDomain, getHeader, logoutMain } from "../config/config";
-import DepartmentList from "@/components/enu/comps/DepartmentList";
+// import DepartmentList from "@/components/enu/comps/DepartmentList";
 import Vue from 'vue'
 
 export default {
 
   name: 'Users',
   components: {
-    DepartmentList,
+    // DepartmentList,
     
   },
   data() {
@@ -390,7 +390,7 @@ export default {
     },
 
     deleteRecord(userId) {
-      let warn = confirm("Сіз сенімдісіз бе ?");
+      let warn = confirm(Vue.i18n.translate('system.confirmMsg'));
       if (warn) {
         if (userId> 0) {
           axios.post(apiDomain + '/admin/delivery/deleteUser', {userId}, { headers: getHeader() })

@@ -21,19 +21,19 @@
                     <b-form-input id="docCatNameRu" v-model="documentCategoryForm.docCatNameRu" type="text" required
                         :placeholder="$t('enu.docCatList.catNameRu')"></b-form-input>
                 </b-col>
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="downGrade">{{ $t('enu.docCatForm.downgrade') }}</label>
                     <b-form-checkbox id="downGrade" v-model="documentCategoryForm.downGrade1"></b-form-checkbox>
-                </b-col>
+                </b-col> -->
                
                 <!-- <b-col sm="auto" md="12">
                     <label for="isRektor">{{ $t('enu.docCatForm.isRektor') }}</label>
                     <b-form-checkbox id="isRektor" v-model="documentCategoryForm.isRektor1"></b-form-checkbox>
                 </b-col> -->
-                <b-col sm="auto" md="12">
+                <!-- <b-col sm="auto" md="12">
                     <label for="isPerсent">{{ $t('enu.docCatForm.isPerсent') }}</label>
                     <b-form-checkbox id="isPerсent" v-model="documentCategoryForm.isPercent1"></b-form-checkbox>
-                </b-col>
+                </b-col> -->
                
                 <b-col sm="auto" md="12">
                     <label for="docCount">{{ $t('enu.docCatList.insertableDocCount') }}</label>

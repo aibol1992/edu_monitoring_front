@@ -217,6 +217,20 @@ export default {
             
             var formData = new FormData();
 
+            if (this.filesForm.docFilePlan.name===this.filesForm.docFileReport.name) {
+
+               
+                this.$bvToast.toast(Vue.i18n.translate('enu.teacherlist.twoFileSame'), {
+                    toaster: 'b-toaster-top-center',
+                    variant: 'danger',
+                    title: Vue.i18n.translate('system.errorTitle'),
+                    autoHideDelay: 5000,
+
+                })
+                return;
+                
+            }
+
             if (this.filesForm.docFilePlan.name) {
 
                 let checker = this.filesForm.docFilePlan.name.split(".");

@@ -428,6 +428,7 @@ export default {
 	"enu.teacherlist.reportandplanDownload":"Скачать план и отчет",
 	"enu.teacherlist.planDownload":"Файл плана",
 	"enu.teacherlist.reportDownload":"Файл отчета",
+	"enu.teacherlist.twoFileSame":"Имя файла не может быть одинаковым !",
 };
 
 

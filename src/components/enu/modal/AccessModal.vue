@@ -1,5 +1,5 @@
 <template>
-    <b-modal id="access-modal" :title="$t('system.access')" hide-footer size="lg" @hidden="clearForm">
+    <b-modal id="access-modal" :title="$t('system.access')" hide-footer size="lg" >
         <b-form v-on:submit.prevent="submitForm">
             <b-row>
                 <b-col class="pt-2 ">
@@ -65,8 +65,8 @@
                     <h6> <span class="text-center">{{ $t('enu.user.personalAccessList') }}</span> </h6>
                 </b-col>
                 <b-col class="text-right">
-                    <h7><strong>{{ $t('system.recordCountText') }}:</strong> {{ totalRows }}
-                    </h7>
+                    <strong>{{ $t('system.recordCountText') }}:</strong> {{ totalRows }}
+                    
                 </b-col>
             </b-row>
 
@@ -144,7 +144,8 @@ export default {
             selectedItem: null,
             currentPage: 1,
             perPage: 20,
-            totalRows: 0
+            totalRows: 0,
+            isBusy:false
 
 
         }

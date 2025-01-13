@@ -184,7 +184,7 @@ export default {
                     .catch(error => {
                         //console.log(error.message)
                         this.$bvToast.toast(error.message, {
-                            title: 'алдаа',
+                            title: 'error',
                             autoHideDelay: 5000
                         })
                     }) 
